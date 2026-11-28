@@ -1,7 +1,70 @@
 {
-  "updated_at": "2026-11-28T19:00:30.217382+00:00",
-  "total_experience_records": 135,
+  "updated_at": "2026-11-28T19:30:52.226373+00:00",
+  "total_experience_records": 138,
   "learnings": [
+    {
+      "timestamp": "2026-11-28T19:30:42.208591+00:00",
+      "trade_id": "cross_rule_1795894242",
+      "source_book": "INCUBATOR_RESEARCH",
+      "scope": "INCUBATOR",
+      "symbol": "MULTI-ASSET",
+      "name": "Cross-Market Confluence",
+      "category": "Global Heuristic (4h/1D Transfer)",
+      "direction": "NEUTRAL",
+      "result": "WIN",
+      "setup_name": "Synthesized Multi-Timeframe Heuristic",
+      "pnl_leveraged": 0.0,
+      "pnl_raw": 0.0,
+      "text": "Indikator-Konfluenz ohne Marktstruktur-Bestätigung ist kein Edge: Einstiegssignale (Buy Area, Dreiecke, RFE Lower) müssen zwingend gegen den übergeordneten Trend-Bias und echte Orderflow-/VSA-Absorption am Extrempunkt gefiltert werden.",
+      "ai_post_mortem": {
+        "verdict": "RULE",
+        "driver": "Trotz dreifacher Trigger-Konfluenz im 15m-Chart lief der Trade ohne Gegenwehr direkt in den -1.0R Stop-Loss; ohne bestätigten Sweep [A] und Volumen-Reaktion verwandelt sich Konfluenz in eine überfüllte Retail-Falle, die auf 4h/1D noch größere Drawdowns verursacht.",
+        "actionable_rule": "Indikator-Konfluenz ohne Marktstruktur-Bestätigung ist kein Edge: Einstiegssignale (Buy Area, Dreiecke, RFE Lower) müssen zwingend gegen den übergeordneten Trend-Bias und echte Orderflow-/VSA-Absorption am Extrempunkt gefiltert werden."
+      }
+    },
+    {
+      "timestamp": "2026-11-28T19:30:42.208562+00:00",
+      "trade_id": "cross_rule_1795894242",
+      "source_book": "INCUBATOR_RESEARCH",
+      "scope": "INCUBATOR",
+      "symbol": "MULTI-ASSET",
+      "name": "Cross-Market Confluence",
+      "category": "Global Heuristic (4h/1D Transfer)",
+      "direction": "NEUTRAL",
+      "result": "WIN",
+      "setup_name": "Synthesized Multi-Timeframe Heuristic",
+      "pnl_leveraged": 0.0,
+      "pnl_raw": 0.0,
+      "text": "Fraktale Liquiditäts-Erschöpfungsregel: Mehrfach getestete Support-/Orderblock-Zonen (ab dem 3. Retest) dürfen auf 4h/1D niemals blind per Limit oder Indikator-Signal gekauft werden, sondern fungieren primär als Liquiditätsmagnet für einen Sweep.",
+      "ai_post_mortem": {
+        "verdict": "RULE",
+        "driver": "Der 15m-Verlust bei LINKUSDT (OB [B] Retest R5) zeigt exemplarisch, dass jede wiederholte Berührung eines Levels die dort liegende Kauf-Liquidität abbaut und die Stop-Loss-Cluster darunter vergrößert – exakt dieselbe Marktmechanik führt auf 4h/1D-Charts zu scharfen Durchbrüchen und Fakeouts.",
+        "actionable_rule": "Fraktale Liquiditäts-Erschöpfungsregel: Mehrfach getestete Support-/Orderblock-Zonen (ab dem 3. Retest) dürfen auf 4h/1D niemals blind per Limit oder Indikator-Signal gekauft werden, sondern fungieren primär als Liquiditätsmagnet für einen Sweep."
+      }
+    },
+    {
+      "timestamp": "2026-11-28T19:30:42.208498+00:00",
+      "trade_id": "inc_LINKUSDT_15m_1795851031",
+      "source_book": "INCUBATOR_RESEARCH",
+      "scope": "INCUBATOR",
+      "timeframe": "15m",
+      "symbol": "LINKUSDT",
+      "name": "Chainlink",
+      "category": "Micro-Incubator (15m)",
+      "direction": "LONG",
+      "result": "LOSS",
+      "setup_name": "degencoder 15m Confluence Long",
+      "pnl_leveraged": -2.02,
+      "pnl_raw": -1.01,
+      "text": "Keine Long-Entries mehr auf Bullish-OB-Retests ab R3 allein auf Basis von Indikator-Konfluenz (Buy Area / Good Buy Signal); ein Einstieg ist erst nach einem sauberen Liquidity-Sweep [A] unter das Support-Level mit anschließender Rückeroberung (Reclaim) und überdurchschnittlichem VSA-Absorptionsvolumen zulässig.",
+      "ai_post_mortem": {
+        "trade_id": "inc_LINKUSDT_15m_1795851031",
+        "verdict": "LOSS",
+        "driver": "Der Long-Einstieg erfolgte an einem bereits erschöpften Bullish Orderblock (Retest R5) ohne vorherigen Liquidity-Sweep [A] oder nachweisliche VSA-Volumenabsorption, wodurch der eng platzierte Stop-Loss unter dem offensichtlichen Support-Level gezielt abgeräumt wurde.",
+        "technical_warning": "Der hohe Retest-Zähler (R5) am Bullish OB [B] signalisierte strukturelle Erschöpfung der Kauforder-Tiefe; zudem fehlten ein tiefer Liquidity-Sweep [A] unter das Vor-Tief sowie eine bullische VSA-Volumendivergenz bzw. ein bestätigter Struktur-Shift gegen den möglichen übergeordneten Abwärtsdruck.",
+        "actionable_rule": "Keine Long-Entries mehr auf Bullish-OB-Retests ab R3 allein auf Basis von Indikator-Konfluenz (Buy Area / Good Buy Signal); ein Einstieg ist erst nach einem sauberen Liquidity-Sweep [A] unter das Support-Level mit anschließender Rückeroberung (Reclaim) und überdurchschnittlichem VSA-Absorptionsvolumen zulässig."
+      }
+    },
     {
       "timestamp": "2026-11-28T14:01:12.900086+00:00",
       "trade_id": "cross_rule_1795874472",
