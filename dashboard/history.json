@@ -1,5 +1,59 @@
 [
   {
+    "id": "evt_20261129_173154",
+    "timestamp": "2026-11-29T17:31:54.559378+00:00",
+    "timestamp_display": "29.11.2026 17:31 UTC",
+    "title": "🔔 TV-Signaländerung: 1 Asset aktualisiert",
+    "type": "SIGNAL_UPDATE",
+    "change_count": 1,
+    "changes": [
+      {
+        "symbol": "KUCOIN:LYXEUSDT",
+        "name": "LYXEUSDT",
+        "category": "Crypto",
+        "change_type": "HTF_REVERSAL_WATCH",
+        "old_signal": "NEUTRAL",
+        "new_signal": "NEUTRAL",
+        "old_score": 50,
+        "new_score": 52,
+        "price": 0.3128,
+        "setup_name": "Beobachten / Lauerstellung am Support (Buy the Dip)",
+        "setup_family": "WAITING_OBSERVATION",
+        "entry_range": [
+          0.286,
+          0.294
+        ],
+        "stop_loss": 0.276,
+        "take_profit_2": 0.328,
+        "reasons": [
+          "HTF-Struktur intakt bullisch: 1W (RSI 64.22), 3D (RSI 59.81), 1D (RSI 60.65), 4h (RSI 54.62) und 1h (RSI 48.30) sind geschlossen BULLISH, sodass Shorts gegen den 1D-Trend ohne CHoCH strikt verboten sind.",
+          "Ungünstige Zonen-Konfluenz für Longs: Der Kurs notiert im 1D_sell_pocket (true) ohne aktives Golden Pocket (1D/4h in_gp: false), ohne Order Block oder FVG sowie ohne degencoder-Trigger (4h_signals: [], 1h_signals: []).",
+          "VSA & Regel-Filter: Auf 4h und 1h herrscht jeweils 'Very Low Volume' ohne Reversal-Impuls; vorhandene versteckte bullische Divergenzen dürfen nach AX-02 ('Hypothese 2: Trend Continuation & Hidden Div' gesperrt) nicht live gehandelt werden und kollidieren zudem mit regulären bärischen Divergenzen auf 1D und 1h."
+        ],
+        "primary_timeframe": "1D",
+        "timeframe_label": "1D Lauerstellung",
+        "holding_period": "Warten auf Trigger",
+        "change_reason": "Risiko-Update: SL/TP angepasst (SL: 0.28, TP2: 0.33).",
+        "note": "Trotz durchgängig bullischem Multi-Timeframe-Trend befindet sich LYXEUSDT im 1D Sell Pocket mit regulären bärischen Divergenzen auf 1D und 1h, sodass ein Long-Einstieg am aktuellen Niveau (0.3128) Chasing ohne Konfluenz und Trigger wäre. Da im Krypto-Cluster nach AX-01 (historisch 9.8% Win-Rate, -253.8% PnL) mindestens Score 92 nötig ist und 'Hypothese 2: Trend Continuation & Hidden Div' gemäß AX-02 gesperrt bleibt, kommt kein Trade infrage. Ein Einstieg wird erst nach einem gesunden Pullback in die Unterstützungszone (0.286–0.294) mit frischem Liquiditäts-Sweep [A], VSA >= 1.8x und bestätigtem 1h/4h-Kaufsignal validiert.",
+        "evaluated_by": "gemini-4-hydrogen [high]",
+        "htf_reversal_watch": {
+          "direction": "SHORT",
+          "timeframe": "1D",
+          "label": "🔭 1D Reversal Watch (SHORT)",
+          "factors": [
+            "1D degencoder Sell-Signal",
+            "1D Reg. Bärische Divergenz"
+          ],
+          "ema233_distance_pct": 30.33,
+          "invalidation_level": 0.51
+        }
+      }
+    ],
+    "notification_sent": false,
+    "provider": "telegram",
+    "raw_message": "🔄 Folgende 1 Einstufungen haben sich geändert:\n\n⚪ LYXEUSDT (LYXEUSDT):\n   Score-Sprung: 50% ➔ 52% (NEUTRAL)\n   💡 Grund: Risiko-Update: SL/TP angepasst (SL: 0.28, TP2: 0.33).\n   📝 KI-Rationale: Trotz durchgängig bullischem Multi-Timeframe-Trend befindet sich LYXEUSDT im 1D Sell Pocket mit regulären bärischen Divergenzen au...\n   Setup: Beobachten / Lauerstellung am Support (Buy the Dip)\n   ⏱️ Handlungs-Chart: 1D Chart · 1D Lauerstellung (Warten auf Trigger)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
+  },
+  {
     "id": "evt_20261129_093241",
     "timestamp": "2026-11-29T09:32:41.665569+00:00",
     "timestamp_display": "29.11.2026 09:32 UTC",
@@ -25388,45 +25442,5 @@
     "notification_sent": true,
     "provider": "telegram",
     "raw_message": "🔄 Folgende 3 Einstufungen haben sich geändert:\n\n🔴 GLD (GLD):\n   Score-Sprung: 95% ➔ 91% (SHORT)\n   💡 Grund: Setup-Update: Wechsel auf 'Hypothese 1: SMC Order Block Confluence' (Übergeordneter HTF-Trend (1W/1D) ist klar bärisch strukturiert.).\n   📝 KI-Rationale: GLD zeigt deutliche Erschöpfungssignale an der R3 Order-Block-Zone. Unter Berücksichtigung des historischen Regelwerks für den Sek...\n   Setup: Hypothese 1: SMC Order Block Confluence\n   Entry: 378.86 | SL: 382.10 | TP2: 362.50\n\n🔴 AMD (AMD):\n   Score-Sprung: 95% ➔ 89% (SHORT)\n   💡 Grund: Konfluenz-Veränderung: Score springt von 95% auf 89% (Makro-Trend (1W & 1D) ist strikt bärisch unterhalb der Schlüssel-Resistenzen.).\n   📝 KI-Rationale: AMD befindet sich in einer übergeordnet bärischen Marktstruktur. Die untergeordnete 1h-Erholung stößt direkt im 4h/1D Bearish OB (...\n   Setup: Hypothese 1: SMC Order Block Confluence\n   Entry: 508.58 | SL: 521.50 | TP2: 445.00\n\n⚪ First Majestic Silver (AG):\n   Signalwechsel: SHORT ➔ NEUTRAL (Score: 52%)\n   💡 Grund: Ausstieg/Invalidierung: Setup nicht mehr aktiv (SMC Order Block Confluence performte historisch schwach (0% Win-Rate), weshalb ein Score >= 92% zwingend erforderlich ist.).\n   📝 KI-Rationale: Aufgrund der historischen Fehler-Dämpfer bei 'SMC Order Block Confluence' sind die Hürden für ein Ausführen des Trades extrem hoch...\n   Setup: Beobachten / Warten auf Short-Trigger am Widerstand\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
-  },
-  {
-    "id": "evt_20261110_113815",
-    "timestamp": "2026-11-10T11:38:15.491654+00:00",
-    "timestamp_display": "10.11.2026 11:38 UTC",
-    "title": "🔔 TV-Signaländerung: 1 Asset aktualisiert",
-    "type": "SIGNAL_UPDATE",
-    "change_count": 1,
-    "changes": [
-      {
-        "symbol": "KRAKEN:MOVRUSD",
-        "name": "MOVRUSD",
-        "category": "Crypto",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "NEUTRAL",
-        "new_signal": "SHORT",
-        "old_score": 55,
-        "new_score": 95,
-        "price": 1.025,
-        "setup_name": "Hypothese 1: SMC Order Block [R1] Exhaustion",
-        "entry_range": [
-          1.03,
-          1.04
-        ],
-        "stop_loss": 1.08,
-        "take_profit_2": 0.87,
-        "reasons": [
-          "1D Trend unter EMA 233 bärisch",
-          "1W Makro-Trend bärisch bestätigt",
-          "degencoder: 4h Institutional BUY Pocket (Lower Chaos Band unter RFE 233)",
-          "degencoder: 1h Sell Area (Rotes Kreuz)"
-        ],
-        "change_reason": "Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend unter EMA 233 bärisch).",
-        "note": "Strikte bärische Erschöpfung (95%): Überhitzung an HTF-Widerstandszone (1D Trend unter EMA 233 bärisch). Bärische Momentum-Divergenz auf 1h/4h signalisiert Trendwende-Potenzial.",
-        "evaluated_by": "quantitative_engine"
-      }
-    ],
-    "notification_sent": true,
-    "provider": "telegram",
-    "raw_message": "🔄 Folgende 1 Einstufungen haben sich geändert:\n\n🔴 MOVRUSD (MOVRUSD):\n   Signalwechsel: NEUTRAL ➔ SHORT (Score: 95%)\n   💡 Grund: Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend unter EMA 233 bärisch).\n   📝 KI-Rationale: Strikte bärische Erschöpfung (95%): Überhitzung an HTF-Widerstandszone (1D Trend unter EMA 233 bärisch). Bärische Momentum-Diverge...\n   Setup: Hypothese 1: SMC Order Block [R1] Exhaustion\n   Entry: 1.03 | SL: 1.08 | TP2: 0.87\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
   }
 ]
