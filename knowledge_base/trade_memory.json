@@ -1,7 +1,70 @@
 {
-  "updated_at": "2026-11-30T20:31:06.940249+00:00",
-  "total_experience_records": 64,
+  "updated_at": "2026-11-30T21:04:14.221836+00:00",
+  "total_experience_records": 67,
   "learnings": [
+    {
+      "timestamp": "2026-11-30T21:04:04.545339+00:00",
+      "trade_id": "cross_rule_1796072644",
+      "source_book": "INCUBATOR_RESEARCH",
+      "scope": "INCUBATOR",
+      "symbol": "MULTI-ASSET",
+      "name": "Cross-Market Confluence",
+      "category": "Global Heuristic (4h/1D Transfer)",
+      "direction": "NEUTRAL",
+      "result": "WIN",
+      "setup_name": "Synthesized Multi-Timeframe Heuristic",
+      "pnl_leveraged": 0.0,
+      "pnl_raw": 0.0,
+      "text": "Fraktale Zeit-Effizienz-Regel: Liefert ein Erschöpfungs-Setup nach 20–24 Kerzen des Entry-Timeframes keinen neuen Impuls in Zielrichtung, wird die Position aktiv über Trailing-Stops abgebaut statt passiv auf den maximalen Time-Stop zu warten.",
+      "ai_post_mortem": {
+        "verdict": "RULE",
+        "driver": "Das Erreichen des 12h-Time-Stops (48 Kerzen im 15m-Chart) im Gewinn belegt, dass das Chance-Risiko-Verhältnis pro Zeiteinheit massiv verfiel; auf 4h (entspricht 8 Tagen) oder 1D wäre eine solche Haltedauer ohne neuen Struktur-Bruch unvertretbares Opportunitäts- und Regime-Risiko.",
+        "actionable_rule": "Fraktale Zeit-Effizienz-Regel: Liefert ein Erschöpfungs-Setup nach 20–24 Kerzen des Entry-Timeframes keinen neuen Impuls in Zielrichtung, wird die Position aktiv über Trailing-Stops abgebaut statt passiv auf den maximalen Time-Stop zu warten."
+      }
+    },
+    {
+      "timestamp": "2026-11-30T21:04:04.545299+00:00",
+      "trade_id": "cross_rule_1796072644",
+      "source_book": "INCUBATOR_RESEARCH",
+      "scope": "INCUBATOR",
+      "symbol": "MULTI-ASSET",
+      "name": "Cross-Market Confluence",
+      "category": "Global Heuristic (4h/1D Transfer)",
+      "direction": "NEUTRAL",
+      "result": "WIN",
+      "setup_name": "Synthesized Multi-Timeframe Heuristic",
+      "pnl_leveraged": 0.0,
+      "pnl_raw": 0.0,
+      "text": "VSA-Intensität bestimmt die Ziel-Ambition: Nur Volumen-Surges >= 1.5x rechtfertigen Swing-Runner; bei schwächerer Bestätigung (1.1x–1.4x) sind strukturelle Take-Profits im Bereich 1.5R–2.0R verbindlich.",
+      "ai_post_mortem": {
+        "verdict": "RULE",
+        "driver": "Im 15m ETHUSDT-Trade reichte der 1.2x-Verkaufsdruck zwar für eine solide +1.6R-Bewegung, aber nicht für einen durchschlagenden Trendbruch, sodass die Position 48 Kerzen lang Kapital band; auf 4h/1D übersetzt sich dies in tagelanges Feststecken mit hohem Reversal-Risiko.",
+        "actionable_rule": "VSA-Intensität bestimmt die Ziel-Ambition: Nur Volumen-Surges >= 1.5x rechtfertigen Swing-Runner; bei schwächerer Bestätigung (1.1x–1.4x) sind strukturelle Take-Profits im Bereich 1.5R–2.0R verbindlich."
+      }
+    },
+    {
+      "timestamp": "2026-11-30T21:04:04.545223+00:00",
+      "trade_id": "inc_ETHUSDT_15m_1796029381",
+      "source_book": "INCUBATOR_RESEARCH",
+      "scope": "INCUBATOR",
+      "timeframe": "15m",
+      "symbol": "ETHUSDT",
+      "name": "Ethereum",
+      "category": "Micro-Incubator (15m)",
+      "direction": "SHORT",
+      "result": "WIN",
+      "setup_name": "degencoder 15m Confluence Short",
+      "pnl_leveraged": 2.9,
+      "pnl_raw": 1.45,
+      "text": "Bei 15m-Konfluenz-Shorts mit VSA < 1.5x sind ab +1.5R verpflichtend Teilgewinne (mind. 50%) zu realisieren und der Stop auf Break-Even oder unter das letzte 15m-Lower-High nachzuziehen, statt die volle Position bis zum 12h-Time-Stop auszusitzen.",
+      "ai_post_mortem": {
+        "trade_id": "inc_ETHUSDT_15m_1796029381",
+        "verdict": "WIN",
+        "driver": "Die präzise Konfluenz aus oberer Widerstands-Zone (RFE Upper), Top-Erschöpfungssignal und anziehendem Verkaufsdruck (VSA 1.2x) erzeugte einen sauberen initialen Abwärtsimpuls mit +1.6R.",
+        "technical_warning": "Ein VSA-Faktor von lediglich 1.2x signalisiert moderates Angebot statt echter Distributions-Kapitulation (>1.8x), was frühzeitig vor einem abflachenden Momentum und dem Verfehlen weiter entfernter Kursziele innerhalb von 12 Stunden gewarnt hätte.",
+        "actionable_rule": "Bei 15m-Konfluenz-Shorts mit VSA < 1.5x sind ab +1.5R verpflichtend Teilgewinne (mind. 50%) zu realisieren und der Stop auf Break-Even oder unter das letzte 15m-Lower-High nachzuziehen, statt die volle Position bis zum 12h-Time-Stop auszusitzen."
+      }
+    },
     {
       "timestamp": "2026-11-30T09:03:43.959237+00:00",
       "trade_id": "cross_rule_1796029423",
