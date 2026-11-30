@@ -1,7 +1,93 @@
 {
-  "updated_at": "2026-11-30T08:30:59.198114+00:00",
-  "total_experience_records": 60,
+  "updated_at": "2026-11-30T09:03:53.516448+00:00",
+  "total_experience_records": 64,
   "learnings": [
+    {
+      "timestamp": "2026-11-30T09:03:43.959237+00:00",
+      "trade_id": "cross_rule_1796029423",
+      "source_book": "INCUBATOR_RESEARCH",
+      "scope": "INCUBATOR",
+      "symbol": "MULTI-ASSET",
+      "name": "Cross-Market Confluence",
+      "category": "Global Heuristic (4h/1D Transfer)",
+      "direction": "NEUTRAL",
+      "result": "WIN",
+      "setup_name": "Synthesized Multi-Timeframe Heuristic",
+      "pnl_leveraged": 0.0,
+      "pnl_raw": 0.0,
+      "text": "Relatives Volumen- und Korrelations-Gating bei Gegen-Trend-Signalen: Triggern mehrere korrelierte Krypto-Assets gleichzeitig ein Counter-Trend-Reversal, darf ausschließlich der relative Stärke-Führer mit der höchsten VSA-Absorption (>= 3.5x) allokiert werden.",
+      "ai_post_mortem": {
+        "verdict": "RULE",
+        "driver": "Die synchrone Eröffnung von ETH (3.5x Absorption, +0.08%) und AVAX (2.5x Absorption, -0.79%) verdoppelte das direktionale Makro-Risiko ohne Diversifikation, wobei der schwächere Altcoin im Abwärtstrend sofort Underperformance lieferte.",
+        "actionable_rule": "Relatives Volumen- und Korrelations-Gating bei Gegen-Trend-Signalen: Triggern mehrere korrelierte Krypto-Assets gleichzeitig ein Counter-Trend-Reversal, darf ausschließlich der relative Stärke-Führer mit der höchsten VSA-Absorption (>= 3.5x) allokiert werden."
+      }
+    },
+    {
+      "timestamp": "2026-11-30T09:03:43.959213+00:00",
+      "trade_id": "cross_rule_1796029423",
+      "source_book": "INCUBATOR_RESEARCH",
+      "scope": "INCUBATOR",
+      "symbol": "MULTI-ASSET",
+      "name": "Cross-Market Confluence",
+      "category": "Global Heuristic (4h/1D Transfer)",
+      "direction": "NEUTRAL",
+      "result": "WIN",
+      "setup_name": "Synthesized Multi-Timeframe Heuristic",
+      "pnl_leveraged": 0.0,
+      "pnl_raw": 0.0,
+      "text": "Fraktale Impuls-Frist für Counter-Trend-Overrides: Überstimmt ein Reversal/Sweep-Setup den übergeordneten Trend (auf 30m, 4h oder 1D), gilt ein aggressiver Zeit-Filter von maximal 6 bis 8 Kerzen für sichtbares Displacement — bleibt der Ausbruch aus, handelt es sich um Umverteilung statt Akkumulation.",
+      "ai_post_mortem": {
+        "verdict": "RULE",
+        "driver": "Im Mikro-Inkubator banden beide 30m-Positionen über 40 Kerzen (20h) hinweg Kapital und Risiko-Slots ohne Ertrag, weil eine echte institutionelle Sweep-Absorption unmittelbar Short-Covering auslösen muss.",
+        "actionable_rule": "Fraktale Impuls-Frist für Counter-Trend-Overrides: Überstimmt ein Reversal/Sweep-Setup den übergeordneten Trend (auf 30m, 4h oder 1D), gilt ein aggressiver Zeit-Filter von maximal 6 bis 8 Kerzen für sichtbares Displacement — bleibt der Ausbruch aus, handelt es sich um Umverteilung statt Akkumulation."
+      }
+    },
+    {
+      "timestamp": "2026-11-30T09:03:43.959196+00:00",
+      "trade_id": "inc_AVAXUSDT_30m_1795959090",
+      "source_book": "INCUBATOR_RESEARCH",
+      "scope": "INCUBATOR",
+      "timeframe": "30m",
+      "symbol": "AVAXUSDT",
+      "name": "Avalanche",
+      "category": "Micro-Incubator (30m)",
+      "direction": "LONG",
+      "result": "LOSS",
+      "setup_name": "degencoder 30m Confluence Long",
+      "pnl_leveraged": -1.58,
+      "pnl_raw": -0.79,
+      "text": "Counter-Trend-Overrides bei High-Beta-Altcoins nur noch ab einer strikten Mindest-Absorption von >= 3.5x und niemals zeitgleich als korrelierten Doppel-Entry neben einem Major (BTC/ETH) freigeben.",
+      "ai_post_mortem": {
+        "trade_id": "inc_AVAXUSDT_30m_1795959090",
+        "verdict": "LOSS",
+        "driver": "Die vergleichsweise schwache VSA-Absorption (2.5x) reichte bei einem High-Beta-Altcoin nicht aus, um den übergeordneten Makro-Abwärtstrend zu brechen, sodass der Kurs über 20 Stunden langsam in den Verlust (-0.79% / -0.2R) abrutschte.",
+        "technical_warning": "Die unterdurchschnittliche Absorptions-Ratio (2.5x gegenüber ETH mit 3.5x) bei gleichzeitig korreliertem Einstieg (4 Sekunden Abstand) und fehlendem sofortigen Reclaim oberhalb der Buy Area warnte vor nachlassender Käuferkraft.",
+        "actionable_rule": "Counter-Trend-Overrides bei High-Beta-Altcoins nur noch ab einer strikten Mindest-Absorption von >= 3.5x und niemals zeitgleich als korrelierten Doppel-Entry neben einem Major (BTC/ETH) freigeben."
+      }
+    },
+    {
+      "timestamp": "2026-11-30T09:03:43.959121+00:00",
+      "trade_id": "inc_ETHUSDT_30m_1795959086",
+      "source_book": "INCUBATOR_RESEARCH",
+      "scope": "INCUBATOR",
+      "timeframe": "30m",
+      "symbol": "ETHUSDT",
+      "name": "Ethereum",
+      "category": "Micro-Incubator (30m)",
+      "direction": "LONG",
+      "result": "WIN",
+      "setup_name": "degencoder 30m Confluence Long",
+      "pnl_leveraged": 0.16,
+      "pnl_raw": 0.08,
+      "text": "Bei Counter-Trend-Setups mit überstimmtem Makro-Trend muss innerhalb von 6 Kerzen (3h auf 30m) ein struktureller Impuls Richtung +0.5R erfolgen, ansonsten wird die Position vorzeitig zur Kapitalfreigabe glattgestellt.",
+      "ai_post_mortem": {
+        "trade_id": "inc_ETHUSDT_30m_1795959086",
+        "verdict": "WIN",
+        "driver": "Obwohl der Trade nominal im Plus (+0.08% / 0.0R) schloss, war er operativ ein Dead-Money-Scratch: Die starke VSA-Absorption (3.5x) konnte den Preis zwar gegen den Makro-Abwärtstrend stabilisieren, erzeugte aber keinen nachhaltigen Kaufimpuls.",
+        "technical_warning": "Ausbleibendes bullisches Displacement (keine FVG-Expansion oder 30m Market Structure Shift) innerhalb der ersten 4 bis 6 Kerzen nach dem 3.5x-Volumen-Surge signalisierte eine bloße Verschnaufpause statt echter Trendumkehr.",
+        "actionable_rule": "Bei Counter-Trend-Setups mit überstimmtem Makro-Trend muss innerhalb von 6 Kerzen (3h auf 30m) ein struktureller Impuls Richtung +0.5R erfolgen, ansonsten wird die Position vorzeitig zur Kapitalfreigabe glattgestellt."
+      }
+    },
     {
       "timestamp": "2026-11-26T12:31:43.519925+00:00",
       "trade_id": "cross_rule_1795696303",
