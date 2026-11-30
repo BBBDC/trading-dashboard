@@ -1,5 +1,60 @@
 [
   {
+    "id": "evt_20261130_170556",
+    "timestamp": "2026-11-30T17:05:56.583972+00:00",
+    "timestamp_display": "30.11.2026 17:05 UTC",
+    "title": "🔔 TV-Signaländerung: 1 Asset aktualisiert",
+    "type": "SIGNAL_UPDATE",
+    "change_count": 1,
+    "changes": [
+      {
+        "symbol": "NYSE:UAA",
+        "name": "Under Armour",
+        "category": "Consumer",
+        "change_type": "HTF_REVERSAL_WATCH",
+        "old_signal": "NEUTRAL",
+        "new_signal": "NEUTRAL",
+        "old_score": 62,
+        "new_score": 68,
+        "price": 4.825,
+        "setup_name": "🔭 HTF Reversal Watch (1D LONG)",
+        "setup_family": "GENERIC_CONFLUENCE",
+        "entry_range": [
+          4.82,
+          4.82
+        ],
+        "stop_loss": 4.68,
+        "take_profit_2": 5.11,
+        "reasons": [
+          "1D Trend unter EMA 233 bärisch",
+          "1W Makro-Trend bärisch bestätigt",
+          "SMC: Kurs im 1D Golden Pocket (4.78 - 4.83)",
+          "Aktiv: 4h Versteckte Bullische Divergenz (Trendfolge)"
+        ],
+        "primary_timeframe": "1D",
+        "timeframe_label": "1D Lauerstellung",
+        "holding_period": "Warten auf Trigger",
+        "change_reason": "HTF Trendwende-Alarm (1D LONG): 1D EMA-Fast zurückerobert, 1D Reg. Bullische Divergenz.",
+        "note": "🔭 HTF REVERSAL WATCH (1D LONG): 1D EMA-Fast zurückerobert, 1D Reg. Bullische Divergenz · Abstand zur EMA233: -0.4% (Stufe-1-Alarm, Auto-Trade wartet auf EMA233/4h-Bestätigung).",
+        "evaluated_by": "quantitative_engine",
+        "htf_reversal_watch": {
+          "direction": "LONG",
+          "timeframe": "1D",
+          "label": "🔭 1D Reversal Watch (LONG)",
+          "factors": [
+            "1D EMA-Fast zurückerobert",
+            "1D Reg. Bullische Divergenz"
+          ],
+          "ema233_distance_pct": -0.41,
+          "invalidation_level": 4.1
+        }
+      }
+    ],
+    "notification_sent": false,
+    "provider": "telegram",
+    "raw_message": "🔄 Folgende 1 Einstufungen haben sich geändert:\n\n⚪ Under Armour (UAA):\n   Score-Sprung: 62% ➔ 68% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1D LONG): 1D EMA-Fast zurückerobert, 1D Reg. Bullische Divergenz.\n   📝 KI-Rationale: 🔭 HTF REVERSAL WATCH (1D LONG): 1D EMA-Fast zurückerobert, 1D Reg. Bullische Divergenz · Abstand zur EMA233: -0.4% (Stufe-1-Alarm,...\n   Setup: 🔭 HTF Reversal Watch (1D LONG)\n   ⏱️ Handlungs-Chart: 1D Chart · 1D Lauerstellung (Warten auf Trigger)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
+  },
+  {
     "id": "evt_20261130_153620",
     "timestamp": "2026-11-30T15:36:20.471986+00:00",
     "timestamp_display": "30.11.2026 15:36 UTC",
@@ -25290,45 +25345,5 @@
     "notification_sent": true,
     "provider": "telegram",
     "raw_message": "🔄 Folgende 8 Einstufungen haben sich geändert:\n\n🟢 Uber (UBER):\n   Signalwechsel: SHORT ➔ LONG (Score: 96%)\n   💡 Grund: Signal-Drehung (SHORT ➔ LONG): Marktstruktur hat gedreht (1D Trend über EMA 233 bullisch).\n   📝 KI-Rationale: Strikte bullische Konfluenz (96%): Makro-Regime intakt (1D Trend über EMA 233 bullisch). 1h/4h Timing bestätigt nachlassenden Verk...\n   Setup: Hypothese 1: SMC Order Block [R2] Confluence\n   Entry: 69.36 | SL: 67.47 | TP2: 77.76\n\n🟢 DIA (DIA):\n   Signalwechsel: NEUTRAL ➔ LONG (Score: 96%)\n   💡 Grund: Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend über EMA 233 bullisch).\n   📝 KI-Rationale: Strikte bullische Konfluenz (96%): Makro-Regime intakt (1D Trend über EMA 233 bullisch). 1h/4h Timing bestätigt nachlassenden Verk...\n   Setup: Hypothese 1: degencoder Institutional Buy Pocket Reversal\n   Entry: 517.29 | SL: 503.21 | TP2: 579.86\n\n🟢 Tesla (TSLA):\n   Signalwechsel: NEUTRAL ➔ LONG (Score: 96%)\n   💡 Grund: Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend über EMA 233 bullisch).\n   📝 KI-Rationale: Strikte bullische Konfluenz (96%): Makro-Regime intakt (1D Trend über EMA 233 bullisch). 1h/4h Timing bestätigt nachlassenden Verk...\n   Setup: Hypothese 1: degencoder Institutional Buy Pocket Reversal\n   Entry: 374.31 | SL: 364.12 | TP2: 419.60\n\n🟢 Conagra Brands (CAG):\n   Score-Sprung: 96% ➔ 92% (LONG)\n   💡 Grund: Setup-Update: Wechsel auf 'Hypothese 1: SMC Order Block [R4] Confluence' (1D Trend über EMA 233 bullisch).\n   📝 KI-Rationale: Strikte bullische Konfluenz (92%): Makro-Regime intakt (1D Trend über EMA 233 bullisch). 1h/4h Timing bestätigt nachlassenden Verk...\n   Setup: Hypothese 1: SMC Order Block [R4] Confluence\n   Entry: 15.02 | SL: 14.61 | TP2: 16.84\n\n🔴 SPY (SPY):\n   Score-Sprung: 95% ➔ 90% (SHORT)\n   💡 Grund: Setup-Update: Wechsel auf 'Hypothese 1: SMC Order Block Confluence' (Klare bärische HTF-Struktur über 1W, 1D und 4h hinweg.).\n   📝 KI-Rationale: SPY setzt seinen strukturellen Abwärtstrend weiter fort. Die untergeordneten Kaufsignale im 4h-Timeframe stoßen bei 'Very Low Volu...\n   Setup: Hypothese 1: SMC Order Block Confluence\n   Entry: 748.50 | SL: 761.50 | TP2: 710.00\n\n🔴 Broadcom (AVGO):\n   Score-Sprung: 95% ➔ 88% (SHORT)\n   💡 Grund: Konfluenz-Veränderung: Score springt von 95% auf 88% (HTF-Makrotrend auf 1W, 1D und 4h durchgehend bärisch ausgerichtet.).\n   📝 KI-Rationale: Broadcom bleibt im übergeordneten bärischen Trendgefüge. Die Erholung auf 1h trifft im Bereich des Grad-A Order Blocks auf Widerst...\n   Setup: Hypothese 1: SMC Order Block Confluence\n   Entry: 331.00 | SL: 336.20 | TP2: 310.00\n\n... und 2 weitere Änderungen.\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
-  },
-  {
-    "id": "evt_20261110_194141",
-    "timestamp": "2026-11-10T19:41:41.497150+00:00",
-    "timestamp_display": "10.11.2026 19:41 UTC",
-    "title": "🔔 TV-Signaländerung: 1 Asset aktualisiert",
-    "type": "SIGNAL_UPDATE",
-    "change_count": 1,
-    "changes": [
-      {
-        "symbol": "TRADEGATE:TL0",
-        "name": "Tesla (Tradegate)",
-        "category": "Tradegate / EU",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "NEUTRAL",
-        "new_signal": "LONG",
-        "old_score": 48,
-        "new_score": 96,
-        "price": 338.35,
-        "setup_name": "Hypothese 1: degencoder Institutional Buy Pocket Reversal",
-        "entry_range": [
-          334.7,
-          338.07
-        ],
-        "stop_loss": 325.59,
-        "take_profit_2": 375.19,
-        "reasons": [
-          "1D Trend über EMA 233 bullisch",
-          "1W Makro-Trend bullisch bestätigt",
-          "degencoder: 1D Institutional BUY Pocket (Lower Chaos Band unter RFE 233)",
-          "degencoder: 1D Institutional SELL Pocket (Upper Chaos Band über RFE 233)"
-        ],
-        "change_reason": "Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend über EMA 233 bullisch).",
-        "note": "Strikte bullische Konfluenz (96%): Makro-Regime intakt (1D Trend über EMA 233 bullisch). 1h/4h Timing bestätigt nachlassenden Verkaufsdruck an der Support-Zone.",
-        "evaluated_by": "quantitative_engine"
-      }
-    ],
-    "notification_sent": true,
-    "provider": "telegram",
-    "raw_message": "🔄 Folgende 1 Einstufungen haben sich geändert:\n\n🟢 Tesla (Tradegate) (TL0):\n   Signalwechsel: NEUTRAL ➔ LONG (Score: 96%)\n   💡 Grund: Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend über EMA 233 bullisch).\n   📝 KI-Rationale: Strikte bullische Konfluenz (96%): Makro-Regime intakt (1D Trend über EMA 233 bullisch). 1h/4h Timing bestätigt nachlassenden Verk...\n   Setup: Hypothese 1: degencoder Institutional Buy Pocket Reversal\n   Entry: 334.70 | SL: 325.59 | TP2: 375.19\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
   }
 ]
