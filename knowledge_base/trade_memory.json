@@ -1,7 +1,70 @@
 {
-  "updated_at": "2026-11-30T23:01:01.147833+00:00",
-  "total_experience_records": 67,
+  "updated_at": "2026-11-30T23:31:10.697969+00:00",
+  "total_experience_records": 70,
   "learnings": [
+    {
+      "timestamp": "2026-11-30T23:31:01.115996+00:00",
+      "trade_id": "cross_rule_1796081461",
+      "source_book": "INCUBATOR_RESEARCH",
+      "scope": "INCUBATOR",
+      "symbol": "MULTI-ASSET",
+      "name": "Cross-Market Confluence",
+      "category": "Global Heuristic (4h/1D Transfer)",
+      "direction": "NEUTRAL",
+      "result": "WIN",
+      "setup_name": "Synthesized Multi-Timeframe Heuristic",
+      "pnl_leveraged": 0.0,
+      "pnl_raw": 0.0,
+      "text": "Counter-Trend-Erschöpfungs-Setups gegen den übergeordneten Orderflow erfordern zwingend einen abgeschlossenen Liquidity-Sweep plus anschließenden Struktur-Shift vor Order-Ausführung.",
+      "ai_post_mortem": {
+        "verdict": "RULE",
+        "driver": "Das Auslösen des Stop-Loss unmittelbar über dem Widerstands-Level bei 6.6131 zeigt, dass der Markt noch aktiv Liquidität auf der Oberseite suchte; auf 4h/1D-Zeitskalen schützt das Abwarten des Sweeps davor, selbst zur Ausstiegsliquidität größerer Marktteilnehmer zu werden.",
+        "actionable_rule": "Counter-Trend-Erschöpfungs-Setups gegen den übergeordneten Orderflow erfordern zwingend einen abgeschlossenen Liquidity-Sweep plus anschließenden Struktur-Shift vor Order-Ausführung."
+      }
+    },
+    {
+      "timestamp": "2026-11-30T23:31:01.115750+00:00",
+      "trade_id": "cross_rule_1796081461",
+      "source_book": "INCUBATOR_RESEARCH",
+      "scope": "INCUBATOR",
+      "symbol": "MULTI-ASSET",
+      "name": "Cross-Market Confluence",
+      "category": "Global Heuristic (4h/1D Transfer)",
+      "direction": "NEUTRAL",
+      "result": "WIN",
+      "setup_name": "Synthesized Multi-Timeframe Heuristic",
+      "pnl_leveraged": 0.0,
+      "pnl_raw": 0.0,
+      "text": "Hohes VSA-Volumen (>2.0x) an Widerständen/Band-Extremen darf erst nach einem bestätigten Reject-Close als Umkehrsignal gewertet werden – ansonsten gilt es als Ausbruchswarnung.",
+      "ai_post_mortem": {
+        "verdict": "RULE",
+        "driver": "Auf dem 15m-Chart von AVAXUSDT führte die verfrühte Interpretation von 2.2x Volumen als 'Selling Pressure' direkt in den Stop-Loss; fraktal auf 4h/1D-Ebene bedeutet identische Volumen-Expansion an Key-Levels ohne anschließenden Strukturverlust fast immer die Vorbereitung auf einen impulsiven Ausbruch statt einer Trendwende.",
+        "actionable_rule": "Hohes VSA-Volumen (>2.0x) an Widerständen/Band-Extremen darf erst nach einem bestätigten Reject-Close als Umkehrsignal gewertet werden – ansonsten gilt es als Ausbruchswarnung."
+      }
+    },
+    {
+      "timestamp": "2026-11-30T23:31:01.115684+00:00",
+      "trade_id": "inc_AVAXUSDT_15m_1796077828",
+      "source_book": "INCUBATOR_RESEARCH",
+      "scope": "INCUBATOR",
+      "timeframe": "15m",
+      "symbol": "AVAXUSDT",
+      "name": "Avalanche",
+      "category": "Micro-Incubator (15m)",
+      "direction": "SHORT",
+      "result": "LOSS",
+      "setup_name": "degencoder 15m Confluence Short",
+      "pnl_leveraged": -3.22,
+      "pnl_raw": -1.61,
+      "text": "Bei einem 'degencoder 15m Confluence Short' am RFE Upper niemals blind auf die erste Erschöpfungs-Kerze einsteigen, sondern zwingend den Schlusskurs einer Bestätigungskerze unterhalb des VSA-Signal-Tiefs (oder einen bestätigten 5m-Strukturbruch) abwarten.",
+      "ai_post_mortem": {
+        "trade_id": "inc_AVAXUSDT_15m_1796077828",
+        "verdict": "LOSS",
+        "driver": "Der Short-Einstieg bei 6.508 interpretierte einen 2.2x VSA-Volumen-Spike am oberen RFE-Band fälschlicherweise als Verkaufsdruck, obwohl es sich um institutionelle Breakout-Absorption handelte, die den Stop-Loss bei 6.6131 (+1.61 %) sauber abräumte.",
+        "technical_warning": "Ein echter VSA-Selling-Climax erfordert sofortige Folge-Schwäche (Close unter dem Tief der Signalkerze und abnehmendes Kaufvolumen beim Retest); das Ausbleiben eines Market Structure Shifts (MSS) sowie ein fehlender sauberer Liquidity-Sweep mit sofortiger Rückkehr unter den Widerstand hätten vor einem Short-Squeeze gewarnt.",
+        "actionable_rule": "Bei einem 'degencoder 15m Confluence Short' am RFE Upper niemals blind auf die erste Erschöpfungs-Kerze einsteigen, sondern zwingend den Schlusskurs einer Bestätigungskerze unterhalb des VSA-Signal-Tiefs (oder einen bestätigten 5m-Strukturbruch) abwarten."
+      }
+    },
     {
       "timestamp": "2026-11-30T21:04:04.545339+00:00",
       "trade_id": "cross_rule_1796072644",
