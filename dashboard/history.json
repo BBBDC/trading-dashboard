@@ -1,5 +1,142 @@
 [
   {
+    "id": "evt_20261130_133326",
+    "timestamp": "2026-11-30T13:33:26.866928+00:00",
+    "timestamp_display": "30.11.2026 13:33 UTC",
+    "title": "🔔 TV-Signaländerung: 3 Assets aktualisiert",
+    "type": "SIGNAL_UPDATE",
+    "change_count": 3,
+    "changes": [
+      {
+        "symbol": "BINANCE:GMXUSDT",
+        "name": "GMX",
+        "category": "Crypto",
+        "change_type": "HTF_REVERSAL_WATCH",
+        "old_signal": "NEUTRAL",
+        "new_signal": "NEUTRAL",
+        "old_score": 52,
+        "new_score": 68,
+        "price": 8.57,
+        "setup_name": "🔭 HTF Reversal Watch (1W SHORT)",
+        "setup_family": "GENERIC_CONFLUENCE",
+        "entry_range": [
+          8.58,
+          8.58
+        ],
+        "stop_loss": 8.32,
+        "take_profit_2": 9.09,
+        "reasons": [
+          "1D Trend über EMA 233 bullisch",
+          "1W Makro-Trend bullisch bestätigt",
+          "degencoder: 4h Institutional SELL Pocket (Upper Chaos > RFE 233)",
+          "🟢 degencoder: 4h Sell Area (Rotes Kreuz am Band-Top)"
+        ],
+        "primary_timeframe": "4h",
+        "timeframe_label": "4h Lauerstellung",
+        "holding_period": "Warten auf Trigger",
+        "change_reason": "Risiko-Update: SL/TP angepasst (SL: 8.32, TP2: 9.09).",
+        "note": "🔭 HTF REVERSAL WATCH (1W SHORT): 1W degencoder Sell-Signal, 1W Reg. Bärische Divergenz · Abstand zur EMA233: +18.2% (Stufe-1-Alarm, Auto-Trade wartet auf EMA233/4h-Bestätigung).",
+        "evaluated_by": "quantitative_engine",
+        "htf_reversal_watch": {
+          "direction": "SHORT",
+          "timeframe": "1W",
+          "label": "🔭 1W Reversal Watch (SHORT)",
+          "factors": [
+            "1W degencoder Sell-Signal",
+            "1W Reg. Bärische Divergenz"
+          ],
+          "ema233_distance_pct": 18.22,
+          "invalidation_level": 8.84
+        }
+      },
+      {
+        "symbol": "TRADEGATE:A1TNDG",
+        "name": "A1TNDG (Tradegate)",
+        "category": "Tradegate / EU",
+        "change_type": "HTF_REVERSAL_WATCH",
+        "old_signal": "NEUTRAL",
+        "new_signal": "NEUTRAL",
+        "old_score": 58,
+        "new_score": 58,
+        "price": 95.5,
+        "setup_name": "Beobachten / Lauerstellung am Support (1D Buy Pocket ohne Struktur- & Volumen-Bestätigung)",
+        "setup_family": "WAITING_OBSERVATION",
+        "entry_range": [
+          95.0,
+          95.5
+        ],
+        "stop_loss": 93.5,
+        "take_profit_2": 103.5,
+        "reasons": [
+          "HTF-Struktur: 1W (RSI 31,86), 1D (RSI 41,58), 4h und 1h befinden sich geschlossen im BEARISH-Trend; gemäß AX-01 und dem Sektor-Limit für Tradegate / EU (Min-Score 92 %, Gegentrend 95 %) ist ein direkter Counter-Trend-Long ohne bestätigten MSS/CHoCH strikt untersagt.",
+          "SMC / FVG / GP-Level: Zwar liegt ein 1D Buy Pocket vor, jedoch fehlen sowohl ein Golden Pocket (in_gp: false) als auch ein aktiver Order Block (null). Unmittelbar über dem aktuellen Kurs (95,50) blockiert ein Bearish FVG (95,50–95,70) die Aufwärtsbewegung.",
+          "VSA / Divergenz: Auf 1D, 4h und 1h liegen zwar reguläre und versteckte bullische Divergenzen sowie auf 1h/4h ein 'Potential Buy Signal (Dreieck)' und 'Buy Area' vor, doch das Volumen ist auf 4h und 1h mit 'Very Low Volume' extrem schwach und verfehlt die AX-02-Mindestanforderung (Min-VSA 1,5x mit Displacement) deutlich."
+        ],
+        "primary_timeframe": "4h",
+        "timeframe_label": "4h Lauerstellung",
+        "holding_period": "Warten auf Trigger",
+        "change_reason": "HTF Trendwende-Alarm (1D LONG): 1D degencoder Buy-Signal, 1D Reg. Bullische Divergenz.",
+        "note": "A1TNDG notiert im 1D Buy Pocket, steckt jedoch in einem übergeordnet intakten Bärenmarkt über alle Zeiteinheiten hinweg und prallt aktuell genau an der Unterkante eines Bearish FVG (95,50–95,70) ab. Da auf 1h und 4h lediglich 'Potential Buy'-Signale bei 'Very Low Volume' erscheinen und weder ein bestätigtes 'Good Buy Signal', noch ein Liquidity Sweep mit Reclaim und impulsivem Strukturbruch (AX-01/AX-02) vorliegt, besteht akutes Fakeout- und Absorptionsrisiko. Einstiegssperre bleibt aktiv, bis das Bearish FVG über 95,70 mit mindestens 1,5x VSA-Volumenimpuls zurückerobert und ein 4h-CHoCH bestätigt wird.",
+        "evaluated_by": "gemini-4-hydrogen [high]",
+        "htf_reversal_watch": {
+          "direction": "LONG",
+          "timeframe": "1D",
+          "label": "🔭 1D Reversal Watch (LONG)",
+          "factors": [
+            "1D degencoder Buy-Signal",
+            "1D Reg. Bullische Divergenz"
+          ],
+          "ema233_distance_pct": -1.92,
+          "invalidation_level": 93.74
+        }
+      },
+      {
+        "symbol": "TRADEGATE:SIE",
+        "name": "Siemens",
+        "category": "Tradegate / EU",
+        "change_type": "HTF_REVERSAL_WATCH",
+        "old_signal": "NEUTRAL",
+        "new_signal": "NEUTRAL",
+        "old_score": 52,
+        "new_score": 48,
+        "price": 254.65,
+        "setup_name": "Beobachten / Warten auf Struktur-Bestätigung (1h No Trade Zone vs. 1D Buy Pocket)",
+        "setup_family": "WAITING_OBSERVATION",
+        "entry_range": [
+          251.0,
+          254.0
+        ],
+        "stop_loss": 246.0,
+        "take_profit_2": 285.0,
+        "reasons": [
+          "HTF-Struktur: 1W (RSI 44,30), 1D (RSI 43,70) und 4h (RSI 52,44) sind durchgängig BEARISH; nur der 1h-Trend ist BULLISH (RSI 54,48), was innerhalb eines übergeordneten Abwärtstrends als bloße Bärenmarkterholung einzustufen ist.",
+          "SMC / FVG / GP-Level: Trotz 1D Buy Pocket fehlen Golden Pocket (in_gp: false), aktiver Order Block (null) und FVG (null). Zudem signalisiert der 1h-Chart explizit eine 'No Trade Zone' und auf 4h existieren keinerlei degencoder-Signale.",
+          "VSA / Divergenz: Beide unteren Zeiteinheiten weisen nur 'Low Volume' auf (Verstoß gegen AX-02 / Min-VSA 1,5x), während widersprüchliche Signale — 1D bullische Divergenzen gegenüber versteckter bärischer Divergenz auf 4h und regulärer bärischer Divergenz auf 1h — auf richtungsloses Rauschen hindeuten."
+        ],
+        "primary_timeframe": "1D",
+        "timeframe_label": "1D Lauerstellung",
+        "holding_period": "Warten auf Trigger",
+        "change_reason": "HTF Trendwende-Alarm (1D LONG): 1D degencoder Buy-Signal, 1D Reg. Bullische Divergenz.",
+        "note": "Bei Siemens treffen ein übergeordneter 1W/1D/4h-Abwärtstrend und ein 1D Buy Pocket auf eine explizite 1h 'No Trade Zone' ohne jegliche SMC-Strukturstützen (kein Order Block, kein Golden Pocket, kein FVG). Die bärischen Divergenzen auf 1h und 4h bei geringem Volumen warnen vor einer Erschöpfung der kurzfristigen Erholung, während für einen Short das 1D Buy Pocket sowie die bullischen 1D-Divergenzen entgegenstehen. Kapitalerhalt erfordert hier strikte Seitenlinie, bis der Kurs die No Trade Zone verlässt und auf 4h einen klaren Strukturbruch samt Volumen-Bestätigung (≥ 1,5x VSA) liefert.",
+        "evaluated_by": "gemini-4-hydrogen [high]",
+        "htf_reversal_watch": {
+          "direction": "LONG",
+          "timeframe": "1D",
+          "label": "🔭 1D Reversal Watch (LONG)",
+          "factors": [
+            "1D degencoder Buy-Signal",
+            "1D Reg. Bullische Divergenz"
+          ],
+          "ema233_distance_pct": -3.89,
+          "invalidation_level": 227.07
+        }
+      }
+    ],
+    "notification_sent": false,
+    "provider": "telegram",
+    "raw_message": "🔄 Folgende 3 Einstufungen haben sich geändert:\n\n⚪ GMX (GMXUSDT):\n   Score-Sprung: 52% ➔ 68% (NEUTRAL)\n   💡 Grund: Risiko-Update: SL/TP angepasst (SL: 8.32, TP2: 9.09).\n   📝 KI-Rationale: 🔭 HTF REVERSAL WATCH (1W SHORT): 1W degencoder Sell-Signal, 1W Reg. Bärische Divergenz · Abstand zur EMA233: +18.2% (Stufe-1-Alarm...\n   Setup: 🔭 HTF Reversal Watch (1W SHORT)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n⚪ A1TNDG (Tradegate) (A1TNDG):\n   Score-Sprung: 58% ➔ 58% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1D LONG): 1D degencoder Buy-Signal, 1D Reg. Bullische Divergenz.\n   📝 KI-Rationale: A1TNDG notiert im 1D Buy Pocket, steckt jedoch in einem übergeordnet intakten Bärenmarkt über alle Zeiteinheiten hinweg und prallt...\n   Setup: Beobachten / Lauerstellung am Support (1D Buy Pocket ohne Struktur- & Volumen-Bestätigung)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n⚪ Siemens (SIE):\n   Score-Sprung: 52% ➔ 48% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1D LONG): 1D degencoder Buy-Signal, 1D Reg. Bullische Divergenz.\n   📝 KI-Rationale: Bei Siemens treffen ein übergeordneter 1W/1D/4h-Abwärtstrend und ein 1D Buy Pocket auf eine explizite 1h 'No Trade Zone' ohne jegl...\n   Setup: Beobachten / Warten auf Struktur-Bestätigung (1h No Trade Zone vs. 1D Buy Pocket)\n   ⏱️ Handlungs-Chart: 1D Chart · 1D Lauerstellung (Warten auf Trigger)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
+  },
+  {
     "id": "evt_20261130_103336",
     "timestamp": "2026-11-30T10:33:36.220433+00:00",
     "timestamp_display": "30.11.2026 10:33 UTC",
@@ -25305,336 +25442,5 @@
     "notification_sent": false,
     "provider": "telegram",
     "raw_message": "🔄 Folgende 2 Einstufungen haben sich geändert:\n\n⚪ Microsoft (Tradegate) (MSF):\n   Signalwechsel: LONG ➔ NEUTRAL (Score: 52%)\n   💡 Grund: Ausstieg/Invalidierung: Setup nicht mehr aktiv (Makro-Trend (1D & 1W) ist intakt bullisch, 1h-Trend jedoch bärisch und 4h zeigt ein degencoder Sell-Signal.).\n   📝 KI-Rationale: Obwohl der übergeordnete Makro-Trend auf Tages- und Wochenbasis bullisch bleibt, drückt kurzfristiges Momentum auf 1h/4h gegen den...\n   Setup: Beobachten / Lauerstellung am Support (Buy the Dip)\n\n⚪ Siemens (SIE):\n   Signalwechsel: LONG ➔ NEUTRAL (Score: 52%)\n   💡 Grund: Ausstieg/Invalidierung: Setup nicht mehr aktiv (1D Makro-Trend ist bullisch, aber der untergeordnete Order Block ist mitigated und hat nur Grade C.).\n   📝 KI-Rationale: Der Makro-Trend auf Tages- und Wochensicht bleibt intakt. Aufgrund des schwachen OB-Ratings (Grade C, bereits 1 Retest) und der se...\n   Setup: Beobachten / Lauerstellung am Support (Buy the Dip)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
-  },
-  {
-    "id": "evt_20261110_175411",
-    "timestamp": "2026-11-10T17:54:11.359872+00:00",
-    "timestamp_display": "10.11.2026 17:54 UTC",
-    "title": "🔔 TV-Signaländerung: 12 Assets aktualisiert",
-    "type": "SIGNAL_UPDATE",
-    "change_count": 12,
-    "changes": [
-      {
-        "symbol": "NYSE:UAA",
-        "name": "Under Armour",
-        "category": "Consumer",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "NEUTRAL",
-        "new_signal": "LONG",
-        "old_score": 58,
-        "new_score": 96,
-        "price": 5.155,
-        "setup_name": "Hypothese 1: degencoder Institutional Buy Pocket Reversal",
-        "entry_range": [
-          5.12,
-          5.17
-        ],
-        "stop_loss": 4.98,
-        "take_profit_2": 5.74,
-        "reasons": [
-          "1D Trend über EMA 233 bullisch",
-          "degencoder: 1D Institutional BUY Pocket (Lower Chaos Band unter RFE 233)",
-          "degencoder: 1D Institutional SELL Pocket (Upper Chaos Band über RFE 233)",
-          "degencoder: 1h Buy Area (Grünes Kreuz)"
-        ],
-        "change_reason": "Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend über EMA 233 bullisch).",
-        "note": "Strikte bullische Konfluenz (96%): Makro-Regime intakt (1D Trend über EMA 233 bullisch). 1h/4h Timing bestätigt nachlassenden Verkaufsdruck an der Support-Zone.",
-        "evaluated_by": "quantitative_engine"
-      },
-      {
-        "symbol": "NYSE:CAG",
-        "name": "Conagra Brands",
-        "category": "Consumer",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "NEUTRAL",
-        "new_signal": "LONG",
-        "old_score": 54,
-        "new_score": 96,
-        "price": 15.275,
-        "setup_name": "Hypothese 1: SMC Order Block [R3] Confluence",
-        "entry_range": [
-          15.11,
-          15.26
-        ],
-        "stop_loss": 14.7,
-        "take_profit_2": 16.93,
-        "reasons": [
-          "1D Trend über EMA 233 bullisch",
-          "1W Makro-Trend bullisch bestätigt",
-          "degencoder: 1h Good Sell Signal (Kreis Top-Erschöpfung)",
-          "degencoder: 4h Good Sell Signal (Kreis Top-Erschöpfung)"
-        ],
-        "change_reason": "Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend über EMA 233 bullisch).",
-        "note": "Strikte bullische Konfluenz (96%): Makro-Regime intakt (1D Trend über EMA 233 bullisch). 1h/4h Timing bestätigt nachlassenden Verkaufsdruck an der Support-Zone.",
-        "evaluated_by": "quantitative_engine"
-      },
-      {
-        "symbol": "NASDAQ:MSFT",
-        "name": "Microsoft",
-        "category": "Big Tech",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "NEUTRAL",
-        "new_signal": "LONG",
-        "old_score": 42,
-        "new_score": 96,
-        "price": 530.155,
-        "setup_name": "Hypothese 1: SMC Order Block [R4] Confluence",
-        "entry_range": [
-          532.8,
-          538.17
-        ],
-        "stop_loss": 518.3,
-        "take_profit_2": 597.26,
-        "reasons": [
-          "1D Trend über EMA 233 bullisch",
-          "1W Makro-Trend bullisch bestätigt",
-          "degencoder: 1D Institutional SELL Pocket (Upper Chaos Band über RFE 233)",
-          "degencoder: 4h Good Sell Signal (Kreis Top-Erschöpfung)"
-        ],
-        "change_reason": "Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend über EMA 233 bullisch).",
-        "note": "Strikte bullische Konfluenz (96%): Makro-Regime intakt (1D Trend über EMA 233 bullisch). 1h/4h Timing bestätigt nachlassenden Verkaufsdruck an der Support-Zone.",
-        "evaluated_by": "quantitative_engine"
-      },
-      {
-        "symbol": "AMEX:GLD",
-        "name": "GLD",
-        "category": "Aktien",
-        "change_type": "SETUP_UPDATE",
-        "old_signal": "SHORT",
-        "new_signal": "SHORT",
-        "old_score": 95,
-        "new_score": 92,
-        "price": 367.96,
-        "setup_name": "Hypothese 2: degencoder Indicator Sell Signal",
-        "entry_range": [
-          367.74,
-          371.43
-        ],
-        "stop_loss": 381.38,
-        "take_profit_2": 327.2,
-        "reasons": [
-          "1D Trend unter EMA 233 bärisch",
-          "1W Makro-Trend bärisch bestätigt",
-          "degencoder: 1h Good Buy Signal (Blaues Dreieck Umkehrkerze)",
-          "degencoder: 4h Sell Area (Rotes Kreuz)"
-        ],
-        "change_reason": "Setup-Update: Wechsel auf 'Hypothese 2: degencoder Indicator Sell Signal' (1D Trend unter EMA 233 bärisch).",
-        "note": "Strikte bärische Erschöpfung (92%): Überhitzung an HTF-Widerstandszone (1D Trend unter EMA 233 bärisch). Bärische Momentum-Divergenz auf 1h/4h signalisiert Trendwende-Potenzial.",
-        "evaluated_by": "quantitative_engine"
-      },
-      {
-        "symbol": "NASDAQ:NFLX",
-        "name": "Netflix",
-        "category": "Entertainment",
-        "change_type": "SCORE_JUMP",
-        "old_signal": "SHORT",
-        "new_signal": "SHORT",
-        "old_score": 95,
-        "new_score": 88,
-        "price": 62.681,
-        "setup_name": "Hypothese 2: degencoder Indicator Sell Signal",
-        "entry_range": [
-          62.94,
-          63.3
-        ],
-        "stop_loss": 64.2,
-        "take_profit_2": 58.0,
-        "reasons": [
-          "Perfekte makro-bärische Ausrichtung über 1W, 1D und 4h Zeithorizonte",
-          "Aktives degencoder 'Good Sell Signal' (Kreis) auf 4h im Einklang mit versteckter bärischer Divergenz auf 1D",
-          "Unterstützender Bullish Order Block (R4) ist bereits mehrfach getestet (4 Retests) und mitigiert, was auf nachlassende Kaufnachfrage hindeutet"
-        ],
-        "change_reason": "Konfluenz-Veränderung: Score springt von 95% auf 88% (Perfekte makro-bärische Ausrichtung über 1W, 1D und 4h Zeithorizonte).",
-        "note": "Netflix zeigt eine makellose bärische Trendfortsetzungs-Struktur auf allen höheren Zeitebenen (1W/1D/4h). Das 4h degencoder Sell-Signal trifft auf eine versteckte bärische Divergenz auf Tagesbasis. Gemäß Sektor-Regeln für Entertainment gilt das Hebel-Cap von max. 5x und der Mindest-Score von 88% ist exakt erreicht. Der Stop-Loss wird knapp oberhalb des lokalen 4h-Widerstandes platziert, um ein hoch-asymmetrisches CRV zu sichern.",
-        "evaluated_by": "gemini-3.5-flash [AQ.Ab8...kcWw]"
-      },
-      {
-        "symbol": "NASDAQ:AMD",
-        "name": "AMD",
-        "category": "Halbleiter",
-        "change_type": "SCORE_JUMP",
-        "old_signal": "SHORT",
-        "new_signal": "SHORT",
-        "old_score": 95,
-        "new_score": 77,
-        "price": 502.915,
-        "setup_name": "Hypothese 2: degencoder Indicator Sell Signal",
-        "entry_range": [
-          508.09,
-          513.18
-        ],
-        "stop_loss": 526.93,
-        "take_profit_2": 452.09,
-        "reasons": [
-          "1D Trend unter EMA 233 bärisch",
-          "1W Makro-Trend bärisch bestätigt",
-          "degencoder: 1D Institutional BUY Pocket (Lower Chaos Band unter RFE 233)",
-          "degencoder: 1h Good Sell Signal (Kreis Top-Erschöpfung)"
-        ],
-        "change_reason": "Konfluenz-Veränderung: Score springt von 95% auf 77% (1D Trend unter EMA 233 bärisch).",
-        "note": "Strikte bärische Erschöpfung (77%): Überhitzung an HTF-Widerstandszone (1D Trend unter EMA 233 bärisch). Bärische Momentum-Divergenz auf 1h/4h signalisiert Trendwende-Potenzial.",
-        "evaluated_by": "quantitative_engine"
-      },
-      {
-        "symbol": "NASDAQ:PYPL",
-        "name": "PayPal",
-        "category": "Fintech",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "LONG",
-        "new_signal": "NEUTRAL",
-        "old_score": 96,
-        "new_score": 55,
-        "price": 58.605,
-        "setup_name": "Beobachten / Lauerstellung am Support (Buy the Dip)",
-        "entry_range": [
-          58.3,
-          58.7
-        ],
-        "stop_loss": 57.9,
-        "take_profit_2": 62.8,
-        "reasons": [
-          "1D Trend ist bullisch und Kurs liegt exakt im 1D Golden Pocket, jedoch liegt ein 4h 'Good Sell Signal' vor.",
-          "1h zeigt zwar ein 'Good Buy Signal', aber VSA signalisiert 'Very Low Volume' (keine institutionelle Volumen-Ratio >= 1.5).",
-          "Setup 1 / Order Block Confluences haben historische Underperformance; verlangt Bestätigung vor Einstieg."
-        ],
-        "change_reason": "Ausstieg/Invalidierung: Setup nicht mehr aktiv (1D Trend ist bullisch und Kurs liegt exakt im 1D Golden Pocket, jedoch liegt ein 4h 'Good Sell Signal' vor.).",
-        "note": "PayPal zeigt mit dem 1D Golden Pocket und dem 1h 'Good Buy Signal' ein interessantes Setup, zeigt jedoch auf 4h weiterhin ein bärisches Verkaufs-Signal und extrem niedriges Volumen. Zur Vermeidung von Fakeouts warten wir auf eine klare Volumenbestätigung im 15m/5m Bereich und einen nachhaltigen Hold der 58.70 USD Marke.",
-        "evaluated_by": "gemini-3.5-flash [AQ.Ab8...j2vQ]"
-      },
-      {
-        "symbol": "NASDAQ:AMZN",
-        "name": "Amazon",
-        "category": "Big Tech",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "LONG",
-        "new_signal": "NEUTRAL",
-        "old_score": 96,
-        "new_score": 52,
-        "price": 268.4075,
-        "setup_name": "Beobachten / Lauerstellung am Support (Buy the Dip)",
-        "entry_range": [
-          256.0,
-          262.6
-        ],
-        "stop_loss": 254.5,
-        "take_profit_2": 278.0,
-        "reasons": [
-          "Makro-Trend (1D/1W) ist intakt bullisch, jedoch 4h/1h bärische degencoder Sell Signals (Kreis) und bärische Divergenzen auf 1D/4h signalisieren Korrekturbedarf.",
-          "Preis konsolidiert oberhalb des 1D Bullish Order Blocks (Grade A, Top 269.32 - 255.91); Chasing am aktuellen Niveau ist regelwidrig.",
-          "Sektor Big Tech hat striktes Cap (max 2x Hebel, Mindest-Score 92% für Live-Entry); Vorrang hat geduldiges Abwarten."
-        ],
-        "change_reason": "Ausstieg/Invalidierung: Setup nicht mehr aktiv (Makro-Trend (1D/1W) ist intakt bullisch, jedoch 4h/1h bärische degencoder Sell Signals (Kreis) und bärische Divergenzen auf 1D/4h signalisieren Korrekturbedarf.).",
-        "note": "Amazon befindet sich in einem intakten übergeordneten Bullenmarkt, weist jedoch auf untergeordneten Zeiteinheiten (1h/4h) deutliche Erschöpfungssignale mit bärischen Divergenzen auf. Gemäß den institutionellen Filterregeln wird der Kurs nicht gejagt. Wir warten auf einen Rücksetzer in die Zone des Bullish Order Blocks um 262.60 USD für einen risikoarmen Dip-Kauf.",
-        "evaluated_by": "gemini-3.5-flash [AQ.Ab8...j2vQ]"
-      },
-      {
-        "symbol": "NASDAQ:SPCX",
-        "name": "SPCX",
-        "category": "Aktien",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "SHORT",
-        "new_signal": "NEUTRAL",
-        "old_score": 95,
-        "new_score": 52,
-        "price": 141.01,
-        "setup_name": "Beobachten / Lauerstellung am Support (Buy the Dip)",
-        "entry_range": [
-          138.5,
-          139.5
-        ],
-        "stop_loss": 135.0,
-        "take_profit_2": 149.0,
-        "reasons": [
-          "1D Buy Pocket aktiviert und 4h 'Potential Buy Signal' vorhanden, jedoch 1D- und 1W-Trend weiterhin bärisch",
-          "Kurs stößt direkt in einen bärischen Order Block (R4) bei 141.83 ohne dynamischen Volumen-Ausbruch",
-          "Strikte Sektor-Kautel für Aktien erfordert mindestens 90% Score für ein Signal-Flipping"
-        ],
-        "change_reason": "Ausstieg/Invalidierung: Setup nicht mehr aktiv (1D Buy Pocket aktiviert und 4h 'Potential Buy Signal' vorhanden, jedoch 1D- und 1W-Trend weiterhin bärisch).",
-        "note": "SPCX zeigt zwar ein interessantes Signal mit der 1D Buy Pocket und dem potentiellen Buy-Signal auf 4h, prallt jedoch direkt am bärischen 4h Order Block ab. Da der 1D-Trend übergeordnet bärisch ist und für den Sektor 'Aktien' eine strenge Hürde von 90% Score gilt, verharren wir in NEUTRAL. Wir warten auf einen deutlichen Tagesschlusskurs über dem Order Block oder einen sauberen Retest der Unterstützung für einen Regel-konformen Einstieg.",
-        "evaluated_by": "gemini-3.5-flash [AQ.Ab8...kcWw]"
-      },
-      {
-        "symbol": "AMEX:DIA",
-        "name": "DIA",
-        "category": "Aktien",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "SHORT",
-        "new_signal": "NEUTRAL",
-        "old_score": 95,
-        "new_score": 50,
-        "price": 519.82,
-        "setup_name": "Beobachten / Lauerstellung am Support (Buy the Dip)",
-        "entry_range": [
-          520.71,
-          520.71
-        ],
-        "stop_loss": 505.09,
-        "take_profit_2": 551.95,
-        "reasons": [
-          "1D Trend über EMA 233 bullisch",
-          "1W Makro-Trend bullisch bestätigt",
-          "degencoder: 1D Institutional BUY Pocket (Lower Chaos Band unter RFE 233)",
-          "degencoder: 1D Institutional SELL Pocket (Upper Chaos Band über RFE 233)"
-        ],
-        "change_reason": "Ausstieg/Invalidierung: Setup nicht mehr aktiv (1D Trend über EMA 233 bullisch).",
-        "note": "Makro-Bullenmarkt intakt: Der 4h/1h-Rücksetzer stellt eine gesunde Konsolidierung dar. Gemäß institutionellem Risikomanagement wird kein Short gehandelt, sondern auf die Bestätigung der nächsten Support-/Value-Zone gelauert.",
-        "evaluated_by": "quantitative_engine"
-      },
-      {
-        "symbol": "NYSE:ACN",
-        "name": "Accenture",
-        "category": "Consulting",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "LONG",
-        "new_signal": "NEUTRAL",
-        "old_score": 96,
-        "new_score": 48,
-        "price": 257.17,
-        "setup_name": "Beobachten / Lauerstellung am Support",
-        "entry_range": [
-          247.0,
-          254.3
-        ],
-        "stop_loss": 245.0,
-        "take_profit_2": 272.0,
-        "reasons": [
-          "1W RSI mit 86.97 extrem überhitzt (Overbought Chaos-Zone) und active 1D Sell Pocket ist getriggert.",
-          "Order Block (Grad A, R5) wurde bereits 5 Mal getestet und ist stark geschwächt / mitigated.",
-          "Sehr geringes Volumen (Very Low Volume) auf 4h/1h zeigt fehlendes institutionelles Kaufinteresse auf aktuellem Niveau."
-        ],
-        "change_reason": "Ausstieg/Invalidierung: Setup nicht mehr aktiv (1W RSI mit 86.97 extrem überhitzt (Overbought Chaos-Zone) und active 1D Sell Pocket ist getriggert.).",
-        "note": "Accenture zeigt auf Wochenbasis eine extreme Überhitzung (RSI > 86) bei gleichzeitigem Vorliegen einer 1D Sell Pocket. Der Bullish OB bei 254.33 USD wurde bereits mehrfach retestet (R5), was die Wahrscheinlichkeit eines Durchbruchs nach unten erhöht. Aus Kapitalerschaltungsgründen verharren wir strikt an der Seitenlinie.",
-        "evaluated_by": "gemini-3.5-flash [AQ.Ab8...j2vQ]"
-      },
-      {
-        "symbol": "NYSE:UBER",
-        "name": "Uber",
-        "category": "Mobility / Tech",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "LONG",
-        "new_signal": "NEUTRAL",
-        "old_score": 96,
-        "new_score": 45,
-        "price": 69.49,
-        "setup_name": "Beobachten / Warten auf Short-Trigger am Widerstand",
-        "entry_range": [
-          70.2,
-          71.2
-        ],
-        "stop_loss": 72.1,
-        "take_profit_2": 65.5,
-        "reasons": [
-          "1D- und 1W-Trend sind intakt bärisch unter den übergeordneten EMAs",
-          "Bearish Order Block (B Grade) auf 4h mit zweifachem Retest ohne bestätigten LTF-Strukturbruch (BOS/MSS)",
-          "Widersprüchliche Divergenzen zwischen 4h und 1h sowie sehr schwaches Handelsvolumen (Very Low Volume)"
-        ],
-        "change_reason": "Ausstieg/Invalidierung: Setup nicht mehr aktiv (1D- und 1W-Trend sind intakt bärisch unter den übergeordneten EMAs).",
-        "note": "Uber befindet sich makroseitig (1D/1W) in einem intakten Abwärtstrend. Der vorherige LONG-Bias wird revidiert, da keine bullische Makro-Konfluenz vorliegt. Gemäß unseren strikten Handlungsregeln erfordert ein Short-Einstieg am bärischen Order Block einen verifizierten LTF-Strukturbruch (MSS), der aktuell fehlt. Aufgrund der Sektor-Historie (Mobility/Tech Win-Rate 0%) bleibt das Asset auf NEUTRAL, bis eine klare Ablehnung an der Widerstandszone mit Volumen erfolgt.",
-        "evaluated_by": "gemini-3.5-flash [AQ.Ab8...kcWw]"
-      }
-    ],
-    "notification_sent": true,
-    "provider": "telegram",
-    "raw_message": "🔄 Folgende 12 Einstufungen haben sich geändert:\n\n🟢 Under Armour (UAA):\n   Signalwechsel: NEUTRAL ➔ LONG (Score: 96%)\n   💡 Grund: Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend über EMA 233 bullisch).\n   📝 KI-Rationale: Strikte bullische Konfluenz (96%): Makro-Regime intakt (1D Trend über EMA 233 bullisch). 1h/4h Timing bestätigt nachlassenden Verk...\n   Setup: Hypothese 1: degencoder Institutional Buy Pocket Reversal\n   Entry: 5.12 | SL: 4.98 | TP2: 5.74\n\n🟢 Conagra Brands (CAG):\n   Signalwechsel: NEUTRAL ➔ LONG (Score: 96%)\n   💡 Grund: Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend über EMA 233 bullisch).\n   📝 KI-Rationale: Strikte bullische Konfluenz (96%): Makro-Regime intakt (1D Trend über EMA 233 bullisch). 1h/4h Timing bestätigt nachlassenden Verk...\n   Setup: Hypothese 1: SMC Order Block [R3] Confluence\n   Entry: 15.11 | SL: 14.70 | TP2: 16.93\n\n🟢 Microsoft (MSFT):\n   Signalwechsel: NEUTRAL ➔ LONG (Score: 96%)\n   💡 Grund: Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend über EMA 233 bullisch).\n   📝 KI-Rationale: Strikte bullische Konfluenz (96%): Makro-Regime intakt (1D Trend über EMA 233 bullisch). 1h/4h Timing bestätigt nachlassenden Verk...\n   Setup: Hypothese 1: SMC Order Block [R4] Confluence\n   Entry: 532.80 | SL: 518.30 | TP2: 597.26\n\n🔴 GLD (GLD):\n   Score-Sprung: 95% ➔ 92% (SHORT)\n   💡 Grund: Setup-Update: Wechsel auf 'Hypothese 2: degencoder Indicator Sell Signal' (1D Trend unter EMA 233 bärisch).\n   📝 KI-Rationale: Strikte bärische Erschöpfung (92%): Überhitzung an HTF-Widerstandszone (1D Trend unter EMA 233 bärisch). Bärische Momentum-Diverge...\n   Setup: Hypothese 2: degencoder Indicator Sell Signal\n   Entry: 367.74 | SL: 381.38 | TP2: 327.20\n\n🔴 Netflix (NFLX):\n   Score-Sprung: 95% ➔ 88% (SHORT)\n   💡 Grund: Konfluenz-Veränderung: Score springt von 95% auf 88% (Perfekte makro-bärische Ausrichtung über 1W, 1D und 4h Zeithorizonte).\n   📝 KI-Rationale: Netflix zeigt eine makellose bärische Trendfortsetzungs-Struktur auf allen höheren Zeitebenen (1W/1D/4h). Das 4h degencoder Sell-S...\n   Setup: Hypothese 2: degencoder Indicator Sell Signal\n   Entry: 62.94 | SL: 64.20 | TP2: 58.00\n\n🔴 AMD (AMD):\n   Score-Sprung: 95% ➔ 77% (SHORT)\n   💡 Grund: Konfluenz-Veränderung: Score springt von 95% auf 77% (1D Trend unter EMA 233 bärisch).\n   📝 KI-Rationale: Strikte bärische Erschöpfung (77%): Überhitzung an HTF-Widerstandszone (1D Trend unter EMA 233 bärisch). Bärische Momentum-Diverge...\n   Setup: Hypothese 2: degencoder Indicator Sell Signal\n   Entry: 508.09 | SL: 526.93 | TP2: 452.09\n\n... und 6 weitere Änderungen.\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
   }
 ]
