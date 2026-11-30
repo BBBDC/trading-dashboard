@@ -1,5 +1,60 @@
 [
   {
+    "id": "evt_20261130_153620",
+    "timestamp": "2026-11-30T15:36:20.471986+00:00",
+    "timestamp_display": "30.11.2026 15:36 UTC",
+    "title": "🔔 TV-Signaländerung: 1 Asset aktualisiert",
+    "type": "SIGNAL_UPDATE",
+    "change_count": 1,
+    "changes": [
+      {
+        "symbol": "FX_IDC:EURCRC",
+        "name": "EURCRC",
+        "category": "Indizes / Devisen",
+        "change_type": "HTF_REVERSAL_WATCH",
+        "old_signal": "NEUTRAL",
+        "new_signal": "NEUTRAL",
+        "old_score": 62,
+        "new_score": 60,
+        "price": 484.55,
+        "setup_name": "🔭 HTF Reversal Watch (1D LONG)",
+        "setup_family": "GENERIC_CONFLUENCE",
+        "entry_range": [
+          484.7,
+          484.7
+        ],
+        "stop_loss": 470.16,
+        "take_profit_2": 513.78,
+        "reasons": [
+          "1D Trend unter EMA 233 bärisch",
+          "1W Makro-Trend bärisch bestätigt",
+          "SMC FVG: 1D Bullish Imbalance (476.2 - 489.59)",
+          "degencoder: 1h Potential Buy Signal"
+        ],
+        "primary_timeframe": "4h",
+        "timeframe_label": "4h Beobachtung",
+        "holding_period": "Konsolidierung",
+        "change_reason": "HTF Trendwende-Alarm (1D LONG): 1D degencoder Buy-Signal, 1D Reg. Bullische Divergenz.",
+        "note": "🔭 HTF REVERSAL WATCH (1D LONG): 1D degencoder Buy-Signal, 1D Reg. Bullische Divergenz · Abstand zur EMA233: -1.2% (Stufe-1-Alarm, Auto-Trade wartet auf EMA233/4h-Bestätigung).",
+        "evaluated_by": "quantitative_engine",
+        "htf_reversal_watch": {
+          "direction": "LONG",
+          "timeframe": "1D",
+          "label": "🔭 1D Reversal Watch (LONG)",
+          "factors": [
+            "1D degencoder Buy-Signal",
+            "1D Reg. Bullische Divergenz"
+          ],
+          "ema233_distance_pct": -1.19,
+          "invalidation_level": 477.19
+        }
+      }
+    ],
+    "notification_sent": false,
+    "provider": "telegram",
+    "raw_message": "🔄 Folgende 1 Einstufungen haben sich geändert:\n\n⚪ EURCRC (EURCRC):\n   Score-Sprung: 62% ➔ 60% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1D LONG): 1D degencoder Buy-Signal, 1D Reg. Bullische Divergenz.\n   📝 KI-Rationale: 🔭 HTF REVERSAL WATCH (1D LONG): 1D degencoder Buy-Signal, 1D Reg. Bullische Divergenz · Abstand zur EMA233: -1.2% (Stufe-1-Alarm, ...\n   Setup: 🔭 HTF Reversal Watch (1D LONG)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Beobachtung (Konsolidierung)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
+  },
+  {
     "id": "evt_20261130_150312",
     "timestamp": "2026-11-30T15:03:12.816020+00:00",
     "timestamp_display": "30.11.2026 15:03 UTC",
@@ -25275,234 +25330,5 @@
     "notification_sent": true,
     "provider": "telegram",
     "raw_message": "🔄 Folgende 1 Einstufungen haben sich geändert:\n\n🟢 Tesla (Tradegate) (TL0):\n   Signalwechsel: NEUTRAL ➔ LONG (Score: 96%)\n   💡 Grund: Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend über EMA 233 bullisch).\n   📝 KI-Rationale: Strikte bullische Konfluenz (96%): Makro-Regime intakt (1D Trend über EMA 233 bullisch). 1h/4h Timing bestätigt nachlassenden Verk...\n   Setup: Hypothese 1: degencoder Institutional Buy Pocket Reversal\n   Entry: 334.70 | SL: 325.59 | TP2: 375.19\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
-  },
-  {
-    "id": "evt_20261110_192048",
-    "timestamp": "2026-11-10T19:20:48.455207+00:00",
-    "timestamp_display": "10.11.2026 19:20 UTC",
-    "title": "🔔 TV-Signaländerung: 8 Assets aktualisiert",
-    "type": "SIGNAL_UPDATE",
-    "change_count": 8,
-    "changes": [
-      {
-        "symbol": "NASDAQ:PYPL",
-        "name": "PayPal",
-        "category": "Fintech",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "NEUTRAL",
-        "new_signal": "LONG",
-        "old_score": 55,
-        "new_score": 96,
-        "price": 58.68,
-        "setup_name": "Hypothese 1: SMC Order Block [R1] Confluence",
-        "entry_range": [
-          58.26,
-          58.85
-        ],
-        "stop_loss": 56.67,
-        "take_profit_2": 65.32,
-        "reasons": [
-          "1D Trend über EMA 233 bullisch",
-          "1W Makro-Trend bullisch bestätigt",
-          "degencoder: 1D Institutional SELL Pocket (Upper Chaos Band über RFE 233)",
-          "degencoder: 1h Good Buy Signal (Blaues Dreieck Umkehrkerze)"
-        ],
-        "change_reason": "Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend über EMA 233 bullisch).",
-        "note": "Strikte bullische Konfluenz (96%): Makro-Regime intakt (1D Trend über EMA 233 bullisch). 1h/4h Timing bestätigt nachlassenden Verkaufsdruck an der Support-Zone.",
-        "evaluated_by": "quantitative_engine"
-      },
-      {
-        "symbol": "NYSE:IBM",
-        "name": "IBM",
-        "category": "Enterprise Tech",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "NEUTRAL",
-        "new_signal": "LONG",
-        "old_score": 45,
-        "new_score": 96,
-        "price": 244.215,
-        "setup_name": "Hypothese 1: SMC Order Block [R6] Confluence",
-        "entry_range": [
-          242.31,
-          244.75
-        ],
-        "stop_loss": 235.71,
-        "take_profit_2": 271.62,
-        "reasons": [
-          "1D Trend über EMA 233 bullisch",
-          "1W Makro-Trend bullisch bestätigt",
-          "degencoder: 1D Institutional SELL Pocket (Upper Chaos Band über RFE 233)",
-          "degencoder: 4h Buy Area (Grünes Kreuz)"
-        ],
-        "change_reason": "Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend über EMA 233 bullisch).",
-        "note": "Strikte bullische Konfluenz (96%): Makro-Regime intakt (1D Trend über EMA 233 bullisch). 1h/4h Timing bestätigt nachlassenden Verkaufsdruck an der Support-Zone.",
-        "evaluated_by": "quantitative_engine"
-      },
-      {
-        "symbol": "NASDAQ:NFLX",
-        "name": "Netflix",
-        "category": "Entertainment",
-        "change_type": "SCORE_JUMP",
-        "old_signal": "SHORT",
-        "new_signal": "SHORT",
-        "old_score": 88,
-        "new_score": 95,
-        "price": 62.755,
-        "setup_name": "Hypothese 2: degencoder Indicator Sell Signal",
-        "entry_range": [
-          62.65,
-          63.28
-        ],
-        "stop_loss": 64.98,
-        "take_profit_2": 55.74,
-        "reasons": [
-          "1D Trend unter EMA 233 bärisch",
-          "1W Makro-Trend bärisch bestätigt",
-          "degencoder: 1h Buy Area (Grünes Kreuz)",
-          "degencoder: 4h Good Sell Signal (Kreis Top-Erschöpfung)"
-        ],
-        "change_reason": "Konfluenz-Veränderung: Score springt von 88% auf 95% (1D Trend unter EMA 233 bärisch).",
-        "note": "Strikte bärische Erschöpfung (95%): Überhitzung an HTF-Widerstandszone (1D Trend unter EMA 233 bärisch). Bärische Momentum-Divergenz auf 1h/4h signalisiert Trendwende-Potenzial.",
-        "evaluated_by": "quantitative_engine"
-      },
-      {
-        "symbol": "NASDAQ:AMD",
-        "name": "AMD",
-        "category": "Halbleiter",
-        "change_type": "SCORE_JUMP",
-        "old_signal": "SHORT",
-        "new_signal": "SHORT",
-        "old_score": 77,
-        "new_score": 95,
-        "price": 513.02,
-        "setup_name": "Hypothese 1: SMC Order Block [R2] Exhaustion",
-        "entry_range": [
-          511.71,
-          516.84
-        ],
-        "stop_loss": 530.69,
-        "take_profit_2": 455.3,
-        "reasons": [
-          "1D Trend unter EMA 233 bärisch",
-          "1W Makro-Trend bärisch bestätigt",
-          "degencoder: 1D Institutional BUY Pocket (Lower Chaos Band unter RFE 233)",
-          "degencoder: 1h Good Sell Signal (Kreis Top-Erschöpfung)"
-        ],
-        "change_reason": "Konfluenz-Veränderung: Score springt von 77% auf 95% (1D Trend unter EMA 233 bärisch).",
-        "note": "Strikte bärische Erschöpfung (95%): Überhitzung an HTF-Widerstandszone (1D Trend unter EMA 233 bärisch). Bärische Momentum-Divergenz auf 1h/4h signalisiert Trendwende-Potenzial.",
-        "evaluated_by": "quantitative_engine"
-      },
-      {
-        "symbol": "NASDAQ:AVGO",
-        "name": "Broadcom",
-        "category": "Halbleiter",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "NEUTRAL",
-        "new_signal": "SHORT",
-        "old_score": 58,
-        "new_score": 95,
-        "price": 329.76,
-        "setup_name": "Hypothese 1: SMC Order Block [R1] Exhaustion",
-        "entry_range": [
-          329.08,
-          332.38
-        ],
-        "stop_loss": 341.28,
-        "take_profit_2": 292.81,
-        "reasons": [
-          "1D Trend unter EMA 233 bärisch",
-          "1W Makro-Trend bärisch bestätigt",
-          "degencoder: 1D Institutional BUY Pocket (Lower Chaos Band unter RFE 233)",
-          "degencoder: 1h Good Sell Signal (Kreis Top-Erschöpfung)"
-        ],
-        "change_reason": "Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend unter EMA 233 bärisch).",
-        "note": "Strikte bärische Erschöpfung (95%): Überhitzung an HTF-Widerstandszone (1D Trend unter EMA 233 bärisch). Bärische Momentum-Divergenz auf 1h/4h signalisiert Trendwende-Potenzial.",
-        "evaluated_by": "quantitative_engine"
-      },
-      {
-        "symbol": "NASDAQ:GOOG",
-        "name": "Alphabet (Google)",
-        "category": "Big Tech",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "NEUTRAL",
-        "new_signal": "SHORT",
-        "old_score": 54,
-        "new_score": 95,
-        "price": 284.62,
-        "setup_name": "Hypothese 1: SMC Order Block [R4] Exhaustion",
-        "entry_range": [
-          284.04,
-          286.89
-        ],
-        "stop_loss": 294.57,
-        "take_profit_2": 252.74,
-        "reasons": [
-          "1D Trend unter EMA 233 bärisch",
-          "1W Makro-Trend bärisch bestätigt",
-          "degencoder: 1D Institutional BUY Pocket (Lower Chaos Band unter RFE 233)",
-          "degencoder: 1h Sell Area (Rotes Kreuz)"
-        ],
-        "change_reason": "Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend unter EMA 233 bärisch).",
-        "note": "Strikte bärische Erschöpfung (95%): Überhitzung an HTF-Widerstandszone (1D Trend unter EMA 233 bärisch). Bärische Momentum-Divergenz auf 1h/4h signalisiert Trendwende-Potenzial.",
-        "evaluated_by": "quantitative_engine"
-      },
-      {
-        "symbol": "AMEX:SPY",
-        "name": "SPY",
-        "category": "Aktien",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "NEUTRAL",
-        "new_signal": "SHORT",
-        "old_score": 50,
-        "new_score": 95,
-        "price": 748.11,
-        "setup_name": "Hypothese 1: SMC Order Block [R2] Exhaustion",
-        "entry_range": [
-          746.51,
-          753.99
-        ],
-        "stop_loss": 774.19,
-        "take_profit_2": 664.23,
-        "reasons": [
-          "1D Trend unter EMA 233 bärisch",
-          "1W Makro-Trend bärisch bestätigt",
-          "degencoder: 1D Institutional BUY Pocket (Lower Chaos Band unter RFE 233)",
-          "degencoder: 1h Potential Buy Signal (Blaues Dreieck)"
-        ],
-        "change_reason": "Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend unter EMA 233 bärisch).",
-        "note": "Strikte bärische Erschöpfung (95%): Überhitzung an HTF-Widerstandszone (1D Trend unter EMA 233 bärisch). Bärische Momentum-Divergenz auf 1h/4h signalisiert Trendwende-Potenzial.",
-        "evaluated_by": "quantitative_engine"
-      },
-      {
-        "symbol": "NYSE:UBER",
-        "name": "Uber",
-        "category": "Mobility / Tech",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "NEUTRAL",
-        "new_signal": "SHORT",
-        "old_score": 45,
-        "new_score": 95,
-        "price": 69.27,
-        "setup_name": "Hypothese 1: SMC Order Block [R6] Exhaustion",
-        "entry_range": [
-          69.11,
-          69.8
-        ],
-        "stop_loss": 71.67,
-        "take_profit_2": 61.51,
-        "reasons": [
-          "1D Trend unter EMA 233 bärisch",
-          "1W Makro-Trend bärisch bestätigt",
-          "degencoder: 1h Sell Area (Rotes Kreuz)",
-          "degencoder OB: 4h Bullish Order Block [R2] (67.73 - 71.14) mit Sweep"
-        ],
-        "change_reason": "Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend unter EMA 233 bärisch).",
-        "note": "Strikte bärische Erschöpfung (95%): Überhitzung an HTF-Widerstandszone (1D Trend unter EMA 233 bärisch). Bärische Momentum-Divergenz auf 1h/4h signalisiert Trendwende-Potenzial.",
-        "evaluated_by": "quantitative_engine"
-      }
-    ],
-    "notification_sent": true,
-    "provider": "telegram",
-    "raw_message": "🔄 Folgende 8 Einstufungen haben sich geändert:\n\n🟢 PayPal (PYPL):\n   Signalwechsel: NEUTRAL ➔ LONG (Score: 96%)\n   💡 Grund: Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend über EMA 233 bullisch).\n   📝 KI-Rationale: Strikte bullische Konfluenz (96%): Makro-Regime intakt (1D Trend über EMA 233 bullisch). 1h/4h Timing bestätigt nachlassenden Verk...\n   Setup: Hypothese 1: SMC Order Block [R1] Confluence\n   Entry: 58.26 | SL: 56.67 | TP2: 65.32\n\n🟢 IBM (IBM):\n   Signalwechsel: NEUTRAL ➔ LONG (Score: 96%)\n   💡 Grund: Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend über EMA 233 bullisch).\n   📝 KI-Rationale: Strikte bullische Konfluenz (96%): Makro-Regime intakt (1D Trend über EMA 233 bullisch). 1h/4h Timing bestätigt nachlassenden Verk...\n   Setup: Hypothese 1: SMC Order Block [R6] Confluence\n   Entry: 242.31 | SL: 235.71 | TP2: 271.62\n\n🔴 Netflix (NFLX):\n   Score-Sprung: 88% ➔ 95% (SHORT)\n   💡 Grund: Konfluenz-Veränderung: Score springt von 88% auf 95% (1D Trend unter EMA 233 bärisch).\n   📝 KI-Rationale: Strikte bärische Erschöpfung (95%): Überhitzung an HTF-Widerstandszone (1D Trend unter EMA 233 bärisch). Bärische Momentum-Diverge...\n   Setup: Hypothese 2: degencoder Indicator Sell Signal\n   Entry: 62.65 | SL: 64.98 | TP2: 55.74\n\n🔴 AMD (AMD):\n   Score-Sprung: 77% ➔ 95% (SHORT)\n   💡 Grund: Konfluenz-Veränderung: Score springt von 77% auf 95% (1D Trend unter EMA 233 bärisch).\n   📝 KI-Rationale: Strikte bärische Erschöpfung (95%): Überhitzung an HTF-Widerstandszone (1D Trend unter EMA 233 bärisch). Bärische Momentum-Diverge...\n   Setup: Hypothese 1: SMC Order Block [R2] Exhaustion\n   Entry: 511.71 | SL: 530.69 | TP2: 455.30\n\n🔴 Broadcom (AVGO):\n   Signalwechsel: NEUTRAL ➔ SHORT (Score: 95%)\n   💡 Grund: Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend unter EMA 233 bärisch).\n   📝 KI-Rationale: Strikte bärische Erschöpfung (95%): Überhitzung an HTF-Widerstandszone (1D Trend unter EMA 233 bärisch). Bärische Momentum-Diverge...\n   Setup: Hypothese 1: SMC Order Block [R1] Exhaustion\n   Entry: 329.08 | SL: 341.28 | TP2: 292.81\n\n🔴 Alphabet (Google) (GOOG):\n   Signalwechsel: NEUTRAL ➔ SHORT (Score: 95%)\n   💡 Grund: Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend unter EMA 233 bärisch).\n   📝 KI-Rationale: Strikte bärische Erschöpfung (95%): Überhitzung an HTF-Widerstandszone (1D Trend unter EMA 233 bärisch). Bärische Momentum-Diverge...\n   Setup: Hypothese 1: SMC Order Block [R4] Exhaustion\n   Entry: 284.04 | SL: 294.57 | TP2: 252.74\n\n... und 2 weitere Änderungen.\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
   }
 ]
