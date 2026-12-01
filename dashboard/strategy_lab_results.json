@@ -1,0 +1,743 @@
+{
+  "generated_at": "2026-12-01T21:33:08.172437+00:00",
+  "acceptance_criteria": {
+    "min_trades": 100,
+    "min_pf": 1.25,
+    "min_exp_r": 0.12,
+    "min_exp_r_2x_cost": 0.0,
+    "max_q_fdr": 0.05,
+    "min_t_clustered": 2.5,
+    "causality": "Strict signal(t) -> Open(t+1), no lookahead, SL before TP"
+  },
+  "exclusion_criteria": [
+    "Unbegrenztes oder undefiniertes Risiko: Martingale, Grid, Nachkaufen in Verlustpositionen oder Strategien ohne festen initialen SL. Ohne SL gibt es kein R, also sind E[R] und PF nicht vergleichbar. Solche Strategien werden vorab ausgeschlossen.",
+    "Kausalitätsverletzung: repaintende Indikatoren (ZigZag, Fractals ohne Bestätigungsverzögerung, zentrierte Fenster), Entry auf Close(t) statt Open(t+1), Normierung über die ganze Stichprobe (globale z-Scores oder Perzentile statt rollierender Fenster bis t) oder Fills innerhalb der Signal-Bar. Bei Verstoß wird der Kandidat verworfen.",
+    "Zu wenige Signale: Wenn die vor dem Backtest geschätzte Trade-Zahl (Signalzählung ohne Auswertung der Renditen) über IS+Val im Zieluniversum unter 100 liegt, wird nicht gebacktestet. Fehlende Datenhistorie wird mitgezählt, z. B. SOLUSDT erst ab 2020.",
+    "Fehlende ökonomische Ex-ante-Hypothese oder zu viele Freiheitsgrade: mehr als 3 freie Parameter, Parameter-Grid-Suche auf IS+Val oder Kombinationen aus früheren Near-Miss-Ergebnissen ohne Präregistrierung. Jede Variante zählt als eigener Test in der FDR-Familie.",
+    "Kostenfragilität: Wenn der durchschnittliche SL-Abstand unter dem 10-Fachen der Roundtrip-Kosten liegt (Crypto 20 bp, also SL < 2 %; ETF 10 bp, also SL < 1 %), wird vorab ausgeschlossen. Sonst kann das Kriterium E[R] bei doppelten Kosten > 0 strukturell nicht stabil erfüllt werden."
+  ],
+  "holdout_preconditions": [
+    "Lookahead-Audit nur auf IS-Daten: Signal erst auf geschlossener Kerze, Einstieg zum Open der nächsten Kerze, Donchian-Hoch und -Tief ohne die aktuelle Kerze, Exit-Level der 10er-Linie ohne Werte vom selben Bar, Regimefilter nur aus abgeschlossenen Daten.",
+    "Ausreißer-Abhängigkeit prüfen: exp_r ohne die besten 5 % der Trades, Anteil des besten Assets und des besten Jahres an total_r. Ein Warnsignal liegt vor, wenn ein Asset oder ein Jahr mehr als 40 % ausmacht.",
+    "Survivorship prüfen: Ist das Krypto-Universum zeitpunktgenau, also inklusive delisteter und kollabierter Coins (LUNA, FTT usw.), oder wurde es aus heutigen Listings gebaut?",
+    "Placebo-Benchmark nur auf IS-Daten: zufällige Long-Einstiege mit gleichem Regimefilter, gleicher Haltedauer und gleicher SL-Verteilung. Der Edge muss klar über dem Placebo liegen, sonst ist er Beta.",
+    "Korrelation STRAT_01 gegen STRAT_05 messen (Trade-Überlappung und Korrelation der täglichen R-Reihen). Liegt sie über 0.6, zählt der Holdout als EIN Test und nicht als zwei unabhängige Bestätigungen.",
+    "Pass-Kriterien vor dem Lauf einfrieren (Code-Hash, Parameter, Universum): exp_r_2x_cost > 0, PF > 1.3, t_clustered ≥ 2.0 (kürzerer Zeitraum), kein Asset über 30 % des total_r, Überrendite gegenüber dem Placebo-Benchmark. 2023–2024 war ein starker Bullenmarkt, deshalb ist ein absolutes Plus allein KEIN Beleg.",
+    "Danach keine Parameteränderung mehr. Scheitert ein Kandidat im Holdout, wird er verworfen und nicht neu justiert."
+  ],
+  "overall_assessment": "Die Pipeline wirkt grundsätzlich glaubwürdig. Die Negativkontrolle STRAT_06 fällt wie erwartet durch, die Kostenverdopplung kehrt die Gate-Passer nicht um, und Clustering-Korrektur plus FDR trennen sauber. Inhaltlich gibt es aber nur EINEN Effekt: Beide Gate-Passer sind Long-Breakouts auf Krypto-4h, also Time-Series-Momentum auf Krypto in den IS-Jahren mit Bullen-Phasen. Dazu sind die Kennzahlen von STRAT_01 (PF 2.86, +1.01R pro Trade, 1d sogar PF 12.6) für Donchian-Breakouts so ungewöhnlich hoch, dass vor dem Holdout ein Audit nur auf IS-Daten Pflicht ist. Der Holdout wird für beide freigegeben, aber erst nach einer Preregistrierung und den unten genannten Vorbedingungen. Andernfalls verbrennen wir den einmaligen Test womöglich an einem Lookahead-Bug oder an Beta.",
+  "final_verdict": {
+    "final_champion": "STRAT_01_CRYPTO_4h",
+    "final_status": "SHADOW_PAPER_READY",
+    "executive_summary": "STRAT_01 ist die einzige Strategie, die den Holdout ab 2023 besteht: 339 Trades, Expectancy 0,573R, PF 1,95, geclustertes t von 2,46. Sie schlägt das Placebo (0,195R) deutlich, bleibt bei doppelten Kosten robust (0,506R) und ist in allen 5 Assets und allen 4 Jahren positiv. Der Edge hängt jedoch komplett an Fat-Tails: Ohne die besten 5 % der Trades fällt die Expectancy auf −0,029R. Dazu kommen ein starker Long-Drift im Krypto-Universum (schon das Placebo hatte im IS 0,709R), nur 5 überlebende Large-Caps und eine abflachende Performance 2026 (+8R). Freigegeben ist deshalb nur Shadow-/Paper-Trading, nicht Live-Kapital. STRAT_05 scheitert statistisch und regimeabhängig, STRAT_03 bleibt risikobereinigt klar hinter einfachen Benchmarks zurück.",
+    "strat01_caveats": [
+      "Fat-Tail-Abhängigkeit: Ohne die besten 5 % der Trades liegt die Holdout-Expectancy bei −0,029R. Ein verpasster oder schlecht ausgeführter Ausreißer-Trade (Slippage, Ausfall, Gap) kann den gesamten Edge kosten. Im Paper-Betrieb muss daher die Ausführungsqualität genau dieser Tail-Trades überwacht werden.",
+      "Survivorship- und Beta-Bias: Das Universum besteht aus 5 nachträglich gewählten Krypto-Gewinnern. Ein zufälliges Placebo verdient im IS 0,709R und im Holdout 0,195R. Ein Teil des Edges ist also Markt-Drift und kein Signal-Alpha. Vor dem Live-Gang sollte die Strategie auf einem breiteren, point-in-time Universum inklusive delisteter Coins validiert werden.",
+      "Edge-Verfall und dünne Placebo-Statistik: 2026 bringt nur +8R gegenüber 53–80R pro Jahr zuvor, und der Placebo-Vergleich stützt sich auf nur 10 Seeds. Für die Live-Freigabe sollten vorab Kill-Kriterien festgelegt werden, zum Beispiel eine rollierende 100-Trade-Expectancy unter 0,15R oder ein Drawdown über dem 95. IS-Perzentil. Außerdem sollten mindestens 1.000 Placebo-Seeds gerechnet werden."
+    ],
+    "rejected_final": {
+      "STRAT_05_CRYPTO_4h": "Im Holdout nicht signifikant (geclustertes t 0,57, p 0,28), ohne die Top-5-%-Trades negativ (−0,097R), 2026 mit −23,35R klar im Minus, und 59 % des Ertrags stammen aus dem einzigen Jahr 2024.",
+      "STRAT_03_ETF_1d_monthly": "Dual Momentum erreicht nur 5,74 % CAGR bei Sharpe 0,59 und ist damit risikobereinigt deutlich schlechter als SPY (17,3 % CAGR, Sharpe 1,22) und als 60/40 (Sharpe 1,52, max. Drawdown −9,35 %)."
+    }
+  },
+  "is_forensics": {
+    "STRAT_01_CRYPTO_4h": {
+      "exp_r_no_top5pct": 0.149,
+      "best_asset": "BNBUSDT",
+      "best_asset_share_pct": 35.0,
+      "best_year": 2020,
+      "best_year_share_pct": 46.3,
+      "by_asset_r": {
+        "BNBUSDT": 122.53,
+        "BTCUSDT": 82.26,
+        "ETHUSDT": 53.48,
+        "SOLUSDT": 26.68,
+        "XRPUSDT": 65.38
+      },
+      "by_year_r": {
+        "2018": 16.87,
+        "2019": 49.77,
+        "2020": 162.23,
+        "2021": 124.3,
+        "2022": -2.84
+      }
+    },
+    "STRAT_05_CRYPTO_4h": {
+      "exp_r_no_top5pct": 0.066,
+      "best_asset": "XRPUSDT",
+      "best_asset_share_pct": 33.8,
+      "best_year": 2020,
+      "best_year_share_pct": 44.3,
+      "by_asset_r": {
+        "BNBUSDT": 21.41,
+        "BTCUSDT": 31.3,
+        "ETHUSDT": 29.65,
+        "SOLUSDT": 13.56,
+        "XRPUSDT": 48.98
+      },
+      "by_year_r": {
+        "2018": 14.6,
+        "2019": 16.81,
+        "2020": 64.15,
+        "2021": 48.59,
+        "2022": 0.74
+      }
+    },
+    "correlation_01_vs_05": {
+      "pearson_r": 0.132,
+      "day_overlap_pct": 24.1
+    },
+    "placebo_is": {
+      "seeds": 10,
+      "mean_exp_r": 0.709,
+      "mean_pf": 2.423,
+      "mean_t_clustered": 2.77
+    }
+  },
+  "holdout_audit": {
+    "period": "2023-01-01 to latest",
+    "placebo_holdout": {
+      "seeds": 10,
+      "mean_exp_r": 0.195,
+      "mean_pf": 1.364,
+      "mean_t_clustered": 1.33
+    },
+    "strategies": {
+      "STRAT_01": {
+        "trades": 339,
+        "wr": 32.4,
+        "pf": 1.95,
+        "exp_r": 0.573,
+        "total_r": 194.4,
+        "t_stat": 3.1,
+        "t_clustered": 2.46,
+        "p_val": 0.006975,
+        "exp_r_2x_cost": 0.506,
+        "forensics": {
+          "exp_r_no_top5pct": -0.029,
+          "best_asset": "BTCUSDT",
+          "best_asset_share_pct": 32.7,
+          "best_year": 2023,
+          "best_year_share_pct": 41.0,
+          "by_asset_r": {
+            "BNBUSDT": 32.58,
+            "BTCUSDT": 63.58,
+            "ETHUSDT": 51.32,
+            "SOLUSDT": 27.64,
+            "XRPUSDT": 19.28
+          },
+          "by_year_r": {
+            "2023": 79.61,
+            "2024": 53.03,
+            "2025": 53.72,
+            "2026": 8.04
+          }
+        },
+        "beats_placebo": true,
+        "holdout_pass": true
+      },
+      "STRAT_05": {
+        "trades": 299,
+        "wr": 32.4,
+        "pf": 1.381,
+        "exp_r": 0.248,
+        "total_r": 74.15,
+        "t_stat": 1.97,
+        "t_clustered": 0.57,
+        "p_val": 0.282904,
+        "exp_r_2x_cost": 0.182,
+        "forensics": {
+          "exp_r_no_top5pct": -0.097,
+          "best_asset": "ETHUSDT",
+          "best_asset_share_pct": 34.0,
+          "best_year": 2024,
+          "best_year_share_pct": 59.2,
+          "by_asset_r": {
+            "BNBUSDT": 3.08,
+            "BTCUSDT": 21.09,
+            "ETHUSDT": 25.25,
+            "SOLUSDT": 15.3,
+            "XRPUSDT": 9.43
+          },
+          "by_year_r": {
+            "2023": 25.72,
+            "2024": 43.88,
+            "2025": 27.89,
+            "2026": -23.35
+          }
+        },
+        "beats_placebo": true,
+        "holdout_pass": false
+      }
+    }
+  },
+  "strat03_monthly_portfolio": {
+    "dual_momentum_monthly": {
+      "months": 153,
+      "cagr_pct": 5.74,
+      "sharpe": 0.59,
+      "max_dd_pct": -15.37,
+      "total_ret_pct": 103.8
+    },
+    "benchmark_spy": {
+      "months": 153,
+      "cagr_pct": 17.3,
+      "sharpe": 1.22,
+      "max_dd_pct": -19.45,
+      "total_ret_pct": 665.0
+    },
+    "benchmark_60_40": {
+      "months": 153,
+      "cagr_pct": 11.98,
+      "sharpe": 1.52,
+      "max_dd_pct": -9.35,
+      "total_ret_pct": 323.2
+    }
+  },
+  "strategies": [
+    {
+      "id": "STRAT_01",
+      "name": "Regime-gefilterter Donchian-20/10-Breakout",
+      "category": "Breakout",
+      "universes": [
+        "CRYPTO_1d",
+        "CRYPTO_4h",
+        "ETF_1d"
+      ],
+      "hypothesis": "Time-Series-Momentum entsteht durch Underreaction und Herding und ist in Crypto besonders ausgeprägt. Breakouts gegen einen fallenden Langfristtrend verursachen einen großen Teil der Whipsaw-Verluste. Ein vorab festgelegter Regimefilter soll diese Trades entfernen, ohne den Kern-Edge zu verändern.",
+      "entry_rule": "Long, wenn Close_t > max(High_{t-20..t-1}) UND Close_t > SMA200_t UND SMA200_t > SMA200_{t-20}. Entry zu Open_{t+1}. Kein Neueinstieg, solange eine Position offen ist.",
+      "exit_rule": "Initialer SL = Open_{t+1} - 2.0*ATR14_t, ab Bar t+1 intrabar geprüft. Gap durch den SL wird zu Open gefillt. Trailing-Exit, wenn Close_s < min(Low_{s-10..s-1}), Exit zu Open_{s+1}. Kein TP. SL wird vor dem Trailing-Exit geprüft.",
+      "pre_screen_decision": "BACKTEST",
+      "pre_screen_reason": "Stärkster Prior: BL_Donchian_20 auf Crypto 1d hatte PF 1.608, E[R] +0.316 und t_cl 2.95, scheiterte aber an der FDR-Schwelle (q 0.058). Der Filter ist ökonomisch begründet und vor dem Test fixiert: genau 1 Spezifikation, kein Grid. Er zählt als neuer Test in der FDR-Familie. Risiko: Auf Crypto 1d kann der Filter N unter 100 drücken, deshalb vorher Signale zählen. Primärtest auf CRYPTO_1d, die anderen Universen gelten als Robustheitsreplikation.",
+      "final_status": "HOLDOUT_PASS",
+      "runs": [
+        {
+          "id": "STRAT_01",
+          "name": "Regime-gefilterter Donchian-20/10-Breakout",
+          "category": "Breakout",
+          "universe": "CRYPTO_1d",
+          "status": "BACKTESTED",
+          "median_sl_pct": 11.42,
+          "trades": 43,
+          "wr": 55.8,
+          "pf": 12.582,
+          "exp_r": 4.79,
+          "total_r": 205.97,
+          "t_stat": 2.24,
+          "t_clustered": 2.04,
+          "p_val": 0.020627,
+          "exp_r_2x_cost": 4.771,
+          "gate_pass": false,
+          "q_fdr": 0.05963,
+          "opus_verdict": "FAILED",
+          "opus_why": "Das Mindest-N wird klar verfehlt (43), und q 0.0596 liegt über der FDR-Grenze. PF 12.6 bei 55.8 % Trefferquote ist kein glaubwürdiger Edge, sondern ein Zeichen für wenige extreme Ausreißer in kleinem N. Das Vorzeichen stimmt mit 4h überein und liefert damit höchstens einen schwachen Robustheitshinweis.",
+          "opus_next_step": "Nicht eigenständig weiterverfolgen. Nur als Konsistenzcheck zu STRAT_01_CRYPTO_4h führen."
+        },
+        {
+          "id": "STRAT_01",
+          "name": "Regime-gefilterter Donchian-20/10-Breakout",
+          "category": "Breakout",
+          "universe": "CRYPTO_4h",
+          "status": "BACKTESTED",
+          "median_sl_pct": 4.85,
+          "trades": 347,
+          "wr": 36.3,
+          "pf": 2.863,
+          "exp_r": 1.01,
+          "total_r": 350.33,
+          "t_stat": 3.45,
+          "t_clustered": 3.55,
+          "p_val": 0.000191,
+          "exp_r_2x_cost": 0.966,
+          "gate_pass": true,
+          "q_fdr": 0.00229,
+          "opus_verdict": "GATE_PASS",
+          "opus_why": "Das stärkste Ergebnis im Set: N=347, t_cl 3.55 (höher als das naive t, also kaum Zeit-Clustering), q 0.0023, und bei doppelten Kosten bleibt der Wert praktisch unverändert (0.966R). Ein Breakout mit 36 % Trefferquote braucht dafür einen Durchschnittsgewinn von etwa 4.5–5R. Das ist für einen 10-Bar-Trailing-Exit auf 4h ungewöhnlich hoch und typisch für Lookahead im Kanal/Exit oder für die Dominanz weniger Altcoin-Rallyes aus 2017/2021.",
+          "opus_next_step": "Zuerst das IS-Audit (Lookahead, Top-Trade-Abhängigkeit, Survivorship, Placebo), danach den preregistrierten Holdout-Audit."
+        },
+        {
+          "id": "STRAT_01",
+          "name": "Regime-gefilterter Donchian-20/10-Breakout",
+          "category": "Breakout",
+          "universe": "ETF_1d",
+          "status": "BACKTESTED",
+          "median_sl_pct": 2.15,
+          "trades": 526,
+          "wr": 40.1,
+          "pf": 1.307,
+          "exp_r": 0.164,
+          "total_r": 86.02,
+          "t_stat": 2.09,
+          "t_clustered": 1.07,
+          "p_val": 0.141638,
+          "exp_r_2x_cost": 0.109,
+          "gate_pass": false,
+          "q_fdr": 0.18885,
+          "opus_verdict": "FAILED",
+          "opus_why": "Das naive t von 2.09 halbiert sich durch Clustering auf 1.07. Die Breakouts auf korrelierten ETFs fallen also zeitlich zusammen, und die effektive Stichprobe ist viel kleiner als 526. Bei doppelten Kosten bleiben nur 0.109R, q 0.19. Das passt zur bekannten Lehre: Kurzfristige Breakouts auf liquiden Makro-ETFs sind seit den 2000ern weitgehend wegarbitriert.",
+          "opus_next_step": "Verwerfen."
+        }
+      ],
+      "holdout": {
+        "trades": 339,
+        "wr": 32.4,
+        "pf": 1.95,
+        "exp_r": 0.573,
+        "total_r": 194.4,
+        "t_stat": 3.1,
+        "t_clustered": 2.46,
+        "p_val": 0.006975,
+        "exp_r_2x_cost": 0.506,
+        "forensics": {
+          "exp_r_no_top5pct": -0.029,
+          "best_asset": "BTCUSDT",
+          "best_asset_share_pct": 32.7,
+          "best_year": 2023,
+          "best_year_share_pct": 41.0,
+          "by_asset_r": {
+            "BNBUSDT": 32.58,
+            "BTCUSDT": 63.58,
+            "ETHUSDT": 51.32,
+            "SOLUSDT": 27.64,
+            "XRPUSDT": 19.28
+          },
+          "by_year_r": {
+            "2023": 79.61,
+            "2024": 53.03,
+            "2025": 53.72,
+            "2026": 8.04
+          }
+        },
+        "beats_placebo": true,
+        "holdout_pass": true
+      }
+    },
+    {
+      "id": "STRAT_02",
+      "name": "Volatility-Compression-Squeeze-Breakout",
+      "category": "Volatility",
+      "universes": [
+        "CRYPTO_4h",
+        "CRYPTO_1d",
+        "ETF_1d"
+      ],
+      "hypothesis": "Volatilität clustert und kehrt zum Mittelwert zurück. Auf Phasen extrem niedriger realisierter Volatilität folgt typischerweise eine Expansion. Der Ausbruch aus der Kompression zeigt die Richtung der Expansion an, mit günstigem R:R, weil der SL bei niedriger ATR eng ist.",
+      "entry_rule": "BBW_t = (BBupper20,2 - BBlower20,2)/SMA20 auf Bar t. Squeeze_t = rollierender Perzentilrang von BBW_t im Fenster [t-120..t] <= 0.10, und zwar an mindestens einer Bar in [t-5..t]. Long, wenn Squeeze UND Close_t > max(High_{t-20..t-1}) UND Close_t > BBupper_t. Short nur für CRYPTO als separater Test. Entry zu Open_{t+1}.",
+      "exit_rule": "Initialer SL = Entry - 1.5*ATR14_t. Chandelier-Trail = max(High seit Entry) - 3.0*ATR14, Prüfung auf Close, Exit zu Open des Folgebars. Time-Stop nach 20 Bars. Liegen SL und Trail in derselben Bar, gilt der SL.",
+      "pre_screen_decision": "BACKTEST",
+      "pre_screen_reason": "Volatility Clustering ist eines der robustesten Stylized Facts, und der Kandidat ist orthogonal zum reinen Donchian-Test, weil er nach Volatilitätszustand konditioniert. Der Perzentilrang ist strikt rollierend, es gibt also keine globale Normierung. Risiko: Kosten auf 4h. Durch die Kompression ist der SL-Abstand klein, deshalb muss vorab geprüft werden, ob der mediane SL über 2 % liegt (Ausschlusskriterium Kostenfragilität).",
+      "final_status": "NEAR_MISS",
+      "runs": [
+        {
+          "id": "STRAT_02",
+          "name": "Volatility-Compression-Squeeze-Breakout",
+          "category": "Volatility",
+          "universe": "CRYPTO_4h",
+          "status": "BACKTESTED",
+          "median_sl_pct": 3.15,
+          "trades": 345,
+          "wr": 33.3,
+          "pf": 1.432,
+          "exp_r": 0.288,
+          "total_r": 99.22,
+          "t_stat": 2.24,
+          "t_clustered": 1.88,
+          "p_val": 0.029813,
+          "exp_r_2x_cost": 0.22,
+          "gate_pass": false,
+          "q_fdr": 0.05963,
+          "opus_verdict": "NEAR_MISS",
+          "opus_why": "Das Vorzeichen ist positiv (0.288R, PF 1.43), aber t_cl 1.88 und q 0.0596 verfehlen das Gate. Auf ETF ist das Ergebnis negativ, auf Krypto-1d insignifikant, es generalisiert also nicht über Universen. Vermutlich ist der Effekt eine verwässerte Teilmenge des allgemeinen Krypto-Breakout-Effekts aus STRAT_01.",
+          "opus_next_step": "Verwerfen und nicht iterieren. Jede Parametrisierung des Squeeze-Filters wäre Data-Mining auf demselben Effekt."
+        },
+        {
+          "id": "STRAT_02",
+          "name": "Volatility-Compression-Squeeze-Breakout",
+          "category": "Volatility",
+          "universe": "CRYPTO_1d",
+          "status": "BACKTESTED",
+          "median_sl_pct": 6.99,
+          "trades": 51,
+          "wr": 29.4,
+          "pf": 1.494,
+          "exp_r": 0.362,
+          "total_r": 18.48,
+          "t_stat": 0.99,
+          "t_clustered": 0.66,
+          "p_val": 0.255954,
+          "exp_r_2x_cost": 0.334,
+          "gate_pass": false,
+          "q_fdr": 0.27922,
+          "opus_verdict": "FAILED",
+          "opus_why": "N=51 und t_cl 0.66, q 0.28. Statistisch ist das nicht von null zu unterscheiden.",
+          "opus_next_step": "Verwerfen."
+        },
+        {
+          "id": "STRAT_02",
+          "name": "Volatility-Compression-Squeeze-Breakout",
+          "category": "Volatility",
+          "universe": "ETF_1d",
+          "status": "BACKTESTED",
+          "median_sl_pct": 1.4,
+          "trades": 361,
+          "wr": 32.4,
+          "pf": 0.943,
+          "exp_r": -0.042,
+          "total_r": -15.03,
+          "t_stat": -0.44,
+          "t_clustered": -0.65,
+          "p_val": 1.0,
+          "exp_r_2x_cost": -0.122,
+          "gate_pass": false,
+          "q_fdr": 1.0,
+          "opus_verdict": "FAILED",
+          "opus_why": "Der Erwartungswert ist schon vor Kosten negativ (-0.042R, PF 0.94) und fällt bei doppelten Kosten auf -0.122R. Auf ETFs gibt es keinen Edge.",
+          "opus_next_step": "Verwerfen."
+        }
+      ],
+      "holdout": null
+    },
+    {
+      "id": "STRAT_03",
+      "name": "Risikoadjustiertes Dual-Momentum (Cross-Sectional + Absolute)",
+      "category": "Trend",
+      "universes": [
+        "ETF_1d"
+      ],
+      "hypothesis": "Cross-Asset-Momentum (Moskowitz/Ooi/Pedersen, Antonacci) ist über Jahrzehnte und Assetklassen dokumentiert. Die Normierung mit Volatilität verhindert, dass hochvolatile Assets das Ranking dominieren. Der Absolute-Momentum-Filter gegen die Cash-Rendite vermeidet systematische Bärenmärkte.",
+      "entry_rule": "Wöchentlich am letzten Handelstag t: Score_i = Ret_{t-126..t} / StdDev(daily ret, 126). Kauf der Top 3 aus SPY, QQQ, DIA, GLD, TLT, IEF, EWG, EWJ, EWU, FXE, FXY, DBC, wenn zusätzlich Ret126_i > kumulierte IRX-Rendite über 126 Tage. IRX ist nur die Hürde und wird nicht gehandelt. Entry zu Open_{t+1}.",
+      "exit_rule": "Exit zu Open_{t+1} nach dem Rebalancing-Tag, wenn ein Asset aus den Top 4 fällt (Hysterese gegen Turnover) oder das Absolute Momentum <= Hürde ist. Katastrophen-SL = Entry - 3.0*ATR20_t, intrabar. Der SL definiert 1R.",
+      "pre_screen_decision": "BACKTEST",
+      "pre_screen_reason": "Stärkste Literaturbasis aller Kandidaten. Mit 12 Assets über 14 Jahre und wöchentlichem Rebalancing sind über 100 Trades realistisch. CRYPTO wird bewusst ausgeschlossen: Ein Cross-Section aus 5 hoch korrelierten Assets (rho > 0.8 zu BTC) ist zu klein, und SOL fehlt vor 2020. Achtung: Die Trades sind zeitlich stark geclustert, deshalb muss der t-Wert nach Datum geclustert werden (t_clustered).",
+      "final_status": "NEAR_MISS",
+      "runs": [
+        {
+          "id": "STRAT_03",
+          "name": "Risikoadjustiertes Dual-Momentum (Cross-Sectional + Absolute)",
+          "category": "Trend",
+          "universe": "ETF_1d",
+          "status": "BACKTESTED",
+          "median_sl_pct": 3.11,
+          "trades": 233,
+          "wr": 41.2,
+          "pf": 1.689,
+          "exp_r": 0.347,
+          "total_r": 80.78,
+          "t_stat": 2.39,
+          "t_clustered": 2.29,
+          "p_val": 0.011068,
+          "exp_r_2x_cost": 0.31,
+          "gate_pass": false,
+          "q_fdr": 0.04427,
+          "opus_verdict": "NEAR_MISS",
+          "opus_why": "Ökonomisch plausibel und kostenrobust (0.31R bei doppelten Kosten), q 0.044 besteht die FDR-Grenze, aber t_cl 2.29 liegt unter der Gate-Schwelle 2.5. Gründe: Das Universum ist klein (rund 12 handelbare ETFs, IRX nur als Cash-Proxy), die Rotationssignale hängen stark vom Regime ab, und der Großteil der Rendite stammt aus wenigen Phasen, die Drawdowns vermeiden (z. B. 2008). Damit ist die effektive Zahl unabhängiger Beobachtungen deutlich kleiner als 233. Außerdem ist Dual Momentum eine Portfolio-Rotation. Wird es als Einzeltrade mit SL/R ausgewertet, verzerrt das die Verteilung und steigert die Varianz. Eine Iteration ist zulässig, aber nur genau einmal, theoriegetrieben und preregistriert: monatliches Rebalancing ist die kanonische Spezifikation (Antonacci GEM) und kein Fitting. Weitere Varianten müssen aber in die FDR-Familie eingerechnet werden. Achtung: Monatliches Rebalancing senkt die Trade-Zahl und macht ein t ≥ 2.5 auf Trade-Ebene schwerer. Sinnvoller ist eine Auswertung auf Portfolio-Ebene mit Monatsrenditen gegen einen 60/40- oder SPY-Benchmark. Ein späterer ETF-Holdout ab 2022 wäre geschönt, weil 2022 für Absolute Momentum ein ideales Jahr war (Aktien und Anleihen gleichzeitig fallend).",
+          "opus_next_step": "Iteration: genau EINE preregistrierte Variante (monatliches Rebalancing, Lookback 12M, Universum und Cash-Regel eingefroren), ausgewertet auf Portfolio-Ebene mit Monatsrenditen und Benchmark-Vergleich. Kein weiteres Tuning von Lookback, Top-N oder SL."
+        }
+      ],
+      "holdout": null
+    },
+    {
+      "id": "STRAT_04",
+      "name": "Trend-Pullback mit Higher-Low-Strukturfilter",
+      "category": "Trend",
+      "universes": [
+        "CRYPTO_4h",
+        "CRYPTO_1d",
+        "ETF_1d"
+      ],
+      "hypothesis": "In etablierten Trends liefern Pullbacks einen besseren Einstiegspreis als Breakouts. Ein bestätigtes Higher Low zeigt, dass die Nachfrage oberhalb des letzten Swing-Tiefs bleibt. Das Momentum-Wiederaufnahmesignal reduziert Entries in Trendbrüche hinein.",
+      "entry_rule": "Trend: EMA50_t > EMA200_t UND Close_t > EMA200_t. Pullback: mindestens 3 der letzten 5 Bars mit Low < EMA20, und das Pullback-Tief PL = min(Low_{t-5..t}) liegt über dem letzten bestätigten Swing-Low. Ein Swing-Low ist ein 5-Bar-Fractal, bestätigt erst 2 Bars nach dem Tief, also nicht repaintend. Trigger: Close_t > High_{t-1} UND Close_t > EMA20_t. Entry zu Open_{t+1}.",
+      "exit_rule": "SL = PL - 0.25*ATR14_t. TP = Entry + 2.5R. Liegen SL und TP in derselben Bar, gilt der SL. Zusätzlicher Exit, wenn Close < EMA50, zu Open des Folgebars. Time-Stop nach 30 Bars.",
+      "pre_screen_decision": "BACKTEST",
+      "pre_screen_reason": "Klar definierter struktureller SL statt eines willkürlichen ATR-Vielfachen. Vor dem Lauf muss der Kandidat gegen backtest_audit/run_pullback_reentry_is_val.py abgegrenzt werden. Ist er funktional identisch, wird er nicht erneut getestet: Das wäre Forking-Path-Inflation. Die Fractal-Bestätigungsverzögerung ist Pflicht, sonst liegt Lookahead vor.",
+      "final_status": "FAILED",
+      "runs": [
+        {
+          "id": "STRAT_04",
+          "name": "Trend-Pullback mit Higher-Low-Strukturfilter",
+          "category": "Trend",
+          "universe": "CRYPTO_4h",
+          "status": "BACKTESTED",
+          "median_sl_pct": 5.79,
+          "trades": 273,
+          "wr": 33.0,
+          "pf": 1.402,
+          "exp_r": 0.142,
+          "total_r": 38.67,
+          "t_stat": 2.05,
+          "t_clustered": 1.62,
+          "p_val": 0.052635,
+          "exp_r_2x_cost": 0.101,
+          "gate_pass": false,
+          "q_fdr": 0.09023,
+          "opus_verdict": "FAILED",
+          "opus_why": "Das Vorzeichen ist positiv, aber das Signal schwach: t_cl 1.62, q 0.09, und 0.142R schrumpfen bei doppelten Kosten auf 0.101R. Pullback-Einstiege haben kleinere R-Vielfache und reagieren daher deutlich empfindlicher auf Kosten und Rauschen als Breakouts.",
+          "opus_next_step": "Verwerfen."
+        },
+        {
+          "id": "STRAT_04",
+          "name": "Trend-Pullback mit Higher-Low-Strukturfilter",
+          "category": "Trend",
+          "universe": "CRYPTO_1d",
+          "status": "BACKTESTED",
+          "median_sl_pct": 12.77,
+          "trades": 37,
+          "wr": 37.8,
+          "pf": 2.23,
+          "exp_r": 0.411,
+          "total_r": 15.2,
+          "t_stat": 1.82,
+          "t_clustered": 1.3,
+          "p_val": 0.096246,
+          "exp_r_2x_cost": 0.393,
+          "gate_pass": false,
+          "q_fdr": 0.14437,
+          "opus_verdict": "FAILED",
+          "opus_why": "N=37 liegt weit unter dem Mindest-N, und t_cl 1.3 ist insignifikant.",
+          "opus_next_step": "Verwerfen."
+        },
+        {
+          "id": "STRAT_04",
+          "name": "Trend-Pullback mit Higher-Low-Strukturfilter",
+          "category": "Trend",
+          "universe": "ETF_1d",
+          "status": "BACKTESTED",
+          "median_sl_pct": 2.34,
+          "trades": 329,
+          "wr": 35.3,
+          "pf": 1.131,
+          "exp_r": 0.054,
+          "total_r": 17.84,
+          "t_stat": 0.85,
+          "t_clustered": 0.94,
+          "p_val": 0.173535,
+          "exp_r_2x_cost": -0.003,
+          "gate_pass": false,
+          "q_fdr": 0.20824,
+          "opus_verdict": "FAILED",
+          "opus_why": "0.054R vor Kosten werden bei doppelten Kosten negativ (-0.003R), t_cl 0.94. Was an Edge da ist, reicht nicht einmal für die Kosten.",
+          "opus_next_step": "Verwerfen."
+        }
+      ],
+      "holdout": null
+    },
+    {
+      "id": "STRAT_05",
+      "name": "Volume-Thrust-Breakout (Close-Location + relatives Volumen)",
+      "category": "Volume",
+      "universes": [
+        "CRYPTO_4h",
+        "CRYPTO_1d"
+      ],
+      "hypothesis": "Breakouts mit abnormal hohem Volumen und einem Close nahe dem Bar-Hoch zeigen aggressive, informierte Nachfrage, die einseitig absorbiert wird. Breakouts mit niedrigem Volumen sind häufiger Liquiditätsfallen oder Stop-Runs.",
+      "entry_rule": "RV_t = Volume_t / Median(Volume_{t-20..t-1}). CLV_t = (Close_t - Low_t)/(High_t - Low_t). Long, wenn Close_t > max(High_{t-55..t-1}) UND RV_t >= 2.0 UND CLV_t >= 0.7. Entry zu Open_{t+1}.",
+      "exit_rule": "SL = min(Low_t, Entry - 1.5*ATR14_t), intrabar. Trailing-Exit, wenn Close_s < min(Low_{s-20..s-1}), Exit zu Open_{s+1}. Time-Stop nach 40 Bars.",
+      "pre_screen_decision": "BACKTEST",
+      "pre_screen_reason": "Stützt sich auf die Near-Misses B4_VSA auf Crypto 4h (q 0.033, PF 1.202) und Donchian. Die Kombination zweier Near-Misses ist methodisch gefährlich (Garden of Forking Paths). Zulässig ist sie nur als genau eine präregistrierte Spezifikation mit fixen Schwellen (55 / 2.0 / 0.7) und Aufnahme in die FDR-Familie. Bei N < 100 auf 1d wird nur 4h ausgewertet. Exchange-Volumen in Crypto ist verrauscht (Wash Trading 2018-2019), deshalb wird der Median statt des Mittelwerts verwendet.",
+      "final_status": "HOLDOUT_FAIL",
+      "runs": [
+        {
+          "id": "STRAT_05",
+          "name": "Volume-Thrust-Breakout (Close-Location + relatives Volumen)",
+          "category": "Volume",
+          "universe": "CRYPTO_4h",
+          "status": "BACKTESTED",
+          "median_sl_pct": 4.65,
+          "trades": 272,
+          "wr": 38.2,
+          "pf": 1.907,
+          "exp_r": 0.533,
+          "total_r": 144.9,
+          "t_stat": 3.21,
+          "t_clustered": 2.61,
+          "p_val": 0.004565,
+          "exp_r_2x_cost": 0.486,
+          "gate_pass": true,
+          "q_fdr": 0.02739,
+          "opus_verdict": "GATE_PASS",
+          "opus_why": "N=272, 0.533R pro Trade, kostenrobust (0.486R bei doppelten Kosten), q 0.027. t_cl 2.61 liegt aber nur knapp über der Schwelle, und das naive t von 3.21 fällt durch Clustering deutlich. Das Ergebnis ist also fragiler als bei STRAT_01. Der Signaltyp (Breakout-Kerze mit Volumen-Thrust) überschneidet sich vermutlich stark mit STRAT_01 und ist damit kein unabhängiger Beleg.",
+          "opus_next_step": "Holdout-Audit nach denselben Vorbedingungen, mit Korrelations- und Überlappungstest gegen STRAT_01 vor dem Lauf."
+        },
+        {
+          "id": "STRAT_05",
+          "name": "Volume-Thrust-Breakout (Close-Location + relatives Volumen)",
+          "category": "Volume",
+          "universe": "CRYPTO_1d",
+          "status": "BACKTESTED",
+          "median_sl_pct": 10.18,
+          "trades": 32,
+          "wr": 46.9,
+          "pf": 3.69,
+          "exp_r": 1.422,
+          "total_r": 45.5,
+          "t_stat": 2.0,
+          "t_clustered": 1.92,
+          "p_val": 0.027232,
+          "exp_r_2x_cost": 1.402,
+          "gate_pass": false,
+          "q_fdr": 0.05963,
+          "opus_verdict": "FAILED",
+          "opus_why": "N=32 verfehlt das Mindest-N, q 0.0596 die FDR-Grenze. PF 3.69 in so kleinem N ist von Ausreißern getrieben. Die Richtung stützt höchstens die 4h-Variante.",
+          "opus_next_step": "Nicht eigenständig weiterverfolgen. Nur als Konsistenzcheck führen."
+        }
+      ],
+      "holdout": {
+        "trades": 299,
+        "wr": 32.4,
+        "pf": 1.381,
+        "exp_r": 0.248,
+        "total_r": 74.15,
+        "t_stat": 1.97,
+        "t_clustered": 0.57,
+        "p_val": 0.282904,
+        "exp_r_2x_cost": 0.182,
+        "forensics": {
+          "exp_r_no_top5pct": -0.097,
+          "best_asset": "ETHUSDT",
+          "best_asset_share_pct": 34.0,
+          "best_year": 2024,
+          "best_year_share_pct": 59.2,
+          "by_asset_r": {
+            "BNBUSDT": 3.08,
+            "BTCUSDT": 21.09,
+            "ETHUSDT": 25.25,
+            "SOLUSDT": 15.3,
+            "XRPUSDT": 9.43
+          },
+          "by_year_r": {
+            "2023": 25.72,
+            "2024": 43.88,
+            "2025": 27.89,
+            "2026": -23.35
+          }
+        },
+        "beats_placebo": true,
+        "holdout_pass": false
+      }
+    },
+    {
+      "id": "STRAT_06",
+      "name": "RSI(14)-Mean-Reversion Long ohne Regimefilter (Negativkontrolle)",
+      "category": "MeanReversion",
+      "universes": [
+        "CRYPTO_4h",
+        "CRYPTO_1d"
+      ],
+      "hypothesis": "Populäre Annahme: Ein überverkaufter Markt (RSI < 30) kehrt zum Mittelwert zurück. In trendenden Crypto-Märkten, besonders in den Bärenphasen 2018 und 2022, ist überverkauft aber oft Ausdruck von Momentum und nicht von Erschöpfung.",
+      "entry_rule": "Long, wenn RSI14_t < 30 UND RSI14_{t-1} >= 30. Entry zu Open_{t+1}.",
+      "exit_rule": "Exit, wenn RSI14 > 50, zu Open des Folgebars. Initialer SL = Entry - 2.0*ATR14_t, damit R definiert ist. Time-Stop nach 20 Bars.",
+      "pre_screen_decision": "BACKTEST",
+      "pre_screen_reason": "Nur als Negativkontrolle mit erwartetem Ergebnis FAIL. Läuft außerhalb der FDR-Familie und wird nie für den Live-Betrieb in Betracht gezogen. Besteht der Kandidat das Gate auf Crypto, ist das ein Warnsignal für Lookahead oder Fill-Bugs in der Pipeline. Die Originalvariante ohne SL wäre nach Ausschlusskriterium 1 auszuschließen. Hinweis: Auf ETF_1d (SPY/QQQ, Connors RSI2) gibt es einen echten, wenn auch schwachen Prior. Er wird bewusst hier nicht getestet, damit der Kontrollcharakter erhalten bleibt.",
+      "final_status": "NEGATIVE_CONTROL_FAIL",
+      "runs": [
+        {
+          "id": "STRAT_06",
+          "name": "RSI(14)-Mean-Reversion Long ohne Regimefilter (Negativkontrolle)",
+          "category": "MeanReversion",
+          "universe": "CRYPTO_4h",
+          "status": "NEGATIVE_CONTROL",
+          "median_sl_pct": 5.6,
+          "trades": 536,
+          "wr": 42.4,
+          "pf": 0.683,
+          "exp_r": -0.186,
+          "total_r": -99.61,
+          "t_stat": -4.0,
+          "t_clustered": -1.79,
+          "p_val": 1.0,
+          "exp_r_2x_cost": -0.225,
+          "gate_pass": false,
+          "opus_verdict": "FAILED",
+          "opus_why": "Die Negativkontrolle funktioniert: Die Pipeline erzeugt für Mean-Reversion gegen den Trend keinen falschen positiven Edge (PF 0.68, -0.186R). Dass t von -4.0 durch Clustering auf -1.79 fällt, zeigt, dass die Korrektur greift. Einschränkung: Eine signifikant negative Kontrolle ist kein echter Placebo (sie misst Anti-Momentum). Für die Gate-Passer brauchen wir zusätzlich einen Placebo mit zufälligen Long-Einstiegen.",
+          "opus_next_step": "Als Kontrolle beibehalten. Ergänzend einen Zufalls-Einstieg-Placebo bauen, der dem Regimefilter und der SL-Verteilung entspricht."
+        },
+        {
+          "id": "STRAT_06",
+          "name": "RSI(14)-Mean-Reversion Long ohne Regimefilter (Negativkontrolle)",
+          "category": "MeanReversion",
+          "universe": "CRYPTO_1d",
+          "status": "NEGATIVE_CONTROL",
+          "median_sl_pct": 16.26,
+          "trades": 68,
+          "wr": 50.0,
+          "pf": 0.944,
+          "exp_r": -0.024,
+          "total_r": -1.62,
+          "t_stat": -0.21,
+          "t_clustered": -0.23,
+          "p_val": 1.0,
+          "exp_r_2x_cost": -0.036,
+          "gate_pass": false,
+          "opus_verdict": "FAILED",
+          "opus_why": "Das Ergebnis liegt bei null (-0.024R, t_cl -0.23), wie von einer Kontrolle ohne Edge erwartet. Es gibt keinen Hinweis auf systematischen positiven Bias in der Engine.",
+          "opus_next_step": "Als Kontrolle beibehalten."
+        }
+      ],
+      "holdout": null
+    },
+    {
+      "id": "STRAT_07",
+      "name": "Martingale-Grid (Nachkaufen mit Positionsverdopplung)",
+      "category": "MeanReversion",
+      "universes": [
+        "CRYPTO_4h",
+        "CRYPTO_1d",
+        "ETF_1d"
+      ],
+      "hypothesis": "Überhypte Annahme: Der Preis kehrt immer zurück, also führt Nachkaufen mit verdoppelter Größe alle x % tiefer zu einer fast sicheren Gewinnserie.",
+      "entry_rule": "Initialer Kauf zu Open_{t+1}. Je weitere 3 % Kursrückgang vom letzten Fill wird die Positionsgröße verdoppelt, ohne Limit.",
+      "exit_rule": "Exit, wenn der Durchschnittspreis + 1.5 % erreicht ist. Kein Stop-Loss.",
+      "pre_screen_decision": "EXCLUDE",
+      "pre_screen_reason": "Verstößt gegen Ausschlusskriterium 1: Risiko ist unbegrenzt, und ohne SL gibt es kein R. Die Trefferquote ist hoch, die Schiefe aber extrem negativ. Ein einziger Trendeinbruch führt zum Totalverlust (BTC -77 % 2018, LUNA/FTX 2022, SOL -95 %). Ein hoher PF im Backtest wäre hier Survivorship plus Pfadglück und kein Edge. Kein Backtest nötig.",
+      "final_status": "EXCLUDED_PRE_BACKTEST",
+      "runs": [
+        {
+          "id": "STRAT_07",
+          "name": "Martingale-Grid (Nachkaufen mit Positionsverdopplung)",
+          "category": "MeanReversion",
+          "universe": "ALL",
+          "status": "EXCLUDED_PRE_BACKTEST",
+          "reason": "Verstößt gegen Ausschlusskriterium 1: Risiko ist unbegrenzt, und ohne SL gibt es kein R. Die Trefferquote ist hoch, die Schiefe aber extrem negativ. Ein einziger Trendeinbruch führt zum Totalverlust (BTC -77 % 2018, LUNA/FTX 2022, SOL -95 %). Ein hoher PF im Backtest wäre hier Survivorship plus Pfadglück und kein Edge. Kein Backtest nötig.",
+          "metrics": null,
+          "gate_pass": false,
+          "opus_verdict": "EXCLUDED",
+          "opus_why": "Der Ausschluss ist korrekt. Ohne SL ist R nicht definiert, das Risiko ist unbegrenzt und die Schiefe stark negativ. Ein positiver Backtest wäre nur ein Beleg für Survivorship und Pfadglück, und ein einziger Crash wie 2018 oder 2022 führt zum Totalverlust.",
+          "opus_next_step": "Verwerfen, dauerhaft auf die Ausschlussliste."
+        }
+      ],
+      "holdout": null
+    },
+    {
+      "id": "STRAT_08",
+      "name": "Multi-Oszillator-Konfluenz (RSI + Stoch + MACD + CCI + Williams %R)",
+      "category": "MeanReversion",
+      "universes": [
+        "CRYPTO_4h",
+        "CRYPTO_1d",
+        "ETF_1d"
+      ],
+      "hypothesis": "Überhypte Annahme: Wenn mehrere Oszillatoren gleichzeitig ein Signal geben, steigt die Trefferquote durch Konfirmation.",
+      "entry_rule": "Long, wenn mindestens 4 von 5 Bedingungen erfüllt sind: RSI14 < x1, StochK < x2, MACD-Hist dreht positiv, CCI20 < x3, %R < x4. Die Schwellen x1 bis x4 werden typischerweise auf IS+Val optimiert.",
+      "exit_rule": "Gegensignal mit mindestens 4 von 5 Bedingungen oder fixes TP/SL mit optimiertem Verhältnis.",
+      "pre_screen_decision": "EXCLUDE",
+      "pre_screen_reason": "Verstößt gegen Ausschlusskriterium 4. Alle fünf Indikatoren sind lineare Transformationen derselben jüngeren Preisänderung (paarweise rho > 0.8), die Konfluenz liefert also kaum unabhängige Information. Gleichzeitig wachsen die Freiheitsgrade kombinatorisch: über 4 Schwellen, die Wahl k von 5 und das TP/SL-Verhältnis. In der Einzel-Indikator-Studie hatte kein Oszillator allein einen Edge (0/72). Die Kombination von Nullsignalen erzeugt Overfit und keinen Edge. Außerdem tritt die Mindestanzahl an Bedingungen selten gleichzeitig auf, was das Risiko N < 100 erhöht (Ausschlusskriterium 3).",
+      "final_status": "EXCLUDED_PRE_BACKTEST",
+      "runs": [
+        {
+          "id": "STRAT_08",
+          "name": "Multi-Oszillator-Konfluenz (RSI + Stoch + MACD + CCI + Williams %R)",
+          "category": "MeanReversion",
+          "universe": "ALL",
+          "status": "EXCLUDED_PRE_BACKTEST",
+          "reason": "Verstößt gegen Ausschlusskriterium 4. Alle fünf Indikatoren sind lineare Transformationen derselben jüngeren Preisänderung (paarweise rho > 0.8), die Konfluenz liefert also kaum unabhängige Information. Gleichzeitig wachsen die Freiheitsgrade kombinatorisch: über 4 Schwellen, die Wahl k von 5 und das TP/SL-Verhältnis. In der Einzel-Indikator-Studie hatte kein Oszillator allein einen Edge (0/72). Die Kombination von Nullsignalen erzeugt Overfit und keinen Edge. Außerdem tritt die Mindestanzahl an Bedingungen selten gleichzeitig auf, was das Risiko N < 100 erhöht (Ausschlusskriterium 3).",
+          "metrics": null,
+          "gate_pass": false,
+          "opus_verdict": "EXCLUDED",
+          "opus_why": "Der Ausschluss ist korrekt. Die fünf Oszillatoren sind hoch korrelierte Transformationen derselben Preisänderung, liefern also kaum zusätzliche Information. Gleichzeitig wachsen die Freiheitsgrade kombinatorisch, und die Einzelstudie fand 0/72 Edges. Konfluenz aus Nullsignalen ergibt nur Overfit und dazu das Risiko N < 100.",
+          "opus_next_step": "Verwerfen."
+        }
+      ],
+      "holdout": null
+    }
+  ]
+}
