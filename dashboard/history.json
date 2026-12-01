@@ -1,5 +1,313 @@
 [
   {
+    "id": "evt_20261201_140512",
+    "timestamp": "2026-12-01T14:05:12.806946+00:00",
+    "timestamp_display": "01.12.2026 14:05 UTC",
+    "title": "🔔 TV-Signaländerung: 7 Assets aktualisiert",
+    "type": "SIGNAL_UPDATE",
+    "change_count": 7,
+    "changes": [
+      {
+        "symbol": "AMEX:KMLM",
+        "name": "Managed Futures (KMLM)",
+        "category": "Aktien",
+        "change_type": "HTF_REVERSAL_WATCH",
+        "old_signal": "NEUTRAL",
+        "new_signal": "NEUTRAL",
+        "old_score": 62,
+        "new_score": 68,
+        "price": 29.12,
+        "setup_name": "🔭 HTF Reversal Watch (1D LONG)",
+        "setup_family": "GENERIC_CONFLUENCE",
+        "entry_range": [
+          29.12,
+          29.12
+        ],
+        "stop_loss": 28.25,
+        "take_profit_2": 30.87,
+        "reasons": [
+          "1D Trend unter EMA 233 bärisch",
+          "1W Makro-Trend bärisch bestätigt",
+          "SMC FVG: 4h Bullish Imbalance (29.1 - 29.15)",
+          "SMC FVG: 1D Bullish Imbalance (29.1 - 29.12)"
+        ],
+        "primary_timeframe": "4h",
+        "timeframe_label": "4h Beobachtung",
+        "holding_period": "Konsolidierung",
+        "change_reason": "HTF Trendwende-Alarm (1D LONG): 1D EMA-Fast zurückerobert, 1D degencoder Buy-Signal, 1D Reg. Bullische Divergenz.",
+        "note": "🔭 HTF REVERSAL WATCH (1D LONG): 1D EMA-Fast zurückerobert, 1D degencoder Buy-Signal, 1D Reg. Bullische Divergenz · Abstand zur EMA233: -2.5% (Stufe-1-Alarm, Auto-Trade wartet auf EMA233/4h-Bestätigung).",
+        "evaluated_by": "quantitative_engine",
+        "htf_reversal_watch": {
+          "direction": "LONG",
+          "timeframe": "1D",
+          "label": "🔭 1D Reversal Watch (LONG)",
+          "factors": [
+            "1D EMA-Fast zurückerobert",
+            "1D degencoder Buy-Signal",
+            "1D Reg. Bullische Divergenz"
+          ],
+          "ema233_distance_pct": -2.48,
+          "invalidation_level": 28.12
+        }
+      },
+      {
+        "symbol": "OTC:LIFFF",
+        "name": "LIFFF",
+        "category": "Aktien",
+        "change_type": "HTF_REVERSAL_WATCH",
+        "old_signal": "NEUTRAL",
+        "new_signal": "NEUTRAL",
+        "old_score": 62,
+        "new_score": 68,
+        "price": 0.7886,
+        "setup_name": "🔭 HTF Reversal Watch (1D LONG)",
+        "setup_family": "GENERIC_CONFLUENCE",
+        "entry_range": [
+          0.7886,
+          0.7886
+        ],
+        "stop_loss": 0.76,
+        "take_profit_2": 0.84,
+        "reasons": [
+          "1D Trend unter EMA 233 bärisch",
+          "1W Makro-Trend bärisch bestätigt",
+          "SMC FVG: 4h Bullish Imbalance (0.677 - 0.804)",
+          "SMC FVG: 1D Bullish Imbalance (0.677 - 0.804)"
+        ],
+        "primary_timeframe": "4h",
+        "timeframe_label": "4h Beobachtung",
+        "holding_period": "Konsolidierung",
+        "change_reason": "Risiko-Update: SL/TP angepasst (SL: 0.76, TP2: 0.84).",
+        "note": "🔭 HTF REVERSAL WATCH (1D LONG): 1D EMA-Fast zurückerobert, 1D degencoder Buy-Signal, 1D Reg. Bullische Divergenz · Abstand zur EMA233: -20.3% (Stufe-1-Alarm, Auto-Trade wartet auf EMA233/4h-Bestätigung).",
+        "evaluated_by": "quantitative_engine",
+        "htf_reversal_watch": {
+          "direction": "LONG",
+          "timeframe": "1D",
+          "label": "🔭 1D Reversal Watch (LONG)",
+          "factors": [
+            "1D EMA-Fast zurückerobert",
+            "1D degencoder Buy-Signal",
+            "1D Reg. Bullische Divergenz"
+          ],
+          "ema233_distance_pct": -20.34,
+          "invalidation_level": 0.47
+        }
+      },
+      {
+        "symbol": "CAPITALCOM:ALUMINUM",
+        "name": "ALUMINUM",
+        "category": "Rohstoffe & Metalle",
+        "change_type": "HTF_REVERSAL_WATCH",
+        "old_signal": "NEUTRAL",
+        "new_signal": "NEUTRAL",
+        "old_score": 54,
+        "new_score": 68,
+        "price": 2806.25,
+        "setup_name": "🔭 HTF Reversal Watch (1D LONG)",
+        "setup_family": "GENERIC_CONFLUENCE",
+        "entry_range": [
+          2806.25,
+          2806.25
+        ],
+        "stop_loss": 2722.06,
+        "take_profit_2": 2974.62,
+        "reasons": [
+          "1D Trend unter EMA 233 bärisch",
+          "1W Makro-Trend bärisch bestätigt",
+          "degencoder: 1D Institutional BUY Pocket (Lower Chaos < RFE 233)",
+          "SMC OB: 4h Bearish Order Block [R4] Retest"
+        ],
+        "primary_timeframe": "4h",
+        "timeframe_label": "4h Lauerstellung",
+        "holding_period": "Warten auf Trigger",
+        "change_reason": "Risiko-Update: SL/TP angepasst (SL: 2722.06, TP2: 2974.62).",
+        "note": "🔭 HTF REVERSAL WATCH (1D LONG): 1D degencoder Buy-Signal, 1D Reg. Bullische Divergenz, 1D VSA Volumen-Spike (16.3x) · Abstand zur EMA233: -10.0% (Stufe-1-Alarm, Auto-Trade wartet auf EMA233/4h-Bestätigung).",
+        "evaluated_by": "quantitative_engine",
+        "htf_reversal_watch": {
+          "direction": "LONG",
+          "timeframe": "1D",
+          "label": "🔭 1D Reversal Watch (LONG)",
+          "factors": [
+            "1D degencoder Buy-Signal",
+            "1D Reg. Bullische Divergenz",
+            "1D VSA Volumen-Spike (16.3x)"
+          ],
+          "ema233_distance_pct": -10.0,
+          "invalidation_level": 2713.01
+        }
+      },
+      {
+        "symbol": "NASDAQ:TSLA",
+        "name": "Tesla",
+        "category": "EV / Auto",
+        "change_type": "HTF_REVERSAL_WATCH",
+        "old_signal": "NEUTRAL",
+        "new_signal": "NEUTRAL",
+        "old_score": 48,
+        "new_score": 68,
+        "price": 413.73,
+        "setup_name": "🔭 HTF Reversal Watch (1D SHORT)",
+        "setup_family": "GENERIC_CONFLUENCE",
+        "entry_range": [
+          413.73,
+          413.73
+        ],
+        "stop_loss": 401.32,
+        "take_profit_2": 438.55,
+        "reasons": [
+          "1D Trend über EMA 233 bullisch",
+          "1W Makro-Trend bullisch bestätigt",
+          "degencoder: 1D Institutional SELL Pocket (Upper Chaos > RFE 233)",
+          "🟢 degencoder: 1D Sell Area (Rotes Kreuz am Band-Top)"
+        ],
+        "primary_timeframe": "1D",
+        "timeframe_label": "1D Lauerstellung",
+        "holding_period": "Warten auf Trigger",
+        "change_reason": "Risiko-Update: SL/TP angepasst (SL: 401.32, TP2: 438.55).",
+        "note": "🔭 HTF REVERSAL WATCH (1D SHORT): 1D degencoder Sell-Signal, 1D VSA Volumen-Spike (1.3x) · Abstand zur EMA233: +8.5% (Stufe-1-Alarm, Auto-Trade wartet auf EMA233/4h-Bestätigung).",
+        "evaluated_by": "quantitative_engine",
+        "htf_reversal_watch": {
+          "direction": "SHORT",
+          "timeframe": "1D",
+          "label": "🔭 1D Reversal Watch (SHORT)",
+          "factors": [
+            "1D degencoder Sell-Signal",
+            "1D VSA Volumen-Spike (1.3x)"
+          ],
+          "ema233_distance_pct": 8.5,
+          "invalidation_level": 458.9
+        }
+      },
+      {
+        "symbol": "FX_IDC:EURCRC",
+        "name": "EURCRC",
+        "category": "Indizes / Devisen",
+        "change_type": "HTF_REVERSAL_WATCH",
+        "old_signal": "NEUTRAL",
+        "new_signal": "NEUTRAL",
+        "old_score": 60,
+        "new_score": 60,
+        "price": 484.65,
+        "setup_name": "🔭 HTF Reversal Watch (1D LONG)",
+        "setup_family": "GENERIC_CONFLUENCE",
+        "entry_range": [
+          484.65,
+          484.65
+        ],
+        "stop_loss": 470.11,
+        "take_profit_2": 513.73,
+        "reasons": [
+          "1D Trend unter EMA 233 bärisch",
+          "1W Makro-Trend bärisch bestätigt",
+          "SMC FVG: 1D Bullish Imbalance (476.2 - 489.59)",
+          "degencoder: 1h Potential Buy Signal"
+        ],
+        "primary_timeframe": "4h",
+        "timeframe_label": "4h Beobachtung",
+        "holding_period": "Konsolidierung",
+        "change_reason": "HTF Trendwende-Alarm (1D LONG): 1D degencoder Buy-Signal, 1D Reg. Bullische Divergenz.",
+        "note": "🔭 HTF REVERSAL WATCH (1D LONG): 1D degencoder Buy-Signal, 1D Reg. Bullische Divergenz · Abstand zur EMA233: -1.1% (Stufe-1-Alarm, Auto-Trade wartet auf EMA233/4h-Bestätigung).",
+        "evaluated_by": "quantitative_engine",
+        "htf_reversal_watch": {
+          "direction": "LONG",
+          "timeframe": "1D",
+          "label": "🔭 1D Reversal Watch (LONG)",
+          "factors": [
+            "1D degencoder Buy-Signal",
+            "1D Reg. Bullische Divergenz"
+          ],
+          "ema233_distance_pct": -1.14,
+          "invalidation_level": 476.81
+        }
+      },
+      {
+        "symbol": "AMEX:TIP",
+        "name": "US TIPS Bond (TIP)",
+        "category": "Aktien",
+        "change_type": "HTF_REVERSAL_WATCH",
+        "old_signal": "NEUTRAL",
+        "new_signal": "NEUTRAL",
+        "old_score": 54,
+        "new_score": 54,
+        "price": 105.67,
+        "setup_name": "Beobachten / Lauerstellung am Support (Warten auf Trigger)",
+        "setup_family": "WAITING_OBSERVATION",
+        "entry_range": [
+          105.2,
+          105.45
+        ],
+        "stop_loss": 104.7,
+        "take_profit_2": 107.35,
+        "reasons": [
+          "HTF-Konflikt: 1D ist zwar BULLISH (RSI 52.5, ohne GP/Buy-Pocket), jedoch mit regulärer und versteckter bärischer Divergenz gegen einen bärischen 1W-Trend (RSI 42.25) sowie bärische 4h/1h-Strukturen.",
+          "SMC / FVG-Widerstand: Kein bullischer Order Block (null) und kein 1D Golden Pocket; stattdessen notiert der Kurs (105.67) direkt in einem aktiven Bearish FVG (105.45–106.17, Midline 105.81).",
+          "VSA / Trigger-Gate (AX-01/AX-02): Auf 4h liegt trotz 'Very High Volume' und 4h-GP kein degencoder-Signal vor; die 1h-Signale ('Potential Buy Signal', 'Buy Area') zeigen nur 'Normal Volume' ohne bestätigtes 4h/1D-Displacement oder MSS/CHoCH (Aktien-Mindestscore 88% klar verfehlt)."
+        ],
+        "primary_timeframe": "4h",
+        "timeframe_label": "4h Lauerstellung",
+        "holding_period": "Warten auf Trigger",
+        "change_reason": "HTF Trendwende-Alarm (1D SHORT): 1D Reg. Bärische Divergenz, 1D VSA Volumen-Spike (1.6x).",
+        "note": "Trotz intaktem 1D-Bullentrend verweigert das strikte Konfluenz-Gate einen Long-Einstieg, da 1W, 4h und 1h bärisch gerichtet sind und der Kurs mitten im Bearish FVG (105.45–106.17) unterhalb der 105.81-Midline feststeckt. Die 1h-Buy-Signale besitzen ohne begleitendes VSA-Displacement und ohne 4h-Trigger keine ausreichende Validierung gegen die bärischen 1D-Divergenzen. Erst ein sauberer Liquidity Sweep unter 105.45 mit anschließendem Reclaim und bestätigtem Strukturbruch (MSS/CHoCH) – oder eine dynamische Rückeroberung oberhalb von 106.17 – würde ein Setup aktivieren.",
+        "evaluated_by": "gemini-4-hydrogen [high]",
+        "htf_reversal_watch": {
+          "direction": "SHORT",
+          "timeframe": "1D",
+          "label": "🔭 1D Reversal Watch (SHORT)",
+          "factors": [
+            "1D Reg. Bärische Divergenz",
+            "1D VSA Volumen-Spike (1.6x)"
+          ],
+          "ema233_distance_pct": 0.19,
+          "invalidation_level": 106.77
+        }
+      },
+      {
+        "symbol": "NASDAQ:PANW",
+        "name": "Palo Alto Networks",
+        "category": "Cybersecurity",
+        "change_type": "HTF_REVERSAL_WATCH",
+        "old_signal": "NEUTRAL",
+        "new_signal": "NEUTRAL",
+        "old_score": 52,
+        "new_score": 48,
+        "price": 403.96,
+        "setup_name": "Beobachten / Lauerstellung am Support (Buy the Dip)",
+        "setup_family": "WAITING_OBSERVATION",
+        "entry_range": [
+          382.0,
+          386.0
+        ],
+        "stop_loss": 374.0,
+        "take_profit_2": 419.0,
+        "reasons": [
+          "HTF Struktur: 1W (RSI 60.59) und 1D (RSI 68.82) sind intakt BULLISH; Hysterese wahrt previous_signal NEUTRAL und verbietet jeden Counter-Trend-Short ohne 1D-CHoCH (AX-01).",
+          "SMC / FVG / GP Level: Kein aktiver Order Block (null) und kein aktives FVG (null), 1D/4h in_gp=false; Kurs notiert stattdessen im 1D_sell_pocket mit 4h/1h 'Sell Area (Rotes Kreuz)'.",
+          "VSA / Divergenz: 4h RSI (85.51, High Volume) und 1h RSI (80.57) sind massiv überkauft (> Max 4h RSI Long 62.0); trotz versteckter bullischer 4h/1h-Divergenzen herrscht striktes Chasing-Verbot, während auf 1D gemischte Divergenzen vorliegen."
+        ],
+        "primary_timeframe": "4h",
+        "timeframe_label": "4h Lauerstellung",
+        "holding_period": "Warten auf Trigger",
+        "change_reason": "HTF Trendwende-Alarm (1D SHORT): 1D degencoder Sell-Signal, 1D VSA Volumen-Spike (1.3x).",
+        "note": "PANW befindet sich in einem starken übergeordneten Aufwärtstrend (1W/1D/4h/1h BULLISH), ist bei 403.96 USD mit einem 4h-RSI von 85.51 und aktivem 1D Sell Pocket jedoch extrem überdehnt, sodass ein Long-Einstieg gegen das Overbought-Limit (>62) strikt ausgeschlossen ist. Gleichzeitig verbieten das intakte 1D-Bullenregime und AX-01 einen Short auf Basis bloßer Erschöpfungssignale ohne bestätigten 1D-Strukturbruch. Da aktuell kein aktiver Order Block oder FVG vorliegt, bleiben die genannten Marken reine Beobachtungszonen für einen gesunden Rücksetzer; ein Long-Trigger entsteht erst nach Abkühlung des 4h-RSI (<62) mit bestätigtem Reversal-Signal (z. B. Good Buy Signal oder Buy Area) an einer neu gebildeten Support-Struktur.",
+        "evaluated_by": "gemini-4-hydrogen [high]",
+        "htf_reversal_watch": {
+          "direction": "SHORT",
+          "timeframe": "1D",
+          "label": "🔭 1D Reversal Watch (SHORT)",
+          "factors": [
+            "1D degencoder Sell-Signal",
+            "1D VSA Volumen-Spike (1.3x)"
+          ],
+          "ema233_distance_pct": 12.19,
+          "invalidation_level": 460.86
+        }
+      }
+    ],
+    "notification_sent": false,
+    "provider": "telegram",
+    "raw_message": "🔄 Folgende 7 Einstufungen haben sich geändert:\n\n⚪ Managed Futures (KMLM) (KMLM):\n   Score-Sprung: 62% ➔ 68% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1D LONG): 1D EMA-Fast zurückerobert, 1D degencoder Buy-Signal, 1D Reg. Bullische Divergenz.\n   📝 KI-Rationale: 🔭 HTF REVERSAL WATCH (1D LONG): 1D EMA-Fast zurückerobert, 1D degencoder Buy-Signal, 1D Reg. Bullische Divergenz · Abstand zur EMA...\n   Setup: 🔭 HTF Reversal Watch (1D LONG)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Beobachtung (Konsolidierung)\n\n⚪ LIFFF (LIFFF):\n   Score-Sprung: 62% ➔ 68% (NEUTRAL)\n   💡 Grund: Risiko-Update: SL/TP angepasst (SL: 0.76, TP2: 0.84).\n   📝 KI-Rationale: 🔭 HTF REVERSAL WATCH (1D LONG): 1D EMA-Fast zurückerobert, 1D degencoder Buy-Signal, 1D Reg. Bullische Divergenz · Abstand zur EMA...\n   Setup: 🔭 HTF Reversal Watch (1D LONG)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Beobachtung (Konsolidierung)\n\n⚪ ALUMINUM (ALUMINUM):\n   Score-Sprung: 54% ➔ 68% (NEUTRAL)\n   💡 Grund: Risiko-Update: SL/TP angepasst (SL: 2722.06, TP2: 2974.62).\n   📝 KI-Rationale: 🔭 HTF REVERSAL WATCH (1D LONG): 1D degencoder Buy-Signal, 1D Reg. Bullische Divergenz, 1D VSA Volumen-Spike (16.3x) · Abstand zur ...\n   Setup: 🔭 HTF Reversal Watch (1D LONG)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n⚪ Tesla (TSLA):\n   Score-Sprung: 48% ➔ 68% (NEUTRAL)\n   💡 Grund: Risiko-Update: SL/TP angepasst (SL: 401.32, TP2: 438.55).\n   📝 KI-Rationale: 🔭 HTF REVERSAL WATCH (1D SHORT): 1D degencoder Sell-Signal, 1D VSA Volumen-Spike (1.3x) · Abstand zur EMA233: +8.5% (Stufe-1-Alarm...\n   Setup: 🔭 HTF Reversal Watch (1D SHORT)\n   ⏱️ Handlungs-Chart: 1D Chart · 1D Lauerstellung (Warten auf Trigger)\n\n⚪ EURCRC (EURCRC):\n   Score-Sprung: 60% ➔ 60% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1D LONG): 1D degencoder Buy-Signal, 1D Reg. Bullische Divergenz.\n   📝 KI-Rationale: 🔭 HTF REVERSAL WATCH (1D LONG): 1D degencoder Buy-Signal, 1D Reg. Bullische Divergenz · Abstand zur EMA233: -1.1% (Stufe-1-Alarm, ...\n   Setup: 🔭 HTF Reversal Watch (1D LONG)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Beobachtung (Konsolidierung)\n\n⚪ US TIPS Bond (TIP) (TIP):\n   Score-Sprung: 54% ➔ 54% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1D SHORT): 1D Reg. Bärische Divergenz, 1D VSA Volumen-Spike (1.6x).\n   📝 KI-Rationale: Trotz intaktem 1D-Bullentrend verweigert das strikte Konfluenz-Gate einen Long-Einstieg, da 1W, 4h und 1h bärisch gerichtet sind u...\n   Setup: Beobachten / Lauerstellung am Support (Warten auf Trigger)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n... und 1 weitere Änderungen.\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
+  },
+  {
     "id": "evt_20261201_133617",
     "timestamp": "2026-12-01T13:36:17.897960+00:00",
     "timestamp_display": "01.12.2026 13:36 UTC",
@@ -24571,96 +24879,5 @@
     "notification_sent": false,
     "provider": "telegram",
     "raw_message": "🔄 Folgende 1 Einstufungen haben sich geändert:\n\n⚪ ether.fi (ETHFIUSDT):\n   Signalwechsel: LONG ➔ NEUTRAL (Score: 75%)\n   💡 Grund: Ausstieg/Invalidierung: Setup nicht mehr aktiv (Makro-Trend (1W/1D/3D) ist durchgehend bullisch, jedoch zeigt der 4h RSI (64.89) bereits eine Überhitzung (Kein Chasing erlaubt).).\n   📝 KI-Rationale: Obwohl die übergeordnete Struktur über 1D/3D klar bullisch ist und eine 1D Buy Pocket vorliegt, ist der 4h RSI zu hoch für einen d...\n   Setup: Beobachten / Lauerstellung am Support (Buy the Dip)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
-  },
-  {
-    "id": "evt_20261111_163001",
-    "timestamp": "2026-11-11T16:30:01.872434+00:00",
-    "timestamp_display": "11.11.2026 16:30 UTC",
-    "title": "🔔 TV-Signaländerung: 3 Assets aktualisiert",
-    "type": "SIGNAL_UPDATE",
-    "change_count": 3,
-    "changes": [
-      {
-        "symbol": "NYSE:ORCL",
-        "name": "Oracle",
-        "category": "Enterprise Software",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "SHORT",
-        "new_signal": "NEUTRAL",
-        "old_score": 95,
-        "new_score": 52,
-        "price": 128.115,
-        "setup_name": "Beobachten / Warten auf Short-Trigger am Widerstand",
-        "entry_range": [
-          126.89,
-          129.85
-        ],
-        "stop_loss": 131.2,
-        "take_profit_2": 118.0,
-        "reasons": [
-          "Übergeordneter HTF-Trend (1W/1D) strikt bärisch",
-          "1D degencoder Buy Pocket signalisiert Überverkaufung – Long ist wegen bärischer 1D-Struktur jedoch regelwidrig",
-          "1h RSI überkauft (71.28) nahe Grad A Bearish OB – Abwarten auf Bestätigung des Top-Signals"
-        ],
-        "change_reason": "Ausstieg/Invalidierung: Setup nicht mehr aktiv (Übergeordneter HTF-Trend (1W/1D) strikt bärisch).",
-        "note": "ORCL zeigt eine 1D Institutional Buy Pocket, allerdings verbieten unsere institutionalen Filterregeln Long-Trades gegen den intakten 1D/1W-Bärenmarkt. Zudem ist das historische Setup 'Buy Pocket' im System unterperformend. Wir warten die Reaktion am übergeordneten Grad A Bearish OB (126.89 - 129.85 USD) ab, um nach Bestätigung ein trendkonformes Short-Setup zu evaluieren.",
-        "evaluated_by": "gemini-3.5-flash [AQ.Ab8...oFUw]"
-      },
-      {
-        "symbol": "NASDAQ:NFLX",
-        "name": "Netflix",
-        "category": "Entertainment",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "SHORT",
-        "new_signal": "NEUTRAL",
-        "old_score": 95,
-        "new_score": 48,
-        "price": 63.395,
-        "setup_name": "Beobachten / Warten auf Short-Trigger am Widerstand",
-        "entry_range": [
-          64.375,
-          66.0
-        ],
-        "stop_loss": 67.2,
-        "take_profit_2": 58.5,
-        "reasons": [
-          "Makro-Trend auf 1W, 1D und 4h durchgehend bärisch",
-          "Bullish Order Block bereits 5-fach getestet (mitigated) und geschwächt",
-          "Widersprüchliche LTF-Signale (4h Sell Signal vs 1h Potential Buy Signal) erfordern Abwarten"
-        ],
-        "change_reason": "Ausstieg/Invalidierung: Setup nicht mehr aktiv (Makro-Trend auf 1W, 1D und 4h durchgehend bärisch).",
-        "note": "Obwohl der übergeordnete Trend auf Tages- und Wochenbasis klar bärisch ist, befindet sich der Kurs aktuell an einem mehrfach retesteten Bullish Order Block. Da 1h-Signale eine Erholung andeuten, wird kein impulsiver Short auf diesem Niveau eingegangen. Ein präziser Short-Trigger wird erst nach einer Bärenmarktrallye in den Widerstandsbereich von 64.37-66.00 USD gesucht.",
-        "evaluated_by": "gemini-3.5-flash [AQ.Ab8...oFUw]"
-      },
-      {
-        "symbol": "TVC:PALLADIUM",
-        "name": "Palladium (Spot)",
-        "category": "Edelmetalle",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "SHORT",
-        "new_signal": "NEUTRAL",
-        "old_score": 89,
-        "new_score": 45,
-        "price": 1058.199,
-        "setup_name": "Beobachten / Warten auf Short-Trigger am Widerstand",
-        "entry_range": [
-          1053.6,
-          1064.6
-        ],
-        "stop_loss": 1075.0,
-        "take_profit_2": 980.0,
-        "reasons": [
-          "Strikte HTF-Bärenmarktstruktur auf 1W und 1D",
-          "4h RSI mit 62.54 nahe Overbought-Zone, jedoch ohne sauberen LTF-Trigger",
-          "1h Trend lokal bullisch, was gegen sofortige Shorts auf aktuellem Niveau spricht"
-        ],
-        "change_reason": "Ausstieg/Invalidierung: Setup nicht mehr aktiv (Strikte HTF-Bärenmarktstruktur auf 1W und 1D).",
-        "note": "Palladium befindet sich in einem intakten übergeordneten Abwärtstrend, reagiert jedoch kurzfristig auf 1h bullisch. Gemäß den strengen Sektor-Auflagen für Edelmetalle (0% Win-Rate in der Historie) werden Einstiege nur bei absoluter Konfluenz erlaubt. Wir bleiben diszipliniert an der Seitenlinie, bis eine klare bärische Erschöpfung an der Widerstandszone (1053-1064 USD) bestätigt wird.",
-        "evaluated_by": "gemini-3.5-flash [AQ.Ab8...oFUw]"
-      }
-    ],
-    "notification_sent": false,
-    "provider": "telegram",
-    "raw_message": "🔄 Folgende 3 Einstufungen haben sich geändert:\n\n⚪ Oracle (ORCL):\n   Signalwechsel: SHORT ➔ NEUTRAL (Score: 52%)\n   💡 Grund: Ausstieg/Invalidierung: Setup nicht mehr aktiv (Übergeordneter HTF-Trend (1W/1D) strikt bärisch).\n   📝 KI-Rationale: ORCL zeigt eine 1D Institutional Buy Pocket, allerdings verbieten unsere institutionalen Filterregeln Long-Trades gegen den intakt...\n   Setup: Beobachten / Warten auf Short-Trigger am Widerstand\n\n⚪ Netflix (NFLX):\n   Signalwechsel: SHORT ➔ NEUTRAL (Score: 48%)\n   💡 Grund: Ausstieg/Invalidierung: Setup nicht mehr aktiv (Makro-Trend auf 1W, 1D und 4h durchgehend bärisch).\n   📝 KI-Rationale: Obwohl der übergeordnete Trend auf Tages- und Wochenbasis klar bärisch ist, befindet sich der Kurs aktuell an einem mehrfach retes...\n   Setup: Beobachten / Warten auf Short-Trigger am Widerstand\n\n⚪ Palladium (Spot) (PALLADIUM):\n   Signalwechsel: SHORT ➔ NEUTRAL (Score: 45%)\n   💡 Grund: Ausstieg/Invalidierung: Setup nicht mehr aktiv (Strikte HTF-Bärenmarktstruktur auf 1W und 1D).\n   📝 KI-Rationale: Palladium befindet sich in einem intakten übergeordneten Abwärtstrend, reagiert jedoch kurzfristig auf 1h bullisch. Gemäß den stre...\n   Setup: Beobachten / Warten auf Short-Trigger am Widerstand\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
   }
 ]
