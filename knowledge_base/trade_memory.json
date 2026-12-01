@@ -1,7 +1,70 @@
 {
-  "updated_at": "2026-12-01T02:00:54.918758+00:00",
-  "total_experience_records": 73,
+  "updated_at": "2026-12-01T02:30:56.022704+00:00",
+  "total_experience_records": 76,
   "learnings": [
+    {
+      "timestamp": "2026-12-01T02:30:46.424104+00:00",
+      "trade_id": "cross_rule_1796092246",
+      "source_book": "INCUBATOR_RESEARCH",
+      "scope": "INCUBATOR",
+      "symbol": "MULTI-ASSET",
+      "name": "Cross-Market Confluence",
+      "category": "Global Heuristic (4h/1D Transfer)",
+      "direction": "NEUTRAL",
+      "result": "WIN",
+      "setup_name": "Synthesized Multi-Timeframe Heuristic",
+      "pnl_leveraged": 0.0,
+      "pnl_raw": 0.0,
+      "text": "Stop-Loss-Platzierung niemals unmittelbar hinter offensichtlichen statischen Widerstands-Levels ohne vorherigen Sweep; bei Counter-Trend-Setups zwingend den übergeordneten Trend-Filter (4h/1D) als Veto-Instanz schalten.",
+      "ai_post_mortem": {
+        "verdict": "RULE",
+        "driver": "Im Verlust-Trade lag der Stop-Loss exakt in der Buy-Side-Liquidity über dem Widerstand (+2.06%). Fraktal gilt für 4h/1D: Wenn der höhere Zeithorizont bullisch expandiert, sind obere Band-Berührungen und Erschöpfungssignale ohne vorherige Liquiditätsabnahme statistisch negativ und müssen geblockt werden.",
+        "actionable_rule": "Stop-Loss-Platzierung niemals unmittelbar hinter offensichtlichen statischen Widerstands-Levels ohne vorherigen Sweep; bei Counter-Trend-Setups zwingend den übergeordneten Trend-Filter (4h/1D) als Veto-Instanz schalten."
+      }
+    },
+    {
+      "timestamp": "2026-12-01T02:30:46.424064+00:00",
+      "trade_id": "cross_rule_1796092246",
+      "source_book": "INCUBATOR_RESEARCH",
+      "scope": "INCUBATOR",
+      "symbol": "MULTI-ASSET",
+      "name": "Cross-Market Confluence",
+      "category": "Global Heuristic (4h/1D Transfer)",
+      "direction": "NEUTRAL",
+      "result": "WIN",
+      "setup_name": "Synthesized Multi-Timeframe Heuristic",
+      "pnl_leveraged": 0.0,
+      "pnl_raw": 0.0,
+      "text": "Kein Mean-Reversion- oder Erschöpfungs-Short an oberen Bändern ohne bestätigten Struktur-Bruch (MSS) und signifikante Volumen-Anomalie (>= 1.8x Durchschnitt).",
+      "ai_post_mortem": {
+        "verdict": "RULE",
+        "driver": "Die 15m-Beobachtung bei AVAXUSDT zeigt fraktal, was auch auf 4h/1D-Charts zu teuren Stop-Outs führt: Schwache 1.2x-Volumenimpulse an Widerstandszonen signalisieren lediglich kurzfristige Gewinnmitnahmen, die im Trend absorbiert werden und als Treibstoff für den Ausbruch über das Widerstands-Level dienen.",
+        "actionable_rule": "Kein Mean-Reversion- oder Erschöpfungs-Short an oberen Bändern ohne bestätigten Struktur-Bruch (MSS) und signifikante Volumen-Anomalie (>= 1.8x Durchschnitt)."
+      }
+    },
+    {
+      "timestamp": "2026-12-01T02:30:46.423986+00:00",
+      "trade_id": "inc_AVAXUSDT_15m_1796085055",
+      "source_book": "INCUBATOR_RESEARCH",
+      "scope": "INCUBATOR",
+      "timeframe": "15m",
+      "symbol": "AVAXUSDT",
+      "name": "Avalanche",
+      "category": "Micro-Incubator (15m)",
+      "direction": "SHORT",
+      "result": "LOSS",
+      "setup_name": "degencoder 15m Confluence Short",
+      "pnl_leveraged": -4.12,
+      "pnl_raw": -2.06,
+      "text": "Beim degencoder 15m Confluence Short darf ein Entry erst nach einem bestätigten Liquidity Sweep über das RFE-Upper-Band mit anschließendem bärischem Close zurück in die Range (MSS) UND echtem VSA-Volumen-Climax (>= 1.8x) ausgelöst werden.",
+      "ai_post_mortem": {
+        "trade_id": "inc_AVAXUSDT_15m_1796085055",
+        "verdict": "LOSS",
+        "driver": "Verfrühter Short-Einstieg an der oberen RFE-Widerstandszone gegen intaktes Aufwärtsmomentum, bei dem lediglich schwacher Verkaufsdruck (1.2x VSA) sofort von Käufern absorbiert und der Stop-Loss über dem offensichtlichen Widerstand abgeräumt wurde.",
+        "technical_warning": "Ein relatives VSA-Volumen von nur 1.2x ist kein echter Klimax- oder Distributions-Surge (erforderlich sind >= 1.8x–2.0x) und hätte zusammen mit dem fehlenden bärischen Market Structure Shift (MSS) bzw. einem bestätigten Liquidity-Sweep-Reclaim vor einem Fehlsignal warnen müssen.",
+        "actionable_rule": "Beim degencoder 15m Confluence Short darf ein Entry erst nach einem bestätigten Liquidity Sweep über das RFE-Upper-Band mit anschließendem bärischem Close zurück in die Range (MSS) UND echtem VSA-Volumen-Climax (>= 1.8x) ausgelöst werden."
+      }
+    },
     {
       "timestamp": "2026-12-01T02:00:45.242503+00:00",
       "trade_id": "cross_rule_1796090445",
