@@ -1,7 +1,70 @@
 {
-  "updated_at": "2026-12-01T01:32:00.170612+00:00",
-  "total_experience_records": 70,
+  "updated_at": "2026-12-01T02:00:54.918758+00:00",
+  "total_experience_records": 73,
   "learnings": [
+    {
+      "timestamp": "2026-12-01T02:00:45.242503+00:00",
+      "trade_id": "cross_rule_1796090445",
+      "source_book": "INCUBATOR_RESEARCH",
+      "scope": "INCUBATOR",
+      "symbol": "MULTI-ASSET",
+      "name": "Cross-Market Confluence",
+      "category": "Global Heuristic (4h/1D Transfer)",
+      "direction": "NEUTRAL",
+      "result": "WIN",
+      "setup_name": "Synthesized Multi-Timeframe Heuristic",
+      "pnl_leveraged": 0.0,
+      "pnl_raw": 0.0,
+      "text": "Liquidity-First-Prinzip: Platziere niemals einen Stop-Loss knapp über einem ungetesteten, offensichtlichen Widerstands-Level; warte ab, bis die dort liegende Stop-Liquidität zuerst abgegriffen wurde (Sweep), bevor Risiko allokiert wird.",
+      "ai_post_mortem": {
+        "verdict": "RULE",
+        "driver": "Der Exit bei 0.1484 (-1.92%) zeigt, dass ein Entry vor dem eigentlichen Stop-Run die eigene Position zur Exit-Liquidität für Ausbruchskäufer macht; auf 4h/1D-Zeitebenen sind unberührte Swing-Highs noch stärkere Magneten für algorithmische Sweeps.",
+        "actionable_rule": "Liquidity-First-Prinzip: Platziere niemals einen Stop-Loss knapp über einem ungetesteten, offensichtlichen Widerstands-Level; warte ab, bis die dort liegende Stop-Liquidität zuerst abgegriffen wurde (Sweep), bevor Risiko allokiert wird."
+      }
+    },
+    {
+      "timestamp": "2026-12-01T02:00:45.242461+00:00",
+      "trade_id": "cross_rule_1796090445",
+      "source_book": "INCUBATOR_RESEARCH",
+      "scope": "INCUBATOR",
+      "symbol": "MULTI-ASSET",
+      "name": "Cross-Market Confluence",
+      "category": "Global Heuristic (4h/1D Transfer)",
+      "direction": "NEUTRAL",
+      "result": "WIN",
+      "setup_name": "Synthesized Multi-Timeframe Heuristic",
+      "pnl_leveraged": 0.0,
+      "pnl_raw": 0.0,
+      "text": "Effort-vs.-Result-Filter: Ein massiver VSA-Volumenanstieg (>2.5x) an einer Widerstandszone ohne unmittelbaren strukturellen Bruch (Displacement) in Handelsrichtung gilt als Absorptions-Warnsignal und verbietet einen antizyklischen Einstieg.",
+      "ai_post_mortem": {
+        "verdict": "RULE",
+        "driver": "Im 15m-ADAUSDT-Trade täuschte ein 3.7x-Volumenspike am oberen Band Verkaufsdruck vor, während institutionelle Nachfrage das Angebot absorbierte und den Stop-Loss über dem Widerstand auslöste – dieselbe Wyckoff-Dynamik führt auf 4h/1D-Charts zu verheerenden Trendfortsetzungs-Squeezes.",
+        "actionable_rule": "Effort-vs.-Result-Filter: Ein massiver VSA-Volumenanstieg (>2.5x) an einer Widerstandszone ohne unmittelbaren strukturellen Bruch (Displacement) in Handelsrichtung gilt als Absorptions-Warnsignal und verbietet einen antizyklischen Einstieg."
+      }
+    },
+    {
+      "timestamp": "2026-12-01T02:00:45.242380+00:00",
+      "trade_id": "inc_ADAUSDT_15m_1796077833",
+      "source_book": "INCUBATOR_RESEARCH",
+      "scope": "INCUBATOR",
+      "timeframe": "15m",
+      "symbol": "ADAUSDT",
+      "name": "Cardano",
+      "category": "Micro-Incubator (15m)",
+      "direction": "SHORT",
+      "result": "LOSS",
+      "setup_name": "degencoder 15m Confluence Short",
+      "pnl_leveraged": -3.84,
+      "pnl_raw": -1.92,
+      "text": "Eröffne bei degencoder-Confluence-Shorts an RFE Upper niemals blind auf das erste Erschöpfungs- oder VSA-Spike-Signal, sondern erst nach einem bestätigten Liquidity-Sweep über den Widerstand inklusive impulsivem Schlusskurs zurück in die Range (MSS/CHoCH).",
+      "ai_post_mortem": {
+        "trade_id": "inc_ADAUSDT_15m_1796077833",
+        "verdict": "LOSS",
+        "driver": "Der 3.7x VSA-Volumenschub am Widerstand entpuppte sich mangels nachfolgendem Abwärts-Displacement als bullische Absorption bzw. Short-Trap, woraufhin Käufer den Widerstand durchbrachen und den Stop-Loss bei 0.1484 abräumten.",
+        "technical_warning": "Ein extremes VSA-Volumen (3.7x) an der RFE-Upper-Zone ohne sofortige starke Abwärtskerze (Effort vs. Result Divergenz) sowie ein fehlender vorheriger Liquidity-Sweep über das Widerstands-Level hätten vor einem bevorstehenden Breakout-Squeeze gewarnt.",
+        "actionable_rule": "Eröffne bei degencoder-Confluence-Shorts an RFE Upper niemals blind auf das erste Erschöpfungs- oder VSA-Spike-Signal, sondern erst nach einem bestätigten Liquidity-Sweep über den Widerstand inklusive impulsivem Schlusskurs zurück in die Range (MSS/CHoCH)."
+      }
+    },
     {
       "timestamp": "2026-11-30T23:31:01.115996+00:00",
       "trade_id": "cross_rule_1796081461",
