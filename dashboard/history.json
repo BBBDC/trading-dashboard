@@ -1,5 +1,60 @@
 [
   {
+    "id": "evt_20261201_053305",
+    "timestamp": "2026-12-01T05:33:05.363679+00:00",
+    "timestamp_display": "01.12.2026 05:33 UTC",
+    "title": "🔔 TV-Signaländerung: 1 Asset aktualisiert",
+    "type": "SIGNAL_UPDATE",
+    "change_count": 1,
+    "changes": [
+      {
+        "symbol": "BINANCE:GMXUSDT",
+        "name": "GMX",
+        "category": "Crypto",
+        "change_type": "HTF_REVERSAL_WATCH",
+        "old_signal": "NEUTRAL",
+        "new_signal": "NEUTRAL",
+        "old_score": 50,
+        "new_score": 68,
+        "price": 8.69,
+        "setup_name": "🔭 HTF Reversal Watch (1W SHORT)",
+        "setup_family": "GENERIC_CONFLUENCE",
+        "entry_range": [
+          8.7,
+          8.7
+        ],
+        "stop_loss": 8.44,
+        "take_profit_2": 9.22,
+        "reasons": [
+          "1D Trend über EMA 233 bullisch",
+          "1W Makro-Trend bullisch bestätigt",
+          "degencoder: 4h Institutional SELL Pocket (Upper Chaos > RFE 233)",
+          "🟢 degencoder: 4h Sell Area (Rotes Kreuz am Band-Top)"
+        ],
+        "primary_timeframe": "4h",
+        "timeframe_label": "4h Lauerstellung",
+        "holding_period": "Warten auf Trigger",
+        "change_reason": "HTF Trendwende-Alarm (1W SHORT): 1W degencoder Sell-Signal, 1W Reg. Bärische Divergenz.",
+        "note": "🔭 HTF REVERSAL WATCH (1W SHORT): 1W degencoder Sell-Signal, 1W Reg. Bärische Divergenz · Abstand zur EMA233: +18.9% (Stufe-1-Alarm, Auto-Trade wartet auf EMA233/4h-Bestätigung).",
+        "evaluated_by": "quantitative_engine",
+        "htf_reversal_watch": {
+          "direction": "SHORT",
+          "timeframe": "1W",
+          "label": "🔭 1W Reversal Watch (SHORT)",
+          "factors": [
+            "1W degencoder Sell-Signal",
+            "1W Reg. Bärische Divergenz"
+          ],
+          "ema233_distance_pct": 18.9,
+          "invalidation_level": 8.84
+        }
+      }
+    ],
+    "notification_sent": false,
+    "provider": "telegram",
+    "raw_message": "🔄 Folgende 1 Einstufungen haben sich geändert:\n\n⚪ GMX (GMXUSDT):\n   Score-Sprung: 50% ➔ 68% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1W SHORT): 1W degencoder Sell-Signal, 1W Reg. Bärische Divergenz.\n   📝 KI-Rationale: 🔭 HTF REVERSAL WATCH (1W SHORT): 1W degencoder Sell-Signal, 1W Reg. Bärische Divergenz · Abstand zur EMA233: +18.9% (Stufe-1-Alarm...\n   Setup: 🔭 HTF Reversal Watch (1W SHORT)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
+  },
+  {
     "id": "evt_20261201_013208",
     "timestamp": "2026-12-01T01:32:08.065028+00:00",
     "timestamp_display": "01.12.2026 01:32 UTC",
@@ -24890,96 +24945,5 @@
     "notification_sent": true,
     "provider": "telegram",
     "raw_message": "🔄 Folgende 1 Einstufungen haben sich geändert:\n\n🔴 Palladium (Spot) (PALLADIUM):\n   Signalwechsel: NEUTRAL ➔ SHORT (Score: 89%)\n   💡 Grund: Einstiegssignal: 3-fache Konfluenz bestätigt (HTF-Makro-Regime (1W & 1D) ist intakt bärisch; die aktuelle Erholung ist als Bärenmarktrallye einzustufen.).\n   📝 KI-Rationale: Palladium zeigt eine Lehrbuch-Bärenmarktrallye direkt in die bärische OB-Zone (1052-1091). Sowohl der 1h- als auch der 4h-RSI sign...\n   Setup: Hypothese 1: SMC Bearish Order Block Rejection\n   Entry: 1,078.00 | SL: 1,096.50 | TP2: 985.00\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
-  },
-  {
-    "id": "evt_20261111_061053",
-    "timestamp": "2026-11-11T06:10:53.211698+00:00",
-    "timestamp_display": "11.11.2026 06:10 UTC",
-    "title": "🔔 TV-Signaländerung: 3 Assets aktualisiert",
-    "type": "SIGNAL_UPDATE",
-    "change_count": 3,
-    "changes": [
-      {
-        "symbol": "TRADEGATE:FB2A",
-        "name": "Meta Platforms (Tradegate)",
-        "category": "Tradegate / EU",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "SHORT",
-        "new_signal": "NEUTRAL",
-        "old_score": 95,
-        "new_score": 52,
-        "price": 574.7,
-        "setup_name": "Beobachten / Warten auf Short-Trigger am Widerstand",
-        "entry_range": [
-          575.0,
-          582.0
-        ],
-        "stop_loss": 591.5,
-        "take_profit_2": 544.0,
-        "reasons": [
-          "HTF-Trend (1W & 1D) ist strikt bärisch, jedoch zeigt der 4h-RSI mit 71.75 eine überkaufte Gegenbewegung bei gleichzeitigem 1h Bullish-Trend.",
-          "Der aktive Order Block besitzt lediglich Grad C mit R4 und ist bereits mitigiert ohne Sweep, was unzureichende institutionelle Qualität darstellt.",
-          "Reguläre Bärische Divergenzen auf 4h und 1h deuten auf Erschöpfung der Bärenmarktrallye hin, ein valider Trigger fehlt jedoch noch."
-        ],
-        "change_reason": "Ausstieg/Invalidierung: Setup nicht mehr aktiv (HTF-Trend (1W & 1D) ist strikt bärisch, jedoch zeigt der 4h-RSI mit 71.75 eine überkaufte Gegenbewegung bei gleichzeitigem 1h Bullish-Trend.).",
-        "note": "Meta befindet sich übergeordnet im klaren Abwärtstrend. Der jüngste 4h-Anstieg ist als Bärenmarktrallye zu werten, da der 4h-RSI mit über 71 überdehnt ist. Gemäß Risikomanagement für EU-Werte verbleiben wir neutral, bis ein klarer MSS auf kleineren Zeiteinheiten den nächsten Abwärtsimpuls bestätigt.",
-        "evaluated_by": "gemini-3.8-flash High [AQ.Ab8...oFUw]"
-      },
-      {
-        "symbol": "TRADEGATE:SIE",
-        "name": "Siemens",
-        "category": "Tradegate / EU",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "LONG",
-        "new_signal": "NEUTRAL",
-        "old_score": 96,
-        "new_score": 50,
-        "price": 273.75,
-        "setup_name": "Beobachten / Lauerstellung am Support (Buy the Dip)",
-        "entry_range": [
-          268.0,
-          270.5
-        ],
-        "stop_loss": 264.5,
-        "take_profit_2": 284.5,
-        "reasons": [
-          "HTF-Trend (1W & 1D) ist stabil bullisch, Kurs notiert jedoch direkt in einem bärischen Grad-B-Order Block mit 25 vorangegangenen Retests.",
-          "4h-RSI liegt mit 65.05 nah an der Chasing-Schwelle, während auf 1h bereits ein 'Good Sell Signal' vorliegt.",
-          "Die Sektor-Leitregel fordert für EU-Aktien mindestens 92% Score für Neu-Einstiege; die aktuelle Konfluenz reicht hierfür keineswegs aus."
-        ],
-        "change_reason": "Ausstieg/Invalidierung: Setup nicht mehr aktiv (HTF-Trend (1W & 1D) ist stabil bullisch, Kurs notiert jedoch direkt in einem bärischen Grad-B-Order Block mit 25 vorangegangenen Retests.).",
-        "note": "Obwohl der Makro-Trend intakt ist, verbietet sich ein Long-Einstieg direkt am Widerstand des mehrfach getesteten bärischen Order Blocks. Wir warten diszipliniert auf einen strukturierten Pullback in Richtung der 270er-Unterstützung. Ein direkter Einstieg birgt angesichts der bisherigen Sektor-Underperformance ein zu hohes Verlustrisiko.",
-        "evaluated_by": "gemini-3.8-flash High [AQ.Ab8...oFUw]"
-      },
-      {
-        "symbol": "TRADEGATE:SAP",
-        "name": "SAP SE",
-        "category": "Tradegate / EU",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "LONG",
-        "new_signal": "NEUTRAL",
-        "old_score": 96,
-        "new_score": 48,
-        "price": 209.5,
-        "setup_name": "Beobachten / Lauerstellung am Support (Buy the Dip)",
-        "entry_range": [
-          207.5,
-          209.0
-        ],
-        "stop_loss": 206.8,
-        "take_profit_2": 219.0,
-        "reasons": [
-          "Übergeordneter Makrotrend (1W/1D) intakt bullisch, jedoch limitiert ein aktives 1D Sell Pocket weiteres Aufwärtspotenzial.",
-          "Der vorliegende Bullish Order Block ist nach 8 Retests (Badge R8, Grad D) vollständig mitigiert und strukturell erodiert; kein institutioneller Liquidity Sweep vorhanden.",
-          "1h-Trend ist bärisch gekippt; VSA zeigt lediglich Normal Volume ohne nachweisbare institutionelle Absorption, während Signale nur auf 'Potential' stehen."
-        ],
-        "change_reason": "Ausstieg/Invalidierung: Setup nicht mehr aktiv (Übergeordneter Makrotrend (1W/1D) intakt bullisch, jedoch limitiert ein aktives 1D Sell Pocket weiteres Aufwärtspotenzial.).",
-        "note": "SAP verbleibt im übergeordneten Bullentrend, doch der Support um 209.50 EUR ist nach 8 Retests massiv geschwächt und droht nach unten durchzubrechen. Das aktive 1D Sell Pocket sowie der untergeordnete 1h-Bärentrend mahnen im unterperformenden EU-Sektor zu strikter Disziplin und Hysterese. Wir wechseln konsequent ins Neutral-Regime und warten auf einen Liquiditätsabgriff unter 208.85 EUR mit anschließender VSA-Absorptionsbestätigung.",
-        "evaluated_by": "gemini-3.8-flash-high [Account 2 Pro (pokeulm@gmail.com)]"
-      }
-    ],
-    "notification_sent": false,
-    "provider": "telegram",
-    "raw_message": "🔄 Folgende 3 Einstufungen haben sich geändert:\n\n⚪ Meta Platforms (Tradegate) (FB2A):\n   Signalwechsel: SHORT ➔ NEUTRAL (Score: 52%)\n   💡 Grund: Ausstieg/Invalidierung: Setup nicht mehr aktiv (HTF-Trend (1W & 1D) ist strikt bärisch, jedoch zeigt der 4h-RSI mit 71.75 eine überkaufte Gegenbewegung bei gleichzeitigem 1h Bullish-Trend.).\n   📝 KI-Rationale: Meta befindet sich übergeordnet im klaren Abwärtstrend. Der jüngste 4h-Anstieg ist als Bärenmarktrallye zu werten, da der 4h-RSI m...\n   Setup: Beobachten / Warten auf Short-Trigger am Widerstand\n\n⚪ Siemens (SIE):\n   Signalwechsel: LONG ➔ NEUTRAL (Score: 50%)\n   💡 Grund: Ausstieg/Invalidierung: Setup nicht mehr aktiv (HTF-Trend (1W & 1D) ist stabil bullisch, Kurs notiert jedoch direkt in einem bärischen Grad-B-Order Block mit 25 vorangegangenen Retests.).\n   📝 KI-Rationale: Obwohl der Makro-Trend intakt ist, verbietet sich ein Long-Einstieg direkt am Widerstand des mehrfach getesteten bärischen Order B...\n   Setup: Beobachten / Lauerstellung am Support (Buy the Dip)\n\n⚪ SAP SE (SAP):\n   Signalwechsel: LONG ➔ NEUTRAL (Score: 48%)\n   💡 Grund: Ausstieg/Invalidierung: Setup nicht mehr aktiv (Übergeordneter Makrotrend (1W/1D) intakt bullisch, jedoch limitiert ein aktives 1D Sell Pocket weiteres Aufwärtspotenzial.).\n   📝 KI-Rationale: SAP verbleibt im übergeordneten Bullentrend, doch der Support um 209.50 EUR ist nach 8 Retests massiv geschwächt und droht nach un...\n   Setup: Beobachten / Lauerstellung am Support (Buy the Dip)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
   }
 ]
