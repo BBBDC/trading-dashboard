@@ -1,5 +1,61 @@
 [
   {
+    "id": "evt_20261201_193334",
+    "timestamp": "2026-12-01T19:33:34.466850+00:00",
+    "timestamp_display": "01.12.2026 19:33 UTC",
+    "title": "🔔 TV-Signaländerung: 1 Asset aktualisiert",
+    "type": "SIGNAL_UPDATE",
+    "change_count": 1,
+    "changes": [
+      {
+        "symbol": "TRADEGATE:7DZ",
+        "name": "Exxon Mobil (Tradegate)",
+        "category": "Tradegate / EU",
+        "change_type": "HTF_REVERSAL_WATCH",
+        "old_signal": "NEUTRAL",
+        "new_signal": "NEUTRAL",
+        "old_score": 62,
+        "new_score": 68,
+        "price": 149.3,
+        "setup_name": "🔭 HTF Reversal Watch (1D LONG)",
+        "setup_family": "GENERIC_CONFLUENCE",
+        "entry_range": [
+          149.3,
+          149.3
+        ],
+        "stop_loss": 144.82,
+        "take_profit_2": 158.26,
+        "reasons": [
+          "1D Trend unter EMA 233 bärisch",
+          "SMC: Kurs im 1D Golden Pocket (147.53 - 148.58)",
+          "🟢 degencoder: 1h Sell Area (Rotes Kreuz am Band-Top)",
+          "Aktiv: 1h Versteckte Bullische Divergenz (Trendfolge)"
+        ],
+        "primary_timeframe": "4h",
+        "timeframe_label": "4h Lauerstellung",
+        "holding_period": "Warten auf Trigger",
+        "change_reason": "HTF Trendwende-Alarm (1D LONG): 1D EMA-Fast zurückerobert, 1D degencoder Buy-Signal, 1D VSA Volumen-Spike (2.2x).",
+        "note": "🔭 HTF REVERSAL WATCH (1D LONG): 1D EMA-Fast zurückerobert, 1D degencoder Buy-Signal, 1D VSA Volumen-Spike (2.2x) · Abstand zur EMA233: -1.2% (Stufe-1-Alarm, Auto-Trade wartet auf EMA233/4h-Bestätigung).",
+        "evaluated_by": "quantitative_engine",
+        "htf_reversal_watch": {
+          "direction": "LONG",
+          "timeframe": "1D",
+          "label": "🔭 1D Reversal Watch (LONG)",
+          "factors": [
+            "1D EMA-Fast zurückerobert",
+            "1D degencoder Buy-Signal",
+            "1D VSA Volumen-Spike (2.2x)"
+          ],
+          "ema233_distance_pct": -1.18,
+          "invalidation_level": 136.97
+        }
+      }
+    ],
+    "notification_sent": false,
+    "provider": "telegram",
+    "raw_message": "🔄 Folgende 1 Einstufungen haben sich geändert:\n\n⚪ Exxon Mobil (Tradegate) (7DZ):\n   Score-Sprung: 62% ➔ 68% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1D LONG): 1D EMA-Fast zurückerobert, 1D degencoder Buy-Signal, 1D VSA Volumen-Spike (2.2x).\n   📝 KI-Rationale: 🔭 HTF REVERSAL WATCH (1D LONG): 1D EMA-Fast zurückerobert, 1D degencoder Buy-Signal, 1D VSA Volumen-Spike (2.2x) · Abstand zur EMA...\n   Setup: 🔭 HTF Reversal Watch (1D LONG)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
+  },
+  {
     "id": "evt_20261201_183859",
     "timestamp": "2026-12-01T18:38:59.219458+00:00",
     "timestamp_display": "01.12.2026 18:38 UTC",
@@ -24543,72 +24599,5 @@
     "notification_sent": false,
     "provider": "telegram",
     "raw_message": "🔄 Folgende 2 Einstufungen haben sich geändert:\n\n⚪ MOVRUSD (MOVRUSD):\n   Signalwechsel: SHORT ➔ NEUTRAL (Score: 50%)\n   💡 Grund: Ausstieg/Invalidierung: Setup nicht mehr aktiv (HTF-Struktur (1W, 3D, 1D) ist strikt bärisch ausgerichtet.).\n   📝 KI-Rationale: MOVR befindet sich übergeordnet in einem intakten Abwärtstrend. Die aktuelle Erholung auf 1h/4h stellt eine klassische Bärenmarktr...\n   Setup: Beobachten / Warten auf Short-Trigger am Widerstand\n\n⚪ GLMRUSDT (GLMRUSDT):\n   Signalwechsel: SHORT ➔ NEUTRAL (Score: 48%)\n   💡 Grund: Ausstieg/Invalidierung: Setup nicht mehr aktiv (HTF-Trend ist auf 1W, 3D und 1D vollumfänglich bärisch strukturiert.).\n   📝 KI-Rationale: GLMR befindet sich in einem intakten übergeordneten Abwärtstrend. Die auftretenden bullischen Divergenzen und Kaufsignale auf den ...\n   Setup: Beobachten / Warten auf Short-Trigger am Widerstand\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
-  },
-  {
-    "id": "evt_20261112_000645",
-    "timestamp": "2026-11-12T00:06:45.561594+00:00",
-    "timestamp_display": "12.11.2026 00:06 UTC",
-    "title": "🔔 TV-Signaländerung: 2 Assets aktualisiert",
-    "type": "SIGNAL_UPDATE",
-    "change_count": 2,
-    "changes": [
-      {
-        "symbol": "TVC:NDX",
-        "name": "NDX",
-        "category": "Indizes / Devisen",
-        "change_type": "SETUP_UPDATE",
-        "old_signal": "SHORT",
-        "new_signal": "SHORT",
-        "old_score": 95,
-        "new_score": 95,
-        "price": 28374.2524,
-        "setup_name": "Hypothese 1: SMC Order Block [R2] Exhaustion",
-        "entry_range": [
-          28317.5,
-          28601.24
-        ],
-        "stop_loss": 29367.35,
-        "take_profit_2": 25196.33,
-        "reasons": [
-          "1D Trend unter EMA 233 bärisch",
-          "degencoder: 1D Institutional BUY Pocket (Lower Chaos Band unter RFE 233)",
-          "degencoder: 1h Potential Buy Signal (Blaues Dreieck)",
-          "degencoder: 4h Potential Buy Signal (Blaues Dreieck)"
-        ],
-        "change_reason": "Setup-Update: Wechsel auf 'Hypothese 1: SMC Order Block [R2] Exhaustion' (1D Trend unter EMA 233 bärisch).",
-        "note": "Strikte bärische Erschöpfung (95%): Überhitzung an HTF-Widerstandszone (1D Trend unter EMA 233 bärisch). Bärische Momentum-Divergenz auf 1h/4h signalisiert Trendwende-Potenzial.",
-        "evaluated_by": "quantitative_engine"
-      },
-      {
-        "symbol": "TVC:PALLADIUM",
-        "name": "Palladium (Spot)",
-        "category": "Edelmetalle",
-        "change_type": "SCORE_JUMP",
-        "old_signal": "SHORT",
-        "new_signal": "SHORT",
-        "old_score": 95,
-        "new_score": 85,
-        "price": 1027.884,
-        "setup_name": "Hypothese 1: Bearish Confluence Reversal",
-        "entry_range": [
-          1025.63,
-          1035.91
-        ],
-        "stop_loss": 1063.66,
-        "take_profit_2": 912.59,
-        "reasons": [
-          "1D Trend unter EMA 233 bärisch",
-          "1W Makro-Trend bärisch bestätigt",
-          "degencoder: 1h Potential Buy Signal (Blaues Dreieck)",
-          "degencoder: 4h Potential Buy Signal (Blaues Dreieck)"
-        ],
-        "change_reason": "Konfluenz-Veränderung: Score springt von 95% auf 85% (1D Trend unter EMA 233 bärisch).",
-        "note": "Strikte bärische Erschöpfung (85%): Überhitzung an HTF-Widerstandszone (1D Trend unter EMA 233 bärisch). Bärische Momentum-Divergenz auf 1h/4h signalisiert Trendwende-Potenzial.",
-        "evaluated_by": "quantitative_engine"
-      }
-    ],
-    "notification_sent": true,
-    "provider": "telegram",
-    "raw_message": "🔄 Folgende 2 Einstufungen haben sich geändert:\n\n🔴 NDX (NDX):\n   Score-Sprung: 95% ➔ 95% (SHORT)\n   💡 Grund: Setup-Update: Wechsel auf 'Hypothese 1: SMC Order Block [R2] Exhaustion' (1D Trend unter EMA 233 bärisch).\n   📝 KI-Rationale: Strikte bärische Erschöpfung (95%): Überhitzung an HTF-Widerstandszone (1D Trend unter EMA 233 bärisch). Bärische Momentum-Diverge...\n   Setup: Hypothese 1: SMC Order Block [R2] Exhaustion\n   Entry: 28,317.50 | SL: 29,367.35 | TP2: 25,196.33\n\n🔴 Palladium (Spot) (PALLADIUM):\n   Score-Sprung: 95% ➔ 85% (SHORT)\n   💡 Grund: Konfluenz-Veränderung: Score springt von 95% auf 85% (1D Trend unter EMA 233 bärisch).\n   📝 KI-Rationale: Strikte bärische Erschöpfung (85%): Überhitzung an HTF-Widerstandszone (1D Trend unter EMA 233 bärisch). Bärische Momentum-Diverge...\n   Setup: Hypothese 1: Bearish Confluence Reversal\n   Entry: 1,025.63 | SL: 1,063.66 | TP2: 912.59\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
   }
 ]
