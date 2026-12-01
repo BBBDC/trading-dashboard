@@ -1,5 +1,59 @@
 [
   {
+    "id": "evt_20261201_203109",
+    "timestamp": "2026-12-01T20:31:09.278987+00:00",
+    "timestamp_display": "01.12.2026 20:31 UTC",
+    "title": "🔔 TV-Signaländerung: 1 Asset aktualisiert",
+    "type": "SIGNAL_UPDATE",
+    "change_count": 1,
+    "changes": [
+      {
+        "symbol": "BINANCE:TRXUSDT",
+        "name": "TRON (TRX)",
+        "category": "Crypto",
+        "change_type": "HTF_REVERSAL_WATCH",
+        "old_signal": "NEUTRAL",
+        "new_signal": "NEUTRAL",
+        "old_score": 52,
+        "new_score": 48,
+        "price": 0.2894,
+        "setup_name": "Beobachten / Warten auf Short-Trigger am Widerstand",
+        "setup_family": "WAITING_OBSERVATION",
+        "entry_range": [
+          0.296,
+          0.3
+        ],
+        "stop_loss": 0.305,
+        "take_profit_2": 0.27,
+        "reasons": [
+          "HTF-Struktur geschlossen bärisch über 1W (RSI 33.46), 3D (RSI 31.52) und 1D (RSI 26.85) mit versteckter bärischer Divergenz auf 1D; gemäß AX-06 (Krypto-Quarantäne) sind Gegentrend-Longs im Sektor Crypto strikt verboten.",
+          "Keine verifizierte SMC-Konfluenz: active_order_block und active_fvg sind jeweils null, in_gp ist auf 1D und 4h false und active_setup steht auf false; das 1D Buy Pocket ohne Sweep, Reclaim und MSS/CHoCH verletzt AX-01.",
+          "Konfliktäre Taktik-Signale mit erhöhter Absorptions- und Squeeze-Gefahr: 4h (Very High Volume, RSI 27.28) und 1h (High Volume, RSI 39.95) liefern zwar Good Buy Signale (Blaues Dreieck) und 1h-bullische Divergenz, treffen aber auf versteckte bärische Divergenzen (1D/4h/1h) und stark überverkaufte Niveaus."
+        ],
+        "primary_timeframe": "4h",
+        "timeframe_label": "4h Lauerstellung",
+        "holding_period": "Warten auf Trigger",
+        "change_reason": "HTF Trendwende-Alarm (1D LONG): 1D degencoder Buy-Signal, 1D VSA Volumen-Spike (1.3x).",
+        "note": "TRON befindet sich über alle Zeitebenen (1W bis 1h) in einem intakten Abwärtstrend, weshalb Long-Einstiege trotz 1D Buy Pocket sowie 4h/1h Good Buy Signalen aufgrund von Regel 1, AX-01 und AX-06 (Krypto-Quarantäne, historisch 9.8% Sektor-Win-Rate) kategorisch ausgeschlossen sind. Gleichzeitig verbietet das stark überverkaufte Umfeld (1D RSI 26.85, 4h RSI 27.28) inklusive hohem Volumen und fehlendem bärischen Order Block/FVG jedes Short-Chasing am aktuellen Kurs von 0.2896. Es besteht kein aktives Setup; das Kapital bleibt geschützt in Lauerstellung, bis eine Erholung in Richtung Widerstandsbereich (0.2960–0.3000) strukturell mit bestätigtem Short-Trigger (z. B. Good Sell Signal/Sweep) abgewiesen wird.",
+        "evaluated_by": "gemini-4-hydrogen [high]",
+        "htf_reversal_watch": {
+          "direction": "LONG",
+          "timeframe": "1D",
+          "label": "🔭 1D Reversal Watch (LONG)",
+          "factors": [
+            "1D degencoder Buy-Signal",
+            "1D VSA Volumen-Spike (1.3x)"
+          ],
+          "ema233_distance_pct": -6.58,
+          "invalidation_level": 0.27
+        }
+      }
+    ],
+    "notification_sent": false,
+    "provider": "telegram",
+    "raw_message": "🔄 Folgende 1 Einstufungen haben sich geändert:\n\n⚪ TRON (TRX) (TRXUSDT):\n   Score-Sprung: 52% ➔ 48% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1D LONG): 1D degencoder Buy-Signal, 1D VSA Volumen-Spike (1.3x).\n   📝 KI-Rationale: TRON befindet sich über alle Zeitebenen (1W bis 1h) in einem intakten Abwärtstrend, weshalb Long-Einstiege trotz 1D Buy Pocket sow...\n   Setup: Beobachten / Warten auf Short-Trigger am Widerstand\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
+  },
+  {
     "id": "evt_20261201_193334",
     "timestamp": "2026-12-01T19:33:34.466850+00:00",
     "timestamp_display": "01.12.2026 19:33 UTC",
@@ -24534,70 +24588,5 @@
     "notification_sent": true,
     "provider": "telegram",
     "raw_message": "🔄 Folgende 1 Einstufungen haben sich geändert:\n\n🔴 Palladium (Spot) (PALLADIUM):\n   Score-Sprung: 85% ➔ 92% (SHORT)\n   💡 Grund: Konfluenz-Veränderung: Score springt von 85% auf 92% (1D Trend unter EMA 233 bärisch).\n   📝 KI-Rationale: Strikte bärische Erschöpfung (92%): Überhitzung an HTF-Widerstandszone (1D Trend unter EMA 233 bärisch). Bärische Momentum-Diverge...\n   Setup: Hypothese 1: SMC Order Block [R9] Exhaustion\n   Entry: 1,034.97 | SL: 1,073.34 | TP2: 920.88\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
-  },
-  {
-    "id": "evt_20261112_025622",
-    "timestamp": "2026-11-12T02:56:22.113797+00:00",
-    "timestamp_display": "12.11.2026 02:56 UTC",
-    "title": "🔔 TV-Signaländerung: 2 Assets aktualisiert",
-    "type": "SIGNAL_UPDATE",
-    "change_count": 2,
-    "changes": [
-      {
-        "symbol": "KRAKEN:MOVRUSD",
-        "name": "MOVRUSD",
-        "category": "Crypto",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "SHORT",
-        "new_signal": "NEUTRAL",
-        "old_score": 95,
-        "new_score": 50,
-        "price": 1.0251,
-        "setup_name": "Beobachten / Warten auf Short-Trigger am Widerstand",
-        "entry_range": [
-          1.03,
-          1.05
-        ],
-        "stop_loss": 1.08,
-        "take_profit_2": 0.92,
-        "reasons": [
-          "HTF-Struktur (1W, 3D, 1D) ist strikt bärisch ausgerichtet.",
-          "Untergeordnete Zeiteinheiten (1h Trend bullisch, 4h Potential Buy Signal) zeigen eine Bärenmarktrallye / Pullback gegen den Makro-Trend.",
-          "Strikte Regelanwendung: Erholungen im Bärenmarkt sind NIEMALS ein Long-Signal; für ein Short-Signal fehlt bisher die Top-Erschöpfung an einem Premium-Widerstand."
-        ],
-        "change_reason": "Ausstieg/Invalidierung: Setup nicht mehr aktiv (HTF-Struktur (1W, 3D, 1D) ist strikt bärisch ausgerichtet.).",
-        "note": "MOVR befindet sich übergeordnet in einem intakten Abwärtstrend. Die aktuelle Erholung auf 1h/4h stellt eine klassische Bärenmarktrallye dar. Gemäß unseren strikten Regeln schließen wir Longs aus und warten geduldig auf das Ausbilden einer bärischen Marktstruktur / Erschöpfung an der nächsten Liquiditätszone weiter oben, um ein hochwahrscheinliches Short-Setup mit RRR >= 2.5 zu evaluieren.",
-        "evaluated_by": "gemini-3.5-flash [AQ.Ab8...kcWw]"
-      },
-      {
-        "symbol": "BINANCE:GLMRUSDT",
-        "name": "GLMRUSDT",
-        "category": "Crypto",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "SHORT",
-        "new_signal": "NEUTRAL",
-        "old_score": 95,
-        "new_score": 48,
-        "price": 0.006756,
-        "setup_name": "Beobachten / Warten auf Short-Trigger am Widerstand",
-        "entry_range": [
-          0.006772,
-          0.0071
-        ],
-        "stop_loss": 0.0074,
-        "take_profit_2": 0.0055,
-        "reasons": [
-          "HTF-Trend ist auf 1W, 3D und 1D vollumfänglich bärisch strukturiert.",
-          "4h und 1h zeigen zwar untergeordnete Kaufsignale, doch ein Long gegen den 1D-Bärenmarkt widerspricht den Risikoregeln.",
-          "Vorheriges Signal war SHORT; da kein klarer Bruch der 1D-Marktstruktur vorliegt, bleibt die Hysterese konservativ auf NEUTRAL eingestellt."
-        ],
-        "change_reason": "Ausstieg/Invalidierung: Setup nicht mehr aktiv (HTF-Trend ist auf 1W, 3D und 1D vollumfänglich bärisch strukturiert.).",
-        "note": "GLMR befindet sich in einem intakten übergeordneten Abwärtstrend. Die auftretenden bullischen Divergenzen und Kaufsignale auf den niederen Zeitebenen (1h/4h) deuten lediglich auf eine potentielle technische Erholung (Bärenmarktrallye) hin. Gemäß institutionellen Filterregeln wird kein Long-Positioning gegen den übergeordneten Trend eröffnet.",
-        "evaluated_by": "gemini-3.5-flash [AQ.Ab8...pOzg]"
-      }
-    ],
-    "notification_sent": false,
-    "provider": "telegram",
-    "raw_message": "🔄 Folgende 2 Einstufungen haben sich geändert:\n\n⚪ MOVRUSD (MOVRUSD):\n   Signalwechsel: SHORT ➔ NEUTRAL (Score: 50%)\n   💡 Grund: Ausstieg/Invalidierung: Setup nicht mehr aktiv (HTF-Struktur (1W, 3D, 1D) ist strikt bärisch ausgerichtet.).\n   📝 KI-Rationale: MOVR befindet sich übergeordnet in einem intakten Abwärtstrend. Die aktuelle Erholung auf 1h/4h stellt eine klassische Bärenmarktr...\n   Setup: Beobachten / Warten auf Short-Trigger am Widerstand\n\n⚪ GLMRUSDT (GLMRUSDT):\n   Signalwechsel: SHORT ➔ NEUTRAL (Score: 48%)\n   💡 Grund: Ausstieg/Invalidierung: Setup nicht mehr aktiv (HTF-Trend ist auf 1W, 3D und 1D vollumfänglich bärisch strukturiert.).\n   📝 KI-Rationale: GLMR befindet sich in einem intakten übergeordneten Abwärtstrend. Die auftretenden bullischen Divergenzen und Kaufsignale auf den ...\n   Setup: Beobachten / Warten auf Short-Trigger am Widerstand\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
   }
 ]
