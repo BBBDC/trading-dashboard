@@ -1,5 +1,60 @@
 [
   {
+    "id": "evt_20261202_190201",
+    "timestamp": "2026-12-02T19:02:01.361201+00:00",
+    "timestamp_display": "02.12.2026 19:02 UTC",
+    "title": "🔔 TV-Signaländerung: 1 Asset aktualisiert",
+    "type": "SIGNAL_UPDATE",
+    "change_count": 1,
+    "changes": [
+      {
+        "symbol": "NYMEX:NG1!",
+        "name": "Erdgas Future",
+        "category": "Energie",
+        "change_type": "HTF_REVERSAL_WATCH",
+        "old_signal": "NEUTRAL",
+        "new_signal": "NEUTRAL",
+        "old_score": 62,
+        "new_score": 68,
+        "price": 3.587,
+        "setup_name": "🔭 HTF Reversal Watch (1D SHORT)",
+        "setup_family": "GENERIC_CONFLUENCE",
+        "entry_range": [
+          3.6,
+          3.6
+        ],
+        "stop_loss": 3.49,
+        "take_profit_2": 3.82,
+        "reasons": [
+          "1D Trend über EMA 233 bullisch",
+          "1W Makro-Trend bullisch bestätigt",
+          "degencoder: 1D Institutional SELL Pocket (Upper Chaos > RFE 233)",
+          "🟢 degencoder: 1D Sell Area (Rotes Kreuz am Band-Top)"
+        ],
+        "primary_timeframe": "1D",
+        "timeframe_label": "1D Lauerstellung",
+        "holding_period": "Warten auf Trigger",
+        "change_reason": "HTF Trendwende-Alarm (1D SHORT): 1D degencoder Sell-Signal, 1D Reg. Bärische Divergenz.",
+        "note": "🔭 HTF REVERSAL WATCH (1D SHORT): 1D degencoder Sell-Signal, 1D Reg. Bärische Divergenz · Abstand zur EMA233: +12.2% (Stufe-1-Alarm, Auto-Trade wartet auf EMA233/4h-Bestätigung).",
+        "evaluated_by": "quantitative_engine",
+        "htf_reversal_watch": {
+          "direction": "SHORT",
+          "timeframe": "1D",
+          "label": "🔭 1D Reversal Watch (SHORT)",
+          "factors": [
+            "1D degencoder Sell-Signal",
+            "1D Reg. Bärische Divergenz"
+          ],
+          "ema233_distance_pct": 12.15,
+          "invalidation_level": 4.08
+        }
+      }
+    ],
+    "notification_sent": false,
+    "provider": "telegram",
+    "raw_message": "🔄 Folgende 1 Einstufungen haben sich geändert:\n\n⚪ Erdgas Future (NG1!):\n   Score-Sprung: 62% ➔ 68% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1D SHORT): 1D degencoder Sell-Signal, 1D Reg. Bärische Divergenz.\n   📝 KI-Rationale: 🔭 HTF REVERSAL WATCH (1D SHORT): 1D degencoder Sell-Signal, 1D Reg. Bärische Divergenz · Abstand zur EMA233: +12.2% (Stufe-1-Alarm...\n   Setup: 🔭 HTF Reversal Watch (1D SHORT)\n   ⏱️ Handlungs-Chart: 1D Chart · 1D Lauerstellung (Warten auf Trigger)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
+  },
+  {
     "id": "evt_20261202_183517",
     "timestamp": "2026-12-02T18:35:17.436953+00:00",
     "timestamp_display": "02.12.2026 18:35 UTC",
@@ -22842,428 +22897,5 @@
     "notification_sent": true,
     "provider": "telegram",
     "raw_message": "🔄 Folgende 8 Einstufungen haben sich geändert:\n\n🔴 ETHBTC (ETHBTC):\n   Signalwechsel: NEUTRAL ➔ SHORT (Score: 98%)\n   💡 Grund: Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend unter EMA 233 bärisch).\n   📝 KI-Rationale: 3-Säulen-Erschöpfung (98%): Makro-Bärenmarkt aktiv, Widerstandszone bestätigt, Sell-Trigger aktiv....\n   Setup: 🌟 A+ Konfluenz: degencoder Sell-Pocket & Reversal Trigger\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Core Swing (2–5 Tage)\n   Entry: 0.03 | SL: 0.03 | TP2: 0.02\n\n🔴 BATUSD (BATUSD):\n   Signalwechsel: NEUTRAL ➔ SHORT (Score: 95%)\n   💡 Grund: Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend unter EMA 233 bärisch).\n   📝 KI-Rationale: 3-Säulen-Erschöpfung (95%): Makro-Bärenmarkt aktiv, Widerstandszone bestätigt, Sell-Trigger aktiv....\n   Setup: Hypothese 1: SMC Order Block [R1] Confirmed Exhaustion\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Core Swing (2–5 Tage)\n   Entry: 0.12 | SL: 0.13 | TP2: 0.10\n\n🟢 BTC Dominanz (BTC.D):\n   Signalwechsel: NEUTRAL ➔ LONG (Score: 95%)\n   💡 Grund: Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend über EMA 233 bullisch).\n   📝 KI-Rationale: 3-Säulen-Konfluenz (95%): Makro-Trend intakt, Zone bestätigt, Reversal-Trigger aktiv (1D Trend über EMA 233 bullisch)....\n   Setup: Hypothese 1: SMC Order Block [R1] Confirmed Retest\n   ⏱️ Handlungs-Chart: 1D Chart · 1D Position (1–3 Wochen)\n   Entry: 59.66 | SL: 59.83 | TP2: 61.23\n\n🔴 GMX (GMXUSDT):\n   Signalwechsel: NEUTRAL ➔ SHORT (Score: 95%)\n   💡 Grund: Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend unter EMA 233 bärisch).\n   📝 KI-Rationale: 3-Säulen-Erschöpfung (95%): Makro-Bärenmarkt aktiv, Widerstandszone bestätigt, Sell-Trigger aktiv....\n   Setup: Hypothese 1: SMC Order Block [R2] Confirmed Exhaustion\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Core Swing (2–5 Tage)\n   Entry: 7.54 | SL: 7.61 | TP2: 7.38\n\n🟢 EOSUSD (EOSUSD):\n   Signalwechsel: NEUTRAL ➔ LONG (Score: 95%)\n   💡 Grund: Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend über EMA 233 bullisch).\n   📝 KI-Rationale: 3-Säulen-Konfluenz (95%): Makro-Trend intakt, Zone bestätigt, Reversal-Trigger aktiv (1D Trend über EMA 233 bullisch)....\n   Setup: Hypothese 1: SMC Order Block [R1] Confirmed Retest\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Core Swing (2–5 Tage)\n   Entry: 0.77 | SL: 0.72 | TP2: 0.99\n\n🔴 ether.fi (ETHFIUSDT):\n   Signalwechsel: NEUTRAL ➔ SHORT (Score: 95%)\n   💡 Grund: Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend unter EMA 233 bärisch).\n   📝 KI-Rationale: 3-Säulen-Erschöpfung (95%): Makro-Bärenmarkt aktiv, Widerstandszone bestätigt, Sell-Trigger aktiv....\n   Setup: Hypothese 1: SMC Order Block [R5] Confirmed Exhaustion\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Core Swing (2–5 Tage)\n   Entry: 0.62 | SL: 0.65 | TP2: 0.52\n\n... und 2 weitere Änderungen.\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
-  },
-  {
-    "id": "evt_20261113_061954",
-    "timestamp": "2026-11-13T06:19:54.110648+00:00",
-    "timestamp_display": "13.11.2026 06:19 UTC",
-    "title": "🔔 TV-Signaländerung: 14 Assets aktualisiert",
-    "type": "SIGNAL_UPDATE",
-    "change_count": 14,
-    "changes": [
-      {
-        "symbol": "TRADEGATE:9MW",
-        "name": "Super Micro Computer",
-        "category": "Tradegate / EU",
-        "change_type": "SETUP_UPDATE",
-        "old_signal": "SHORT",
-        "new_signal": "SHORT",
-        "old_score": 95,
-        "new_score": 95,
-        "price": 148.82,
-        "setup_name": "Hypothese 1: SMC Order Block [R3] Confirmed Exhaustion",
-        "entry_range": [
-          148.52,
-          150.01
-        ],
-        "stop_loss": 161.34,
-        "take_profit_2": 105.0,
-        "reasons": [
-          "1D Trend unter EMA 233 bärisch",
-          "SMC OB: 4h Bearish Order Block [R1] Retest",
-          "SMC OB: 1D Bearish Order Block [R3] Retest",
-          "degencoder: 1h Potential Buy Signal"
-        ],
-        "primary_timeframe": "4h",
-        "timeframe_label": "4h Core Swing",
-        "holding_period": "2–5 Tage",
-        "change_reason": "Setup-Update: Wechsel auf 'Hypothese 1: SMC Order Block [R3] Confirmed Exhaustion' (1D Trend unter EMA 233 bärisch).",
-        "note": "3-Säulen-Erschöpfung (95%): Makro-Bärenmarkt aktiv, Widerstandszone bestätigt, Sell-Trigger aktiv.",
-        "evaluated_by": "quantitative_engine"
-      },
-      {
-        "symbol": "TRADEGATE:CSA",
-        "name": "Cisco Systems (Tradegate)",
-        "category": "Tradegate / EU",
-        "change_type": "SETUP_UPDATE",
-        "old_signal": "LONG",
-        "new_signal": "LONG",
-        "old_score": 95,
-        "new_score": 95,
-        "price": 226.1,
-        "setup_name": "Hypothese 1: SMC Order Block [R5] Confirmed Retest",
-        "entry_range": [
-          224.29,
-          226.55
-        ],
-        "stop_loss": 220.39,
-        "take_profit_2": 246.09,
-        "reasons": [
-          "1D Trend über EMA 233 bullisch",
-          "1W Makro-Trend bullisch bestätigt",
-          "SMC OB: 4h Bullish Order Block [R11] Retest",
-          "SMC OB: 1D Bullish Order Block [R5] Retest"
-        ],
-        "primary_timeframe": "4h",
-        "timeframe_label": "4h Core Swing",
-        "holding_period": "2–5 Tage",
-        "change_reason": "Setup-Update: Wechsel auf 'Hypothese 1: SMC Order Block [R5] Confirmed Retest' (1D Trend über EMA 233 bullisch).",
-        "note": "3-Säulen-Konfluenz (95%): Makro-Trend intakt, Zone bestätigt, Reversal-Trigger aktiv (1D Trend über EMA 233 bullisch).",
-        "evaluated_by": "quantitative_engine"
-      },
-      {
-        "symbol": "TRADEGATE:YDX",
-        "name": "BYD Company",
-        "category": "Tradegate / EU",
-        "change_type": "SCORE_JUMP",
-        "old_signal": "SHORT",
-        "new_signal": "SHORT",
-        "old_score": 85,
-        "new_score": 95,
-        "price": 116.24,
-        "setup_name": "Hypothese 1: SMC Order Block [R1] Confirmed Exhaustion",
-        "entry_range": [
-          116.01,
-          117.17
-        ],
-        "stop_loss": 123.29,
-        "take_profit_2": 91.56,
-        "reasons": [
-          "1D Trend unter EMA 233 bärisch",
-          "1W Makro-Trend bärisch bestätigt",
-          "SMC OB: 4h Bullish Order Block [R7] Retest",
-          "SMC OB: 1D Bearish Order Block [R1] Retest"
-        ],
-        "primary_timeframe": "4h",
-        "timeframe_label": "4h Core Swing",
-        "holding_period": "2–5 Tage",
-        "change_reason": "Konfluenz-Veränderung: Score springt von 85% auf 95% (1D Trend unter EMA 233 bärisch).",
-        "note": "3-Säulen-Erschöpfung (95%): Makro-Bärenmarkt aktiv, Widerstandszone bestätigt, Sell-Trigger aktiv.",
-        "evaluated_by": "quantitative_engine"
-      },
-      {
-        "symbol": "TRADEGATE:ABEA",
-        "name": "Alphabet A (Tradegate)",
-        "category": "Tradegate / EU",
-        "change_type": "SETUP_UPDATE",
-        "old_signal": "SHORT",
-        "new_signal": "SHORT",
-        "old_score": 98,
-        "new_score": 93,
-        "price": 270.25,
-        "setup_name": "Hypothese 1: SMC Order Block Confluence",
-        "entry_range": [
-          270.25,
-          273.07
-        ],
-        "stop_loss": 278.5,
-        "take_profit_2": 240.0,
-        "reasons": [
-          "HTF-Makrotrend (1W/1D) ist strikt bärisch unter der 233-EMA Struktur.",
-          "Preis reagiert an einem Grad-A Bärischen Order Block (R8 Sweep) mit Midline bei 273.07.",
-          "1h Good Sell Signal (Kreis) im Einklang mit Makro-Trend; 4h RSI ist mit 67.33 stark überdehnt."
-        ],
-        "primary_timeframe": "1h",
-        "timeframe_label": "1h Fast Swing",
-        "holding_period": "6–24 Std.",
-        "change_reason": "Setup-Update: Wechsel auf 'Hypothese 1: SMC Order Block Confluence' (HTF-Makrotrend (1W/1D) ist strikt bärisch unter der 233-EMA Struktur.).",
-        "note": "Obwohl im 4h-Chart ein untergeordnetes 'Potential Buy' auftaucht, bleibt der übergeordnete 1D/1W-Druck klar bärisch. Die Ablehnung am Grad-A Bearish OB mit bestätigtem 1h Sell Signal bietet ein valides Short-Setup. Aufgrund der Sektor-Leitlinien für EU/Tradegate wird der Hebel strikt auf 2x begrenzt.",
-        "evaluated_by": "gemini-3.5-flash [AQ.Ab8...j2vQ]"
-      },
-      {
-        "symbol": "TRADEGATE:MSF",
-        "name": "Microsoft (Tradegate)",
-        "category": "Tradegate / EU",
-        "change_type": "SCORE_JUMP",
-        "old_signal": "LONG",
-        "new_signal": "LONG",
-        "old_score": 98,
-        "new_score": 89,
-        "price": 472.9,
-        "setup_name": "Hypothese 1: SMC Golden Confluence Reversal",
-        "entry_range": [
-          469.75,
-          473.0
-        ],
-        "stop_loss": 458.0,
-        "take_profit_2": 505.0,
-        "reasons": [
-          "Übergeordneter Makro-Trend (1W/1D) ist klar bullisch über dem 233 EMA.",
-          "4h degencoder 'Good Buy Signal' (blaues Dreieck) liegt bei einem RSI von 44.42 vor.",
-          "Gesunder Konsolidierungs-Pullback auf 4h/1h bietet ein attraktives Einstiegsniveau nahe dem Support-Bereich."
-        ],
-        "primary_timeframe": "1W",
-        "timeframe_label": "3D/1W Makro",
-        "holding_period": "Mehrere Wochen",
-        "change_reason": "Konfluenz-Veränderung: Score springt von 98% auf 89% (Übergeordneter Makro-Trend (1W/1D) ist klar bullisch über dem 233 EMA.).",
-        "note": "Microsoft weist einen intakten 1D-Bullenmarkt auf. Der kurzfristige Rücksetzer auf 1h/4h stellt keinen Trendbruch dar, sondern bietet bei Vorliegen des 4h 'Good Buy Signal' eine exzellente Trendfolge-Gelegenheit. Ein struktureller Stop knapp unter dem Support sichert das Setup optimal ab.",
-        "evaluated_by": "gemini-3.5-flash [AQ.Ab8...j2vQ]"
-      },
-      {
-        "symbol": "TRADEGATE:NFC",
-        "name": "Netflix (Tradegate)",
-        "category": "Tradegate / EU",
-        "change_type": "SCORE_JUMP",
-        "old_signal": "SHORT",
-        "new_signal": "SHORT",
-        "old_score": 95,
-        "new_score": 85,
-        "price": 56.68,
-        "setup_name": "Hypothese 1: Bearish Confluence Reversal",
-        "entry_range": [
-          56.57,
-          57.13
-        ],
-        "stop_loss": 58.66,
-        "take_profit_2": 49.75,
-        "reasons": [
-          "1D Trend unter EMA 233 bärisch",
-          "1W Makro-Trend bärisch bestätigt",
-          "SMC OB: 4h Bullish Order Block [R3] Retest",
-          "SMC OB: 1D Bullish Order Block [R5] Retest"
-        ],
-        "primary_timeframe": "4h",
-        "timeframe_label": "4h Core Swing",
-        "holding_period": "2–5 Tage",
-        "change_reason": "Konfluenz-Veränderung: Score springt von 95% auf 85% (1D Trend unter EMA 233 bärisch).",
-        "note": "3-Säulen-Erschöpfung (85%): Makro-Bärenmarkt aktiv, Widerstandszone bestätigt, Sell-Trigger aktiv.",
-        "evaluated_by": "quantitative_engine"
-      },
-      {
-        "symbol": "TRADEGATE:SPX",
-        "name": "S&P 500 (Tradegate)",
-        "category": "Tradegate / EU",
-        "change_type": "SCORE_JUMP",
-        "old_signal": "SHORT",
-        "new_signal": "SHORT",
-        "old_score": 98,
-        "new_score": 78,
-        "price": 126.76,
-        "setup_name": "Hypothese 1: SMC Order Block Confluence",
-        "entry_range": [
-          126.8,
-          129.3
-        ],
-        "stop_loss": 133.5,
-        "take_profit_2": 115.0,
-        "reasons": [
-          "Makro-Struktur auf 1W und 1D ist klar bärisch ausgerichtet",
-          "Aktiver bärischer Order Block (Grade C) bremst Erholungsversuche im Bereich 129.32",
-          "Sektor Tradegate/EU erfordert unterperformanzbedingt striktes Risikomanagement und reduzierten Hebel (max 2x)"
-        ],
-        "primary_timeframe": "1W",
-        "timeframe_label": "3D/1W Makro",
-        "holding_period": "Mehrere Wochen",
-        "change_reason": "Konfluenz-Veränderung: Score springt von 98% auf 78% (Makro-Struktur auf 1W und 1D ist klar bärisch ausgerichtet).",
-        "note": "Der übergeordnete Trend auf Tages- und Wochenbasis bleibt eindeutig bärisch. Die untergeordneten 4h/1h 'Potential Buy'-Signale stellen lediglich eine Konsolidierung innerhalb eines intakten Abwärtstrends dar. Solange die Marke von 133.22 (Top des OB) nicht nachhaltig per Tagesschluss zurückerobert wird, bleiben Erholungen Short-Gelegenheiten.",
-        "evaluated_by": "gemini-3.5-flash [AQ.Ab8...j2vQ]"
-      },
-      {
-        "symbol": "TRADEGATE:2PP",
-        "name": "PayPal (Tradegate)",
-        "category": "Tradegate / EU",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "LONG",
-        "new_signal": "NEUTRAL",
-        "old_score": 95,
-        "new_score": 58,
-        "price": 52.73,
-        "setup_name": "Beobachten / Lauerstellung am Support",
-        "entry_range": [
-          52.3,
-          52.8
-        ],
-        "stop_loss": 51.5,
-        "take_profit_2": 58.0,
-        "reasons": [
-          "1D und 1W Trend sind bullisch, jedoch zeigt die 1h-Struktur bärischen Druck mit RSI 32.98",
-          "Aktiver bullischer OB ist von niedriger Qualität (Grade D, bereits mitigiert), was die Zuverlässigkeit mindert",
-          "Auf 4h liegt ein 'Good Sell Signal' vor, das gegen einen direkten Long-Einstieg spricht"
-        ],
-        "primary_timeframe": "4h",
-        "timeframe_label": "4h Lauerstellung",
-        "holding_period": "Warten auf Trigger",
-        "change_reason": "Ausstieg/Invalidierung: Setup nicht mehr aktiv (1D und 1W Trend sind bullisch, jedoch zeigt die 1h-Struktur bärischen Druck mit RSI 32.98).",
-        "note": "Obwohl der Makro-Trend bullisch ist, weist das untergeordnete Timeframe (4h/1h) Widersprüche auf (4h Sell Signal, 1h bärischer Trend). Zudem ist das historische SMC-Setup in diesem Sektor schwach performend. Wir verbleiben in Lauerstellung am Support bei 52.30-52.80, bis eine klare Volumen-Absorption und ein bullischer Trigger auf 4h vorliegen.",
-        "evaluated_by": "gemini-3.5-flash [AQ.Ab8...j2vQ]"
-      },
-      {
-        "symbol": "TRADEGATE:INL",
-        "name": "Intel (Tradegate)",
-        "category": "Tradegate / EU",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "SHORT",
-        "new_signal": "NEUTRAL",
-        "old_score": 98,
-        "new_score": 52,
-        "price": 55.38,
-        "setup_name": "Beobachten / Warten auf Short-Trigger am Widerstand",
-        "entry_range": [
-          0.0,
-          0.0
-        ],
-        "stop_loss": 0.0,
-        "take_profit_2": 0.0,
-        "reasons": [
-          "1W/1D/4h Makro-Trend ist bärisch, aber aktiver Order Block ist nur Grad C und mitigiert.",
-          "Konfliktsignale zwischen 4h Buy Signal und 1h Sell Signal erzeugen Rauschen.",
-          "Keine makellose Konfluenz und Sektor-Performance erfordert extrem hohe Hürden (Score >= 92%)."
-        ],
-        "primary_timeframe": "4h",
-        "timeframe_label": "4h Lauerstellung",
-        "holding_period": "Warten auf Trigger",
-        "change_reason": "Ausstieg/Invalidierung: Setup nicht mehr aktiv (1W/1D/4h Makro-Trend ist bärisch, aber aktiver Order Block ist nur Grad C und mitigiert.).",
-        "note": "Intel befindet sich in einem intakten Bärentrend, der Order Block weist jedoch nur Qualität Grad C auf und wurde bereits retestet. Gemäß den strengen Disziplinregeln und den negativen historischen Performance-Daten im Tradegate-Sektor verbleiben wir vorerst an der Seitenlinie.",
-        "evaluated_by": "gemini-3.5-flash [AQ.Ab8...j2vQ]"
-      },
-      {
-        "symbol": "TRADEGATE:IBM",
-        "name": "IBM (Tradegate)",
-        "category": "Tradegate / EU",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "LONG",
-        "new_signal": "NEUTRAL",
-        "old_score": 95,
-        "new_score": 52,
-        "price": 221.45,
-        "setup_name": "Beobachten / Lauerstellung am Support (Buy the Dip)",
-        "entry_range": [
-          215.5,
-          218.6
-        ],
-        "stop_loss": 212.8,
-        "take_profit_2": 232.0,
-        "reasons": [
-          "HTF-Regime: 1D- und 1W-Trend sind strukturell bullisch, doch der 1h-Trend ist bärisch gebrochen und auf 4h liegt ein 'Sell Area (Rotes Kreuz)' Signal vor.",
-          "SMC & Order Block Degeneration: Der bullische Order Block (218.60–223.55 EUR) ist auf Grad C degradiert, weist bereits 5 Retests (R5) auf und besitzt keinen Liquidity Sweep – das Risiko eines Durchsickerns unter 218.60 EUR ist massiv erhöht.",
-          "Scorecard-Filter: Das Setup 'SMC Order Block Confluence' im schwachen EU-Sektor erfordert zwingend Score >= 92% und Grad A; das vorherige LONG-Signal hat seine statistische Edge verloren und wird diszipliniert auf NEUTRAL herabgestuft."
-        ],
-        "primary_timeframe": "4h",
-        "timeframe_label": "4h Lauerstellung",
-        "holding_period": "Warten auf Trigger",
-        "change_reason": "Ausstieg/Invalidierung: Setup nicht mehr aktiv (HTF-Regime: 1D- und 1W-Trend sind strukturell bullisch, doch der 1h-Trend ist bärisch gebrochen und auf 4h liegt ein 'Sell Area (Rotes Kreuz)' Signal vor.).",
-        "note": "IBM verliert nach dem fünften Retest (R5) des fragilen Grad-C-Order-Blocks zunehmend an Boden, während ein 4h-Sell-Signal und der bärische 1h-Trend anhaltenden Abgabedruck anzeigen. Ein Festhalten am vorherigen Long-Signal wäre fahrlässig, da die Stop-Liquidität unter 218.60 EUR ein primäres Ziel für institutionelle Sweeps darstellt. Wir neutralisieren das Setup und warten auf eine vollständige Liquiditätsbereinigung im Bereich 215.50–218.60 EUR mit anschließender Reversal-Bestätigung.",
-        "evaluated_by": "gemini-3.8-flash-high [Account 2 Pro (pokeulm@gmail.com)]"
-      },
-      {
-        "symbol": "TRADEGATE:34Q0",
-        "name": "Coinbase (Tradegate)",
-        "category": "Tradegate / EU",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "LONG",
-        "new_signal": "NEUTRAL",
-        "old_score": 95,
-        "new_score": 52,
-        "price": 130.67,
-        "setup_name": "Beobachten / Lauerstellung am Support (Buy the Dip)",
-        "entry_range": [
-          122.0,
-          125.0
-        ],
-        "stop_loss": 118.5,
-        "take_profit_2": 140.0,
-        "reasons": [
-          "HTF-Regime: Der 1D-Trend ist bullisch, jedoch mit einem RSI von 77.38 extrem überkauft und im 1D Sell Pocket (oberes Chaos-Band) verortet; Chasing ist strikt untersagt.",
-          "SMC/Level: Der bullische Order Block [129.41 - 134.70] ist mit 6 Retests (R6) stark erodiert, mitigiert und weist nur Grade D (Score 65) auf, weshalb ein Durchspülen der Liquidität droht.",
-          "Indikatoren & VSA: Auf 4h wurde ein 'Good Sell Signal' ausgelöst, während auf 1h hohes Abverkaufsvolumen mit versteckter bärischer Divergenz dominiert; ein Short gegen den intakten 1D-Trend ist jedoch unzulässig."
-        ],
-        "primary_timeframe": "4h",
-        "timeframe_label": "4h Lauerstellung",
-        "holding_period": "Warten auf Trigger",
-        "change_reason": "Ausstieg/Invalidierung: Setup nicht mehr aktiv (HTF-Regime: Der 1D-Trend ist bullisch, jedoch mit einem RSI von 77.38 extrem überkauft und im 1D Sell Pocket (oberes Chaos-Band) verortet; Chasing ist strikt untersagt.).",
-        "note": "Obwohl der übergeordnete Trend bullisch ist, verbietet die extreme 1D-Überdehnung (RSI 77.4 im Sell Pocket) sowie das 4h-Verkaufssignal jeden vorzeitigen Long-Einstieg. Wir shorten nicht gegen den 1D-Trend, meiden aber das Chasing am erodierten R6-Support. Kapitalerhalt verlangt das geduldige Abwarten eines tiefen Rücksetzers in unberührte Nachfragezonen um 122.00–125.00 EUR mit Bestätigung durch Volumenabsorption.",
-        "evaluated_by": "gemini-3.8-flash-high [Account 2 Pro (pokeulm@gmail.com)]"
-      },
-      {
-        "symbol": "TRADEGATE:PTX",
-        "name": "Palantir (Tradegate)",
-        "category": "Tradegate / EU",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "SHORT",
-        "new_signal": "NEUTRAL",
-        "old_score": 95,
-        "new_score": 50,
-        "price": 155.2,
-        "setup_name": "Beobachten / Warten auf Klärung der Marktstruktur",
-        "entry_range": [
-          153.0,
-          155.0
-        ],
-        "stop_loss": 158.5,
-        "take_profit_2": 142.0,
-        "reasons": [
-          "Konflikt zwischen bullischem 1W-Trend und bärischem 1D/4h-Trend",
-          "Bärischer Order Block (Grade D) auf 1h/4h mit untergeordnetem Buy-Signal (Widerspruch)",
-          "Fehlende institutionelle Konfluenz und mangelnder Liquidity-Sweep am Widerstand"
-        ],
-        "primary_timeframe": "4h",
-        "timeframe_label": "4h Lauerstellung",
-        "holding_period": "Warten auf Trigger",
-        "change_reason": "Ausstieg/Invalidierung: Setup nicht mehr aktiv (Konflikt zwischen bullischem 1W-Trend und bärischem 1D/4h-Trend).",
-        "note": "Palantir befindet sich in einer klaren Trend-Divergenz zwischen 1W (bullisch) und 1D/4h (bärisch). Die vorliegenden Signale (4h/1h Buy Signals gegen einen bärischen 1D-Trend und bärischen OB) erzeugen Marktrauschen. Gemäß Kapitalerhalt-Dogma bleibt die Einstufung zwingend NEUTRAL, bis eine eindeutige Strukturauflösung erfolgt.",
-        "evaluated_by": "gemini-3.5-flash [AQ.Ab8...j2vQ]"
-      },
-      {
-        "symbol": "TRADEGATE:IFX",
-        "name": "Infineon Technologies",
-        "category": "Tradegate / EU",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "SHORT",
-        "new_signal": "NEUTRAL",
-        "old_score": 95,
-        "new_score": 48,
-        "price": 51.61,
-        "setup_name": "Beobachten / Warten auf Short-Trigger am Widerstand",
-        "entry_range": [
-          52.1,
-          52.6
-        ],
-        "stop_loss": 53.65,
-        "take_profit_2": 47.8,
-        "reasons": [
-          "HTF-Regime: 1W und 1D befinden sich in einem intakten Bärenmarkt unterhalb des 233 EMA; die 1h-Aufwärtsbewegung stellt eine untergeordnete Bärenmarktrallye dar und verbietet prozyklische Long-Signale.",
-          "SMC/Level: Der aktive bärische Order Block [51.19 - 53.20] besitzt lediglich Note Grade D (Score 65), ist durch 2 Retests bereits mitigiert und weist keinen frischen Liquiditäts-Sweep auf.",
-          "Indikatoren & VSA: Auf 4h und 1h liegen widersprüchliche 'Potential Buy Signale' bei dünnem 4h-Volumen vor; es fehlt jeglicher bestätigter Reversal-Trigger ('Good Sell Signal') zur Validierung der Widerstandszone."
-        ],
-        "primary_timeframe": "4h",
-        "timeframe_label": "4h Lauerstellung",
-        "holding_period": "Warten auf Trigger",
-        "change_reason": "Ausstieg/Invalidierung: Setup nicht mehr aktiv (HTF-Regime: 1W und 1D befinden sich in einem intakten Bärenmarkt unterhalb des 233 EMA; die 1h-Aufwärtsbewegung stellt eine untergeordnete Bärenmarktrallye dar und verbietet prozyklische Long-Signale.).",
-        "note": "Gemäß den institutionellen Risikoregeln verbietet der übergeordnete 1D-Bärentrend prozyklische Long-Versuche in die 1h-Gegenbewegung hinein. Da der angetestete bärische Order Block von minderer Qualität (Grade D, mitigiert) ist und bisher kein valides Reversal-Muster vorliegt, verbleibt das Asset strikt auf der Watchlist. Ein Short-Einstieg wird erst bei einem Liquiditätsabgriff über 53.00 EUR mit bestätigtem 1h-Strukturbruch und bärischer Volumenabsorption evaluiert.",
-        "evaluated_by": "gemini-3.8-flash-high [Account 2 Pro (pokeulm@gmail.com)]"
-      },
-      {
-        "symbol": "TRADEGATE:MTE",
-        "name": "Micron (Tradegate)",
-        "category": "Tradegate / EU",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "SHORT",
-        "new_signal": "NEUTRAL",
-        "old_score": 95,
-        "new_score": 47,
-        "price": 723.1,
-        "setup_name": "Beobachten / Warten auf Short-Trigger am Widerstand",
-        "entry_range": [
-          732.0,
-          745.0
-        ],
-        "stop_loss": 762.0,
-        "take_profit_2": 645.0,
-        "reasons": [
-          "HTF-Regime: Der 1D-Trend ist bärisch, womit die 1h-Aufwärtsbewegung als reine Bärenmarktrallye klassifiziert wird; Long-Positionen sind im 1D-Downtrend per Regelwerk ausgeschlossen.",
-          "SMC/Level: Der lokale bullische Order Block [676.3 - 726.2] ist mit 6 Retests (R6, Grade C) strukturell geschwächt; der Kurs notiert nahe dessen Obergrenze bei einem überhitzten 4h-RSI von 63.96.",
-          "Indikatoren & VSA: Auf 1h und 4h signalisieren 'Potential Buy Signale' temporären Aufwärtsdruck, weshalb ein verfrühter Short-Einstieg ohne bestätigte Erschöpfung oder 'Good Sell Signal' ein unnötiges Whipsaw-Risiko birgt."
-        ],
-        "primary_timeframe": "4h",
-        "timeframe_label": "4h Lauerstellung",
-        "holding_period": "Warten auf Trigger",
-        "change_reason": "Ausstieg/Invalidierung: Setup nicht mehr aktiv (HTF-Regime: Der 1D-Trend ist bärisch, womit die 1h-Aufwärtsbewegung als reine Bärenmarktrallye klassifiziert wird; Long-Positionen sind im 1D-Downtrend per Regelwerk ausgeschlossen.).",
-        "note": "Micron zeigt eine taktische Erholung auf 1h, läuft im 4h-Zeitfenster jedoch mit einem RSI über 63 bereits heiß innerhalb eines übergeordneten 1D-Bärenmarktes. Im Underperformer-Sektor Tradegate/EU (Mindest-Score 92%) verbietet die Risikomatrix jeglichen antizyklischen Vorgriff. Wir warten an den HTF-Widerständen um 735–745 EUR auf eine klare Orderflow-Absorption mit Liquiditäts-Sweep, bevor ein trendkonformer Short-Trade initiiert wird.",
-        "evaluated_by": "gemini-3.8-flash-high [Account 2 Pro (pokeulm@gmail.com)]"
-      }
-    ],
-    "notification_sent": true,
-    "provider": "telegram",
-    "raw_message": "🔄 Folgende 14 Einstufungen haben sich geändert:\n\n🔴 Super Micro Computer (9MW):\n   Score-Sprung: 95% ➔ 95% (SHORT)\n   💡 Grund: Setup-Update: Wechsel auf 'Hypothese 1: SMC Order Block [R3] Confirmed Exhaustion' (1D Trend unter EMA 233 bärisch).\n   📝 KI-Rationale: 3-Säulen-Erschöpfung (95%): Makro-Bärenmarkt aktiv, Widerstandszone bestätigt, Sell-Trigger aktiv....\n   Setup: Hypothese 1: SMC Order Block [R3] Confirmed Exhaustion\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Core Swing (2–5 Tage)\n   Entry: 148.52 | SL: 161.34 | TP2: 105.00\n\n🟢 Cisco Systems (Tradegate) (CSA):\n   Score-Sprung: 95% ➔ 95% (LONG)\n   💡 Grund: Setup-Update: Wechsel auf 'Hypothese 1: SMC Order Block [R5] Confirmed Retest' (1D Trend über EMA 233 bullisch).\n   📝 KI-Rationale: 3-Säulen-Konfluenz (95%): Makro-Trend intakt, Zone bestätigt, Reversal-Trigger aktiv (1D Trend über EMA 233 bullisch)....\n   Setup: Hypothese 1: SMC Order Block [R5] Confirmed Retest\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Core Swing (2–5 Tage)\n   Entry: 224.29 | SL: 220.39 | TP2: 246.09\n\n🔴 BYD Company (YDX):\n   Score-Sprung: 85% ➔ 95% (SHORT)\n   💡 Grund: Konfluenz-Veränderung: Score springt von 85% auf 95% (1D Trend unter EMA 233 bärisch).\n   📝 KI-Rationale: 3-Säulen-Erschöpfung (95%): Makro-Bärenmarkt aktiv, Widerstandszone bestätigt, Sell-Trigger aktiv....\n   Setup: Hypothese 1: SMC Order Block [R1] Confirmed Exhaustion\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Core Swing (2–5 Tage)\n   Entry: 116.01 | SL: 123.29 | TP2: 91.56\n\n🔴 Alphabet A (Tradegate) (ABEA):\n   Score-Sprung: 98% ➔ 93% (SHORT)\n   💡 Grund: Setup-Update: Wechsel auf 'Hypothese 1: SMC Order Block Confluence' (HTF-Makrotrend (1W/1D) ist strikt bärisch unter der 233-EMA Struktur.).\n   📝 KI-Rationale: Obwohl im 4h-Chart ein untergeordnetes 'Potential Buy' auftaucht, bleibt der übergeordnete 1D/1W-Druck klar bärisch. Die Ablehnung...\n   Setup: Hypothese 1: SMC Order Block Confluence\n   ⏱️ Handlungs-Chart: 1h Chart · 1h Fast Swing (6–24 Std.)\n   Entry: 270.25 | SL: 278.50 | TP2: 240.00\n\n🟢 Microsoft (Tradegate) (MSF):\n   Score-Sprung: 98% ➔ 89% (LONG)\n   💡 Grund: Konfluenz-Veränderung: Score springt von 98% auf 89% (Übergeordneter Makro-Trend (1W/1D) ist klar bullisch über dem 233 EMA.).\n   📝 KI-Rationale: Microsoft weist einen intakten 1D-Bullenmarkt auf. Der kurzfristige Rücksetzer auf 1h/4h stellt keinen Trendbruch dar, sondern bie...\n   Setup: Hypothese 1: SMC Golden Confluence Reversal\n   ⏱️ Handlungs-Chart: 1W Chart · 3D/1W Makro (Mehrere Wochen)\n   Entry: 469.75 | SL: 458.00 | TP2: 505.00\n\n🔴 Netflix (Tradegate) (NFC):\n   Score-Sprung: 95% ➔ 85% (SHORT)\n   💡 Grund: Konfluenz-Veränderung: Score springt von 95% auf 85% (1D Trend unter EMA 233 bärisch).\n   📝 KI-Rationale: 3-Säulen-Erschöpfung (85%): Makro-Bärenmarkt aktiv, Widerstandszone bestätigt, Sell-Trigger aktiv....\n   Setup: Hypothese 1: Bearish Confluence Reversal\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Core Swing (2–5 Tage)\n   Entry: 56.57 | SL: 58.66 | TP2: 49.75\n\n... und 8 weitere Änderungen.\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
   }
 ]
