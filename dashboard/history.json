@@ -1,5 +1,187 @@
 [
   {
+    "id": "evt_20261202_140652",
+    "timestamp": "2026-12-02T14:06:52.342926+00:00",
+    "timestamp_display": "02.12.2026 14:06 UTC",
+    "title": "🔔 TV-Signaländerung: 4 Assets aktualisiert",
+    "type": "SIGNAL_UPDATE",
+    "change_count": 4,
+    "changes": [
+      {
+        "symbol": "AMEX:XLU",
+        "name": "US Utilities ETF (XLU)",
+        "category": "Aktien",
+        "change_type": "HTF_REVERSAL_WATCH",
+        "old_signal": "NEUTRAL",
+        "new_signal": "NEUTRAL",
+        "old_score": 62,
+        "new_score": 68,
+        "price": 43.89,
+        "setup_name": "🔭 HTF Reversal Watch (1D SHORT)",
+        "setup_family": "GENERIC_CONFLUENCE",
+        "entry_range": [
+          43.89,
+          43.89
+        ],
+        "stop_loss": 42.57,
+        "take_profit_2": 46.52,
+        "reasons": [
+          "1D Trend über EMA 233 bullisch",
+          "1W Makro-Trend bullisch bestätigt",
+          "SMC FVG: 4h Bearish Imbalance (43.82 - 43.95)",
+          "SMC FVG: 1D Bearish Imbalance (43.72 - 43.95)"
+        ],
+        "primary_timeframe": "4h",
+        "timeframe_label": "4h Beobachtung",
+        "holding_period": "Konsolidierung",
+        "change_reason": "HTF Trendwende-Alarm (1D SHORT): 1D degencoder Sell-Signal, 1D Reg. Bärische Divergenz.",
+        "note": "🔭 HTF REVERSAL WATCH (1D SHORT): 1D degencoder Sell-Signal, 1D Reg. Bärische Divergenz · Abstand zur EMA233: +2.4% (Stufe-1-Alarm, Auto-Trade wartet auf EMA233/4h-Bestätigung).",
+        "evaluated_by": "quantitative_engine",
+        "htf_reversal_watch": {
+          "direction": "SHORT",
+          "timeframe": "1D",
+          "label": "🔭 1D Reversal Watch (SHORT)",
+          "factors": [
+            "1D degencoder Sell-Signal",
+            "1D Reg. Bärische Divergenz"
+          ],
+          "ema233_distance_pct": 2.43,
+          "invalidation_level": 44.96
+        }
+      },
+      {
+        "symbol": "FX_IDC:EURLKR",
+        "name": "EURLKR",
+        "category": "Indizes / Devisen",
+        "change_type": "HTF_REVERSAL_WATCH",
+        "old_signal": "NEUTRAL",
+        "new_signal": "NEUTRAL",
+        "old_score": 64,
+        "new_score": 62,
+        "price": 361.552,
+        "setup_name": "🔭 HTF Reversal Watch (1W LONG)",
+        "setup_family": "GENERIC_CONFLUENCE",
+        "entry_range": [
+          361.55,
+          361.55
+        ],
+        "stop_loss": 350.7,
+        "take_profit_2": 383.24,
+        "reasons": [
+          "1D Trend unter EMA 233 bärisch",
+          "1W Makro-Trend bärisch bestätigt",
+          "SMC FVG: 1D Bullish Imbalance (354.94 - 364.236)",
+          "Aktiv: 1h Versteckte Bärische Divergenz (Trendfolge)"
+        ],
+        "primary_timeframe": "4h",
+        "timeframe_label": "4h Beobachtung",
+        "holding_period": "Konsolidierung",
+        "change_reason": "HTF Trendwende-Alarm (1W LONG): 1W EMA-Fast zurückerobert, 1W degencoder Buy-Signal, 1W Reg. Bullische Divergenz.",
+        "note": "🔭 HTF REVERSAL WATCH (1W LONG): 1W EMA-Fast zurückerobert, 1W degencoder Buy-Signal, 1W Reg. Bullische Divergenz · Abstand zur EMA233: -0.8% (Stufe-1-Alarm, Auto-Trade wartet auf EMA233/4h-Bestätigung).",
+        "evaluated_by": "quantitative_engine",
+        "htf_reversal_watch": {
+          "direction": "LONG",
+          "timeframe": "1W",
+          "label": "🔭 1W Reversal Watch (LONG)",
+          "factors": [
+            "1W EMA-Fast zurückerobert",
+            "1W degencoder Buy-Signal",
+            "1W Reg. Bullische Divergenz"
+          ],
+          "ema233_distance_pct": -0.76,
+          "invalidation_level": 345.8
+        }
+      },
+      {
+        "symbol": "FX_IDC:EURCRC",
+        "name": "EURCRC",
+        "category": "Indizes / Devisen",
+        "change_type": "HTF_REVERSAL_WATCH",
+        "old_signal": "NEUTRAL",
+        "new_signal": "NEUTRAL",
+        "old_score": 60,
+        "new_score": 60,
+        "price": 482.35,
+        "setup_name": "🔭 HTF Reversal Watch (1D LONG)",
+        "setup_family": "GENERIC_CONFLUENCE",
+        "entry_range": [
+          482.35,
+          482.35
+        ],
+        "stop_loss": 467.88,
+        "take_profit_2": 511.29,
+        "reasons": [
+          "1D Trend unter EMA 233 bärisch",
+          "1W Makro-Trend bärisch bestätigt",
+          "SMC FVG: 1D Bullish Imbalance (476.2 - 489.59)",
+          "Aktiv: 1h Versteckte Bärische Divergenz (Trendfolge)"
+        ],
+        "primary_timeframe": "4h",
+        "timeframe_label": "4h Beobachtung",
+        "holding_period": "Konsolidierung",
+        "change_reason": "HTF Trendwende-Alarm (1D LONG): 1D degencoder Buy-Signal, 1D Reg. Bullische Divergenz.",
+        "note": "🔭 HTF REVERSAL WATCH (1D LONG): 1D degencoder Buy-Signal, 1D Reg. Bullische Divergenz · Abstand zur EMA233: -1.6% (Stufe-1-Alarm, Auto-Trade wartet auf EMA233/4h-Bestätigung).",
+        "evaluated_by": "quantitative_engine",
+        "htf_reversal_watch": {
+          "direction": "LONG",
+          "timeframe": "1D",
+          "label": "🔭 1D Reversal Watch (LONG)",
+          "factors": [
+            "1D degencoder Buy-Signal",
+            "1D Reg. Bullische Divergenz"
+          ],
+          "ema233_distance_pct": -1.55,
+          "invalidation_level": 475.46
+        }
+      },
+      {
+        "symbol": "CAPITALCOM:ALUMINUM",
+        "name": "ALUMINUM",
+        "category": "Rohstoffe & Metalle",
+        "change_type": "HTF_REVERSAL_WATCH",
+        "old_signal": "NEUTRAL",
+        "new_signal": "NEUTRAL",
+        "old_score": 52,
+        "new_score": 57,
+        "price": 2849.75,
+        "setup_name": "🔭 HTF Reversal Watch (1W LONG)",
+        "setup_family": "GENERIC_CONFLUENCE",
+        "entry_range": [
+          2849.75,
+          2849.75
+        ],
+        "stop_loss": 2764.26,
+        "take_profit_2": 3020.74,
+        "reasons": [
+          "1D Trend unter EMA 233 bärisch",
+          "1W Makro-Trend bärisch bestätigt",
+          "SMC FVG: 1D Bearish Imbalance (2822.75 - 2897.5)",
+          "Aktiv: 1h Versteckte Bullische Divergenz (Trendfolge)"
+        ],
+        "primary_timeframe": "4h",
+        "timeframe_label": "4h Beobachtung",
+        "holding_period": "Konsolidierung",
+        "change_reason": "Risiko-Update: SL/TP angepasst (SL: 2764.26, TP2: 3020.74).",
+        "note": "🔭 HTF REVERSAL WATCH (1W LONG): 1W degencoder Buy-Signal, 1W VSA Volumen-Spike (12.0x) · Abstand zur EMA233: -14.2% (Stufe-1-Alarm, Auto-Trade wartet auf EMA233/4h-Bestätigung).",
+        "evaluated_by": "quantitative_engine",
+        "htf_reversal_watch": {
+          "direction": "LONG",
+          "timeframe": "1W",
+          "label": "🔭 1W Reversal Watch (LONG)",
+          "factors": [
+            "1W degencoder Buy-Signal",
+            "1W VSA Volumen-Spike (12.0x)"
+          ],
+          "ema233_distance_pct": -14.22,
+          "invalidation_level": 2586.25
+        }
+      }
+    ],
+    "notification_sent": false,
+    "provider": "telegram",
+    "raw_message": "🔄 Folgende 4 Einstufungen haben sich geändert:\n\n⚪ US Utilities ETF (XLU) (XLU):\n   Score-Sprung: 62% ➔ 68% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1D SHORT): 1D degencoder Sell-Signal, 1D Reg. Bärische Divergenz.\n   📝 KI-Rationale: 🔭 HTF REVERSAL WATCH (1D SHORT): 1D degencoder Sell-Signal, 1D Reg. Bärische Divergenz · Abstand zur EMA233: +2.4% (Stufe-1-Alarm,...\n   Setup: 🔭 HTF Reversal Watch (1D SHORT)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Beobachtung (Konsolidierung)\n\n⚪ EURLKR (EURLKR):\n   Score-Sprung: 64% ➔ 62% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1W LONG): 1W EMA-Fast zurückerobert, 1W degencoder Buy-Signal, 1W Reg. Bullische Divergenz.\n   📝 KI-Rationale: 🔭 HTF REVERSAL WATCH (1W LONG): 1W EMA-Fast zurückerobert, 1W degencoder Buy-Signal, 1W Reg. Bullische Divergenz · Abstand zur EMA...\n   Setup: 🔭 HTF Reversal Watch (1W LONG)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Beobachtung (Konsolidierung)\n\n⚪ EURCRC (EURCRC):\n   Score-Sprung: 60% ➔ 60% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1D LONG): 1D degencoder Buy-Signal, 1D Reg. Bullische Divergenz.\n   📝 KI-Rationale: 🔭 HTF REVERSAL WATCH (1D LONG): 1D degencoder Buy-Signal, 1D Reg. Bullische Divergenz · Abstand zur EMA233: -1.6% (Stufe-1-Alarm, ...\n   Setup: 🔭 HTF Reversal Watch (1D LONG)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Beobachtung (Konsolidierung)\n\n⚪ ALUMINUM (ALUMINUM):\n   Score-Sprung: 52% ➔ 57% (NEUTRAL)\n   💡 Grund: Risiko-Update: SL/TP angepasst (SL: 2764.26, TP2: 3020.74).\n   📝 KI-Rationale: 🔭 HTF REVERSAL WATCH (1W LONG): 1W degencoder Buy-Signal, 1W VSA Volumen-Spike (12.0x) · Abstand zur EMA233: -14.2% (Stufe-1-Alarm...\n   Setup: 🔭 HTF Reversal Watch (1W LONG)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Beobachtung (Konsolidierung)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
+  },
+  {
     "id": "evt_20261202_133505",
     "timestamp": "2026-12-02T13:35:05.276587+00:00",
     "timestamp_display": "02.12.2026 13:35 UTC",
@@ -24484,45 +24666,5 @@
     "notification_sent": true,
     "provider": "telegram",
     "raw_message": "🔄 Folgende 21 Einstufungen haben sich geändert:\n\n🔴 Oracle (ORCL):\n   Score-Sprung: 90% ➔ 98% (SHORT)\n   💡 Grund: Konfluenz-Veränderung: Score springt von 90% auf 98% (1D Trend unter EMA 233 bärisch).\n   📝 KI-Rationale: 3-Säulen-Erschöpfung (98%): Makro-Bärenmarkt aktiv, Widerstandszone bestätigt, Sell-Trigger aktiv....\n   Setup: 🌟 A+ Konfluenz: degencoder Sell-Pocket & Reversal Trigger\n   Entry: 127.22 | SL: 130.50 | TP2: 116.86\n\n🔴 Netflix (NFLX):\n   Signalwechsel: NEUTRAL ➔ SHORT (Score: 98%)\n   💡 Grund: Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend unter EMA 233 bärisch).\n   📝 KI-Rationale: 3-Säulen-Erschöpfung (98%): Makro-Bärenmarkt aktiv, Widerstandszone bestätigt, Sell-Trigger aktiv....\n   Setup: 🌟 A+ Konfluenz: degencoder Sell-Pocket & Reversal Trigger\n   Entry: 63.59 | SL: 64.34 | TP2: 61.55\n\n🔴 Intel (INTC):\n   Signalwechsel: NEUTRAL ➔ SHORT (Score: 98%)\n   💡 Grund: Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend unter EMA 233 bärisch).\n   📝 KI-Rationale: 3-Säulen-Erschöpfung (98%): Makro-Bärenmarkt aktiv, Widerstandszone bestätigt, Sell-Trigger aktiv....\n   Setup: 🌟 A+ Konfluenz: degencoder Sell-Pocket & Reversal Trigger\n   Entry: 61.92 | SL: 62.90 | TP2: 59.03\n\n🔴 Alphabet A (Tradegate) (ABEA):\n   Signalwechsel: NEUTRAL ➔ SHORT (Score: 98%)\n   💡 Grund: Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend unter EMA 233 bärisch).\n   📝 KI-Rationale: 3-Säulen-Erschöpfung (98%): Makro-Bärenmarkt aktiv, Widerstandszone bestätigt, Sell-Trigger aktiv....\n   Setup: 🌟 A+ Konfluenz: degencoder Sell-Pocket & Reversal Trigger\n   Entry: 270.11 | SL: 294.87 | TP2: 185.88\n\n🔴 Alphabet (Google) (GOOG):\n   Score-Sprung: 95% ➔ 95% (SHORT)\n   💡 Grund: Setup-Update: Wechsel auf 'Hypothese 1: SMC Order Block [R12] Confirmed Exhaustion' (1D Trend unter EMA 233 bärisch).\n   📝 KI-Rationale: 3-Säulen-Erschöpfung (95%): Makro-Bärenmarkt aktiv, Widerstandszone bestätigt, Sell-Trigger aktiv....\n   Setup: Hypothese 1: SMC Order Block [R12] Confirmed Exhaustion\n   Entry: 296.76 | SL: 324.75 | TP2: 201.45\n\n🟢 PayPal (Tradegate) (2PP):\n   Signalwechsel: NEUTRAL ➔ LONG (Score: 95%)\n   💡 Grund: Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend über EMA 233 bullisch).\n   📝 KI-Rationale: 3-Säulen-Konfluenz (95%): Makro-Trend intakt, Zone bestätigt, Reversal-Trigger aktiv (1D Trend über EMA 233 bullisch)....\n   Setup: Hypothese 1: SMC Order Block [R1] Confirmed Retest\n   Entry: 53.03 | SL: 52.02 | TP2: 58.50\n\n... und 15 weitere Änderungen.\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
-  },
-  {
-    "id": "evt_20261112_161152",
-    "timestamp": "2026-11-12T16:11:52.466194+00:00",
-    "timestamp_display": "12.11.2026 16:11 UTC",
-    "title": "🔔 TV-Signaländerung: 1 Asset aktualisiert",
-    "type": "SIGNAL_UPDATE",
-    "change_count": 1,
-    "changes": [
-      {
-        "symbol": "XETR:BAYN",
-        "name": "Bayer",
-        "category": "Pharma / DAX",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "NEUTRAL",
-        "new_signal": "LONG",
-        "old_score": 42,
-        "new_score": 92,
-        "price": 56.42,
-        "setup_name": "Hypothese 1: SMC Order Block [R1] Confirmed Retest",
-        "entry_range": [
-          56.05,
-          56.61
-        ],
-        "stop_loss": 55.98,
-        "take_profit_2": 58.32,
-        "reasons": [
-          "1D Trend über EMA 233 bullisch",
-          "1W Makro-Trend bullisch bestätigt",
-          "degencoder: 1D Institutional SELL Pocket (Upper Chaos > RFE 233)",
-          "SMC OB: 4h Bullish Order Block [R1] Retest"
-        ],
-        "change_reason": "Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend über EMA 233 bullisch).",
-        "note": "3-Säulen-Konfluenz (92%): Makro-Trend intakt, Zone bestätigt, Reversal-Trigger aktiv (1D Trend über EMA 233 bullisch).",
-        "evaluated_by": "quantitative_engine"
-      }
-    ],
-    "notification_sent": true,
-    "provider": "telegram",
-    "raw_message": "🔄 Folgende 1 Einstufungen haben sich geändert:\n\n🟢 Bayer (BAYN):\n   Signalwechsel: NEUTRAL ➔ LONG (Score: 92%)\n   💡 Grund: Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend über EMA 233 bullisch).\n   📝 KI-Rationale: 3-Säulen-Konfluenz (92%): Makro-Trend intakt, Zone bestätigt, Reversal-Trigger aktiv (1D Trend über EMA 233 bullisch)....\n   Setup: Hypothese 1: SMC Order Block [R1] Confirmed Retest\n   Entry: 56.05 | SL: 55.98 | TP2: 58.32\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
   }
 ]
