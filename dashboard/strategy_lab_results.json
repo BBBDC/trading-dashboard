@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T17:32:26.663113+00:00",
+  "generated_at": "2026-12-02T18:02:29.656857+00:00",
   "acceptance_criteria": {
     "min_trades": 100,
     "min_pf": 1.25,
@@ -250,6 +250,41 @@
       "STRAT_74": 0.401
     }
   },
+  "cross_asset_equities": {
+    "equity_1d_count": 66,
+    "equity_4h_count": 70,
+    "audit": {
+      "cross_asset_winners": [
+        "STRAT_01",
+        "STRAT_69"
+      ],
+      "equity_near_misses": [
+        "STRAT_42",
+        "STRAT_74",
+        "STRAT_43",
+        "STRAT_16",
+        "STRAT_23",
+        "STRAT_61"
+      ],
+      "crypto_only": [
+        "STRAT_32",
+        "STRAT_60"
+      ],
+      "equity_summary": "Nur Regime-Donchian-20/10 (STRAT_01) und Ultimate-Oscillator-Breakout (STRAT_69) bestehen die Prüfung auf Crypto UND auf Aktien/ETFs 1D, sowohl IS+Val 2008–2021 als auch Holdout 2022–2026. Damit sind sie die einzigen echten Cross-Asset-Kandidaten, wobei STRAT_69 die Kostengrenze nur knapp schafft (exp_r bei doppelten Kosten 0.094, Holdout t_clustered 2.53). Fünf weitere Strategien sind Aktien-Near-Misses. STRAT_42 und STRAT_74 liefern identische Zahlen, sind also dieselbe Strategie und zählen nur einmal. STRAT_32 und STRAT_60 bleiben Crypto-only. Die 4h-Werte (PF 2.4–3.5, Trefferquote ~61 % bei Breakout-Systemen, die sonst um 35–40 % liegen) zählen nicht als eigener Beleg: Sie decken nur ~2,5 Jahre eines starken Bullenmarkts ab, haben keinen eigenen IS/Holdout-Split, überschneiden sich zeitlich mit dem 1D-Holdout und sind deutlich besser als auf 1D. Deshalb sollten sie vor jeder Nutzung auf Lookahead, Session-Gaps und Kostenmodell geprüft werden. Empfehlung: STRAT_01 und STRAT_69 in den Crypto- und den Aktien-Inkubator (Aktien zunächst als Paper-Trading mit halber Positionsgröße). Vorher eine Kontrolle ohne RHM.DE durchführen und die Signal-Korrelation der beiden Breakout-Systeme messen. Near-Misses nur in den Crypto-Inkubator und auf Aktien im Schattenmodus mitloggen.",
+      "per_strategy": {
+        "STRAT_01": "Stärkster Cross-Asset-Gewinner: robust auf Crypto und Aktien 1D (IS t_cl 5.11, Holdout t_cl 3.19, exp_r bei doppelten Kosten 0.23). Allerdings stammen 23,9 % des Holdout-R aus RHM.DE, daher vor der Freigabe eine Kontrolle ohne RHM.DE durchführen. Die 4h-Trefferquote von 61 % ist für Donchian ungewöhnlich hoch und sollte auf Lookahead geprüft werden. Freigabe für Crypto- und Aktien-Inkubator.",
+        "STRAT_69": "Zweiter Cross-Asset-Gewinner mit breiter Streuung (bester Titel GLD nur 11,6 %). Er besteht aber knapp (Holdout t_cl 2.53, IS exp_r bei doppelten Kosten 0.094). Für beide Inkubatoren geeignet, auf Aktien mit reduzierter Größe. Die Korrelation mit STRAT_01 sollte geprüft werden.",
+        "STRAT_42": "Aktien-Near-Miss: Der Holdout ist stark (t_cl 2.54, exp_r bei doppelten Kosten 0.19), aber der IS-Teil 2008–2021 ist zu schwach (exp_r bei doppelten Kosten 0.079). Die gute Holdout-Phase könnte also Glück oder Regime sein. Crypto-Inkubator ja, Aktien im Schattenmodus.",
+        "STRAT_74": "Liefert auf 1D und 4h exakt dieselben Zahlen wie STRAT_42, ist also funktional ein Duplikat und kein unabhängiger Beleg. Wird wie STRAT_42 eingestuft und darf im Portfolio nicht doppelt gewichtet werden.",
+        "STRAT_43": "Aktien-Near-Miss: IS solide (t_cl 4.2), im Holdout aber nur p 0.036 bei t_cl 1.79, also nicht robust genug. Primär für Crypto, auf Aktien beobachten.",
+        "STRAT_16": "Aktien-Near-Miss: IS gut (t_cl 3.85), aber die Kosten-Marge ist dünn (exp_r bei doppelten Kosten 0.084). Der Holdout ist nur knapp signifikant (t_cl 2.02). Primär für Crypto.",
+        "STRAT_23": "Schwacher Aktien-Near-Miss: IS stark (t_cl 4.82), im Holdout aber nur noch exp_r 0.092 und t_cl 2.08; der Edge schwächt sich deutlich ab. Primär für Crypto.",
+        "STRAT_61": "Schwacher Aktien-Near-Miss: Die IS-Kosten-Marge ist dünn (exp_r bei doppelten Kosten 0.047), der Holdout ist ordentlich (t_cl 2.25). Insgesamt reicht das nicht für eine Aktien-Freigabe; primär für Crypto.",
+        "STRAT_32": "Auf Aktien nicht bestätigt: Der Holdout ist nicht signifikant (p 0.12, t_cl 1.17, exp_r bei doppelten Kosten 0.028), und 22 % des R stammen aus RHM.DE. Crypto-only.",
+        "STRAT_60": "Auf Aktien nicht bestätigt: Bei doppelten Kosten fast kein Edge mehr (IS 0.022), Holdout t_cl 1.65, und 24,5 % des R stammen aus RHM.DE. Crypto-only, auch dort eher eine Randposition."
+      }
+    }
+  },
   "is_forensics": {
     "STRAT_01_CRYPTO_4h": {
       "exp_r_no_top5pct": 0.149,
@@ -429,6 +464,48 @@
       },
       "opus_reserve_note": null,
       "avg_abs_corr": 0.421,
+      "equity_cross_test": {
+        "id": "STRAT_01",
+        "name": "Regime-Donchian-20/10",
+        "trades": 2704,
+        "wr": 38.5,
+        "pf": 1.391,
+        "exp_r": 0.209,
+        "total_r": 565.95,
+        "t_stat": 5.57,
+        "t_clustered": 5.11,
+        "p_val": 0.0,
+        "exp_r_2x_cost": 0.176,
+        "holdout_1d": {
+          "trades": 955,
+          "wr": 35.4,
+          "pf": 1.443,
+          "exp_r": 0.26,
+          "total_r": 248.33,
+          "t_stat": 3.21,
+          "t_clustered": 3.19,
+          "p_val": 0.000713,
+          "exp_r_2x_cost": 0.231,
+          "best_asset": "RHM.DE",
+          "best_asset_share_pct": 23.9
+        },
+        "recent_4h": {
+          "trades": 1454,
+          "wr": 60.9,
+          "pf": 3.096,
+          "exp_r": 0.561,
+          "total_r": 815.66,
+          "t_stat": 9.56,
+          "t_clustered": 8.16,
+          "p_val": 0.0,
+          "exp_r_2x_cost": 0.531
+        },
+        "q_fdr": 0.0,
+        "equity_1d_is_pass": true,
+        "equity_1d_holdout_pass": true
+      },
+      "cross_asset_status": "CROSS_ASSET",
+      "opus_equity_note": "Stärkster Cross-Asset-Gewinner: robust auf Crypto und Aktien 1D (IS t_cl 5.11, Holdout t_cl 3.19, exp_r bei doppelten Kosten 0.23). Allerdings stammen 23,9 % des Holdout-R aus RHM.DE, daher vor der Freigabe eine Kontrolle ohne RHM.DE durchführen. Die 4h-Trefferquote von 61 % ist für Donchian ungewöhnlich hoch und sollte auf Lookahead geprüft werden. Freigabe für Crypto- und Aktien-Inkubator.",
       "runs": [
         {
           "id": "STRAT_01",
@@ -550,6 +627,9 @@
       "opus_core_pick": null,
       "opus_reserve_note": null,
       "avg_abs_corr": null,
+      "equity_cross_test": null,
+      "cross_asset_status": null,
+      "opus_equity_note": null,
       "runs": [
         {
           "id": "STRAT_02",
@@ -637,6 +717,9 @@
       "opus_core_pick": null,
       "opus_reserve_note": null,
       "avg_abs_corr": null,
+      "equity_cross_test": null,
+      "cross_asset_status": null,
+      "opus_equity_note": null,
       "runs": [
         {
           "id": "STRAT_03",
@@ -682,6 +765,9 @@
       "opus_core_pick": null,
       "opus_reserve_note": null,
       "avg_abs_corr": null,
+      "equity_cross_test": null,
+      "cross_asset_status": null,
+      "opus_equity_note": null,
       "runs": [
         {
           "id": "STRAT_04",
@@ -770,6 +856,9 @@
       "opus_core_pick": null,
       "opus_reserve_note": null,
       "avg_abs_corr": null,
+      "equity_cross_test": null,
+      "cross_asset_status": null,
+      "opus_equity_note": null,
       "runs": [
         {
           "id": "STRAT_05",
@@ -868,6 +957,9 @@
       "opus_core_pick": null,
       "opus_reserve_note": null,
       "avg_abs_corr": null,
+      "equity_cross_test": null,
+      "cross_asset_status": null,
+      "opus_equity_note": null,
       "runs": [
         {
           "id": "STRAT_06",
@@ -933,6 +1025,9 @@
       "opus_core_pick": null,
       "opus_reserve_note": null,
       "avg_abs_corr": null,
+      "equity_cross_test": null,
+      "cross_asset_status": null,
+      "opus_equity_note": null,
       "runs": [
         {
           "id": "STRAT_07",
@@ -969,6 +1064,9 @@
       "opus_core_pick": null,
       "opus_reserve_note": null,
       "avg_abs_corr": null,
+      "equity_cross_test": null,
+      "cross_asset_status": null,
+      "opus_equity_note": null,
       "runs": [
         {
           "id": "STRAT_08",
@@ -1003,6 +1101,9 @@
       "opus_core_pick": null,
       "opus_reserve_note": null,
       "avg_abs_corr": null,
+      "equity_cross_test": null,
+      "cross_asset_status": null,
+      "opus_equity_note": null,
       "runs": [
         {
           "id": "STRAT_09",
@@ -1082,6 +1183,9 @@
       "opus_core_pick": null,
       "opus_reserve_note": null,
       "avg_abs_corr": null,
+      "equity_cross_test": null,
+      "cross_asset_status": null,
+      "opus_equity_note": null,
       "runs": [
         {
           "id": "STRAT_10",
@@ -1145,6 +1249,9 @@
       "opus_core_pick": null,
       "opus_reserve_note": null,
       "avg_abs_corr": null,
+      "equity_cross_test": null,
+      "cross_asset_status": null,
+      "opus_equity_note": null,
       "runs": [
         {
           "id": "STRAT_11",
@@ -1208,6 +1315,9 @@
       "opus_core_pick": null,
       "opus_reserve_note": null,
       "avg_abs_corr": null,
+      "equity_cross_test": null,
+      "cross_asset_status": null,
+      "opus_equity_note": null,
       "runs": [
         {
           "id": "STRAT_12",
@@ -1271,6 +1381,9 @@
       "opus_core_pick": null,
       "opus_reserve_note": null,
       "avg_abs_corr": null,
+      "equity_cross_test": null,
+      "cross_asset_status": null,
+      "opus_equity_note": null,
       "runs": [
         {
           "id": "STRAT_13",
@@ -1334,6 +1447,9 @@
       "opus_core_pick": null,
       "opus_reserve_note": null,
       "avg_abs_corr": null,
+      "equity_cross_test": null,
+      "cross_asset_status": null,
+      "opus_equity_note": null,
       "runs": [
         {
           "id": "STRAT_14",
@@ -1397,6 +1513,9 @@
       "opus_core_pick": null,
       "opus_reserve_note": null,
       "avg_abs_corr": null,
+      "equity_cross_test": null,
+      "cross_asset_status": null,
+      "opus_equity_note": null,
       "runs": [
         {
           "id": "STRAT_15",
@@ -1465,6 +1584,48 @@
       },
       "opus_reserve_note": null,
       "avg_abs_corr": 0.241,
+      "equity_cross_test": {
+        "id": "STRAT_16",
+        "name": "CMF > 0.10 Trend",
+        "trades": 3094,
+        "wr": 39.0,
+        "pf": 1.283,
+        "exp_r": 0.11,
+        "total_r": 341.34,
+        "t_stat": 4.74,
+        "t_clustered": 3.85,
+        "p_val": 6e-05,
+        "exp_r_2x_cost": 0.084,
+        "holdout_1d": {
+          "trades": 1088,
+          "wr": 38.9,
+          "pf": 1.398,
+          "exp_r": 0.164,
+          "total_r": 177.94,
+          "t_stat": 3.28,
+          "t_clustered": 2.02,
+          "p_val": 0.021711,
+          "exp_r_2x_cost": 0.14,
+          "best_asset": "RHM.DE",
+          "best_asset_share_pct": 15.6
+        },
+        "recent_4h": {
+          "trades": 2287,
+          "wr": 54.4,
+          "pf": 2.033,
+          "exp_r": 0.184,
+          "total_r": 421.26,
+          "t_stat": 8.82,
+          "t_clustered": 6.64,
+          "p_val": 0.0,
+          "exp_r_2x_cost": 0.162
+        },
+        "q_fdr": 0.00012,
+        "equity_1d_is_pass": false,
+        "equity_1d_holdout_pass": false
+      },
+      "cross_asset_status": "EQUITY_NEAR_MISS",
+      "opus_equity_note": "Aktien-Near-Miss: IS gut (t_cl 3.85), aber die Kosten-Marge ist dünn (exp_r bei doppelten Kosten 0.084). Der Holdout ist nur knapp signifikant (t_cl 2.02). Primär für Crypto.",
       "runs": [
         {
           "id": "STRAT_16",
@@ -1590,6 +1751,9 @@
       "opus_core_pick": null,
       "opus_reserve_note": null,
       "avg_abs_corr": null,
+      "equity_cross_test": null,
+      "cross_asset_status": null,
+      "opus_equity_note": null,
       "runs": [
         {
           "id": "STRAT_17",
@@ -1653,6 +1817,9 @@
       "opus_core_pick": null,
       "opus_reserve_note": null,
       "avg_abs_corr": null,
+      "equity_cross_test": null,
+      "cross_asset_status": null,
+      "opus_equity_note": null,
       "runs": [
         {
           "id": "STRAT_18",
@@ -1732,6 +1899,9 @@
       "opus_core_pick": null,
       "opus_reserve_note": null,
       "avg_abs_corr": null,
+      "equity_cross_test": null,
+      "cross_asset_status": null,
+      "opus_equity_note": null,
       "runs": [
         {
           "id": "STRAT_19",
@@ -1811,6 +1981,9 @@
       "opus_core_pick": null,
       "opus_reserve_note": null,
       "avg_abs_corr": null,
+      "equity_cross_test": null,
+      "cross_asset_status": null,
+      "opus_equity_note": null,
       "runs": [
         {
           "id": "STRAT_20",
@@ -1890,6 +2063,9 @@
       "opus_core_pick": null,
       "opus_reserve_note": null,
       "avg_abs_corr": null,
+      "equity_cross_test": null,
+      "cross_asset_status": null,
+      "opus_equity_note": null,
       "runs": [
         {
           "id": "STRAT_21",
@@ -1953,6 +2129,9 @@
       "opus_core_pick": null,
       "opus_reserve_note": null,
       "avg_abs_corr": null,
+      "equity_cross_test": null,
+      "cross_asset_status": null,
+      "opus_equity_note": null,
       "runs": [
         {
           "id": "STRAT_22",
@@ -2021,6 +2200,48 @@
       },
       "opus_reserve_note": null,
       "avg_abs_corr": 0.377,
+      "equity_cross_test": {
+        "id": "STRAT_23",
+        "name": "OBV-Breakout",
+        "trades": 3752,
+        "wr": 39.4,
+        "pf": 1.289,
+        "exp_r": 0.106,
+        "total_r": 398.9,
+        "t_stat": 5.19,
+        "t_clustered": 4.82,
+        "p_val": 1e-06,
+        "exp_r_2x_cost": 0.08,
+        "holdout_1d": {
+          "trades": 1365,
+          "wr": 37.4,
+          "pf": 1.227,
+          "exp_r": 0.092,
+          "total_r": 125.45,
+          "t_stat": 2.57,
+          "t_clustered": 2.08,
+          "p_val": 0.018675,
+          "exp_r_2x_cost": 0.069,
+          "best_asset": "RHM.DE",
+          "best_asset_share_pct": 14.1
+        },
+        "recent_4h": {
+          "trades": 2897,
+          "wr": 51.4,
+          "pf": 1.603,
+          "exp_r": 0.197,
+          "total_r": 570.28,
+          "t_stat": 8.96,
+          "t_clustered": 5.28,
+          "p_val": 0.0,
+          "exp_r_2x_cost": 0.173
+        },
+        "q_fdr": 0.0,
+        "equity_1d_is_pass": false,
+        "equity_1d_holdout_pass": false
+      },
+      "cross_asset_status": "EQUITY_NEAR_MISS",
+      "opus_equity_note": "Schwacher Aktien-Near-Miss: IS stark (t_cl 4.82), im Holdout aber nur noch exp_r 0.092 und t_cl 2.08; der Edge schwächt sich deutlich ab. Primär für Crypto.",
       "runs": [
         {
           "id": "STRAT_23",
@@ -2146,6 +2367,9 @@
       "opus_core_pick": null,
       "opus_reserve_note": null,
       "avg_abs_corr": null,
+      "equity_cross_test": null,
+      "cross_asset_status": null,
+      "opus_equity_note": null,
       "runs": [
         {
           "id": "STRAT_24",
@@ -2209,6 +2433,9 @@
       "opus_core_pick": null,
       "opus_reserve_note": null,
       "avg_abs_corr": null,
+      "equity_cross_test": null,
+      "cross_asset_status": null,
+      "opus_equity_note": null,
       "runs": [
         {
           "id": "STRAT_25",
@@ -2272,6 +2499,9 @@
       "opus_core_pick": null,
       "opus_reserve_note": null,
       "avg_abs_corr": null,
+      "equity_cross_test": null,
+      "cross_asset_status": null,
+      "opus_equity_note": null,
       "runs": [
         {
           "id": "STRAT_26",
@@ -2335,6 +2565,9 @@
       "opus_core_pick": null,
       "opus_reserve_note": null,
       "avg_abs_corr": null,
+      "equity_cross_test": null,
+      "cross_asset_status": null,
+      "opus_equity_note": null,
       "runs": [
         {
           "id": "STRAT_27",
@@ -2398,6 +2631,9 @@
       "opus_core_pick": null,
       "opus_reserve_note": null,
       "avg_abs_corr": null,
+      "equity_cross_test": null,
+      "cross_asset_status": null,
+      "opus_equity_note": null,
       "runs": [
         {
           "id": "STRAT_28",
@@ -2461,6 +2697,9 @@
       "opus_core_pick": null,
       "opus_reserve_note": null,
       "avg_abs_corr": null,
+      "equity_cross_test": null,
+      "cross_asset_status": null,
+      "opus_equity_note": null,
       "runs": [
         {
           "id": "STRAT_29",
@@ -2586,6 +2825,9 @@
       "opus_core_pick": null,
       "opus_reserve_note": null,
       "avg_abs_corr": null,
+      "equity_cross_test": null,
+      "cross_asset_status": null,
+      "opus_equity_note": null,
       "runs": [
         {
           "id": "STRAT_30",
@@ -2649,6 +2891,9 @@
       "opus_core_pick": null,
       "opus_reserve_note": null,
       "avg_abs_corr": null,
+      "equity_cross_test": null,
+      "cross_asset_status": null,
+      "opus_equity_note": null,
       "runs": [
         {
           "id": "STRAT_31",
@@ -2716,6 +2961,48 @@
         "why": "Der hohe t_cl (2.74) beruht auf vielen Trades mit dünner Marge (Holdout PF 1.35, E[R] +0.124). Damit reagiert die Strategie am empfindlichsten auf reale Slippage. SOL macht 54.4% aus, die höchste Einzelasset-Konzentration im Set. Sie sollte deshalb ein reines SOL-Beta-Vehikel bleiben und erst nach einer Live-Kostenmessung im Incubator wieder in Betracht kommen."
       },
       "avg_abs_corr": 0.303,
+      "equity_cross_test": {
+        "id": "STRAT_32",
+        "name": "MFI-Trend",
+        "trades": 3483,
+        "wr": 39.1,
+        "pf": 1.283,
+        "exp_r": 0.101,
+        "total_r": 352.84,
+        "t_stat": 4.95,
+        "t_clustered": 4.1,
+        "p_val": 2e-05,
+        "exp_r_2x_cost": 0.075,
+        "holdout_1d": {
+          "trades": 1245,
+          "wr": 33.2,
+          "pf": 1.131,
+          "exp_r": 0.051,
+          "total_r": 63.63,
+          "t_stat": 1.48,
+          "t_clustered": 1.17,
+          "p_val": 0.120506,
+          "exp_r_2x_cost": 0.028,
+          "best_asset": "RHM.DE",
+          "best_asset_share_pct": 22.2
+        },
+        "recent_4h": {
+          "trades": 1493,
+          "wr": 43.3,
+          "pf": 1.426,
+          "exp_r": 0.119,
+          "total_r": 177.37,
+          "t_stat": 4.55,
+          "t_clustered": 3.14,
+          "p_val": 0.000834,
+          "exp_r_2x_cost": 0.088
+        },
+        "q_fdr": 5e-05,
+        "equity_1d_is_pass": false,
+        "equity_1d_holdout_pass": false
+      },
+      "cross_asset_status": "CRYPTO_ONLY",
+      "opus_equity_note": "Auf Aktien nicht bestätigt: Der Holdout ist nicht signifikant (p 0.12, t_cl 1.17, exp_r bei doppelten Kosten 0.028), und 22 % des R stammen aus RHM.DE. Crypto-only.",
       "runs": [
         {
           "id": "STRAT_32",
@@ -2841,6 +3128,9 @@
       "opus_core_pick": null,
       "opus_reserve_note": null,
       "avg_abs_corr": null,
+      "equity_cross_test": null,
+      "cross_asset_status": null,
+      "opus_equity_note": null,
       "runs": [
         {
           "id": "STRAT_33",
@@ -2904,6 +3194,9 @@
       "opus_core_pick": null,
       "opus_reserve_note": null,
       "avg_abs_corr": null,
+      "equity_cross_test": null,
+      "cross_asset_status": null,
+      "opus_equity_note": null,
       "runs": [
         {
           "id": "STRAT_34",
@@ -2967,6 +3260,9 @@
       "opus_core_pick": null,
       "opus_reserve_note": null,
       "avg_abs_corr": null,
+      "equity_cross_test": null,
+      "cross_asset_status": null,
+      "opus_equity_note": null,
       "runs": [
         {
           "id": "STRAT_35",
@@ -3092,6 +3388,9 @@
       "opus_core_pick": null,
       "opus_reserve_note": null,
       "avg_abs_corr": null,
+      "equity_cross_test": null,
+      "cross_asset_status": null,
+      "opus_equity_note": null,
       "runs": [
         {
           "id": "STRAT_36",
@@ -3155,6 +3454,9 @@
       "opus_core_pick": null,
       "opus_reserve_note": null,
       "avg_abs_corr": null,
+      "equity_cross_test": null,
+      "cross_asset_status": null,
+      "opus_equity_note": null,
       "runs": [
         {
           "id": "STRAT_37",
@@ -3228,6 +3530,9 @@
       "opus_core_pick": null,
       "opus_reserve_note": null,
       "avg_abs_corr": null,
+      "equity_cross_test": null,
+      "cross_asset_status": null,
+      "opus_equity_note": null,
       "runs": [
         {
           "id": "STRAT_38",
@@ -3366,6 +3671,9 @@
       "opus_core_pick": null,
       "opus_reserve_note": null,
       "avg_abs_corr": null,
+      "equity_cross_test": null,
+      "cross_asset_status": null,
+      "opus_equity_note": null,
       "runs": [
         {
           "id": "STRAT_39",
@@ -3491,6 +3799,9 @@
       "opus_core_pick": null,
       "opus_reserve_note": null,
       "avg_abs_corr": null,
+      "equity_cross_test": null,
+      "cross_asset_status": null,
+      "opus_equity_note": null,
       "runs": [
         {
           "id": "STRAT_40",
@@ -3616,6 +3927,9 @@
       "opus_core_pick": null,
       "opus_reserve_note": null,
       "avg_abs_corr": null,
+      "equity_cross_test": null,
+      "cross_asset_status": null,
+      "opus_equity_note": null,
       "runs": [
         {
           "id": "STRAT_41",
@@ -3684,6 +3998,48 @@
       },
       "opus_reserve_note": null,
       "avg_abs_corr": 0.335,
+      "equity_cross_test": {
+        "id": "STRAT_42",
+        "name": "BB-Narrow-Breakout + Vol",
+        "trades": 1966,
+        "wr": 37.2,
+        "pf": 1.23,
+        "exp_r": 0.11,
+        "total_r": 216.82,
+        "t_stat": 3.08,
+        "t_clustered": 2.7,
+        "p_val": 0.003463,
+        "exp_r_2x_cost": 0.079,
+        "holdout_1d": {
+          "trades": 632,
+          "wr": 38.0,
+          "pf": 1.446,
+          "exp_r": 0.218,
+          "total_r": 137.88,
+          "t_stat": 2.75,
+          "t_clustered": 2.54,
+          "p_val": 0.00556,
+          "exp_r_2x_cost": 0.191,
+          "best_asset": "AMD",
+          "best_asset_share_pct": 18.6
+        },
+        "recent_4h": {
+          "trades": 827,
+          "wr": 62.6,
+          "pf": 3.524,
+          "exp_r": 0.567,
+          "total_r": 469.12,
+          "t_stat": 10.38,
+          "t_clustered": 8.41,
+          "p_val": 0.0,
+          "exp_r_2x_cost": 0.532
+        },
+        "q_fdr": 0.00433,
+        "equity_1d_is_pass": false,
+        "equity_1d_holdout_pass": false
+      },
+      "cross_asset_status": "EQUITY_NEAR_MISS",
+      "opus_equity_note": "Aktien-Near-Miss: Der Holdout ist stark (t_cl 2.54, exp_r bei doppelten Kosten 0.19), aber der IS-Teil 2008–2021 ist zu schwach (exp_r bei doppelten Kosten 0.079). Die gute Holdout-Phase könnte also Glück oder Regime sein. Crypto-Inkubator ja, Aktien im Schattenmodus.",
       "runs": [
         {
           "id": "STRAT_42",
@@ -3814,6 +4170,48 @@
       },
       "opus_reserve_note": null,
       "avg_abs_corr": 0.252,
+      "equity_cross_test": {
+        "id": "STRAT_43",
+        "name": "Keltner-Breakout",
+        "trades": 2858,
+        "wr": 40.8,
+        "pf": 1.315,
+        "exp_r": 0.117,
+        "total_r": 333.88,
+        "t_stat": 4.73,
+        "t_clustered": 4.2,
+        "p_val": 1.3e-05,
+        "exp_r_2x_cost": 0.092,
+        "holdout_1d": {
+          "trades": 1055,
+          "wr": 36.6,
+          "pf": 1.295,
+          "exp_r": 0.121,
+          "total_r": 128.08,
+          "t_stat": 2.68,
+          "t_clustered": 1.79,
+          "p_val": 0.036465,
+          "exp_r_2x_cost": 0.1,
+          "best_asset": "GLD",
+          "best_asset_share_pct": 11.6
+        },
+        "recent_4h": {
+          "trades": 890,
+          "wr": 61.0,
+          "pf": 2.887,
+          "exp_r": 0.397,
+          "total_r": 353.47,
+          "t_stat": 9.74,
+          "t_clustered": 7.31,
+          "p_val": 0.0,
+          "exp_r_2x_cost": 0.371
+        },
+        "q_fdr": 4e-05,
+        "equity_1d_is_pass": false,
+        "equity_1d_holdout_pass": false
+      },
+      "cross_asset_status": "EQUITY_NEAR_MISS",
+      "opus_equity_note": "Aktien-Near-Miss: IS solide (t_cl 4.2), im Holdout aber nur p 0.036 bei t_cl 1.79, also nicht robust genug. Primär für Crypto, auf Aktien beobachten.",
       "runs": [
         {
           "id": "STRAT_43",
@@ -3939,6 +4337,9 @@
       "opus_core_pick": null,
       "opus_reserve_note": null,
       "avg_abs_corr": null,
+      "equity_cross_test": null,
+      "cross_asset_status": null,
+      "opus_equity_note": null,
       "runs": [
         {
           "id": "STRAT_44",
@@ -4064,6 +4465,9 @@
       "opus_core_pick": null,
       "opus_reserve_note": null,
       "avg_abs_corr": null,
+      "equity_cross_test": null,
+      "cross_asset_status": null,
+      "opus_equity_note": null,
       "runs": [
         {
           "id": "STRAT_45",
@@ -4127,6 +4531,9 @@
       "opus_core_pick": null,
       "opus_reserve_note": null,
       "avg_abs_corr": null,
+      "equity_cross_test": null,
+      "cross_asset_status": null,
+      "opus_equity_note": null,
       "runs": [
         {
           "id": "STRAT_46",
@@ -4252,6 +4659,9 @@
       "opus_core_pick": null,
       "opus_reserve_note": null,
       "avg_abs_corr": null,
+      "equity_cross_test": null,
+      "cross_asset_status": null,
+      "opus_equity_note": null,
       "runs": [
         {
           "id": "STRAT_47",
@@ -4315,6 +4725,9 @@
       "opus_core_pick": null,
       "opus_reserve_note": null,
       "avg_abs_corr": null,
+      "equity_cross_test": null,
+      "cross_asset_status": null,
+      "opus_equity_note": null,
       "runs": [
         {
           "id": "STRAT_48",
@@ -4378,6 +4791,9 @@
       "opus_core_pick": null,
       "opus_reserve_note": null,
       "avg_abs_corr": null,
+      "equity_cross_test": null,
+      "cross_asset_status": null,
+      "opus_equity_note": null,
       "runs": [
         {
           "id": "STRAT_49",
@@ -4441,6 +4857,9 @@
       "opus_core_pick": null,
       "opus_reserve_note": null,
       "avg_abs_corr": null,
+      "equity_cross_test": null,
+      "cross_asset_status": null,
+      "opus_equity_note": null,
       "runs": [
         {
           "id": "STRAT_50",
@@ -4504,6 +4923,9 @@
       "opus_core_pick": null,
       "opus_reserve_note": null,
       "avg_abs_corr": null,
+      "equity_cross_test": null,
+      "cross_asset_status": null,
+      "opus_equity_note": null,
       "runs": [
         {
           "id": "STRAT_51",
@@ -4567,6 +4989,9 @@
       "opus_core_pick": null,
       "opus_reserve_note": null,
       "avg_abs_corr": null,
+      "equity_cross_test": null,
+      "cross_asset_status": null,
+      "opus_equity_note": null,
       "runs": [
         {
           "id": "STRAT_52",
@@ -4630,6 +5055,9 @@
       "opus_core_pick": null,
       "opus_reserve_note": null,
       "avg_abs_corr": null,
+      "equity_cross_test": null,
+      "cross_asset_status": null,
+      "opus_equity_note": null,
       "runs": [
         {
           "id": "STRAT_53",
@@ -4693,6 +5121,9 @@
       "opus_core_pick": null,
       "opus_reserve_note": null,
       "avg_abs_corr": null,
+      "equity_cross_test": null,
+      "cross_asset_status": null,
+      "opus_equity_note": null,
       "runs": [
         {
           "id": "STRAT_54",
@@ -4756,6 +5187,9 @@
       "opus_core_pick": null,
       "opus_reserve_note": null,
       "avg_abs_corr": null,
+      "equity_cross_test": null,
+      "cross_asset_status": null,
+      "opus_equity_note": null,
       "runs": [
         {
           "id": "STRAT_55",
@@ -4881,6 +5315,9 @@
       "opus_core_pick": null,
       "opus_reserve_note": null,
       "avg_abs_corr": null,
+      "equity_cross_test": null,
+      "cross_asset_status": null,
+      "opus_equity_note": null,
       "runs": [
         {
           "id": "STRAT_56",
@@ -4944,6 +5381,9 @@
       "opus_core_pick": null,
       "opus_reserve_note": null,
       "avg_abs_corr": null,
+      "equity_cross_test": null,
+      "cross_asset_status": null,
+      "opus_equity_note": null,
       "runs": [
         {
           "id": "STRAT_57",
@@ -5007,6 +5447,9 @@
       "opus_core_pick": null,
       "opus_reserve_note": null,
       "avg_abs_corr": null,
+      "equity_cross_test": null,
+      "cross_asset_status": null,
+      "opus_equity_note": null,
       "runs": [
         {
           "id": "STRAT_58",
@@ -5070,6 +5513,9 @@
       "opus_core_pick": null,
       "opus_reserve_note": null,
       "avg_abs_corr": null,
+      "equity_cross_test": null,
+      "cross_asset_status": null,
+      "opus_equity_note": null,
       "runs": [
         {
           "id": "STRAT_59",
@@ -5195,6 +5641,48 @@
       "opus_core_pick": null,
       "opus_reserve_note": null,
       "avg_abs_corr": 0.316,
+      "equity_cross_test": {
+        "id": "STRAT_60",
+        "name": "VWMA-Donchian",
+        "trades": 2827,
+        "wr": 45.3,
+        "pf": 1.141,
+        "exp_r": 0.048,
+        "total_r": 134.86,
+        "t_stat": 2.49,
+        "t_clustered": 2.36,
+        "p_val": 0.009118,
+        "exp_r_2x_cost": 0.022,
+        "holdout_1d": {
+          "trades": 979,
+          "wr": 44.2,
+          "pf": 1.206,
+          "exp_r": 0.072,
+          "total_r": 70.71,
+          "t_stat": 1.99,
+          "t_clustered": 1.65,
+          "p_val": 0.049672,
+          "exp_r_2x_cost": 0.05,
+          "best_asset": "RHM.DE",
+          "best_asset_share_pct": 24.5
+        },
+        "recent_4h": {
+          "trades": 1628,
+          "wr": 62.0,
+          "pf": 2.57,
+          "exp_r": 0.262,
+          "total_r": 426.19,
+          "t_stat": 11.79,
+          "t_clustered": 7.06,
+          "p_val": 0.0,
+          "exp_r_2x_cost": 0.241
+        },
+        "q_fdr": 0.00912,
+        "equity_1d_is_pass": false,
+        "equity_1d_holdout_pass": false
+      },
+      "cross_asset_status": "CRYPTO_ONLY",
+      "opus_equity_note": "Auf Aktien nicht bestätigt: Bei doppelten Kosten fast kein Edge mehr (IS 0.022), Holdout t_cl 1.65, und 24,5 % des R stammen aus RHM.DE. Crypto-only, auch dort eher eine Randposition.",
       "runs": [
         {
           "id": "STRAT_60",
@@ -5324,6 +5812,48 @@
         "why": "Sehr hoch korreliert mit STRAT_69 (0.754) und STRAT_01 (0.663), und die durchschnittliche Korrelation von 0.469 ist die höchste im Set. Holdout-E[R] +0.248 und BTC 37.9% sind schlechter als beim Cluster-Anker STRAT_01. Sie würde nur dasselbe Risiko verdoppeln."
       },
       "avg_abs_corr": 0.469,
+      "equity_cross_test": {
+        "id": "STRAT_61",
+        "name": "ADL-Breakout",
+        "trades": 2837,
+        "wr": 40.9,
+        "pf": 1.184,
+        "exp_r": 0.078,
+        "total_r": 222.67,
+        "t_stat": 3.2,
+        "t_clustered": 2.46,
+        "p_val": 0.007013,
+        "exp_r_2x_cost": 0.047,
+        "holdout_1d": {
+          "trades": 933,
+          "wr": 39.4,
+          "pf": 1.302,
+          "exp_r": 0.136,
+          "total_r": 126.93,
+          "t_stat": 2.8,
+          "t_clustered": 2.25,
+          "p_val": 0.012073,
+          "exp_r_2x_cost": 0.109,
+          "best_asset": "RHM.DE",
+          "best_asset_share_pct": 16.7
+        },
+        "recent_4h": {
+          "trades": 1917,
+          "wr": 60.8,
+          "pf": 2.37,
+          "exp_r": 0.252,
+          "total_r": 483.52,
+          "t_stat": 10.81,
+          "t_clustered": 7.0,
+          "p_val": 0.0,
+          "exp_r_2x_cost": 0.229
+        },
+        "q_fdr": 0.00779,
+        "equity_1d_is_pass": false,
+        "equity_1d_holdout_pass": false
+      },
+      "cross_asset_status": "EQUITY_NEAR_MISS",
+      "opus_equity_note": "Schwacher Aktien-Near-Miss: Die IS-Kosten-Marge ist dünn (exp_r bei doppelten Kosten 0.047), der Holdout ist ordentlich (t_cl 2.25). Insgesamt reicht das nicht für eine Aktien-Freigabe; primär für Crypto.",
       "runs": [
         {
           "id": "STRAT_61",
@@ -5449,6 +5979,9 @@
       "opus_core_pick": null,
       "opus_reserve_note": null,
       "avg_abs_corr": null,
+      "equity_cross_test": null,
+      "cross_asset_status": null,
+      "opus_equity_note": null,
       "runs": [
         {
           "id": "STRAT_62",
@@ -5574,6 +6107,9 @@
       "opus_core_pick": null,
       "opus_reserve_note": null,
       "avg_abs_corr": null,
+      "equity_cross_test": null,
+      "cross_asset_status": null,
+      "opus_equity_note": null,
       "runs": [
         {
           "id": "STRAT_63",
@@ -5699,6 +6235,9 @@
       "opus_core_pick": null,
       "opus_reserve_note": null,
       "avg_abs_corr": null,
+      "equity_cross_test": null,
+      "cross_asset_status": null,
+      "opus_equity_note": null,
       "runs": [
         {
           "id": "STRAT_64",
@@ -5824,6 +6363,9 @@
       "opus_core_pick": null,
       "opus_reserve_note": null,
       "avg_abs_corr": null,
+      "equity_cross_test": null,
+      "cross_asset_status": null,
+      "opus_equity_note": null,
       "runs": [
         {
           "id": "STRAT_65",
@@ -5887,6 +6429,9 @@
       "opus_core_pick": null,
       "opus_reserve_note": null,
       "avg_abs_corr": null,
+      "equity_cross_test": null,
+      "cross_asset_status": null,
+      "opus_equity_note": null,
       "runs": [
         {
           "id": "STRAT_66",
@@ -5950,6 +6495,9 @@
       "opus_core_pick": null,
       "opus_reserve_note": null,
       "avg_abs_corr": null,
+      "equity_cross_test": null,
+      "cross_asset_status": null,
+      "opus_equity_note": null,
       "runs": [
         {
           "id": "STRAT_67",
@@ -6013,6 +6561,9 @@
       "opus_core_pick": null,
       "opus_reserve_note": null,
       "avg_abs_corr": null,
+      "equity_cross_test": null,
+      "cross_asset_status": null,
+      "opus_equity_note": null,
       "runs": [
         {
           "id": "STRAT_68",
@@ -6142,6 +6693,48 @@
         "why": "Korreliert 0.754 mit STRAT_61, 0.633 mit STRAT_01, 0.621 mit STRAT_74 und 0.597 mit STRAT_42, ist also faktisch ein weiterer 4h-Breakout-Klon. Holdout-E[R] +0.291 liegt deutlich unter STRAT_01 und bringt keinen zusätzlichen Nutzen."
       },
       "avg_abs_corr": 0.454,
+      "equity_cross_test": {
+        "id": "STRAT_69",
+        "name": "Ultimate-Oscillator-Breakout",
+        "trades": 2773,
+        "wr": 39.5,
+        "pf": 1.271,
+        "exp_r": 0.126,
+        "total_r": 349.79,
+        "t_stat": 4.34,
+        "t_clustered": 3.41,
+        "p_val": 0.000319,
+        "exp_r_2x_cost": 0.094,
+        "holdout_1d": {
+          "trades": 954,
+          "wr": 38.1,
+          "pf": 1.322,
+          "exp_r": 0.159,
+          "total_r": 151.37,
+          "t_stat": 2.93,
+          "t_clustered": 2.53,
+          "p_val": 0.005703,
+          "exp_r_2x_cost": 0.131,
+          "best_asset": "GLD",
+          "best_asset_share_pct": 11.6
+        },
+        "recent_4h": {
+          "trades": 1325,
+          "wr": 56.0,
+          "pf": 2.581,
+          "exp_r": 0.388,
+          "total_r": 514.04,
+          "t_stat": 10.68,
+          "t_clustered": 7.84,
+          "p_val": 0.0,
+          "exp_r_2x_cost": 0.357
+        },
+        "q_fdr": 0.00053,
+        "equity_1d_is_pass": true,
+        "equity_1d_holdout_pass": true
+      },
+      "cross_asset_status": "CROSS_ASSET",
+      "opus_equity_note": "Zweiter Cross-Asset-Gewinner mit breiter Streuung (bester Titel GLD nur 11,6 %). Er besteht aber knapp (Holdout t_cl 2.53, IS exp_r bei doppelten Kosten 0.094). Für beide Inkubatoren geeignet, auf Aktien mit reduzierter Größe. Die Korrelation mit STRAT_01 sollte geprüft werden.",
       "runs": [
         {
           "id": "STRAT_69",
@@ -6267,6 +6860,9 @@
       "opus_core_pick": null,
       "opus_reserve_note": null,
       "avg_abs_corr": null,
+      "equity_cross_test": null,
+      "cross_asset_status": null,
+      "opus_equity_note": null,
       "runs": [
         {
           "id": "STRAT_70",
@@ -6330,6 +6926,9 @@
       "opus_core_pick": null,
       "opus_reserve_note": null,
       "avg_abs_corr": null,
+      "equity_cross_test": null,
+      "cross_asset_status": null,
+      "opus_equity_note": null,
       "runs": [
         {
           "id": "STRAT_71",
@@ -6393,6 +6992,9 @@
       "opus_core_pick": null,
       "opus_reserve_note": null,
       "avg_abs_corr": null,
+      "equity_cross_test": null,
+      "cross_asset_status": null,
+      "opus_equity_note": null,
       "runs": [
         {
           "id": "STRAT_72",
@@ -6518,6 +7120,9 @@
       "opus_core_pick": null,
       "opus_reserve_note": null,
       "avg_abs_corr": null,
+      "equity_cross_test": null,
+      "cross_asset_status": null,
+      "opus_equity_note": null,
       "runs": [
         {
           "id": "STRAT_73",
@@ -6585,6 +7190,48 @@
         "why": "Starker Holdout (E[R] +0.513), aber konzeptionell dieselbe Logik wie STRAT_42. Der Einbruch von IS PF 4.06 auf Holdout PF 2.05 deutet auf IS-Überanpassung hin. Dazu kommen SOL 37.1% und hohe Korrelation zu STRAT_69 (0.62) und STRAT_61 (0.54). Erste Wahl, falls STRAT_42 im Live-Betrieb ausfällt."
       },
       "avg_abs_corr": 0.401,
+      "equity_cross_test": {
+        "id": "STRAT_74",
+        "name": "BB-Narrow-Breakout + Vol (8h-Design)",
+        "trades": 1966,
+        "wr": 37.2,
+        "pf": 1.23,
+        "exp_r": 0.11,
+        "total_r": 216.82,
+        "t_stat": 3.08,
+        "t_clustered": 2.7,
+        "p_val": 0.003463,
+        "exp_r_2x_cost": 0.079,
+        "holdout_1d": {
+          "trades": 632,
+          "wr": 38.0,
+          "pf": 1.446,
+          "exp_r": 0.218,
+          "total_r": 137.88,
+          "t_stat": 2.75,
+          "t_clustered": 2.54,
+          "p_val": 0.00556,
+          "exp_r_2x_cost": 0.191,
+          "best_asset": "AMD",
+          "best_asset_share_pct": 18.6
+        },
+        "recent_4h": {
+          "trades": 827,
+          "wr": 62.6,
+          "pf": 3.524,
+          "exp_r": 0.567,
+          "total_r": 469.12,
+          "t_stat": 10.38,
+          "t_clustered": 8.41,
+          "p_val": 0.0,
+          "exp_r_2x_cost": 0.532
+        },
+        "q_fdr": 0.00433,
+        "equity_1d_is_pass": false,
+        "equity_1d_holdout_pass": false
+      },
+      "cross_asset_status": "EQUITY_NEAR_MISS",
+      "opus_equity_note": "Liefert auf 1D und 4h exakt dieselben Zahlen wie STRAT_42, ist also funktional ein Duplikat und kein unabhängiger Beleg. Wird wie STRAT_42 eingestuft und darf im Portfolio nicht doppelt gewichtet werden.",
       "runs": [
         {
           "id": "STRAT_74",
