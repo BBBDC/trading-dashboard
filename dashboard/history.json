@@ -1,5 +1,60 @@
 [
   {
+    "id": "evt_20261202_060330",
+    "timestamp": "2026-12-02T06:03:30.454868+00:00",
+    "timestamp_display": "02.12.2026 06:03 UTC",
+    "title": "🔔 TV-Signaländerung: 1 Asset aktualisiert",
+    "type": "SIGNAL_UPDATE",
+    "change_count": 1,
+    "changes": [
+      {
+        "symbol": "TRADEGATE:NTH",
+        "name": "Northrop Grumman (Tradegate)",
+        "category": "Tradegate / EU",
+        "change_type": "HTF_REVERSAL_WATCH",
+        "old_signal": "NEUTRAL",
+        "new_signal": "NEUTRAL",
+        "old_score": 68,
+        "new_score": 68,
+        "price": 511.2,
+        "setup_name": "🔭 HTF Reversal Watch (1D SHORT)",
+        "setup_family": "GENERIC_CONFLUENCE",
+        "entry_range": [
+          511.2,
+          511.2
+        ],
+        "stop_loss": 495.86,
+        "take_profit_2": 541.87,
+        "reasons": [
+          "1D Trend über EMA 233 bullisch",
+          "1W Makro-Trend bullisch bestätigt",
+          "degencoder: 4h Institutional SELL Pocket (Upper Chaos > RFE 233)",
+          "SMC FVG: 1D Bearish Imbalance (506.8 - 524.6)"
+        ],
+        "primary_timeframe": "4h",
+        "timeframe_label": "4h Lauerstellung",
+        "holding_period": "Warten auf Trigger",
+        "change_reason": "HTF Trendwende-Alarm (1D SHORT): 1D degencoder Sell-Signal, 1D Reg. Bärische Divergenz.",
+        "note": "🔭 HTF REVERSAL WATCH (1D SHORT): 1D degencoder Sell-Signal, 1D Reg. Bärische Divergenz · Abstand zur EMA233: +3.6% (Stufe-1-Alarm, Auto-Trade wartet auf EMA233/4h-Bestätigung).",
+        "evaluated_by": "quantitative_engine",
+        "htf_reversal_watch": {
+          "direction": "SHORT",
+          "timeframe": "1D",
+          "label": "🔭 1D Reversal Watch (SHORT)",
+          "factors": [
+            "1D degencoder Sell-Signal",
+            "1D Reg. Bärische Divergenz"
+          ],
+          "ema233_distance_pct": 3.61,
+          "invalidation_level": 538.01
+        }
+      }
+    ],
+    "notification_sent": false,
+    "provider": "telegram",
+    "raw_message": "🔄 Folgende 1 Einstufungen haben sich geändert:\n\n⚪ Northrop Grumman (Tradegate) (NTH):\n   Score-Sprung: 68% ➔ 68% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1D SHORT): 1D degencoder Sell-Signal, 1D Reg. Bärische Divergenz.\n   📝 KI-Rationale: 🔭 HTF REVERSAL WATCH (1D SHORT): 1D degencoder Sell-Signal, 1D Reg. Bärische Divergenz · Abstand zur EMA233: +3.6% (Stufe-1-Alarm,...\n   Setup: 🔭 HTF Reversal Watch (1D SHORT)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
+  },
+  {
     "id": "evt_20261202_013155",
     "timestamp": "2026-12-02T01:31:55.890536+00:00",
     "timestamp_display": "02.12.2026 01:31 UTC",
@@ -24605,44 +24660,5 @@
     "notification_sent": true,
     "provider": "telegram",
     "raw_message": "🔄 Folgende 3 Einstufungen haben sich geändert:\n\n🟢 Cisco Systems (Tradegate) (CSA):\n   Signalwechsel: NEUTRAL ➔ LONG (Score: 96%)\n   💡 Grund: Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend über EMA 233 bullisch).\n   📝 KI-Rationale: Strikte bullische Konfluenz (96%): Makro-Regime intakt (1D Trend über EMA 233 bullisch). 1h/4h Timing bestätigt nachlassenden Verk...\n   Setup: Hypothese 1: SMC Order Block [R4] Confluence\n   Entry: 227.27 | SL: 221.08 | TP2: 254.76\n\n🟢 Microsoft (Tradegate) (MSF):\n   Signalwechsel: NEUTRAL ➔ LONG (Score: 96%)\n   💡 Grund: Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend über EMA 233 bullisch).\n   📝 KI-Rationale: Strikte bullische Konfluenz (96%): Makro-Regime intakt (1D Trend über EMA 233 bullisch). 1h/4h Timing bestätigt nachlassenden Verk...\n   Setup: Hypothese 1: SMC Order Block [R1] Confluence\n   Entry: 467.23 | SL: 454.51 | TP2: 523.77\n\n🟢 Broadcom (Tradegate) (45C):\n   Signalwechsel: NEUTRAL ➔ LONG (Score: 96%)\n   💡 Grund: Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend über EMA 233 bullisch).\n   📝 KI-Rationale: Strikte bullische Konfluenz (96%): Makro-Regime intakt (1D Trend über EMA 233 bullisch). 1h/4h Timing bestätigt nachlassenden Verk...\n   Setup: Hypothese 1: SMC Order Block [R1] Confluence\n   Entry: 204.85 | SL: 199.27 | TP2: 229.64\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
-  },
-  {
-    "id": "evt_20261112_061311",
-    "timestamp": "2026-11-12T06:13:11.405965+00:00",
-    "timestamp_display": "12.11.2026 06:13 UTC",
-    "title": "🔔 TV-Signaländerung: 1 Asset aktualisiert",
-    "type": "SIGNAL_UPDATE",
-    "change_count": 1,
-    "changes": [
-      {
-        "symbol": "TRADEGATE:NVD",
-        "name": "Nvidia (Tradegate)",
-        "category": "Tradegate / EU",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "SHORT",
-        "new_signal": "NEUTRAL",
-        "old_score": 95,
-        "new_score": 48,
-        "price": 156.84,
-        "setup_name": "Beobachten / Warten auf Reversal-Bestätigung",
-        "entry_range": [
-          148.5,
-          151.0
-        ],
-        "stop_loss": 144.2,
-        "take_profit_2": 170.0,
-        "reasons": [
-          "Makro-Trend (1D/4h) klar bärisch – Long-Signale erfordern zwingend eine makellose 1D Konfluenz.",
-          "Vorhandensein einer 1D Buy Pocket bietet Potenzial, jedoch performt das Setup historisch schwach und erfordert ein Score-Handicap.",
-          "Bärischer Order Block (Grade C, mitigated) bietet keinen verlässlichen Halt für voreilige Shorts auf aktuellem Niveau."
-        ],
-        "change_reason": "Ausstieg/Invalidierung: Setup nicht mehr aktiv (Makro-Trend (1D/4h) klar bärisch – Long-Signale erfordern zwingend eine makellose 1D Konfluenz.).",
-        "note": "Nvidia befindet sich im 1D-Bärenmarkt, zeigt aber eine 1D Buy Pocket. Aufgrund der historischen Underperformance dieses Setups (Underperforming Sektor Tradegate/EU) vergeben wir trotz der Buy-Pockets kein vorzeitiges Long-Signal. Wir verharren strikt im NEUTRAL-Status, bis eine klare Bodenbildung und Strukturwechsel auf 4h vorliegen.",
-        "evaluated_by": "gemini-3.5-flash [AQ.Ab8...kcWw]"
-      }
-    ],
-    "notification_sent": false,
-    "provider": "telegram",
-    "raw_message": "🔄 Folgende 1 Einstufungen haben sich geändert:\n\n⚪ Nvidia (Tradegate) (NVD):\n   Signalwechsel: SHORT ➔ NEUTRAL (Score: 48%)\n   💡 Grund: Ausstieg/Invalidierung: Setup nicht mehr aktiv (Makro-Trend (1D/4h) klar bärisch – Long-Signale erfordern zwingend eine makellose 1D Konfluenz.).\n   📝 KI-Rationale: Nvidia befindet sich im 1D-Bärenmarkt, zeigt aber eine 1D Buy Pocket. Aufgrund der historischen Underperformance dieses Setups (Un...\n   Setup: Beobachten / Warten auf Reversal-Bestätigung\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
   }
 ]
