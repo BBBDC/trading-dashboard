@@ -1,5 +1,102 @@
 [
   {
+    "id": "evt_20261202_183517",
+    "timestamp": "2026-12-02T18:35:17.436953+00:00",
+    "timestamp_display": "02.12.2026 18:35 UTC",
+    "title": "🔔 TV-Signaländerung: 2 Assets aktualisiert",
+    "type": "SIGNAL_UPDATE",
+    "change_count": 2,
+    "changes": [
+      {
+        "symbol": "NYSE:LMT",
+        "name": "Lockheed Martin",
+        "category": "Aktien",
+        "change_type": "HTF_REVERSAL_WATCH",
+        "old_signal": "NEUTRAL",
+        "new_signal": "NEUTRAL",
+        "old_score": 68,
+        "new_score": 68,
+        "price": 607.875,
+        "setup_name": "🔭 HTF Reversal Watch (1D SHORT)",
+        "setup_family": "GENERIC_CONFLUENCE",
+        "entry_range": [
+          607.9,
+          607.9
+        ],
+        "stop_loss": 589.66,
+        "take_profit_2": 644.37,
+        "reasons": [
+          "1D Trend über EMA 233 bullisch",
+          "1W Makro-Trend bullisch bestätigt",
+          "SMC FVG: 4h Bearish Imbalance (599.16 - 640.06)",
+          "SMC FVG: 1D Bearish Imbalance (604.46 - 634.21)"
+        ],
+        "primary_timeframe": "4h",
+        "timeframe_label": "4h Beobachtung",
+        "holding_period": "Konsolidierung",
+        "change_reason": "HTF Trendwende-Alarm (1D SHORT): 1D degencoder Sell-Signal, 1D Reg. Bärische Divergenz.",
+        "note": "🔭 HTF REVERSAL WATCH (1D SHORT): 1D degencoder Sell-Signal, 1D Reg. Bärische Divergenz · Abstand zur EMA233: +4.7% (Stufe-1-Alarm, Auto-Trade wartet auf EMA233/4h-Bestätigung).",
+        "evaluated_by": "quantitative_engine",
+        "htf_reversal_watch": {
+          "direction": "SHORT",
+          "timeframe": "1D",
+          "label": "🔭 1D Reversal Watch (SHORT)",
+          "factors": [
+            "1D degencoder Sell-Signal",
+            "1D Reg. Bärische Divergenz"
+          ],
+          "ema233_distance_pct": 4.73,
+          "invalidation_level": 645.69
+        }
+      },
+      {
+        "symbol": "AMEX:BTAL",
+        "name": "Anti-Beta Hedge (BTAL)",
+        "category": "Aktien",
+        "change_type": "HTF_REVERSAL_WATCH",
+        "old_signal": "NEUTRAL",
+        "new_signal": "NEUTRAL",
+        "old_score": 62,
+        "new_score": 68,
+        "price": 13.16,
+        "setup_name": "🔭 HTF Reversal Watch (1D LONG)",
+        "setup_family": "GENERIC_CONFLUENCE",
+        "entry_range": [
+          13.17,
+          13.17
+        ],
+        "stop_loss": 12.77,
+        "take_profit_2": 13.96,
+        "reasons": [
+          "1D Trend unter EMA 233 bärisch",
+          "SMC OB: 1D Bullish Order Block [R2] Retest",
+          "SMC FVG: 4h Bullish Imbalance (12.85 - 13.22)",
+          "degencoder: 1h Potential Buy Signal"
+        ],
+        "primary_timeframe": "1D",
+        "timeframe_label": "1D Lauerstellung",
+        "holding_period": "Warten auf Trigger",
+        "change_reason": "HTF Trendwende-Alarm (1D LONG): 1D degencoder Buy-Signal, 1D VSA Volumen-Spike (1.6x).",
+        "note": "🔭 HTF REVERSAL WATCH (1D LONG): 1D degencoder Buy-Signal, 1D VSA Volumen-Spike (1.6x) · Abstand zur EMA233: -0.1% (Stufe-1-Alarm, Auto-Trade wartet auf EMA233/4h-Bestätigung).",
+        "evaluated_by": "quantitative_engine",
+        "htf_reversal_watch": {
+          "direction": "LONG",
+          "timeframe": "1D",
+          "label": "🔭 1D Reversal Watch (LONG)",
+          "factors": [
+            "1D degencoder Buy-Signal",
+            "1D VSA Volumen-Spike (1.6x)"
+          ],
+          "ema233_distance_pct": -0.15,
+          "invalidation_level": 12.9
+        }
+      }
+    ],
+    "notification_sent": false,
+    "provider": "telegram",
+    "raw_message": "🔄 Folgende 2 Einstufungen haben sich geändert:\n\n⚪ Lockheed Martin (LMT):\n   Score-Sprung: 68% ➔ 68% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1D SHORT): 1D degencoder Sell-Signal, 1D Reg. Bärische Divergenz.\n   📝 KI-Rationale: 🔭 HTF REVERSAL WATCH (1D SHORT): 1D degencoder Sell-Signal, 1D Reg. Bärische Divergenz · Abstand zur EMA233: +4.7% (Stufe-1-Alarm,...\n   Setup: 🔭 HTF Reversal Watch (1D SHORT)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Beobachtung (Konsolidierung)\n\n⚪ Anti-Beta Hedge (BTAL) (BTAL):\n   Score-Sprung: 62% ➔ 68% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1D LONG): 1D degencoder Buy-Signal, 1D VSA Volumen-Spike (1.6x).\n   📝 KI-Rationale: 🔭 HTF REVERSAL WATCH (1D LONG): 1D degencoder Buy-Signal, 1D VSA Volumen-Spike (1.6x) · Abstand zur EMA233: -0.1% (Stufe-1-Alarm, ...\n   Setup: 🔭 HTF Reversal Watch (1D LONG)\n   ⏱️ Handlungs-Chart: 1D Chart · 1D Lauerstellung (Warten auf Trigger)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
+  },
+  {
     "id": "evt_20261202_180245",
     "timestamp": "2026-12-02T18:02:45.069515+00:00",
     "timestamp_display": "02.12.2026 18:02 UTC",
@@ -23168,134 +23265,5 @@
     "notification_sent": true,
     "provider": "telegram",
     "raw_message": "🔄 Folgende 14 Einstufungen haben sich geändert:\n\n🔴 Super Micro Computer (9MW):\n   Score-Sprung: 95% ➔ 95% (SHORT)\n   💡 Grund: Setup-Update: Wechsel auf 'Hypothese 1: SMC Order Block [R3] Confirmed Exhaustion' (1D Trend unter EMA 233 bärisch).\n   📝 KI-Rationale: 3-Säulen-Erschöpfung (95%): Makro-Bärenmarkt aktiv, Widerstandszone bestätigt, Sell-Trigger aktiv....\n   Setup: Hypothese 1: SMC Order Block [R3] Confirmed Exhaustion\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Core Swing (2–5 Tage)\n   Entry: 148.52 | SL: 161.34 | TP2: 105.00\n\n🟢 Cisco Systems (Tradegate) (CSA):\n   Score-Sprung: 95% ➔ 95% (LONG)\n   💡 Grund: Setup-Update: Wechsel auf 'Hypothese 1: SMC Order Block [R5] Confirmed Retest' (1D Trend über EMA 233 bullisch).\n   📝 KI-Rationale: 3-Säulen-Konfluenz (95%): Makro-Trend intakt, Zone bestätigt, Reversal-Trigger aktiv (1D Trend über EMA 233 bullisch)....\n   Setup: Hypothese 1: SMC Order Block [R5] Confirmed Retest\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Core Swing (2–5 Tage)\n   Entry: 224.29 | SL: 220.39 | TP2: 246.09\n\n🔴 BYD Company (YDX):\n   Score-Sprung: 85% ➔ 95% (SHORT)\n   💡 Grund: Konfluenz-Veränderung: Score springt von 85% auf 95% (1D Trend unter EMA 233 bärisch).\n   📝 KI-Rationale: 3-Säulen-Erschöpfung (95%): Makro-Bärenmarkt aktiv, Widerstandszone bestätigt, Sell-Trigger aktiv....\n   Setup: Hypothese 1: SMC Order Block [R1] Confirmed Exhaustion\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Core Swing (2–5 Tage)\n   Entry: 116.01 | SL: 123.29 | TP2: 91.56\n\n🔴 Alphabet A (Tradegate) (ABEA):\n   Score-Sprung: 98% ➔ 93% (SHORT)\n   💡 Grund: Setup-Update: Wechsel auf 'Hypothese 1: SMC Order Block Confluence' (HTF-Makrotrend (1W/1D) ist strikt bärisch unter der 233-EMA Struktur.).\n   📝 KI-Rationale: Obwohl im 4h-Chart ein untergeordnetes 'Potential Buy' auftaucht, bleibt der übergeordnete 1D/1W-Druck klar bärisch. Die Ablehnung...\n   Setup: Hypothese 1: SMC Order Block Confluence\n   ⏱️ Handlungs-Chart: 1h Chart · 1h Fast Swing (6–24 Std.)\n   Entry: 270.25 | SL: 278.50 | TP2: 240.00\n\n🟢 Microsoft (Tradegate) (MSF):\n   Score-Sprung: 98% ➔ 89% (LONG)\n   💡 Grund: Konfluenz-Veränderung: Score springt von 98% auf 89% (Übergeordneter Makro-Trend (1W/1D) ist klar bullisch über dem 233 EMA.).\n   📝 KI-Rationale: Microsoft weist einen intakten 1D-Bullenmarkt auf. Der kurzfristige Rücksetzer auf 1h/4h stellt keinen Trendbruch dar, sondern bie...\n   Setup: Hypothese 1: SMC Golden Confluence Reversal\n   ⏱️ Handlungs-Chart: 1W Chart · 3D/1W Makro (Mehrere Wochen)\n   Entry: 469.75 | SL: 458.00 | TP2: 505.00\n\n🔴 Netflix (Tradegate) (NFC):\n   Score-Sprung: 95% ➔ 85% (SHORT)\n   💡 Grund: Konfluenz-Veränderung: Score springt von 95% auf 85% (1D Trend unter EMA 233 bärisch).\n   📝 KI-Rationale: 3-Säulen-Erschöpfung (85%): Makro-Bärenmarkt aktiv, Widerstandszone bestätigt, Sell-Trigger aktiv....\n   Setup: Hypothese 1: Bearish Confluence Reversal\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Core Swing (2–5 Tage)\n   Entry: 56.57 | SL: 58.66 | TP2: 49.75\n\n... und 8 weitere Änderungen.\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
-  },
-  {
-    "id": "evt_20261113_040750",
-    "timestamp": "2026-11-13T04:07:50.317876+00:00",
-    "timestamp_display": "13.11.2026 04:07 UTC",
-    "title": "🔔 TV-Signaländerung: 4 Assets aktualisiert",
-    "type": "SIGNAL_UPDATE",
-    "change_count": 4,
-    "changes": [
-      {
-        "symbol": "TVC:DJI",
-        "name": "DJI",
-        "category": "Indizes / Devisen",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "LONG",
-        "new_signal": "NEUTRAL",
-        "old_score": 95,
-        "new_score": 56,
-        "price": 52297.09,
-        "setup_name": "Beobachten / Lauerstellung am Support (Buy the Dip)",
-        "entry_range": [
-          52060.0,
-          52180.0
-        ],
-        "stop_loss": 51950.0,
-        "take_profit_2": 52750.0,
-        "reasons": [
-          "HTF-Struktur: Das 1D- und 1W-Regime ist intakt bullisch; der 4h-Trend befindet sich in einer Korrekturbewegung (Pullback), die gemäß institutionellem Regelwerk im intakten Bullenmarkt keinesfalls als Short gehandelt werden darf.",
-          "SMC & Level: Der aktive Bullish Order Block (52055.14 - 52486.49) ist mit Grad D (Score 65, bereits mitigiert, kein Liquiditäts-Sweep) qualitativ unzureichend für einen blinden Direkteinstieg.",
-          "Trigger & VSA: Auf 4h signalisiert 'Bull Alignment Ends' das Auslaufen des Aufwärtsimpulses, begleitet von bärischen Divergenzen auf 1D/4h. Es fehlt jeglicher bestätigter Reversal-Trigger (weder Good Buy Signal noch Buy Area auf 1h/4h)."
-        ],
-        "primary_timeframe": "4h",
-        "timeframe_label": "4h Lauerstellung",
-        "holding_period": "Warten auf Trigger",
-        "change_reason": "Ausstieg/Invalidierung: Setup nicht mehr aktiv (HTF-Struktur: Das 1D- und 1W-Regime ist intakt bullisch; der 4h-Trend befindet sich in einer Korrekturbewegung (Pullback), die gemäß institutionellem Regelwerk im intakten Bullenmarkt keinesfalls als Short gehandelt werden darf.).",
-        "note": "Der Dow Jones konsolidiert innerhalb des übergeordneten 1D-Bullenmarkts, zeigt jedoch auf 4h mit 'Bull Alignment Ends' und bärischen Divergenzen temporäre Erschöpfung. Da der aktive Order Block lediglich Grad D aufweist und kein validierter Reversal-Trigger vorliegt, bleibt das Signal strikt neutral. Ein neuer Long-Einstieg wird erst bei einem sauberen Retest der Support-Zone um 52060–52180 Punkte mit anschließendem degencoder-Kauf-Trigger evaluiert.",
-        "evaluated_by": "gemini-3.8-flash-high [Account 2 Pro (pokeulm@gmail.com)]"
-      },
-      {
-        "symbol": "TVC:NDX",
-        "name": "NDX",
-        "category": "Indizes / Devisen",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "SHORT",
-        "new_signal": "NEUTRAL",
-        "old_score": 95,
-        "new_score": 52,
-        "price": 28289.1875,
-        "setup_name": "Beobachten / Warten auf Short-Trigger am Widerstand",
-        "entry_range": [
-          28550.0,
-          28750.0
-        ],
-        "stop_loss": 28980.0,
-        "take_profit_2": 27450.0,
-        "reasons": [
-          "HTF-Struktur: Das 1D-Makro-Regime ist bärisch; untergeordnete 4h/1h-Aufwärtsbewegungen sind definitionsgemäß Bärenmarktrallyes und verbieten Long-Positionen kategorisch (4h RSI mit 63.6 zudem überkauft).",
-          "SMC & Level: Der Bearish Order Block (27415.94 - 28829.66) verzeichnet bereits 25 Retests (R25), was seine strukturelle Barrierewirkung stark schwächt.",
-          "Trigger & Divergenzen: Ein aktives 'Potential Buy Signal' auf 4h warnt vor verfrühten Short-Einstiegen in eine laufende Erholung. Ohne bestätigten Sell-Trigger ('Good Sell Signal' oder 1h/4h Erschöpfungsmuster) an der Widerstandszone besteht kein Edge."
-        ],
-        "primary_timeframe": "4h",
-        "timeframe_label": "4h Lauerstellung",
-        "holding_period": "Warten auf Trigger",
-        "change_reason": "Ausstieg/Invalidierung: Setup nicht mehr aktiv (HTF-Struktur: Das 1D-Makro-Regime ist bärisch; untergeordnete 4h/1h-Aufwärtsbewegungen sind definitionsgemäß Bärenmarktrallyes und verbieten Long-Positionen kategorisch (4h RSI mit 63.6 zudem überkauft).).",
-        "note": "Der Nasdaq 100 befindet sich im 1D-Abwärtstrend, vollzieht jedoch aktuell eine taktische Bärenmarktrallye, angetrieben durch ein 4h 'Potential Buy Signal' bei einem 4h-RSI von 63.6. Long-Positionen sind im übergeordneten Bärenmarkt regelbasiert verboten, während ein Short-Einstieg erst nach vollständiger Erschöpfung der Erholung im Widerstandsbereich von 28550–28750 Punkten und Bestätigung durch einen Sell-Trigger opportun wird. Bis dahin hat strikter Kapitalerhalt Vorrang.",
-        "evaluated_by": "gemini-3.8-flash-high [Account 2 Pro (pokeulm@gmail.com)]"
-      },
-      {
-        "symbol": "SP:SPX",
-        "name": "S&P 500",
-        "category": "Indizes",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "SHORT",
-        "new_signal": "NEUTRAL",
-        "old_score": 95,
-        "new_score": 50,
-        "price": 7592.4,
-        "setup_name": "Beobachten / Warten auf Short-Trigger am Widerstand",
-        "entry_range": [
-          7615.0,
-          7635.0
-        ],
-        "stop_loss": 7665.0,
-        "take_profit_2": 7495.0,
-        "reasons": [
-          "HTF-Struktur: 1D-Trend ist bärisch; kurzfristige Gegenbewegungen auf 1h/4h stellen klassische Bärenmarktrallyes dar und rechtfertigen niemals einen Long-Trade gegen die übergeordnete Marktstruktur.",
-          "SMC & Level: Der lokale Bullish Order Block (7571.88 - 7619.38) besitzt lediglich Grad D (Score 65, mitigiert, kein Sweep) und bietet keine tragfähige institutionelle Kauf-Konfluenz.",
-          "Trigger & Risiko: Das 4h 'Potential Buy Signal' tritt simultan mit dem Signal im NDX auf – gemäß unserer Desk-Leitregel indizieren zeitgleiche Micro-Signale über Index-Märkte hinweg Makro-Gefahr statt Diversifikation. Vor einem Short-Einstieg muss erst ein valider Reversal-Trigger am Widerstand abgewartet werden."
-        ],
-        "primary_timeframe": "4h",
-        "timeframe_label": "4h Lauerstellung",
-        "holding_period": "Warten auf Trigger",
-        "change_reason": "Ausstieg/Invalidierung: Setup nicht mehr aktiv (HTF-Struktur: 1D-Trend ist bärisch; kurzfristige Gegenbewegungen auf 1h/4h stellen klassische Bärenmarktrallyes dar und rechtfertigen niemals einen Long-Trade gegen die übergeordnete Marktstruktur.).",
-        "note": "Der S&P 500 konsolidiert in einem 1D-Bärenmarkt, während ein 4h 'Potential Buy Signal' für eine untergeordnete Entlastungsrallye sorgt. Prozyklische Long-Trades verbieten sich aufgrund des übergeordneten Abwärtstrends, während ein unbestätigter Short direkt in die Aufwärtsbewegung hinein ein schlechtes Timing aufweisen würde. Wir verharren diszipliniert an der Seitenlinie und lauern auf einen institutionellen Short-Trigger im Bereich der Widerstandszone bei 7615–7635 Punkten.",
-        "evaluated_by": "gemini-3.8-flash-high [Account 2 Pro (pokeulm@gmail.com)]"
-      },
-      {
-        "symbol": "TVC:NI225",
-        "name": "NI225",
-        "category": "Aktien",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "SHORT",
-        "new_signal": "NEUTRAL",
-        "old_score": 95,
-        "new_score": 48,
-        "price": 61336.41,
-        "setup_name": "Beobachten / Warten auf Short-Trigger am Widerstand",
-        "entry_range": [
-          61400.0,
-          61750.0
-        ],
-        "stop_loss": 62350.0,
-        "take_profit_2": 59350.0,
-        "reasons": [
-          "HTF-Struktur: Der 1D-Trend ist intakt bärisch (unter 233 EMA); untergeordnete Erholungen auf 1h/4h stellen reine Bärenmarktrallyes dar und dürfen gemäß institutionalem Regelwerk keinesfalls als 'LONG' gewertet werden.",
-          "SMC / Level: Der aktive bullische Order Block besitzt lediglich Grad D mit bereits 4 vorangegangenen Retests (R4, mitigated) und bietet keinerlei statistischen Edge oder institutionellen Schutz für eine Trendumkehr.",
-          "Indikatoren & Divergenzen: Der 4h-RSI notiert bei 63.56 im überkauften Bereich (>62 Chasing-Filter) bei bestehender regulärer bärischer Divergenz; das 4h 'Potential Buy Signal' ist ein Noise-Signal gegen den übergeordneten Makro-Trend."
-        ],
-        "primary_timeframe": "4h",
-        "timeframe_label": "4h Lauerstellung",
-        "holding_period": "Warten auf Trigger",
-        "change_reason": "Ausstieg/Invalidierung: Setup nicht mehr aktiv (HTF-Struktur: Der 1D-Trend ist intakt bärisch (unter 233 EMA); untergeordnete Erholungen auf 1h/4h stellen reine Bärenmarktrallyes dar und dürfen gemäß institutionalem Regelwerk keinesfalls als 'LONG' gewertet werden.).",
-        "note": "Trotz kurzfristiger Gegenbewegung auf 1h bleibt die 1D-Marktstruktur intakt bärisch, wodurch Long-Positionen infolge des 4h-RSI-Überkauftfilters (>62) und des ausgelaugten R4-Blocks strikt verboten sind. Gemäß institutionellem Risikomanagement und CAUTION-Status im Aktien-Sektor spekulieren wir nicht ins Messer, sondern warten auf den Abschluss der Erholungsbewegung im 4h Golden Pocket. Erst bei einem sauberen bärischen Reversal-Trigger am Widerstandsbereich 61.400–61.750 USD wird ein prozyklischer Short-Einstieg evaluiert; bis dahin verharren wir diszipliniert im Kapitalerhalt.",
-        "evaluated_by": "gemini-3.8-flash-high [Account 2 Pro (pokeulm@gmail.com)]"
-      }
-    ],
-    "notification_sent": false,
-    "provider": "telegram",
-    "raw_message": "🔄 Folgende 4 Einstufungen haben sich geändert:\n\n⚪ DJI (DJI):\n   Signalwechsel: LONG ➔ NEUTRAL (Score: 56%)\n   💡 Grund: Ausstieg/Invalidierung: Setup nicht mehr aktiv (HTF-Struktur: Das 1D- und 1W-Regime ist intakt bullisch; der 4h-Trend befindet sich in einer Korrekturbewegung (Pullback), die gemäß institutionellem Regelwerk im intakten Bullenmarkt keinesfalls als Short gehandelt werden darf.).\n   📝 KI-Rationale: Der Dow Jones konsolidiert innerhalb des übergeordneten 1D-Bullenmarkts, zeigt jedoch auf 4h mit 'Bull Alignment Ends' und bärisch...\n   Setup: Beobachten / Lauerstellung am Support (Buy the Dip)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n⚪ NDX (NDX):\n   Signalwechsel: SHORT ➔ NEUTRAL (Score: 52%)\n   💡 Grund: Ausstieg/Invalidierung: Setup nicht mehr aktiv (HTF-Struktur: Das 1D-Makro-Regime ist bärisch; untergeordnete 4h/1h-Aufwärtsbewegungen sind definitionsgemäß Bärenmarktrallyes und verbieten Long-Positionen kategorisch (4h RSI mit 63.6 zudem überkauft).).\n   📝 KI-Rationale: Der Nasdaq 100 befindet sich im 1D-Abwärtstrend, vollzieht jedoch aktuell eine taktische Bärenmarktrallye, angetrieben durch ein 4...\n   Setup: Beobachten / Warten auf Short-Trigger am Widerstand\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n⚪ S&P 500 (SPX):\n   Signalwechsel: SHORT ➔ NEUTRAL (Score: 50%)\n   💡 Grund: Ausstieg/Invalidierung: Setup nicht mehr aktiv (HTF-Struktur: 1D-Trend ist bärisch; kurzfristige Gegenbewegungen auf 1h/4h stellen klassische Bärenmarktrallyes dar und rechtfertigen niemals einen Long-Trade gegen die übergeordnete Marktstruktur.).\n   📝 KI-Rationale: Der S&P 500 konsolidiert in einem 1D-Bärenmarkt, während ein 4h 'Potential Buy Signal' für eine untergeordnete Entlastungsrallye s...\n   Setup: Beobachten / Warten auf Short-Trigger am Widerstand\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n⚪ NI225 (NI225):\n   Signalwechsel: SHORT ➔ NEUTRAL (Score: 48%)\n   💡 Grund: Ausstieg/Invalidierung: Setup nicht mehr aktiv (HTF-Struktur: Der 1D-Trend ist intakt bärisch (unter 233 EMA); untergeordnete Erholungen auf 1h/4h stellen reine Bärenmarktrallyes dar und dürfen gemäß institutionalem Regelwerk keinesfalls als 'LONG' gewertet werden.).\n   📝 KI-Rationale: Trotz kurzfristiger Gegenbewegung auf 1h bleibt die 1D-Marktstruktur intakt bärisch, wodurch Long-Positionen infolge des 4h-RSI-Üb...\n   Setup: Beobachten / Warten auf Short-Trigger am Widerstand\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
   }
 ]
