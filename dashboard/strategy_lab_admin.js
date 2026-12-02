@@ -158,6 +158,10 @@
           (activeList ? '<div class="grid grid-cols-1 md:grid-cols-2 gap-1.5">' + activeList + '</div>' : '<div class="text-[11px] text-slate-400">Aktuell keine offenen Inkubator-Positionen (wartet auf nächstes geschlossenes 4h/8h/1D-Signal).</div>') +
         '</div>';
     }
+    var liveIncBox = $('opus-incubator-live-box');
+    if (liveIncBox && incHtml) {
+      liveIncBox.innerHTML = incHtml;
+    }
 
     var caHtml = '';
     if (caAudit.equity_summary) {
