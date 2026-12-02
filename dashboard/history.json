@@ -1,5 +1,187 @@
 [
   {
+    "id": "evt_20261202_073312",
+    "timestamp": "2026-12-02T07:33:12.226540+00:00",
+    "timestamp_display": "02.12.2026 07:33 UTC",
+    "title": "🔔 TV-Signaländerung: 4 Assets aktualisiert",
+    "type": "SIGNAL_UPDATE",
+    "change_count": 4,
+    "changes": [
+      {
+        "symbol": "TRADEGATE:FB2A",
+        "name": "Meta Platforms (Tradegate)",
+        "category": "Tradegate / EU",
+        "change_type": "HTF_REVERSAL_WATCH",
+        "old_signal": "NEUTRAL",
+        "new_signal": "NEUTRAL",
+        "old_score": 68,
+        "new_score": 68,
+        "price": 590.5,
+        "setup_name": "🔭 HTF Reversal Watch (1W SHORT)",
+        "setup_family": "GENERIC_CONFLUENCE",
+        "entry_range": [
+          590.5,
+          590.5
+        ],
+        "stop_loss": 572.78,
+        "take_profit_2": 625.93,
+        "reasons": [
+          "1D Trend über EMA 233 bullisch",
+          "1W Makro-Trend bullisch bestätigt",
+          "SMC FVG: 4h Bearish Imbalance (579.5 - 601.7)",
+          "SMC FVG: 1D Bearish Imbalance (580.6 - 613.1)"
+        ],
+        "primary_timeframe": "4h",
+        "timeframe_label": "4h Beobachtung",
+        "holding_period": "Konsolidierung",
+        "change_reason": "HTF Trendwende-Alarm (1W SHORT): 1W degencoder Sell-Signal, 1W Reg. Bärische Divergenz.",
+        "note": "🔭 HTF REVERSAL WATCH (1W SHORT): 1W degencoder Sell-Signal, 1W Reg. Bärische Divergenz · Abstand zur EMA233: +8.0% (Stufe-1-Alarm, Auto-Trade wartet auf EMA233/4h-Bestätigung).",
+        "evaluated_by": "quantitative_engine",
+        "htf_reversal_watch": {
+          "direction": "SHORT",
+          "timeframe": "1W",
+          "label": "🔭 1W Reversal Watch (SHORT)",
+          "factors": [
+            "1W degencoder Sell-Signal",
+            "1W Reg. Bärische Divergenz"
+          ],
+          "ema233_distance_pct": 7.97,
+          "invalidation_level": 683.37
+        }
+      },
+      {
+        "symbol": "TRADEGATE:A1TNDG",
+        "name": "A1TNDG (Tradegate)",
+        "category": "Tradegate / EU",
+        "change_type": "HTF_REVERSAL_WATCH",
+        "old_signal": "NEUTRAL",
+        "new_signal": "NEUTRAL",
+        "old_score": 68,
+        "new_score": 68,
+        "price": 96.08,
+        "setup_name": "🔭 HTF Reversal Watch (1D LONG)",
+        "setup_family": "GENERIC_CONFLUENCE",
+        "entry_range": [
+          96.08,
+          96.08
+        ],
+        "stop_loss": 93.2,
+        "take_profit_2": 101.84,
+        "reasons": [
+          "1D Trend unter EMA 233 bärisch",
+          "1W Makro-Trend bärisch bestätigt",
+          "SMC FVG: 4h Bullish Imbalance (95.5 - 96.082)",
+          "SMC FVG: 1D Bullish Imbalance (95.5 - 96.082)"
+        ],
+        "primary_timeframe": "4h",
+        "timeframe_label": "4h Beobachtung",
+        "holding_period": "Konsolidierung",
+        "change_reason": "HTF Trendwende-Alarm (1D LONG): 1D degencoder Buy-Signal, 1D Reg. Bullische Divergenz.",
+        "note": "🔭 HTF REVERSAL WATCH (1D LONG): 1D degencoder Buy-Signal, 1D Reg. Bullische Divergenz · Abstand zur EMA233: -1.2% (Stufe-1-Alarm, Auto-Trade wartet auf EMA233/4h-Bestätigung).",
+        "evaluated_by": "quantitative_engine",
+        "htf_reversal_watch": {
+          "direction": "LONG",
+          "timeframe": "1D",
+          "label": "🔭 1D Reversal Watch (LONG)",
+          "factors": [
+            "1D degencoder Buy-Signal",
+            "1D Reg. Bullische Divergenz"
+          ],
+          "ema233_distance_pct": -1.21,
+          "invalidation_level": 93.91
+        }
+      },
+      {
+        "symbol": "TRADEGATE:AMD",
+        "name": "AMD (Tradegate)",
+        "category": "Tradegate / EU",
+        "change_type": "HTF_REVERSAL_WATCH",
+        "old_signal": "NEUTRAL",
+        "new_signal": "NEUTRAL",
+        "old_score": 62,
+        "new_score": 68,
+        "price": 410.1,
+        "setup_name": "🔭 HTF Reversal Watch (1D LONG)",
+        "setup_family": "GENERIC_CONFLUENCE",
+        "entry_range": [
+          412.0,
+          412.0
+        ],
+        "stop_loss": 399.64,
+        "take_profit_2": 436.72,
+        "reasons": [
+          "1D Trend unter EMA 233 bärisch",
+          "SMC OB: 1D Bullish Order Block [R13] Retest",
+          "Aktiv: 1h Reguläre Bullische Divergenz (Reversal)",
+          "Aktiv: 1h Reguläre Bärische Divergenz (Reversal)"
+        ],
+        "primary_timeframe": "1D",
+        "timeframe_label": "1D Lauerstellung",
+        "holding_period": "Warten auf Trigger",
+        "change_reason": "Risiko-Update: SL/TP angepasst (SL: 399.64, TP2: 436.72).",
+        "note": "🔭 HTF REVERSAL WATCH (1D LONG): 1D EMA-Fast zurückerobert, 1D degencoder Buy-Signal, 1D Reg. Bullische Divergenz · Abstand zur EMA233: -8.8% (Stufe-1-Alarm, Auto-Trade wartet auf EMA233/4h-Bestätigung).",
+        "evaluated_by": "quantitative_engine",
+        "htf_reversal_watch": {
+          "direction": "LONG",
+          "timeframe": "1D",
+          "label": "🔭 1D Reversal Watch (LONG)",
+          "factors": [
+            "1D EMA-Fast zurückerobert",
+            "1D degencoder Buy-Signal",
+            "1D Reg. Bullische Divergenz"
+          ],
+          "ema233_distance_pct": -8.8,
+          "invalidation_level": 359.75
+        }
+      },
+      {
+        "symbol": "TRADEGATE:PTX",
+        "name": "Palantir (Tradegate)",
+        "category": "Tradegate / EU",
+        "change_type": "HTF_REVERSAL_WATCH",
+        "old_signal": "NEUTRAL",
+        "new_signal": "NEUTRAL",
+        "old_score": 62,
+        "new_score": 62,
+        "price": 165.0,
+        "setup_name": "🔭 HTF Reversal Watch (1W SHORT)",
+        "setup_family": "GENERIC_CONFLUENCE",
+        "entry_range": [
+          164.32,
+          164.32
+        ],
+        "stop_loss": 159.39,
+        "take_profit_2": 174.18,
+        "reasons": [
+          "1D Trend über EMA 233 bullisch",
+          "1W Makro-Trend bullisch bestätigt",
+          "Aktiv: 1h Reguläre Bärische Divergenz (Reversal)",
+          "Aktiv: 4h Reguläre Bärische Divergenz (Reversal)"
+        ],
+        "primary_timeframe": "4h",
+        "timeframe_label": "4h Beobachtung",
+        "holding_period": "Konsolidierung",
+        "change_reason": "HTF Trendwende-Alarm (1W SHORT): 1W degencoder Sell-Signal, 1W Reg. Bärische Divergenz.",
+        "note": "🔭 HTF REVERSAL WATCH (1W SHORT): 1W degencoder Sell-Signal, 1W Reg. Bärische Divergenz · Abstand zur EMA233: +16.1% (Stufe-1-Alarm, Auto-Trade wartet auf EMA233/4h-Bestätigung).",
+        "evaluated_by": "quantitative_engine",
+        "htf_reversal_watch": {
+          "direction": "SHORT",
+          "timeframe": "1W",
+          "label": "🔭 1W Reversal Watch (SHORT)",
+          "factors": [
+            "1W degencoder Sell-Signal",
+            "1W Reg. Bärische Divergenz"
+          ],
+          "ema233_distance_pct": 16.1,
+          "invalidation_level": 194.2
+        }
+      }
+    ],
+    "notification_sent": false,
+    "provider": "telegram",
+    "raw_message": "🔄 Folgende 4 Einstufungen haben sich geändert:\n\n⚪ Meta Platforms (Tradegate) (FB2A):\n   Score-Sprung: 68% ➔ 68% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1W SHORT): 1W degencoder Sell-Signal, 1W Reg. Bärische Divergenz.\n   📝 KI-Rationale: 🔭 HTF REVERSAL WATCH (1W SHORT): 1W degencoder Sell-Signal, 1W Reg. Bärische Divergenz · Abstand zur EMA233: +8.0% (Stufe-1-Alarm,...\n   Setup: 🔭 HTF Reversal Watch (1W SHORT)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Beobachtung (Konsolidierung)\n\n⚪ A1TNDG (Tradegate) (A1TNDG):\n   Score-Sprung: 68% ➔ 68% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1D LONG): 1D degencoder Buy-Signal, 1D Reg. Bullische Divergenz.\n   📝 KI-Rationale: 🔭 HTF REVERSAL WATCH (1D LONG): 1D degencoder Buy-Signal, 1D Reg. Bullische Divergenz · Abstand zur EMA233: -1.2% (Stufe-1-Alarm, ...\n   Setup: 🔭 HTF Reversal Watch (1D LONG)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Beobachtung (Konsolidierung)\n\n⚪ AMD (Tradegate) (AMD):\n   Score-Sprung: 62% ➔ 68% (NEUTRAL)\n   💡 Grund: Risiko-Update: SL/TP angepasst (SL: 399.64, TP2: 436.72).\n   📝 KI-Rationale: 🔭 HTF REVERSAL WATCH (1D LONG): 1D EMA-Fast zurückerobert, 1D degencoder Buy-Signal, 1D Reg. Bullische Divergenz · Abstand zur EMA...\n   Setup: 🔭 HTF Reversal Watch (1D LONG)\n   ⏱️ Handlungs-Chart: 1D Chart · 1D Lauerstellung (Warten auf Trigger)\n\n⚪ Palantir (Tradegate) (PTX):\n   Score-Sprung: 62% ➔ 62% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1W SHORT): 1W degencoder Sell-Signal, 1W Reg. Bärische Divergenz.\n   📝 KI-Rationale: 🔭 HTF REVERSAL WATCH (1W SHORT): 1W degencoder Sell-Signal, 1W Reg. Bärische Divergenz · Abstand zur EMA233: +16.1% (Stufe-1-Alarm...\n   Setup: 🔭 HTF Reversal Watch (1W SHORT)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Beobachtung (Konsolidierung)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
+  },
+  {
     "id": "evt_20261202_060330",
     "timestamp": "2026-12-02T06:03:30.454868+00:00",
     "timestamp_display": "02.12.2026 06:03 UTC",
@@ -24566,99 +24748,5 @@
     "notification_sent": false,
     "provider": "telegram",
     "raw_message": "🔄 Folgende 2 Einstufungen haben sich geändert:\n\n⚪ NDX (NDX):\n   Signalwechsel: SHORT ➔ NEUTRAL (Score: 50%)\n   💡 Grund: Ausstieg/Invalidierung: Setup nicht mehr aktiv (1D-Makro-Trend ist bärisch, während 1W bullisch notiert (Makro-Konflikt erfordert Zurückhaltung).).\n   📝 KI-Rationale: Der Index befindet sich in einer dynamischen Erholungsbewegung innerhalb eines übergeordneten 1D-Abwärtstrends. Aufgrund des 4h/1h...\n   Setup: Beobachten / Warten auf Short-Trigger am Widerstand\n\n⚪ Palladium (Spot) (PALLADIUM):\n   Signalwechsel: SHORT ➔ NEUTRAL (Score: 48%)\n   💡 Grund: Ausstieg/Invalidierung: Setup nicht mehr aktiv (1W- und 1D-Makro-Trends sind strikt bärisch ausgerichtet (1W RSI 28.96 stark angeschlagen).).\n   📝 KI-Rationale: Palladium zeigt temporäre Stabilisierungsversuche am R3 Order Block, die Gesamtmarktstruktur auf 1D und 1W bleibt jedoch tief bäri...\n   Setup: Beobachten / Warten auf Short-Trigger am Widerstand\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
-  },
-  {
-    "id": "evt_20261112_074634",
-    "timestamp": "2026-11-12T07:46:34.182218+00:00",
-    "timestamp_display": "12.11.2026 07:46 UTC",
-    "title": "🔔 TV-Signaländerung: 3 Assets aktualisiert",
-    "type": "SIGNAL_UPDATE",
-    "change_count": 3,
-    "changes": [
-      {
-        "symbol": "TRADEGATE:CSA",
-        "name": "Cisco Systems (Tradegate)",
-        "category": "Tradegate / EU",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "NEUTRAL",
-        "new_signal": "LONG",
-        "old_score": 52,
-        "new_score": 96,
-        "price": 229.1,
-        "setup_name": "Hypothese 1: SMC Order Block [R4] Confluence",
-        "entry_range": [
-          227.27,
-          229.56
-        ],
-        "stop_loss": 221.08,
-        "take_profit_2": 254.76,
-        "reasons": [
-          "1D Trend über EMA 233 bullisch",
-          "1W Makro-Trend bullisch bestätigt",
-          "degencoder: 1D Institutional SELL Pocket (Upper Chaos Band über RFE 233)",
-          "degencoder: 1h Potential Buy Signal (Blaues Dreieck)"
-        ],
-        "change_reason": "Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend über EMA 233 bullisch).",
-        "note": "Strikte bullische Konfluenz (96%): Makro-Regime intakt (1D Trend über EMA 233 bullisch). 1h/4h Timing bestätigt nachlassenden Verkaufsdruck an der Support-Zone.",
-        "evaluated_by": "quantitative_engine"
-      },
-      {
-        "symbol": "TRADEGATE:MSF",
-        "name": "Microsoft (Tradegate)",
-        "category": "Tradegate / EU",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "NEUTRAL",
-        "new_signal": "LONG",
-        "old_score": 52,
-        "new_score": 96,
-        "price": 470.45,
-        "setup_name": "Hypothese 1: SMC Order Block [R1] Confluence",
-        "entry_range": [
-          467.23,
-          471.94
-        ],
-        "stop_loss": 454.51,
-        "take_profit_2": 523.77,
-        "reasons": [
-          "1D Trend über EMA 233 bullisch",
-          "1W Makro-Trend bullisch bestätigt",
-          "degencoder: 1D Institutional SELL Pocket (Upper Chaos Band über RFE 233)",
-          "degencoder: 1h Potential Buy Signal (Blaues Dreieck)"
-        ],
-        "change_reason": "Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend über EMA 233 bullisch).",
-        "note": "Strikte bullische Konfluenz (96%): Makro-Regime intakt (1D Trend über EMA 233 bullisch). 1h/4h Timing bestätigt nachlassenden Verkaufsdruck an der Support-Zone.",
-        "evaluated_by": "quantitative_engine"
-      },
-      {
-        "symbol": "TRADEGATE:45C",
-        "name": "Broadcom (Tradegate)",
-        "category": "Tradegate / EU",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "NEUTRAL",
-        "new_signal": "LONG",
-        "old_score": 46,
-        "new_score": 96,
-        "price": 206.5,
-        "setup_name": "Hypothese 1: SMC Order Block [R1] Confluence",
-        "entry_range": [
-          204.85,
-          206.91
-        ],
-        "stop_loss": 199.27,
-        "take_profit_2": 229.64,
-        "reasons": [
-          "1D Trend über EMA 233 bullisch",
-          "1W Makro-Trend bullisch bestätigt",
-          "degencoder: 1h Potential Buy Signal (Blaues Dreieck)",
-          "degencoder: 4h Potential Buy Signal (Blaues Dreieck)"
-        ],
-        "change_reason": "Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend über EMA 233 bullisch).",
-        "note": "Strikte bullische Konfluenz (96%): Makro-Regime intakt (1D Trend über EMA 233 bullisch). 1h/4h Timing bestätigt nachlassenden Verkaufsdruck an der Support-Zone.",
-        "evaluated_by": "quantitative_engine"
-      }
-    ],
-    "notification_sent": true,
-    "provider": "telegram",
-    "raw_message": "🔄 Folgende 3 Einstufungen haben sich geändert:\n\n🟢 Cisco Systems (Tradegate) (CSA):\n   Signalwechsel: NEUTRAL ➔ LONG (Score: 96%)\n   💡 Grund: Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend über EMA 233 bullisch).\n   📝 KI-Rationale: Strikte bullische Konfluenz (96%): Makro-Regime intakt (1D Trend über EMA 233 bullisch). 1h/4h Timing bestätigt nachlassenden Verk...\n   Setup: Hypothese 1: SMC Order Block [R4] Confluence\n   Entry: 227.27 | SL: 221.08 | TP2: 254.76\n\n🟢 Microsoft (Tradegate) (MSF):\n   Signalwechsel: NEUTRAL ➔ LONG (Score: 96%)\n   💡 Grund: Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend über EMA 233 bullisch).\n   📝 KI-Rationale: Strikte bullische Konfluenz (96%): Makro-Regime intakt (1D Trend über EMA 233 bullisch). 1h/4h Timing bestätigt nachlassenden Verk...\n   Setup: Hypothese 1: SMC Order Block [R1] Confluence\n   Entry: 467.23 | SL: 454.51 | TP2: 523.77\n\n🟢 Broadcom (Tradegate) (45C):\n   Signalwechsel: NEUTRAL ➔ LONG (Score: 96%)\n   💡 Grund: Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend über EMA 233 bullisch).\n   📝 KI-Rationale: Strikte bullische Konfluenz (96%): Makro-Regime intakt (1D Trend über EMA 233 bullisch). 1h/4h Timing bestätigt nachlassenden Verk...\n   Setup: Hypothese 1: SMC Order Block [R1] Confluence\n   Entry: 204.85 | SL: 199.27 | TP2: 229.64\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
   }
 ]
