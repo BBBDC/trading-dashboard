@@ -1,5 +1,102 @@
 [
   {
+    "id": "evt_20261202_133505",
+    "timestamp": "2026-12-02T13:35:05.276587+00:00",
+    "timestamp_display": "02.12.2026 13:35 UTC",
+    "title": "🔔 TV-Signaländerung: 2 Assets aktualisiert",
+    "type": "SIGNAL_UPDATE",
+    "change_count": 2,
+    "changes": [
+      {
+        "symbol": "TRADEGATE:A1TNDG",
+        "name": "A1TNDG (Tradegate)",
+        "category": "Tradegate / EU",
+        "change_type": "HTF_REVERSAL_WATCH",
+        "old_signal": "NEUTRAL",
+        "new_signal": "NEUTRAL",
+        "old_score": 68,
+        "new_score": 68,
+        "price": 96.7,
+        "setup_name": "🔭 HTF Reversal Watch (1W LONG)",
+        "setup_family": "GENERIC_CONFLUENCE",
+        "entry_range": [
+          96.7,
+          96.7
+        ],
+        "stop_loss": 93.8,
+        "take_profit_2": 102.5,
+        "reasons": [
+          "1D Trend unter EMA 233 bärisch",
+          "1W Makro-Trend bärisch bestätigt",
+          "SMC FVG: 4h Bullish Imbalance (96.121 - 96.7)",
+          "SMC FVG: 1D Bullish Imbalance (96.121 - 96.7)"
+        ],
+        "primary_timeframe": "4h",
+        "timeframe_label": "4h Beobachtung",
+        "holding_period": "Konsolidierung",
+        "change_reason": "HTF Trendwende-Alarm (1W LONG): 1W degencoder Buy-Signal, 1W Reg. Bullische Divergenz.",
+        "note": "🔭 HTF REVERSAL WATCH (1W LONG): 1W degencoder Buy-Signal, 1W Reg. Bullische Divergenz · Abstand zur EMA233: -1.9% (Stufe-1-Alarm, Auto-Trade wartet auf EMA233/4h-Bestätigung).",
+        "evaluated_by": "quantitative_engine",
+        "htf_reversal_watch": {
+          "direction": "LONG",
+          "timeframe": "1W",
+          "label": "🔭 1W Reversal Watch (LONG)",
+          "factors": [
+            "1W degencoder Buy-Signal",
+            "1W Reg. Bullische Divergenz"
+          ],
+          "ema233_distance_pct": -1.88,
+          "invalidation_level": 91.53
+        }
+      },
+      {
+        "symbol": "TRADEGATE:IBM",
+        "name": "IBM (Tradegate)",
+        "category": "Tradegate / EU",
+        "change_type": "HTF_REVERSAL_WATCH",
+        "old_signal": "NEUTRAL",
+        "new_signal": "NEUTRAL",
+        "old_score": 61,
+        "new_score": 49,
+        "price": 227.55,
+        "setup_name": "🔭 HTF Reversal Watch (1D SHORT)",
+        "setup_family": "GENERIC_CONFLUENCE",
+        "entry_range": [
+          227.1,
+          227.1
+        ],
+        "stop_loss": 220.29,
+        "take_profit_2": 240.73,
+        "reasons": [
+          "1D Trend über EMA 233 bullisch",
+          "1W Makro-Trend bullisch bestätigt",
+          "SMC FVG: 1D Bearish Imbalance (195.8 - 251.05)",
+          "Aktiv: 1h Reguläre Bärische Divergenz (Reversal)"
+        ],
+        "primary_timeframe": "4h",
+        "timeframe_label": "4h Beobachtung",
+        "holding_period": "Konsolidierung",
+        "change_reason": "HTF Trendwende-Alarm (1D SHORT): 1D degencoder Sell-Signal, 1D Reg. Bärische Divergenz.",
+        "note": "🔭 HTF REVERSAL WATCH (1D SHORT): 1D degencoder Sell-Signal, 1D Reg. Bärische Divergenz · Abstand zur EMA233: +5.0% (Stufe-1-Alarm, Auto-Trade wartet auf EMA233/4h-Bestätigung).",
+        "evaluated_by": "quantitative_engine",
+        "htf_reversal_watch": {
+          "direction": "SHORT",
+          "timeframe": "1D",
+          "label": "🔭 1D Reversal Watch (SHORT)",
+          "factors": [
+            "1D degencoder Sell-Signal",
+            "1D Reg. Bärische Divergenz"
+          ],
+          "ema233_distance_pct": 5.03,
+          "invalidation_level": 241.96
+        }
+      }
+    ],
+    "notification_sent": false,
+    "provider": "telegram",
+    "raw_message": "🔄 Folgende 2 Einstufungen haben sich geändert:\n\n⚪ A1TNDG (Tradegate) (A1TNDG):\n   Score-Sprung: 68% ➔ 68% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1W LONG): 1W degencoder Buy-Signal, 1W Reg. Bullische Divergenz.\n   📝 KI-Rationale: 🔭 HTF REVERSAL WATCH (1W LONG): 1W degencoder Buy-Signal, 1W Reg. Bullische Divergenz · Abstand zur EMA233: -1.9% (Stufe-1-Alarm, ...\n   Setup: 🔭 HTF Reversal Watch (1W LONG)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Beobachtung (Konsolidierung)\n\n⚪ IBM (Tradegate) (IBM):\n   Score-Sprung: 61% ➔ 49% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1D SHORT): 1D degencoder Sell-Signal, 1D Reg. Bärische Divergenz.\n   📝 KI-Rationale: 🔭 HTF REVERSAL WATCH (1D SHORT): 1D degencoder Sell-Signal, 1D Reg. Bärische Divergenz · Abstand zur EMA233: +5.0% (Stufe-1-Alarm,...\n   Setup: 🔭 HTF Reversal Watch (1D SHORT)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Beobachtung (Konsolidierung)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
+  },
+  {
     "id": "evt_20261202_130135",
     "timestamp": "2026-12-02T13:01:35.802147+00:00",
     "timestamp_display": "02.12.2026 13:01 UTC",
@@ -24427,151 +24524,5 @@
     "notification_sent": true,
     "provider": "telegram",
     "raw_message": "🔄 Folgende 1 Einstufungen haben sich geändert:\n\n🟢 Bayer (BAYN):\n   Signalwechsel: NEUTRAL ➔ LONG (Score: 92%)\n   💡 Grund: Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend über EMA 233 bullisch).\n   📝 KI-Rationale: 3-Säulen-Konfluenz (92%): Makro-Trend intakt, Zone bestätigt, Reversal-Trigger aktiv (1D Trend über EMA 233 bullisch)....\n   Setup: Hypothese 1: SMC Order Block [R1] Confirmed Retest\n   Entry: 56.05 | SL: 55.98 | TP2: 58.32\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
-  },
-  {
-    "id": "evt_20261112_160229",
-    "timestamp": "2026-11-12T16:02:29.647172+00:00",
-    "timestamp_display": "12.11.2026 16:02 UTC",
-    "title": "🔔 TV-Signaländerung: 5 Assets aktualisiert",
-    "type": "SIGNAL_UPDATE",
-    "change_count": 5,
-    "changes": [
-      {
-        "symbol": "NASDAQ:AMZN",
-        "name": "Amazon",
-        "category": "Big Tech",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "NEUTRAL",
-        "new_signal": "LONG",
-        "old_score": 42,
-        "new_score": 98,
-        "price": 268.68,
-        "setup_name": "🌟 A+ Konfluenz: degencoder Pocket/Trigger & Trendfolge",
-        "entry_range": [
-          267.22,
-          269.91
-        ],
-        "stop_loss": 251.01,
-        "take_profit_2": 333.63,
-        "reasons": [
-          "1D Trend über EMA 233 bullisch",
-          "1W Makro-Trend bullisch bestätigt",
-          "degencoder: 1D Institutional SELL Pocket (Upper Chaos > RFE 233)",
-          "SMC OB: 4h Bearish Order Block [R1] Retest"
-        ],
-        "change_reason": "Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend über EMA 233 bullisch).",
-        "note": "3-Säulen-Konfluenz (98%): Makro-Trend intakt, Zone bestätigt, Reversal-Trigger aktiv (1D Trend über EMA 233 bullisch).",
-        "evaluated_by": "quantitative_engine"
-      },
-      {
-        "symbol": "NASDAQ:PLTR",
-        "name": "Palantir",
-        "category": "Software / AI",
-        "change_type": "SETUP_UPDATE",
-        "old_signal": "SHORT",
-        "new_signal": "SHORT",
-        "old_score": 90,
-        "new_score": 95,
-        "price": 169.7199,
-        "setup_name": "Hypothese 1: SMC Order Block [R2] Confirmed Exhaustion",
-        "entry_range": [
-          169.33,
-          171.03
-        ],
-        "stop_loss": 178.32,
-        "take_profit_2": 139.39,
-        "reasons": [
-          "1D Trend unter EMA 233 bärisch",
-          "1W Makro-Trend bärisch bestätigt",
-          "SMC OB: 4h Bearish Order Block [R6] Retest",
-          "SMC OB: 1D Bearish Order Block [R2] Retest"
-        ],
-        "change_reason": "Setup-Update: Wechsel auf 'Hypothese 1: SMC Order Block [R2] Confirmed Exhaustion' (1D Trend unter EMA 233 bärisch).",
-        "note": "3-Säulen-Erschöpfung (95%): Makro-Bärenmarkt aktiv, Widerstandszone bestätigt, Sell-Trigger aktiv.",
-        "evaluated_by": "quantitative_engine"
-      },
-      {
-        "symbol": "NASDAQ:GOOG",
-        "name": "Alphabet (Google)",
-        "category": "Big Tech",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "NEUTRAL",
-        "new_signal": "SHORT",
-        "old_score": 52,
-        "new_score": 95,
-        "price": 292.476,
-        "setup_name": "Hypothese 1: SMC Order Block [R2] Confirmed Exhaustion",
-        "entry_range": [
-          291.67,
-          294.59
-        ],
-        "stop_loss": 295.87,
-        "take_profit_2": 279.58,
-        "reasons": [
-          "1D Trend unter EMA 233 bärisch",
-          "1W Makro-Trend bärisch bestätigt",
-          "SMC OB: 4h Bearish Order Block [R1] Retest",
-          "SMC OB: 1D Bearish Order Block [R2] Retest"
-        ],
-        "change_reason": "Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend unter EMA 233 bärisch).",
-        "note": "3-Säulen-Erschöpfung (95%): Makro-Bärenmarkt aktiv, Widerstandszone bestätigt, Sell-Trigger aktiv.",
-        "evaluated_by": "quantitative_engine"
-      },
-      {
-        "symbol": "NYSE:ORCL",
-        "name": "Oracle",
-        "category": "Enterprise Software",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "NEUTRAL",
-        "new_signal": "SHORT",
-        "old_score": 50,
-        "new_score": 90,
-        "price": 126.32,
-        "setup_name": "Hypothese 1: SMC Order Block Confluence",
-        "entry_range": [
-          125.36,
-          126.5
-        ],
-        "stop_loss": 130.2,
-        "take_profit_2": 115.5,
-        "reasons": [
-          "Makro-Trend (1W & 1D) ist bärisch mit regulärer und versteckter bärischer Divergenz auf Tagesbasis.",
-          "Exzellenter Bearish Order Block Grade A mit bestätigtem Liquiditäts-Sweep (is_sweep = true) und 1h 'Good Sell Signal'.",
-          "Erfüllung der Sektor-Erfordernis für Enterprise Software (Mindest-Score 88% erreicht, strikte Confluence vorliegend)."
-        ],
-        "change_reason": "Einstiegssignal: 3-fache Konfluenz bestätigt (Makro-Trend (1W & 1D) ist bärisch mit regulärer und versteckter bärischer Divergenz auf Tagesbasis.).",
-        "note": "ORCL bietet ein hochgradig asymmetrisches Short-Setup. Die Kombination aus bärischer 1D-Struktur, einem Grade-A Order Block mit erfolgtem Liquiditäts-Sweep und dem klaren 1h-Verkaufssignal liefert die nötige institutionelle Konfluenz. Risikomanagement erfolgt mit engem Stop knapp über dem OB-Top bei 130.20.",
-        "evaluated_by": "gemini-3.5-flash [AQ.Ab8...j2vQ]"
-      },
-      {
-        "symbol": "AMEX:SPY",
-        "name": "SPY",
-        "category": "Aktien",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "SHORT",
-        "new_signal": "NEUTRAL",
-        "old_score": 88,
-        "new_score": 52,
-        "price": 758.66,
-        "setup_name": "Beobachten / Warten auf Short-Trigger am Widerstand",
-        "entry_range": [
-          0,
-          0
-        ],
-        "stop_loss": 0,
-        "take_profit_2": 0,
-        "reasons": [
-          "Makro-Trend (1W & 1D) ist Bärisch unter anhaltendem Druck.",
-          "Vorhandener Bearish OB ist Grade B, 5-fach retested und bereits mitigated ohne frischen Liquiditäts-Sweep.",
-          "Strikter Filter: Kein valider Short-Einstieg ohne Sweep-First-Doktrin und klares VSA-Bestätigungsvolumen (aktuell Low Volume)."
-        ],
-        "change_reason": "Ausstieg/Invalidierung: Setup nicht mehr aktiv (Makro-Trend (1W & 1D) ist Bärisch unter anhaltendem Druck.).",
-        "note": "SPY befindet sich in einem intakten bärischen Makro-Regime. Das bisherige SHORT-Signal wird aufgrund der fortgeschrittenen Mitigation des B-Grade Order Blocks und fehlendem Sweep auf NEUTRAL herabgestuft, um Whipsaws zu vermeiden. Wir warten ab, bis ein frischer Sweep der Liquidität oberhalb von 768.82 stattfindet.",
-        "evaluated_by": "gemini-3.5-flash [AQ.Ab8...j2vQ]"
-      }
-    ],
-    "notification_sent": true,
-    "provider": "telegram",
-    "raw_message": "🔄 Folgende 5 Einstufungen haben sich geändert:\n\n🟢 Amazon (AMZN):\n   Signalwechsel: NEUTRAL ➔ LONG (Score: 98%)\n   💡 Grund: Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend über EMA 233 bullisch).\n   📝 KI-Rationale: 3-Säulen-Konfluenz (98%): Makro-Trend intakt, Zone bestätigt, Reversal-Trigger aktiv (1D Trend über EMA 233 bullisch)....\n   Setup: 🌟 A+ Konfluenz: degencoder Pocket/Trigger & Trendfolge\n   Entry: 267.22 | SL: 251.01 | TP2: 333.63\n\n🔴 Palantir (PLTR):\n   Score-Sprung: 90% ➔ 95% (SHORT)\n   💡 Grund: Setup-Update: Wechsel auf 'Hypothese 1: SMC Order Block [R2] Confirmed Exhaustion' (1D Trend unter EMA 233 bärisch).\n   📝 KI-Rationale: 3-Säulen-Erschöpfung (95%): Makro-Bärenmarkt aktiv, Widerstandszone bestätigt, Sell-Trigger aktiv....\n   Setup: Hypothese 1: SMC Order Block [R2] Confirmed Exhaustion\n   Entry: 169.33 | SL: 178.32 | TP2: 139.39\n\n🔴 Alphabet (Google) (GOOG):\n   Signalwechsel: NEUTRAL ➔ SHORT (Score: 95%)\n   💡 Grund: Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend unter EMA 233 bärisch).\n   📝 KI-Rationale: 3-Säulen-Erschöpfung (95%): Makro-Bärenmarkt aktiv, Widerstandszone bestätigt, Sell-Trigger aktiv....\n   Setup: Hypothese 1: SMC Order Block [R2] Confirmed Exhaustion\n   Entry: 291.67 | SL: 295.87 | TP2: 279.58\n\n🔴 Oracle (ORCL):\n   Signalwechsel: NEUTRAL ➔ SHORT (Score: 90%)\n   💡 Grund: Einstiegssignal: 3-fache Konfluenz bestätigt (Makro-Trend (1W & 1D) ist bärisch mit regulärer und versteckter bärischer Divergenz auf Tagesbasis.).\n   📝 KI-Rationale: ORCL bietet ein hochgradig asymmetrisches Short-Setup. Die Kombination aus bärischer 1D-Struktur, einem Grade-A Order Block mit er...\n   Setup: Hypothese 1: SMC Order Block Confluence\n   Entry: 125.36 | SL: 130.20 | TP2: 115.50\n\n⚪ SPY (SPY):\n   Signalwechsel: SHORT ➔ NEUTRAL (Score: 52%)\n   💡 Grund: Ausstieg/Invalidierung: Setup nicht mehr aktiv (Makro-Trend (1W & 1D) ist Bärisch unter anhaltendem Druck.).\n   📝 KI-Rationale: SPY befindet sich in einem intakten bärischen Makro-Regime. Das bisherige SHORT-Signal wird aufgrund der fortgeschrittenen Mitigat...\n   Setup: Beobachten / Warten auf Short-Trigger am Widerstand\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
   }
 ]
