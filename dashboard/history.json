@@ -1,5 +1,60 @@
 [
   {
+    "id": "evt_20261202_180245",
+    "timestamp": "2026-12-02T18:02:45.069515+00:00",
+    "timestamp_display": "02.12.2026 18:02 UTC",
+    "title": "🔔 TV-Signaländerung: 1 Asset aktualisiert",
+    "type": "SIGNAL_UPDATE",
+    "change_count": 1,
+    "changes": [
+      {
+        "symbol": "TRADEGATE:A1TNDG",
+        "name": "A1TNDG (Tradegate)",
+        "category": "Tradegate / EU",
+        "change_type": "HTF_REVERSAL_WATCH",
+        "old_signal": "NEUTRAL",
+        "new_signal": "NEUTRAL",
+        "old_score": 68,
+        "new_score": 68,
+        "price": 96.7,
+        "setup_name": "🔭 HTF Reversal Watch (1W LONG)",
+        "setup_family": "GENERIC_CONFLUENCE",
+        "entry_range": [
+          96.7,
+          96.7
+        ],
+        "stop_loss": 93.8,
+        "take_profit_2": 102.5,
+        "reasons": [
+          "1D Trend unter EMA 233 bärisch",
+          "1W Makro-Trend bärisch bestätigt",
+          "SMC FVG: 4h Bullish Imbalance (96.121 - 96.7)",
+          "SMC FVG: 1D Bullish Imbalance (96.121 - 96.7)"
+        ],
+        "primary_timeframe": "4h",
+        "timeframe_label": "4h Beobachtung",
+        "holding_period": "Konsolidierung",
+        "change_reason": "HTF Trendwende-Alarm (1W LONG): 1W degencoder Buy-Signal, 1W Reg. Bullische Divergenz.",
+        "note": "🔭 HTF REVERSAL WATCH (1W LONG): 1W degencoder Buy-Signal, 1W Reg. Bullische Divergenz · Abstand zur EMA233: -1.9% (Stufe-1-Alarm, Auto-Trade wartet auf EMA233/4h-Bestätigung).",
+        "evaluated_by": "quantitative_engine",
+        "htf_reversal_watch": {
+          "direction": "LONG",
+          "timeframe": "1W",
+          "label": "🔭 1W Reversal Watch (LONG)",
+          "factors": [
+            "1W degencoder Buy-Signal",
+            "1W Reg. Bullische Divergenz"
+          ],
+          "ema233_distance_pct": -1.88,
+          "invalidation_level": 91.53
+        }
+      }
+    ],
+    "notification_sent": false,
+    "provider": "telegram",
+    "raw_message": "🔄 Folgende 1 Einstufungen haben sich geändert:\n\n⚪ A1TNDG (Tradegate) (A1TNDG):\n   Score-Sprung: 68% ➔ 68% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1W LONG): 1W degencoder Buy-Signal, 1W Reg. Bullische Divergenz.\n   📝 KI-Rationale: 🔭 HTF REVERSAL WATCH (1W LONG): 1W degencoder Buy-Signal, 1W Reg. Bullische Divergenz · Abstand zur EMA233: -1.9% (Stufe-1-Alarm, ...\n   Setup: 🔭 HTF Reversal Watch (1W LONG)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Beobachtung (Konsolidierung)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
+  },
+  {
     "id": "evt_20261202_173244",
     "timestamp": "2026-12-02T17:32:44.132198+00:00",
     "timestamp_display": "02.12.2026 17:32 UTC",
@@ -23242,108 +23297,5 @@
     "notification_sent": false,
     "provider": "telegram",
     "raw_message": "🔄 Folgende 4 Einstufungen haben sich geändert:\n\n⚪ DJI (DJI):\n   Signalwechsel: LONG ➔ NEUTRAL (Score: 56%)\n   💡 Grund: Ausstieg/Invalidierung: Setup nicht mehr aktiv (HTF-Struktur: Das 1D- und 1W-Regime ist intakt bullisch; der 4h-Trend befindet sich in einer Korrekturbewegung (Pullback), die gemäß institutionellem Regelwerk im intakten Bullenmarkt keinesfalls als Short gehandelt werden darf.).\n   📝 KI-Rationale: Der Dow Jones konsolidiert innerhalb des übergeordneten 1D-Bullenmarkts, zeigt jedoch auf 4h mit 'Bull Alignment Ends' und bärisch...\n   Setup: Beobachten / Lauerstellung am Support (Buy the Dip)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n⚪ NDX (NDX):\n   Signalwechsel: SHORT ➔ NEUTRAL (Score: 52%)\n   💡 Grund: Ausstieg/Invalidierung: Setup nicht mehr aktiv (HTF-Struktur: Das 1D-Makro-Regime ist bärisch; untergeordnete 4h/1h-Aufwärtsbewegungen sind definitionsgemäß Bärenmarktrallyes und verbieten Long-Positionen kategorisch (4h RSI mit 63.6 zudem überkauft).).\n   📝 KI-Rationale: Der Nasdaq 100 befindet sich im 1D-Abwärtstrend, vollzieht jedoch aktuell eine taktische Bärenmarktrallye, angetrieben durch ein 4...\n   Setup: Beobachten / Warten auf Short-Trigger am Widerstand\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n⚪ S&P 500 (SPX):\n   Signalwechsel: SHORT ➔ NEUTRAL (Score: 50%)\n   💡 Grund: Ausstieg/Invalidierung: Setup nicht mehr aktiv (HTF-Struktur: 1D-Trend ist bärisch; kurzfristige Gegenbewegungen auf 1h/4h stellen klassische Bärenmarktrallyes dar und rechtfertigen niemals einen Long-Trade gegen die übergeordnete Marktstruktur.).\n   📝 KI-Rationale: Der S&P 500 konsolidiert in einem 1D-Bärenmarkt, während ein 4h 'Potential Buy Signal' für eine untergeordnete Entlastungsrallye s...\n   Setup: Beobachten / Warten auf Short-Trigger am Widerstand\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n⚪ NI225 (NI225):\n   Signalwechsel: SHORT ➔ NEUTRAL (Score: 48%)\n   💡 Grund: Ausstieg/Invalidierung: Setup nicht mehr aktiv (HTF-Struktur: Der 1D-Trend ist intakt bärisch (unter 233 EMA); untergeordnete Erholungen auf 1h/4h stellen reine Bärenmarktrallyes dar und dürfen gemäß institutionalem Regelwerk keinesfalls als 'LONG' gewertet werden.).\n   📝 KI-Rationale: Trotz kurzfristiger Gegenbewegung auf 1h bleibt die 1D-Marktstruktur intakt bärisch, wodurch Long-Positionen infolge des 4h-RSI-Üb...\n   Setup: Beobachten / Warten auf Short-Trigger am Widerstand\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
-  },
-  {
-    "id": "evt_20261113_000856",
-    "timestamp": "2026-11-13T00:08:56.324243+00:00",
-    "timestamp_display": "13.11.2026 00:08 UTC",
-    "title": "🔔 TV-Signaländerung: 3 Assets aktualisiert",
-    "type": "SIGNAL_UPDATE",
-    "change_count": 3,
-    "changes": [
-      {
-        "symbol": "TVC:NDX",
-        "name": "NDX",
-        "category": "Indizes / Devisen",
-        "change_type": "SETUP_UPDATE",
-        "old_signal": "SHORT",
-        "new_signal": "SHORT",
-        "old_score": 95,
-        "new_score": 95,
-        "price": 28289.1875,
-        "setup_name": "Hypothese 1: SMC Order Block [R3] Confirmed Exhaustion",
-        "entry_range": [
-          28232.61,
-          28515.5
-        ],
-        "stop_loss": 28973.81,
-        "take_profit_2": 25893.02,
-        "reasons": [
-          "1D Trend unter EMA 233 bärisch",
-          "SMC OB: 4h Bearish Order Block [R24] Retest",
-          "SMC OB: 1D Bearish Order Block [R3] Retest",
-          "degencoder: 4h Potential Buy Signal"
-        ],
-        "primary_timeframe": "4h",
-        "timeframe_label": "4h Core Swing",
-        "holding_period": "2–5 Tage",
-        "change_reason": "Setup-Update: Wechsel auf 'Hypothese 1: SMC Order Block [R3] Confirmed Exhaustion' (1D Trend unter EMA 233 bärisch).",
-        "note": "3-Säulen-Erschöpfung (95%): Makro-Bärenmarkt aktiv, Widerstandszone bestätigt, Sell-Trigger aktiv.",
-        "evaluated_by": "quantitative_engine"
-      },
-      {
-        "symbol": "SP:SPX",
-        "name": "S&P 500",
-        "category": "Indizes",
-        "change_type": "SETUP_UPDATE",
-        "old_signal": "SHORT",
-        "new_signal": "SHORT",
-        "old_score": 95,
-        "new_score": 95,
-        "price": 7592.4,
-        "setup_name": "Hypothese 1: SMC Order Block [R5] Confirmed Exhaustion",
-        "entry_range": [
-          7577.22,
-          7653.14
-        ],
-        "stop_loss": 7754.15,
-        "take_profit_2": 7026.27,
-        "reasons": [
-          "1D Trend unter EMA 233 bärisch",
-          "SMC OB: 4h Bullish Order Block [R1] Retest",
-          "SMC OB: 1D Bearish Order Block [R5] Retest",
-          "SMC: Kurs im 4h Golden Pocket (7576.06 - 7587.74)"
-        ],
-        "primary_timeframe": "4h",
-        "timeframe_label": "4h Core Swing",
-        "holding_period": "2–5 Tage",
-        "change_reason": "Setup-Update: Wechsel auf 'Hypothese 1: SMC Order Block [R5] Confirmed Exhaustion' (1D Trend unter EMA 233 bärisch).",
-        "note": "3-Säulen-Erschöpfung (95%): Makro-Bärenmarkt aktiv, Widerstandszone bestätigt, Sell-Trigger aktiv.",
-        "evaluated_by": "quantitative_engine"
-      },
-      {
-        "symbol": "TVC:NI225",
-        "name": "NI225",
-        "category": "Aktien",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "NEUTRAL",
-        "new_signal": "SHORT",
-        "old_score": 68,
-        "new_score": 95,
-        "price": 61537.71,
-        "setup_name": "Hypothese 1: SMC Order Block [R3] Confirmed Exhaustion",
-        "entry_range": [
-          61100.96,
-          61713.2
-        ],
-        "stop_loss": 62967.25,
-        "take_profit_2": 55119.97,
-        "reasons": [
-          "1D Trend unter EMA 233 bärisch",
-          "SMC OB: 4h Bullish Order Block [R3] Retest",
-          "SMC OB: 1D Bearish Order Block [R3] Retest",
-          "SMC: Kurs im 4h Golden Pocket (60991.17 - 61210.99)"
-        ],
-        "primary_timeframe": "4h",
-        "timeframe_label": "4h Core Swing",
-        "holding_period": "2–5 Tage",
-        "change_reason": "Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend unter EMA 233 bärisch).",
-        "note": "3-Säulen-Erschöpfung (95%): Makro-Bärenmarkt aktiv, Widerstandszone bestätigt, Sell-Trigger aktiv.",
-        "evaluated_by": "quantitative_engine"
-      }
-    ],
-    "notification_sent": true,
-    "provider": "telegram",
-    "raw_message": "🔄 Folgende 3 Einstufungen haben sich geändert:\n\n🔴 NDX (NDX):\n   Score-Sprung: 95% ➔ 95% (SHORT)\n   💡 Grund: Setup-Update: Wechsel auf 'Hypothese 1: SMC Order Block [R3] Confirmed Exhaustion' (1D Trend unter EMA 233 bärisch).\n   📝 KI-Rationale: 3-Säulen-Erschöpfung (95%): Makro-Bärenmarkt aktiv, Widerstandszone bestätigt, Sell-Trigger aktiv....\n   Setup: Hypothese 1: SMC Order Block [R3] Confirmed Exhaustion\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Core Swing (2–5 Tage)\n   Entry: 28,232.61 | SL: 28,973.81 | TP2: 25,893.02\n\n🔴 S&P 500 (SPX):\n   Score-Sprung: 95% ➔ 95% (SHORT)\n   💡 Grund: Setup-Update: Wechsel auf 'Hypothese 1: SMC Order Block [R5] Confirmed Exhaustion' (1D Trend unter EMA 233 bärisch).\n   📝 KI-Rationale: 3-Säulen-Erschöpfung (95%): Makro-Bärenmarkt aktiv, Widerstandszone bestätigt, Sell-Trigger aktiv....\n   Setup: Hypothese 1: SMC Order Block [R5] Confirmed Exhaustion\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Core Swing (2–5 Tage)\n   Entry: 7,577.22 | SL: 7,754.15 | TP2: 7,026.27\n\n🔴 NI225 (NI225):\n   Signalwechsel: NEUTRAL ➔ SHORT (Score: 95%)\n   💡 Grund: Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend unter EMA 233 bärisch).\n   📝 KI-Rationale: 3-Säulen-Erschöpfung (95%): Makro-Bärenmarkt aktiv, Widerstandszone bestätigt, Sell-Trigger aktiv....\n   Setup: Hypothese 1: SMC Order Block [R3] Confirmed Exhaustion\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Core Swing (2–5 Tage)\n   Entry: 61,100.96 | SL: 62,967.25 | TP2: 55,119.97\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
   }
 ]
