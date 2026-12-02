@@ -133,6 +133,20 @@
     var plIs = fore.placebo_is || {};
     var plHo = ho.placebo_holdout || {};
     var s3 = d.strat03_monthly_portfolio || {};
+    var ca = d.cross_asset_equities || {};
+    var caAudit = ca.audit || {};
+
+    var caHtml = '';
+    if (caAudit.equity_summary) {
+      caHtml =
+        '<div class="rounded-xl bg-slate-950/60 border border-cyan-500/30 p-3.5 space-y-2 mt-3">' +
+          '<div class="flex flex-wrap items-center justify-between gap-2">' +
+            '<span class="text-[11px] font-bold uppercase tracking-wide text-cyan-300">🌐 Aktien-/ETF-Quertest (' + esc(ca.equity_1d_count) + ' Titel 1D 2008–26 &bull; ' + esc(ca.equity_4h_count) + ' Titel 4h 2024–26)</span>' +
+            '<span class="text-[10px] font-mono text-emerald-300 font-bold">Cross-Asset Pass: ' + esc((caAudit.cross_asset_winners || []).join(', ')) + '</span>' +
+          '</div>' +
+          '<p class="text-[11px] text-slate-300 leading-relaxed">' + esc(caAudit.equity_summary) + '</p>' +
+        '</div>';
+    }
 
     var s3Html = '';
     if (s3.dual_momentum_monthly) {
@@ -160,7 +174,8 @@
           '</div>' +
         '</div>' +
         s3Html +
-      '</div>';
+      '</div>' +
+      caHtml;
   }
 
   function filteredStrategies(d) {
@@ -250,6 +265,31 @@
           '</div>';
       }
 
+      var eqHtml = '';
+      if (s.equity_cross_test) {
+        var eq = s.equity_cross_test;
+        var eqHo = eq.holdout_1d || {};
+        var eq4h = eq.recent_4h || {};
+        var eqOk = eq.equity_1d_holdout_pass;
+        eqHtml =
+          '<div class="mt-2 rounded-lg border ' + (eqOk ? 'border-cyan-500/40 bg-cyan-950/20' : 'border-slate-800 bg-slate-950/60') + ' p-2.5 text-[11px] font-mono space-y-1">' +
+            '<div class="flex flex-wrap items-center justify-between gap-2">' +
+              '<span class="font-bold ' + (eqOk ? 'text-cyan-300' : 'text-slate-300') + '">AKTIEN/ETFs (66 Titel 1D): ' + (eqOk ? 'CROSS-ASSET PASS' : (eq.equity_1d_is_pass ? 'IS PASS / HO FAIL' : '1D NEAR-MISS / FAIL')) + '</span>' +
+              '<span class="text-slate-300">1D-IS: tr=' + esc(eq.trades) + ', PF <b>' + num(eq.pf, 2) + '</b>, E[R] <b>' + signed(eq.exp_r, 3) + '</b>, t_cl ' + num(eq.t_clustered, 2) + ' | 1D-HO (22–26): tr=' + esc(eqHo.trades) + ', PF <b>' + num(eqHo.pf, 2) + '</b>, E[R] <b>' + signed(eqHo.exp_r, 3) + '</b>, t_cl ' + num(eqHo.t_clustered, 2) + ' | 4H (24–26): PF ' + num(eq4h.pf, 2) + '</span>' +
+            '</div>' +
+            (s.opus_equity_note ? '<div class="text-slate-400 font-sans">' + esc(s.opus_equity_note) + '</div>' : '') +
+          '</div>';
+      }
+
+      var caBadge = '';
+      if (s.cross_asset_status === 'CROSS_ASSET') {
+        caBadge = '<span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40">🌐 CROSS-ASSET</span>';
+      } else if (s.cross_asset_status === 'EQUITY_NEAR_MISS') {
+        caBadge = '<span class="px-2 py-0.5 rounded text-[10px] font-mono bg-sky-500/15 text-sky-300 border border-sky-500/30">📈 AKTIEN NEAR-MISS</span>';
+      } else if (s.cross_asset_status === 'CRYPTO_ONLY') {
+        caBadge = '<span class="px-2 py-0.5 rounded text-[10px] font-mono bg-slate-800 text-slate-400 border border-slate-700">🪙 CRYPTO-ONLY</span>';
+      }
+
       var coreBadge = s.opus_core_pick
         ? '<span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40">★ OPUS KERN ' + esc(s.opus_core_pick.suggested_weight_pct) + '%</span>'
         : (s.opus_reserve_note ? '<span class="px-2 py-0.5 rounded text-[10px] font-mono bg-slate-800 text-slate-300 border border-slate-700">' + esc(s.opus_reserve_note.status) + '</span>' : '');
@@ -274,7 +314,7 @@
             '<span class="px-1.5 py-0.5 rounded text-[10px] font-mono bg-slate-800 text-slate-300">' + esc((s.universes || []).join(', ')) + '</span>' +
             '<span class="px-1.5 py-0.5 rounded text-[10px] font-mono bg-slate-900 text-slate-400">' + esc(s.category) + '</span>' +
           '</div>' +
-          '<div class="flex items-center gap-2 flex-wrap">' + coreBadge + statusBadge(s.final_status) + '</div>' +
+          '<div class="flex items-center gap-2 flex-wrap">' + caBadge + coreBadge + statusBadge(s.final_status) + '</div>' +
         '</summary>' +
         '<div class="mt-3 pt-3 border-t border-slate-800/80 space-y-2 text-xs text-slate-300">' +
           '<p><b class="text-slate-200">Hypothese:</b> ' + esc(s.hypothesis) + '</p>' +
@@ -285,6 +325,7 @@
           '<p class="text-[11px] text-slate-400"><b class="text-slate-300">Batch / Pre-Screen:</b> ' + esc(s.pre_screen_reason) + '</p>' +
           runsHtml +
           hoHtml +
+          eqHtml +
           opusWhy +
         '</div>' +
       '</details>';
