@@ -1,5 +1,60 @@
 [
   {
+    "id": "evt_20261202_120326",
+    "timestamp": "2026-12-02T12:03:26.066177+00:00",
+    "timestamp_display": "02.12.2026 12:03 UTC",
+    "title": "🔔 TV-Signaländerung: 1 Asset aktualisiert",
+    "type": "SIGNAL_UPDATE",
+    "change_count": 1,
+    "changes": [
+      {
+        "symbol": "TRADEGATE:A1TNDG",
+        "name": "A1TNDG (Tradegate)",
+        "category": "Tradegate / EU",
+        "change_type": "HTF_REVERSAL_WATCH",
+        "old_signal": "NEUTRAL",
+        "new_signal": "NEUTRAL",
+        "old_score": 68,
+        "new_score": 68,
+        "price": 96.7,
+        "setup_name": "🔭 HTF Reversal Watch (1D LONG)",
+        "setup_family": "GENERIC_CONFLUENCE",
+        "entry_range": [
+          96.7,
+          96.7
+        ],
+        "stop_loss": 93.8,
+        "take_profit_2": 102.5,
+        "reasons": [
+          "1D Trend unter EMA 233 bärisch",
+          "1W Makro-Trend bärisch bestätigt",
+          "SMC FVG: 4h Bullish Imbalance (96.121 - 96.7)",
+          "SMC FVG: 1D Bullish Imbalance (96.121 - 96.7)"
+        ],
+        "primary_timeframe": "4h",
+        "timeframe_label": "4h Beobachtung",
+        "holding_period": "Konsolidierung",
+        "change_reason": "HTF Trendwende-Alarm (1D LONG): 1D EMA-Fast zurückerobert, 1D degencoder Buy-Signal.",
+        "note": "🔭 HTF REVERSAL WATCH (1D LONG): 1D EMA-Fast zurückerobert, 1D degencoder Buy-Signal · Abstand zur EMA233: -0.6% (Stufe-1-Alarm, Auto-Trade wartet auf EMA233/4h-Bestätigung).",
+        "evaluated_by": "quantitative_engine",
+        "htf_reversal_watch": {
+          "direction": "LONG",
+          "timeframe": "1D",
+          "label": "🔭 1D Reversal Watch (LONG)",
+          "factors": [
+            "1D EMA-Fast zurückerobert",
+            "1D degencoder Buy-Signal"
+          ],
+          "ema233_distance_pct": -0.55,
+          "invalidation_level": 93.94
+        }
+      }
+    ],
+    "notification_sent": false,
+    "provider": "telegram",
+    "raw_message": "🔄 Folgende 1 Einstufungen haben sich geändert:\n\n⚪ A1TNDG (Tradegate) (A1TNDG):\n   Score-Sprung: 68% ➔ 68% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1D LONG): 1D EMA-Fast zurückerobert, 1D degencoder Buy-Signal.\n   📝 KI-Rationale: 🔭 HTF REVERSAL WATCH (1D LONG): 1D EMA-Fast zurückerobert, 1D degencoder Buy-Signal · Abstand zur EMA233: -0.6% (Stufe-1-Alarm, Au...\n   Setup: 🔭 HTF Reversal Watch (1D LONG)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Beobachtung (Konsolidierung)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
+  },
+  {
     "id": "evt_20261202_103437",
     "timestamp": "2026-12-02T10:34:37.683031+00:00",
     "timestamp_display": "02.12.2026 10:34 UTC",
@@ -24710,72 +24765,5 @@
     "notification_sent": false,
     "provider": "telegram",
     "raw_message": "🔄 Folgende 9 Einstufungen haben sich geändert:\n\n🔴 SPY (SPY):\n   Score-Sprung: 95% ➔ 88% (SHORT)\n   💡 Grund: Konfluenz-Veränderung: Score springt von 95% auf 88% (Übergeordneter 1D- und 4h-Trend sind klar bärisch unter der 233 EMA Struktur mit aktiver versteckter bärischer Divergenz auf 1D/4h.).\n   📝 KI-Rationale: SPY zeigt eine klassische Trendfortsetzung im bärischen Makro-Regime (1D/4h BEARISH). Trotz Gegenbewegungen auf 1h sticht die vers...\n   Setup: Hypothese 1: SMC Order Block Confluence\n   Entry: 759.00 | SL: 769.50 | TP2: 725.00\n\n⚪ Alphabet (Google) (GOOG):\n   Signalwechsel: SHORT ➔ NEUTRAL (Score: 52%)\n   💡 Grund: Ausstieg/Invalidierung: Setup nicht mehr aktiv (Asset befindet sich zwar in der 1D Buy Pocket, allerdings ist der 1D/1W Makro-Trend stark bärisch.).\n   📝 KI-Rationale: Alphabet befindet sich in einer 1D Buy Pocket, jedoch ist die Gesamtausrichtung auf 1W und 1D bärisch. Zudem fehlt eine Volumen-Ab...\n   Setup: Beobachten / Lauerstellung am Support\n\n⚪ Broadcom (AVGO):\n   Signalwechsel: SHORT ➔ NEUTRAL (Score: 52%)\n   💡 Grund: Ausstieg/Invalidierung: Setup nicht mehr aktiv (Widersprüchliche Signal-Lage auf 4h (Potential Buy Signal vs. Good Sell Signal), was auf starkes Marktrauschen hindeutet.).\n   📝 KI-Rationale: Aufgrund historischer Underperformance im Halbleiter-Sektor und widersprüchlicher Indikatoren auf dem 4h-Chart greift hier das obe...\n   Setup: Beobachten / Warten auf Short-Trigger am Widerstand\n\n⚪ Intel (INTC):\n   Signalwechsel: SHORT ➔ NEUTRAL (Score: 52%)\n   💡 Grund: Ausstieg/Invalidierung: Setup nicht mehr aktiv (Makro-Struktur auf 1W (RSI 29.35) und 1D vollumfänglich bärisch.).\n   📝 KI-Rationale: Der Sektor Halbleiter weist eine historische Win-Rate von 0% auf. Der aktiven Bearish OB (Grade B, R2) fehlt die strukturelle Swee...\n   Setup: Beobachten / Warten auf Short-Trigger am Widerstand\n\n⚪ Oracle (ORCL):\n   Signalwechsel: SHORT ➔ NEUTRAL (Score: 50%)\n   💡 Grund: Ausstieg/Invalidierung: Setup nicht mehr aktiv (1D Makro-Trend ist bärisch; 1h RSI ist mit 67.04 nahe Überkauft-Zustand bei sehr schwachem Volumen.).\n   📝 KI-Rationale: Oracle läuft auf 1h in einen überkauften Bereich (RSI > 67) bei sehr geringem Volumen direkt an einem 1D bärischen Widerstandsumfe...\n   Setup: Beobachten / Warten auf Short-Trigger am Widerstand\n\n⚪ Palo Alto Networks (PANW):\n   Signalwechsel: SHORT ➔ NEUTRAL (Score: 50%)\n   💡 Grund: Ausstieg/Invalidierung: Setup nicht mehr aktiv (Übergeordneter Bärenmarkt auf 1W/1D verbietet ungeklärte Rebound-Longs.).\n   📝 KI-Rationale: Palo Alto Networks bietet aktuell keine institutionalisierte Konfluenz. Die vorliegende bullische Divergenz auf 4h steht im direkt...\n   Setup: Beobachten / Lauerstellung am Support\n\n... und 3 weitere Änderungen.\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
-  },
-  {
-    "id": "evt_20261112_124736",
-    "timestamp": "2026-11-12T12:47:36.871497+00:00",
-    "timestamp_display": "12.11.2026 12:47 UTC",
-    "title": "🔔 TV-Signaländerung: 2 Assets aktualisiert",
-    "type": "SIGNAL_UPDATE",
-    "change_count": 2,
-    "changes": [
-      {
-        "symbol": "TRADEGATE:45C",
-        "name": "Broadcom (Tradegate)",
-        "category": "Tradegate / EU",
-        "change_type": "SETUP_UPDATE",
-        "old_signal": "LONG",
-        "new_signal": "LONG",
-        "old_score": 96,
-        "new_score": 96,
-        "price": 206.55,
-        "setup_name": "Hypothese 1: SMC Order Block [R4] Confluence",
-        "entry_range": [
-          203.96,
-          206.01
-        ],
-        "stop_loss": 198.4,
-        "take_profit_2": 228.64,
-        "reasons": [
-          "1D Trend über EMA 233 bullisch",
-          "1W Makro-Trend bullisch bestätigt",
-          "degencoder: 1h Potential Buy Signal (Blaues Dreieck)",
-          "degencoder: 4h Potential Buy Signal (Blaues Dreieck)"
-        ],
-        "change_reason": "Setup-Update: Wechsel auf 'Hypothese 1: SMC Order Block [R4] Confluence' (1D Trend über EMA 233 bullisch).",
-        "note": "Strikte bullische Konfluenz (96%): Makro-Regime intakt (1D Trend über EMA 233 bullisch). 1h/4h Timing bestätigt nachlassenden Verkaufsdruck an der Support-Zone.",
-        "evaluated_by": "quantitative_engine"
-      },
-      {
-        "symbol": "TRADEGATE:NFC",
-        "name": "Netflix (Tradegate)",
-        "category": "Tradegate / EU",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "NEUTRAL",
-        "new_signal": "SHORT",
-        "old_score": 48,
-        "new_score": 95,
-        "price": 58.1,
-        "setup_name": "Hypothese 1: SMC Order Block [R1] Exhaustion",
-        "entry_range": [
-          57.9,
-          58.48
-        ],
-        "stop_loss": 60.05,
-        "take_profit_2": 51.52,
-        "reasons": [
-          "1D Trend unter EMA 233 bärisch",
-          "1W Makro-Trend bärisch bestätigt",
-          "degencoder: 1D Institutional BUY Pocket (Lower Chaos Band unter RFE 233)",
-          "degencoder: 1h Potential Buy Signal (Blaues Dreieck)"
-        ],
-        "change_reason": "Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend unter EMA 233 bärisch).",
-        "note": "Strikte bärische Erschöpfung (95%): Überhitzung an HTF-Widerstandszone (1D Trend unter EMA 233 bärisch). Bärische Momentum-Divergenz auf 1h/4h signalisiert Trendwende-Potenzial.",
-        "evaluated_by": "quantitative_engine"
-      }
-    ],
-    "notification_sent": true,
-    "provider": "telegram",
-    "raw_message": "🔄 Folgende 2 Einstufungen haben sich geändert:\n\n🟢 Broadcom (Tradegate) (45C):\n   Score-Sprung: 96% ➔ 96% (LONG)\n   💡 Grund: Setup-Update: Wechsel auf 'Hypothese 1: SMC Order Block [R4] Confluence' (1D Trend über EMA 233 bullisch).\n   📝 KI-Rationale: Strikte bullische Konfluenz (96%): Makro-Regime intakt (1D Trend über EMA 233 bullisch). 1h/4h Timing bestätigt nachlassenden Verk...\n   Setup: Hypothese 1: SMC Order Block [R4] Confluence\n   Entry: 203.96 | SL: 198.40 | TP2: 228.64\n\n🔴 Netflix (Tradegate) (NFC):\n   Signalwechsel: NEUTRAL ➔ SHORT (Score: 95%)\n   💡 Grund: Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend unter EMA 233 bärisch).\n   📝 KI-Rationale: Strikte bärische Erschöpfung (95%): Überhitzung an HTF-Widerstandszone (1D Trend unter EMA 233 bärisch). Bärische Momentum-Diverge...\n   Setup: Hypothese 1: SMC Order Block [R1] Exhaustion\n   Entry: 57.90 | SL: 60.05 | TP2: 51.52\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
   }
 ]
