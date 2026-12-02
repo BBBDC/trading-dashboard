@@ -1,5 +1,133 @@
 [
   {
+    "id": "evt_20261202_103437",
+    "timestamp": "2026-12-02T10:34:37.683031+00:00",
+    "timestamp_display": "02.12.2026 10:34 UTC",
+    "title": "🔔 TV-Signaländerung: 3 Assets aktualisiert",
+    "type": "SIGNAL_UPDATE",
+    "change_count": 3,
+    "changes": [
+      {
+        "symbol": "XETR:MUV2",
+        "name": "Munich Re",
+        "category": "Deutsche Aktien",
+        "change_type": "SIGNAL_CHANGE",
+        "old_signal": "NEUTRAL",
+        "new_signal": "LONG",
+        "old_score": 62,
+        "new_score": 89,
+        "price": 579.8,
+        "setup_name": "Hypothese 1: SMC Golden Confluence Reversal",
+        "setup_family": "ORDER_BLOCK_REVERSAL",
+        "entry_range": [
+          575.9,
+          579.4
+        ],
+        "stop_loss": 569.5,
+        "take_profit_2": 605.0,
+        "reasons": [
+          "HTF-Struktur: Intakter Makro-Aufwärtstrend auf 1W (RSI 68.46), 1D (RSI 52.04) und 4h (RSI 32.63, deutlich unter 62.0-Limit).",
+          "SMC / FVG / GP Level: Kurs (579.4) reagiert exakt im Bullish FVG (570.6 - 581.2) in Kombination mit dem 4h Golden Pocket (in_gp: true).",
+          "Trigger / Divergenz: Bestätigtes 1h Good Buy Signal (Blaues Dreieck) bei extrem überverkauftem 1h-RSI (19.4); VSA jedoch noch 'Very Low Volume', daher striktes Risikomanagement."
+        ],
+        "primary_timeframe": "1h",
+        "timeframe_label": "1h Fast Swing",
+        "holding_period": "6–24 Std.",
+        "change_reason": "Einstiegssignal: 3-fache Konfluenz bestätigt (HTF-Struktur: Intakter Makro-Aufwärtstrend auf 1W (RSI 68.46), 1D (RSI 52.04) und 4h (RSI 32.63, deutlich unter 62.0-Limit).).",
+        "note": "Makellose 3-fache Konfluenz aus übergeordnetem 1W/1D-Bullenmarkt, 4h Golden Pocket / Bullish FVG und einem bestätigten 1h Good Buy Signal bei stark überverkauftem 1h-RSI (19.4). Der Stop-Loss liegt strukturell sauber unterhalb des Bullish FVG (569.50). Aufgrund des noch geringen Volumens (Very Low Volume) greift AX-03: Bleibt ein impulsiver Anstieg innerhalb von 3–5 Stunden aus, wird die Position aktiv auf Einstand geschlossen.",
+        "evaluated_by": "gemini-4-hydrogen [low]",
+        "htf_reversal_watch": null
+      },
+      {
+        "symbol": "TRADEGATE:A1TNDG",
+        "name": "A1TNDG (Tradegate)",
+        "category": "Tradegate / EU",
+        "change_type": "HTF_REVERSAL_WATCH",
+        "old_signal": "NEUTRAL",
+        "new_signal": "NEUTRAL",
+        "old_score": 68,
+        "new_score": 68,
+        "price": 96.7,
+        "setup_name": "🔭 HTF Reversal Watch (1W LONG)",
+        "setup_family": "GENERIC_CONFLUENCE",
+        "entry_range": [
+          96.7,
+          96.7
+        ],
+        "stop_loss": 93.8,
+        "take_profit_2": 102.5,
+        "reasons": [
+          "1D Trend unter EMA 233 bärisch",
+          "1W Makro-Trend bärisch bestätigt",
+          "SMC FVG: 4h Bullish Imbalance (96.121 - 96.7)",
+          "SMC FVG: 1D Bullish Imbalance (96.121 - 96.7)"
+        ],
+        "primary_timeframe": "4h",
+        "timeframe_label": "4h Beobachtung",
+        "holding_period": "Konsolidierung",
+        "change_reason": "HTF Trendwende-Alarm (1W LONG): 1W degencoder Buy-Signal, 1W Reg. Bullische Divergenz.",
+        "note": "🔭 HTF REVERSAL WATCH (1W LONG): 1W degencoder Buy-Signal, 1W Reg. Bullische Divergenz · Abstand zur EMA233: -1.9% (Stufe-1-Alarm, Auto-Trade wartet auf EMA233/4h-Bestätigung).",
+        "evaluated_by": "quantitative_engine",
+        "htf_reversal_watch": {
+          "direction": "LONG",
+          "timeframe": "1W",
+          "label": "🔭 1W Reversal Watch (LONG)",
+          "factors": [
+            "1W degencoder Buy-Signal",
+            "1W Reg. Bullische Divergenz"
+          ],
+          "ema233_distance_pct": -1.88,
+          "invalidation_level": 91.53
+        }
+      },
+      {
+        "symbol": "TRADEGATE:RY6",
+        "name": "Realty Income (Tradegate)",
+        "category": "Tradegate / EU",
+        "change_type": "HTF_REVERSAL_WATCH",
+        "old_signal": "NEUTRAL",
+        "new_signal": "NEUTRAL",
+        "old_score": 68,
+        "new_score": 68,
+        "price": 54.45,
+        "setup_name": "🔭 HTF Reversal Watch (1D SHORT)",
+        "setup_family": "GENERIC_CONFLUENCE",
+        "entry_range": [
+          54.45,
+          54.45
+        ],
+        "stop_loss": 52.82,
+        "take_profit_2": 57.72,
+        "reasons": [
+          "1D Trend über EMA 233 bullisch",
+          "1W Makro-Trend bullisch bestätigt",
+          "SMC OB: 4h Bearish Order Block [R25] Retest",
+          "SMC FVG: 4h Bearish Imbalance (54.4 - 54.75)"
+        ],
+        "primary_timeframe": "4h",
+        "timeframe_label": "4h Lauerstellung",
+        "holding_period": "Warten auf Trigger",
+        "change_reason": "HTF Trendwende-Alarm (1D SHORT): 1D degencoder Sell-Signal, 1D Reg. Bärische Divergenz.",
+        "note": "🔭 HTF REVERSAL WATCH (1D SHORT): 1D degencoder Sell-Signal, 1D Reg. Bärische Divergenz · Abstand zur EMA233: +4.6% (Stufe-1-Alarm, Auto-Trade wartet auf EMA233/4h-Bestätigung).",
+        "evaluated_by": "quantitative_engine",
+        "htf_reversal_watch": {
+          "direction": "SHORT",
+          "timeframe": "1D",
+          "label": "🔭 1D Reversal Watch (SHORT)",
+          "factors": [
+            "1D degencoder Sell-Signal",
+            "1D Reg. Bärische Divergenz"
+          ],
+          "ema233_distance_pct": 4.59,
+          "invalidation_level": 56.46
+        }
+      }
+    ],
+    "notification_sent": true,
+    "provider": "telegram",
+    "raw_message": "🔄 Folgende 3 Einstufungen haben sich geändert:\n\n🟢 Munich Re (MUV2):\n   Signalwechsel: NEUTRAL ➔ LONG (Score: 89%)\n   💡 Grund: Einstiegssignal: 3-fache Konfluenz bestätigt (HTF-Struktur: Intakter Makro-Aufwärtstrend auf 1W (RSI 68.46), 1D (RSI 52.04) und 4h (RSI 32.63, deutlich unter 62.0-Limit).).\n   📝 KI-Rationale: Makellose 3-fache Konfluenz aus übergeordnetem 1W/1D-Bullenmarkt, 4h Golden Pocket / Bullish FVG und einem bestätigten 1h Good Buy...\n   Setup: Hypothese 1: SMC Golden Confluence Reversal\n   ⏱️ Handlungs-Chart: 1h Chart · 1h Fast Swing (6–24 Std.)\n   Entry: 575.90 | SL: 569.50 | TP2: 605.00\n\n⚪ A1TNDG (Tradegate) (A1TNDG):\n   Score-Sprung: 68% ➔ 68% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1W LONG): 1W degencoder Buy-Signal, 1W Reg. Bullische Divergenz.\n   📝 KI-Rationale: 🔭 HTF REVERSAL WATCH (1W LONG): 1W degencoder Buy-Signal, 1W Reg. Bullische Divergenz · Abstand zur EMA233: -1.9% (Stufe-1-Alarm, ...\n   Setup: 🔭 HTF Reversal Watch (1W LONG)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Beobachtung (Konsolidierung)\n\n⚪ Realty Income (Tradegate) (RY6):\n   Score-Sprung: 68% ➔ 68% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1D SHORT): 1D degencoder Sell-Signal, 1D Reg. Bärische Divergenz.\n   📝 KI-Rationale: 🔭 HTF REVERSAL WATCH (1D SHORT): 1D degencoder Sell-Signal, 1D Reg. Bärische Divergenz · Abstand zur EMA233: +4.6% (Stufe-1-Alarm,...\n   Setup: 🔭 HTF Reversal Watch (1D SHORT)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
+  },
+  {
     "id": "evt_20261202_093302",
     "timestamp": "2026-12-02T09:33:02.533331+00:00",
     "timestamp_display": "02.12.2026 09:33 UTC",
@@ -24649,99 +24777,5 @@
     "notification_sent": true,
     "provider": "telegram",
     "raw_message": "🔄 Folgende 2 Einstufungen haben sich geändert:\n\n🟢 Broadcom (Tradegate) (45C):\n   Score-Sprung: 96% ➔ 96% (LONG)\n   💡 Grund: Setup-Update: Wechsel auf 'Hypothese 1: SMC Order Block [R4] Confluence' (1D Trend über EMA 233 bullisch).\n   📝 KI-Rationale: Strikte bullische Konfluenz (96%): Makro-Regime intakt (1D Trend über EMA 233 bullisch). 1h/4h Timing bestätigt nachlassenden Verk...\n   Setup: Hypothese 1: SMC Order Block [R4] Confluence\n   Entry: 203.96 | SL: 198.40 | TP2: 228.64\n\n🔴 Netflix (Tradegate) (NFC):\n   Signalwechsel: NEUTRAL ➔ SHORT (Score: 95%)\n   💡 Grund: Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend unter EMA 233 bärisch).\n   📝 KI-Rationale: Strikte bärische Erschöpfung (95%): Überhitzung an HTF-Widerstandszone (1D Trend unter EMA 233 bärisch). Bärische Momentum-Diverge...\n   Setup: Hypothese 1: SMC Order Block [R1] Exhaustion\n   Entry: 57.90 | SL: 60.05 | TP2: 51.52\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
-  },
-  {
-    "id": "evt_20261112_114341",
-    "timestamp": "2026-11-12T11:43:41.443696+00:00",
-    "timestamp_display": "12.11.2026 11:43 UTC",
-    "title": "🔔 TV-Signaländerung: 3 Assets aktualisiert",
-    "type": "SIGNAL_UPDATE",
-    "change_count": 3,
-    "changes": [
-      {
-        "symbol": "TRADEGATE:CSA",
-        "name": "Cisco Systems (Tradegate)",
-        "category": "Tradegate / EU",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "NEUTRAL",
-        "new_signal": "LONG",
-        "old_score": 48,
-        "new_score": 96,
-        "price": 227.0,
-        "setup_name": "Hypothese 1: SMC Order Block [R4] Confluence",
-        "entry_range": [
-          226.87,
-          229.16
-        ],
-        "stop_loss": 220.7,
-        "take_profit_2": 254.3,
-        "reasons": [
-          "1D Trend über EMA 233 bullisch",
-          "1W Makro-Trend bullisch bestätigt",
-          "degencoder: 1D Institutional SELL Pocket (Upper Chaos Band über RFE 233)",
-          "degencoder: 1h Potential Buy Signal (Blaues Dreieck)"
-        ],
-        "change_reason": "Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend über EMA 233 bullisch).",
-        "note": "Strikte bullische Konfluenz (96%): Makro-Regime intakt (1D Trend über EMA 233 bullisch). 1h/4h Timing bestätigt nachlassenden Verkaufsdruck an der Support-Zone.",
-        "evaluated_by": "quantitative_engine"
-      },
-      {
-        "symbol": "CRYPTOCAP:BTC.D",
-        "name": "BTC Dominanz",
-        "category": "Krypto-Makro",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "NEUTRAL",
-        "new_signal": "LONG",
-        "old_score": 45,
-        "new_score": 96,
-        "price": 60.96968774876723,
-        "setup_name": "Hypothese 1: degencoder Institutional Buy Pocket Reversal",
-        "entry_range": [
-          60.52,
-          61.13
-        ],
-        "stop_loss": 58.87,
-        "take_profit_2": 67.86,
-        "reasons": [
-          "1D Trend über EMA 233 bullisch",
-          "1W Makro-Trend bullisch bestätigt",
-          "degencoder: 1D Institutional BUY Pocket (Lower Chaos Band unter RFE 233)",
-          "degencoder: 1D Institutional SELL Pocket (Upper Chaos Band über RFE 233)"
-        ],
-        "change_reason": "Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend über EMA 233 bullisch).",
-        "note": "Strikte bullische Konfluenz (96%): Makro-Regime intakt (1D Trend über EMA 233 bullisch). 1h/4h Timing bestätigt nachlassenden Verkaufsdruck an der Support-Zone.",
-        "evaluated_by": "quantitative_engine"
-      },
-      {
-        "symbol": "TRADEGATE:45C",
-        "name": "Broadcom (Tradegate)",
-        "category": "Tradegate / EU",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "NEUTRAL",
-        "new_signal": "LONG",
-        "old_score": 46,
-        "new_score": 96,
-        "price": 205.3,
-        "setup_name": "Hypothese 1: SMC Order Block [R3] Confluence",
-        "entry_range": [
-          203.66,
-          205.71
-        ],
-        "stop_loss": 198.11,
-        "take_profit_2": 228.31,
-        "reasons": [
-          "1D Trend über EMA 233 bullisch",
-          "1W Makro-Trend bullisch bestätigt",
-          "degencoder: 4h Potential Buy Signal (Blaues Dreieck)",
-          "degencoder OB: 4h Bullish Order Block [R3] (196.0 - 208.5) mit Sweep"
-        ],
-        "change_reason": "Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend über EMA 233 bullisch).",
-        "note": "Strikte bullische Konfluenz (96%): Makro-Regime intakt (1D Trend über EMA 233 bullisch). 1h/4h Timing bestätigt nachlassenden Verkaufsdruck an der Support-Zone.",
-        "evaluated_by": "quantitative_engine"
-      }
-    ],
-    "notification_sent": true,
-    "provider": "telegram",
-    "raw_message": "🔄 Folgende 3 Einstufungen haben sich geändert:\n\n🟢 Cisco Systems (Tradegate) (CSA):\n   Signalwechsel: NEUTRAL ➔ LONG (Score: 96%)\n   💡 Grund: Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend über EMA 233 bullisch).\n   📝 KI-Rationale: Strikte bullische Konfluenz (96%): Makro-Regime intakt (1D Trend über EMA 233 bullisch). 1h/4h Timing bestätigt nachlassenden Verk...\n   Setup: Hypothese 1: SMC Order Block [R4] Confluence\n   Entry: 226.87 | SL: 220.70 | TP2: 254.30\n\n🟢 BTC Dominanz (BTC.D):\n   Signalwechsel: NEUTRAL ➔ LONG (Score: 96%)\n   💡 Grund: Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend über EMA 233 bullisch).\n   📝 KI-Rationale: Strikte bullische Konfluenz (96%): Makro-Regime intakt (1D Trend über EMA 233 bullisch). 1h/4h Timing bestätigt nachlassenden Verk...\n   Setup: Hypothese 1: degencoder Institutional Buy Pocket Reversal\n   Entry: 60.52 | SL: 58.87 | TP2: 67.86\n\n🟢 Broadcom (Tradegate) (45C):\n   Signalwechsel: NEUTRAL ➔ LONG (Score: 96%)\n   💡 Grund: Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend über EMA 233 bullisch).\n   📝 KI-Rationale: Strikte bullische Konfluenz (96%): Makro-Regime intakt (1D Trend über EMA 233 bullisch). 1h/4h Timing bestätigt nachlassenden Verk...\n   Setup: Hypothese 1: SMC Order Block [R3] Confluence\n   Entry: 203.66 | SL: 198.11 | TP2: 228.31\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
   }
 ]
