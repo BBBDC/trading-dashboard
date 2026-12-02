@@ -1,5 +1,60 @@
 [
   {
+    "id": "evt_20261202_080118",
+    "timestamp": "2026-12-02T08:01:18.996167+00:00",
+    "timestamp_display": "02.12.2026 08:01 UTC",
+    "title": "🔔 TV-Signaländerung: 1 Asset aktualisiert",
+    "type": "SIGNAL_UPDATE",
+    "change_count": 1,
+    "changes": [
+      {
+        "symbol": "XETR:DAX",
+        "name": "DAX 40",
+        "category": "Indizes",
+        "change_type": "HTF_REVERSAL_WATCH",
+        "old_signal": "NEUTRAL",
+        "new_signal": "NEUTRAL",
+        "old_score": 62,
+        "new_score": 62,
+        "price": 25558.8,
+        "setup_name": "🔭 HTF Reversal Watch (1W SHORT)",
+        "setup_family": "GENERIC_CONFLUENCE",
+        "entry_range": [
+          25558.8,
+          25558.8
+        ],
+        "stop_loss": 24792.04,
+        "take_profit_2": 27092.33,
+        "reasons": [
+          "1D Trend unter EMA 233 bärisch",
+          "Aktiv: 1h Versteckte Bullische Divergenz (Trendfolge)",
+          "Aktiv: 1h Versteckte Bärische Divergenz (Trendfolge)",
+          "Aktiv: 4h Reguläre Bärische Divergenz (Reversal)"
+        ],
+        "primary_timeframe": "4h",
+        "timeframe_label": "4h Beobachtung",
+        "holding_period": "Konsolidierung",
+        "change_reason": "HTF Trendwende-Alarm (1W SHORT): 1W unter EMA-Fast gekippt, 1W Reg. Bärische Divergenz.",
+        "note": "🔭 HTF REVERSAL WATCH (1W SHORT): 1W unter EMA-Fast gekippt, 1W Reg. Bärische Divergenz · Abstand zur EMA233: +1.1% (Stufe-1-Alarm, Auto-Trade wartet auf EMA233/4h-Bestätigung).",
+        "evaluated_by": "quantitative_engine",
+        "htf_reversal_watch": {
+          "direction": "SHORT",
+          "timeframe": "1W",
+          "label": "🔭 1W Reversal Watch (SHORT)",
+          "factors": [
+            "1W unter EMA-Fast gekippt",
+            "1W Reg. Bärische Divergenz"
+          ],
+          "ema233_distance_pct": 1.13,
+          "invalidation_level": 28417.06
+        }
+      }
+    ],
+    "notification_sent": false,
+    "provider": "telegram",
+    "raw_message": "🔄 Folgende 1 Einstufungen haben sich geändert:\n\n⚪ DAX 40 (DAX):\n   Score-Sprung: 62% ➔ 62% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1W SHORT): 1W unter EMA-Fast gekippt, 1W Reg. Bärische Divergenz.\n   📝 KI-Rationale: 🔭 HTF REVERSAL WATCH (1W SHORT): 1W unter EMA-Fast gekippt, 1W Reg. Bärische Divergenz · Abstand zur EMA233: +1.1% (Stufe-1-Alarm,...\n   Setup: 🔭 HTF Reversal Watch (1W SHORT)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Beobachtung (Konsolidierung)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
+  },
+  {
     "id": "evt_20261202_073312",
     "timestamp": "2026-12-02T07:33:12.226540+00:00",
     "timestamp_display": "02.12.2026 07:33 UTC",
@@ -24683,70 +24738,5 @@
     "notification_sent": false,
     "provider": "telegram",
     "raw_message": "🔄 Folgende 3 Einstufungen haben sich geändert:\n\n⚪ Microsoft (Tradegate) (MSF):\n   Signalwechsel: LONG ➔ NEUTRAL (Score: 58%)\n   💡 Grund: Ausstieg/Invalidierung: Setup nicht mehr aktiv (1D Makro-Trend ist bullisch, befindet sich aber in der 1D Sell Pocket bei gemischten Divergenz-Signalen.).\n   📝 KI-Rationale: Microsoft weist auf dem 4h-Chart zwar ein 'Good Buy Signal' auf, konsolidiert jedoch in der 1D Sell-Pocket unter schwindendem Volu...\n   Setup: Beobachten / Lauerstellung am Support (Buy the Dip)\n\n⚪ Cisco Systems (Tradegate) (CSA):\n   Signalwechsel: LONG ➔ NEUTRAL (Score: 52%)\n   💡 Grund: Ausstieg/Invalidierung: Setup nicht mehr aktiv (Makro-Trend (1D/1W) ist intakt bullisch, befindet sich jedoch in der 1D Sell-Pocket mit regulärer bärischer Divergenz.).\n   📝 KI-Rationale: Cisco befindet sich auf Tagesbasis im bullischen Trend, stösst jedoch in der Sell-Pocket auf Widerstand und konsolidiert auf 1h/4h...\n   Setup: Beobachten / Lauerstellung am Support (Buy the Dip)\n\n⚪ Broadcom (Tradegate) (45C):\n   Signalwechsel: LONG ➔ NEUTRAL (Score: 50%)\n   💡 Grund: Ausstieg/Invalidierung: Setup nicht mehr aktiv (Übergeordneter 1D-Trend ist bullisch, aber 4h und 1h befinden sich in einer bärischen Konsolidierungsphase.).\n   📝 KI-Rationale: Broadcom verteidigt zwar die Zone um den Bullish OB (R3), zeigt aber weder ein volatiles Reversal-Muster noch ausreichendes Handel...\n   Setup: Beobachten / Lauerstellung am Support (Buy the Dip)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
-  },
-  {
-    "id": "evt_20261112_082134",
-    "timestamp": "2026-11-12T08:21:34.792287+00:00",
-    "timestamp_display": "12.11.2026 08:21 UTC",
-    "title": "🔔 TV-Signaländerung: 2 Assets aktualisiert",
-    "type": "SIGNAL_UPDATE",
-    "change_count": 2,
-    "changes": [
-      {
-        "symbol": "TVC:NDX",
-        "name": "NDX",
-        "category": "Indizes / Devisen",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "SHORT",
-        "new_signal": "NEUTRAL",
-        "old_score": 95,
-        "new_score": 50,
-        "price": 28374.2524,
-        "setup_name": "Beobachten / Warten auf Short-Trigger am Widerstand",
-        "entry_range": [
-          28600.0,
-          28800.0
-        ],
-        "stop_loss": 29050.0,
-        "take_profit_2": 27420.0,
-        "reasons": [
-          "1D-Makro-Trend ist bärisch, während 1W bullisch notiert (Makro-Konflikt erfordert Zurückhaltung).",
-          "4h RSI mit 71.60 und 1h RSI mit 72.37 stark überkauft in einer untergeordneten Bärenmarktrallye.",
-          "1D Buy Pocket kollidiert mit übergeordnetem bärischen Order Block (R20) und 4h/1D bärischen Divergenzen."
-        ],
-        "change_reason": "Ausstieg/Invalidierung: Setup nicht mehr aktiv (1D-Makro-Trend ist bärisch, während 1W bullisch notiert (Makro-Konflikt erfordert Zurückhaltung).).",
-        "note": "Der Index befindet sich in einer dynamischen Erholungsbewegung innerhalb eines übergeordneten 1D-Abwärtstrends. Aufgrund des 4h/1h überkauften Zustands und der Sektor-Restriktionen (Mindest-Score 88%) jagen wir weder der Rallye hinterher, noch frontrunnen wir den Short unbestätigt. Geduldiges Beobachten der Reaktion an der oberen OB-Begrenzung bleibt die einzig professionelle Handlungsweise.",
-        "evaluated_by": "gemini-3.8-flash High [AQ.Ab8...j2vQ]"
-      },
-      {
-        "symbol": "TVC:PALLADIUM",
-        "name": "Palladium (Spot)",
-        "category": "Edelmetalle",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "SHORT",
-        "new_signal": "NEUTRAL",
-        "old_score": 92,
-        "new_score": 48,
-        "price": 1033.943,
-        "setup_name": "Beobachten / Warten auf Short-Trigger am Widerstand",
-        "entry_range": [
-          1055.0,
-          1065.0
-        ],
-        "stop_loss": 1082.0,
-        "take_profit_2": 990.0,
-        "reasons": [
-          "1W- und 1D-Makro-Trends sind strikt bärisch ausgerichtet (1W RSI 28.96 stark angeschlagen).",
-          "Untergeordnete Kaufsignale (4h/1h Buy-Dreiecke) stellen lediglich kurzfristige Gegenbewegungen dar und sind im Bärenmarkt keine validen Longs.",
-          "Historische Sektor-Performance für Edelmetalle mahnt zu absolutem Risikomanagement und selektivem Abwarten."
-        ],
-        "change_reason": "Ausstieg/Invalidierung: Setup nicht mehr aktiv (1W- und 1D-Makro-Trends sind strikt bärisch ausgerichtet (1W RSI 28.96 stark angeschlagen).).",
-        "note": "Palladium zeigt temporäre Stabilisierungsversuche am R3 Order Block, die Gesamtmarktstruktur auf 1D und 1W bleibt jedoch tief bärisch. Ein Long gegen das übergeordnete Makro-Regime ist gemäß institutioneller Risikoparameter ausgeschlossen. Wir halten die Füße still und beobachten das Verhalten an lokalen Swing-Highs für potenzielle Trendfolge-Shorts.",
-        "evaluated_by": "gemini-3.8-flash High [AQ.Ab8...j2vQ]"
-      }
-    ],
-    "notification_sent": false,
-    "provider": "telegram",
-    "raw_message": "🔄 Folgende 2 Einstufungen haben sich geändert:\n\n⚪ NDX (NDX):\n   Signalwechsel: SHORT ➔ NEUTRAL (Score: 50%)\n   💡 Grund: Ausstieg/Invalidierung: Setup nicht mehr aktiv (1D-Makro-Trend ist bärisch, während 1W bullisch notiert (Makro-Konflikt erfordert Zurückhaltung).).\n   📝 KI-Rationale: Der Index befindet sich in einer dynamischen Erholungsbewegung innerhalb eines übergeordneten 1D-Abwärtstrends. Aufgrund des 4h/1h...\n   Setup: Beobachten / Warten auf Short-Trigger am Widerstand\n\n⚪ Palladium (Spot) (PALLADIUM):\n   Signalwechsel: SHORT ➔ NEUTRAL (Score: 48%)\n   💡 Grund: Ausstieg/Invalidierung: Setup nicht mehr aktiv (1W- und 1D-Makro-Trends sind strikt bärisch ausgerichtet (1W RSI 28.96 stark angeschlagen).).\n   📝 KI-Rationale: Palladium zeigt temporäre Stabilisierungsversuche am R3 Order Block, die Gesamtmarktstruktur auf 1D und 1W bleibt jedoch tief bäri...\n   Setup: Beobachten / Warten auf Short-Trigger am Widerstand\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
   }
 ]
