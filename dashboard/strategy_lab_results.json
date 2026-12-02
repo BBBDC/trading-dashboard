@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T20:05:04.746544+00:00",
+  "generated_at": "2026-12-02T20:30:58.896531+00:00",
   "acceptance_criteria": {
     "min_trades": 100,
     "min_pf": 1.25,
@@ -284,6 +284,96 @@
         "STRAT_60": "Auf Aktien nicht bestätigt: Bei doppelten Kosten fast kein Edge mehr (IS 0.022), Holdout t_cl 1.65, und 24,5 % des R stammen aus RHM.DE. Crypto-only, auch dort eher eine Randposition."
       }
     }
+  },
+  "opus_incubator": {
+    "created_at": "2026-12-02T20:13:10.654207+00:00",
+    "virtual_capital": 10000.0,
+    "peak_capital": 10000.0,
+    "kill_switch_active": false,
+    "risk_config": {
+      "virtual_capital": 10000.0,
+      "base_risk_pct": 0.25,
+      "max_crypto_open": 5,
+      "max_equity_open": 6,
+      "max_single_asset_share": 0.35,
+      "kill_switch_dd_pct": 10.0
+    },
+    "crypto_strategies": [
+      {
+        "id": "STRAT_01",
+        "name": "Regime-Donchian-20/10",
+        "tf": "4h",
+        "weight_pct": 25,
+        "max_hold": 120,
+        "cost_rt": 0.002
+      },
+      {
+        "id": "STRAT_23",
+        "name": "OBV-Breakout",
+        "tf": "8h",
+        "weight_pct": 22,
+        "max_hold": 45,
+        "cost_rt": 0.002
+      },
+      {
+        "id": "STRAT_43",
+        "name": "Keltner-Breakout",
+        "tf": "8h",
+        "weight_pct": 22,
+        "max_hold": 45,
+        "cost_rt": 0.002
+      },
+      {
+        "id": "STRAT_42",
+        "name": "BB-Narrow-Breakout + Vol",
+        "tf": "4h",
+        "weight_pct": 16,
+        "max_hold": 40,
+        "cost_rt": 0.002
+      },
+      {
+        "id": "STRAT_16",
+        "name": "CMF > 0.10 Trend",
+        "tf": "8h",
+        "weight_pct": 15,
+        "max_hold": 45,
+        "cost_rt": 0.002
+      }
+    ],
+    "equity_strategies": [
+      {
+        "id": "STRAT_01",
+        "name": "Regime-Donchian-20/10",
+        "tf": "1d",
+        "weight_pct": 50,
+        "max_hold": 120,
+        "cost_rt": 0.001
+      },
+      {
+        "id": "STRAT_69",
+        "name": "Ultimate-Oscillator-Breakout",
+        "tf": "1d",
+        "weight_pct": 50,
+        "max_hold": 60,
+        "cost_rt": 0.001
+      }
+    ],
+    "active_trades": [],
+    "closed_trades": [],
+    "metrics": {
+      "active_count": 0,
+      "active_crypto": 0,
+      "active_equity": 0,
+      "total_closed": 0,
+      "wins": 0,
+      "losses": 0,
+      "win_rate_pct": 0.0,
+      "profit_factor": 0.0,
+      "total_r": 0,
+      "total_pnl_usd": 0
+    },
+    "drawdown_pct": 0.0,
+    "updated_at": "2026-12-02T20:30:58.195123+00:00"
   },
   "is_forensics": {
     "STRAT_01_CRYPTO_4h": {

@@ -135,6 +135,29 @@
     var s3 = d.strat03_monthly_portfolio || {};
     var ca = d.cross_asset_equities || {};
     var caAudit = ca.audit || {};
+    var inc = d.opus_incubator || {};
+    var incM = inc.metrics || {};
+
+    var incHtml = '';
+    if (inc.virtual_capital !== undefined) {
+      var activeList = (inc.active_trades || []).map(function (t) {
+        return '<div class="flex items-center justify-between gap-2 rounded bg-slate-900/80 px-2.5 py-1.5 border border-slate-800 text-[11px] font-mono">' +
+          '<span class="text-white font-bold">' + esc(t.strategy_id) + ' &bull; ' + esc(t.symbol) + ' (' + esc(t.tf) + ')</span>' +
+          '<span class="text-slate-300">Entry ' + num(t.entry_price, 4) + ' | SL ' + num(t.sl, 4) + ' | <b class="' + (t.unrealized_r >= 0 ? 'text-emerald-300' : 'text-rose-300') + '">' + signed(t.unrealized_r, 2) + ' R</b></span>' +
+        '</div>';
+      }).join('');
+      incHtml =
+        '<div class="rounded-xl bg-slate-950/60 border border-emerald-500/30 p-3.5 space-y-2 mt-3">' +
+          '<div class="flex flex-wrap items-center justify-between gap-2">' +
+            '<span class="text-[11px] font-bold uppercase tracking-wide text-emerald-300">🚀 Live Opus KI-Portfolio-Inkubator (0.5x Zielgröße &bull; Beta-Cap)</span>' +
+            '<span class="text-[10px] font-mono ' + (inc.kill_switch_active ? 'text-rose-300 font-bold' : 'text-emerald-300') + '">' +
+              (inc.kill_switch_active ? '🛑 KILL-SWITCH AKTIV' : '● AKTIV') +
+              ' | Kapital: $' + num(inc.virtual_capital, 2) + ' | DD: ' + num(inc.drawdown_pct, 2) + '% | Offen: ' + esc(incM.active_count || 0) + ' | Geschl.: ' + esc(incM.total_closed || 0) +
+            '</span>' +
+          '</div>' +
+          (activeList ? '<div class="grid grid-cols-1 md:grid-cols-2 gap-1.5">' + activeList + '</div>' : '<div class="text-[11px] text-slate-400">Aktuell keine offenen Inkubator-Positionen (wartet auf nächstes geschlossenes 4h/8h/1D-Signal).</div>') +
+        '</div>';
+    }
 
     var caHtml = '';
     if (caAudit.equity_summary) {
@@ -175,6 +198,7 @@
         '</div>' +
         s3Html +
       '</div>' +
+      incHtml +
       caHtml;
   }
 
