@@ -1,5 +1,101 @@
 [
   {
+    "id": "evt_20261202_013155",
+    "timestamp": "2026-12-02T01:31:55.890536+00:00",
+    "timestamp_display": "02.12.2026 01:31 UTC",
+    "title": "🔔 TV-Signaländerung: 2 Assets aktualisiert",
+    "type": "SIGNAL_UPDATE",
+    "change_count": 2,
+    "changes": [
+      {
+        "symbol": "KUCOIN:LYXEUSDT",
+        "name": "LYXEUSDT",
+        "category": "Crypto",
+        "change_type": "HTF_REVERSAL_WATCH",
+        "old_signal": "NEUTRAL",
+        "new_signal": "NEUTRAL",
+        "old_score": 62,
+        "new_score": 62,
+        "price": 0.2374,
+        "setup_name": "🔭 HTF Reversal Watch (1W SHORT)",
+        "setup_family": "GENERIC_CONFLUENCE",
+        "entry_range": [
+          0.2374,
+          0.2374
+        ],
+        "stop_loss": 0.23,
+        "take_profit_2": 0.25,
+        "reasons": [
+          "1D Trend unter EMA 233 bärisch",
+          "Aktiv: 1h Versteckte Bärische Divergenz (Trendfolge)",
+          "Aktiv: 1h Reguläre Bullische Divergenz (Reversal)",
+          "Aktiv: 1D Versteckte Bärische Divergenz (Trendfolge)"
+        ],
+        "primary_timeframe": "4h",
+        "timeframe_label": "4h Beobachtung",
+        "holding_period": "Konsolidierung",
+        "change_reason": "HTF Trendwende-Alarm (1W SHORT): 1W unter EMA-Fast gekippt, 1W degencoder Sell-Signal.",
+        "note": "🔭 HTF REVERSAL WATCH (1W SHORT): 1W unter EMA-Fast gekippt, 1W degencoder Sell-Signal · Abstand zur EMA233: +3.2% (Stufe-1-Alarm, Auto-Trade wartet auf EMA233/4h-Bestätigung).",
+        "evaluated_by": "quantitative_engine",
+        "htf_reversal_watch": {
+          "direction": "SHORT",
+          "timeframe": "1W",
+          "label": "🔭 1W Reversal Watch (SHORT)",
+          "factors": [
+            "1W unter EMA-Fast gekippt",
+            "1W degencoder Sell-Signal"
+          ],
+          "ema233_distance_pct": 3.22,
+          "invalidation_level": 0.33
+        }
+      },
+      {
+        "symbol": "BINANCE:GMXUSDT",
+        "name": "GMX",
+        "category": "Crypto",
+        "change_type": "HTF_REVERSAL_WATCH",
+        "old_signal": "NEUTRAL",
+        "new_signal": "NEUTRAL",
+        "old_score": 50,
+        "new_score": 52,
+        "price": 8.27,
+        "setup_name": "Beobachten / Lauerstellung am Support (Buy the Dip)",
+        "setup_family": "WAITING_OBSERVATION",
+        "entry_range": [
+          0.0,
+          0.0
+        ],
+        "stop_loss": 0.0,
+        "take_profit_2": 0.0,
+        "reasons": [
+          "HTF-Struktur: 1W (BULLISH, RSI 58.28), 3D (BULLISH, RSI 54.2), 1D (BULLISH, RSI 55.79, Neutral im Kanal) und 4h (BULLISH, RSI 42.94) bleiben aufwärtsgerichtet; nur der 1h-Timeframe ist BEARISH (RSI 30.88). Gegentrend-Shorts sind im intakten 1D-Bullenmarkt sowie gemäß AX-06 (Krypto-Quarantäne) strikt untersagt.",
+          "SMC / FVG / GP & degencoder: Aktuell liegt weder ein aktives Setup vor (active_setup: false) noch ein 1D-Golden-Pocket (in_gp: false), Buy Pocket (1D_buy_pocket: false), aktiver Order Block oder FVG (beide null). Gleichzeitig warnen 1D_sell_pocket (true), 4h 'Good Sell Signal (Kreis)' und 1h 'No Trade Zone' vor verfrühten Long-Einstiegen.",
+          "VSA / Divergenzen & Risiko-Gate: Auf 1D bestehen reguläre und versteckte bärische Divergenzen; auf 4h treffen 'Very High Volume' sowie eine reguläre bärische auf eine reguläre bullische Divergenz, während 1h 'Very Low Volume' bei RSI 30.88 (gemischte Divergenzen) aufweist. Sektor Crypto (9.8% Win-Rate, -253.8% PnL) verlangt gemäß AX-06 strikt mindestens Score 92% und eine klare 1D-trendkonforme Konfluenz."
+        ],
+        "primary_timeframe": "4h",
+        "timeframe_label": "4h Lauerstellung",
+        "holding_period": "Warten auf Trigger",
+        "change_reason": "Risiko-Update: SL/TP angepasst (SL: 0.00, TP2: 0.00).",
+        "note": "Bei einem aktuellen Kurs von 8.27 bleibt BINANCE:GMXUSDT im übergeordneten Bullenmarkt (1W/3D/1D/4h), steckt kurzfristig jedoch in einer 1h-Korrektur mit 'No Trade Zone' und gemischtem bärischen Gegenwind (1D_sell_pocket, 4h Good Sell Signal, bärische 1D-Divergenzen). Da weder ein bestätigter Long-Trigger (Good Buy Signal / Buy Area) noch ein verifiziertes SMC-Level (Order Block, FVG oder Golden Pocket) vorliegt und die Krypto-Quarantäne (AX-06) einen Score von mindestens 92% erfordert, ist Kapitalerhalt oberstes Gebot. Das Signal verharrt konsequent auf NEUTRAL (Hysterese gegenüber previous_signal), bis sich am Support eine klare bullische Struktur mit VSA-Displacement oder ein 1D-Strukturbruch für eine Neubewertung abzeichnet.",
+        "evaluated_by": "gemini-4-hydrogen [high]",
+        "htf_reversal_watch": {
+          "direction": "SHORT",
+          "timeframe": "1W",
+          "label": "🔭 1W Reversal Watch (SHORT)",
+          "factors": [
+            "1W degencoder Sell-Signal",
+            "1W Reg. Bärische Divergenz"
+          ],
+          "ema233_distance_pct": 16.28,
+          "invalidation_level": 8.84
+        }
+      }
+    ],
+    "notification_sent": false,
+    "provider": "telegram",
+    "raw_message": "🔄 Folgende 2 Einstufungen haben sich geändert:\n\n⚪ LYXEUSDT (LYXEUSDT):\n   Score-Sprung: 62% ➔ 62% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1W SHORT): 1W unter EMA-Fast gekippt, 1W degencoder Sell-Signal.\n   📝 KI-Rationale: 🔭 HTF REVERSAL WATCH (1W SHORT): 1W unter EMA-Fast gekippt, 1W degencoder Sell-Signal · Abstand zur EMA233: +3.2% (Stufe-1-Alarm, ...\n   Setup: 🔭 HTF Reversal Watch (1W SHORT)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Beobachtung (Konsolidierung)\n\n⚪ GMX (GMXUSDT):\n   Score-Sprung: 50% ➔ 52% (NEUTRAL)\n   💡 Grund: Risiko-Update: SL/TP angepasst (SL: 0.00, TP2: 0.00).\n   📝 KI-Rationale: Bei einem aktuellen Kurs von 8.27 bleibt BINANCE:GMXUSDT im übergeordneten Bullenmarkt (1W/3D/1D/4h), steckt kurzfristig jedoch in...\n   Setup: Beobachten / Lauerstellung am Support (Buy the Dip)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
+  },
+  {
     "id": "evt_20261201_203109",
     "timestamp": "2026-12-01T20:31:09.278987+00:00",
     "timestamp_display": "01.12.2026 20:31 UTC",
@@ -24548,45 +24644,5 @@
     "notification_sent": false,
     "provider": "telegram",
     "raw_message": "🔄 Folgende 1 Einstufungen haben sich geändert:\n\n⚪ Nvidia (Tradegate) (NVD):\n   Signalwechsel: SHORT ➔ NEUTRAL (Score: 48%)\n   💡 Grund: Ausstieg/Invalidierung: Setup nicht mehr aktiv (Makro-Trend (1D/4h) klar bärisch – Long-Signale erfordern zwingend eine makellose 1D Konfluenz.).\n   📝 KI-Rationale: Nvidia befindet sich im 1D-Bärenmarkt, zeigt aber eine 1D Buy Pocket. Aufgrund der historischen Underperformance dieses Setups (Un...\n   Setup: Beobachten / Warten auf Reversal-Bestätigung\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
-  },
-  {
-    "id": "evt_20261112_040642",
-    "timestamp": "2026-11-12T04:06:42.662595+00:00",
-    "timestamp_display": "12.11.2026 04:06 UTC",
-    "title": "🔔 TV-Signaländerung: 1 Asset aktualisiert",
-    "type": "SIGNAL_UPDATE",
-    "change_count": 1,
-    "changes": [
-      {
-        "symbol": "TVC:PALLADIUM",
-        "name": "Palladium (Spot)",
-        "category": "Edelmetalle",
-        "change_type": "SCORE_JUMP",
-        "old_signal": "SHORT",
-        "new_signal": "SHORT",
-        "old_score": 85,
-        "new_score": 92,
-        "price": 1036.533,
-        "setup_name": "Hypothese 1: SMC Order Block [R9] Exhaustion",
-        "entry_range": [
-          1034.97,
-          1045.34
-        ],
-        "stop_loss": 1073.34,
-        "take_profit_2": 920.88,
-        "reasons": [
-          "1D Trend unter EMA 233 bärisch",
-          "1W Makro-Trend bärisch bestätigt",
-          "degencoder: 1h Potential Buy Signal (Blaues Dreieck)",
-          "degencoder: 4h Potential Buy Signal (Blaues Dreieck)"
-        ],
-        "change_reason": "Konfluenz-Veränderung: Score springt von 85% auf 92% (1D Trend unter EMA 233 bärisch).",
-        "note": "Strikte bärische Erschöpfung (92%): Überhitzung an HTF-Widerstandszone (1D Trend unter EMA 233 bärisch). Bärische Momentum-Divergenz auf 1h/4h signalisiert Trendwende-Potenzial.",
-        "evaluated_by": "quantitative_engine"
-      }
-    ],
-    "notification_sent": true,
-    "provider": "telegram",
-    "raw_message": "🔄 Folgende 1 Einstufungen haben sich geändert:\n\n🔴 Palladium (Spot) (PALLADIUM):\n   Score-Sprung: 85% ➔ 92% (SHORT)\n   💡 Grund: Konfluenz-Veränderung: Score springt von 85% auf 92% (1D Trend unter EMA 233 bärisch).\n   📝 KI-Rationale: Strikte bärische Erschöpfung (92%): Überhitzung an HTF-Widerstandszone (1D Trend unter EMA 233 bärisch). Bärische Momentum-Diverge...\n   Setup: Hypothese 1: SMC Order Block [R9] Exhaustion\n   Entry: 1,034.97 | SL: 1,073.34 | TP2: 920.88\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
   }
 ]
