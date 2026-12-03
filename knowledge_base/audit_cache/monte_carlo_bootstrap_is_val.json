@@ -1,0 +1,146 @@
+[
+  {
+    "basket": "CRYPTO_4h",
+    "indicator": "B4_VSA",
+    "monte_carlo": {
+      "n_trades": 1894,
+      "n_sim": 5000,
+      "observed_mdd_r": 38.25,
+      "mc_mdd_p50_r": 27.08,
+      "mc_mdd_p95_r": 41.72,
+      "mc_mdd_p99_r": 50.76,
+      "risk_of_dd_pct": {
+        "10R": 100.0,
+        "15R": 99.94,
+        "20R": 92.62
+      }
+    },
+    "block_bootstrap": {
+      "n_trades": 1894,
+      "n_boot": 2000,
+      "mean_block": 10.0,
+      "observed_exp_r": 0.1165,
+      "boot_p_value": 0.0005,
+      "boot_exp_r_ci95": [
+        0.0465,
+        0.1855
+      ],
+      "boot_total_r_p05": 109.95,
+      "boot_total_r_p50": 217.55,
+      "boot_mdd_p95_r": 56.01
+    },
+    "outlier_stress": {
+      "removed_top_trades": 95,
+      "trimmed_exp_r": -0.009,
+      "trimmed_total_r": -16.21
+    }
+  },
+  {
+    "basket": "CRYPTO_1d",
+    "indicator": "BL_Donchian_20",
+    "monte_carlo": {
+      "n_trades": 219,
+      "n_sim": 5000,
+      "observed_mdd_r": 10.11,
+      "mc_mdd_p50_r": 9.42,
+      "mc_mdd_p95_r": 15.14,
+      "mc_mdd_p99_r": 18.69,
+      "risk_of_dd_pct": {
+        "10R": 41.42,
+        "15R": 5.28,
+        "20R": 0.42
+      }
+    },
+    "block_bootstrap": {
+      "n_trades": 219,
+      "n_boot": 2000,
+      "mean_block": 10.0,
+      "observed_exp_r": 0.3159,
+      "boot_p_value": 0.003,
+      "boot_exp_r_ci95": [
+        0.0945,
+        0.5354
+      ],
+      "boot_total_r_p05": 28.68,
+      "boot_total_r_p50": 69.01,
+      "boot_mdd_p95_r": 20.74
+    },
+    "outlier_stress": {
+      "removed_top_trades": 11,
+      "trimmed_exp_r": 0.1751,
+      "trimmed_total_r": 36.42
+    }
+  },
+  {
+    "basket": "CRYPTO_4h",
+    "indicator": "BL_Donchian_20",
+    "monte_carlo": {
+      "n_trades": 1505,
+      "n_sim": 5000,
+      "observed_mdd_r": 25.78,
+      "mc_mdd_p50_r": 24.5,
+      "mc_mdd_p95_r": 38.05,
+      "mc_mdd_p99_r": 45.83,
+      "risk_of_dd_pct": {
+        "10R": 100.0,
+        "15R": 99.54,
+        "20R": 82.6
+      }
+    },
+    "block_bootstrap": {
+      "n_trades": 1505,
+      "n_boot": 2000,
+      "mean_block": 10.0,
+      "observed_exp_r": 0.1249,
+      "boot_p_value": 0.0005,
+      "boot_exp_r_ci95": [
+        0.0421,
+        0.2071
+      ],
+      "boot_total_r_p05": 85.77,
+      "boot_total_r_p50": 185.22,
+      "boot_mdd_p95_r": 57.73
+    },
+    "outlier_stress": {
+      "removed_top_trades": 75,
+      "trimmed_exp_r": -0.003,
+      "trimmed_total_r": -4.3
+    }
+  },
+  {
+    "basket": "CRYPTO_8h",
+    "indicator": "BL_WMA233_Trend",
+    "monte_carlo": {
+      "n_trades": 231,
+      "n_sim": 5000,
+      "observed_mdd_r": 15.37,
+      "mc_mdd_p50_r": 10.65,
+      "mc_mdd_p95_r": 16.94,
+      "mc_mdd_p99_r": 20.8,
+      "risk_of_dd_pct": {
+        "10R": 59.96,
+        "15R": 11.7,
+        "20R": 1.48
+      }
+    },
+    "block_bootstrap": {
+      "n_trades": 231,
+      "n_boot": 2000,
+      "mean_block": 10.0,
+      "observed_exp_r": 0.239,
+      "boot_p_value": 0.009,
+      "boot_exp_r_ci95": [
+        0.0464,
+        0.4261
+      ],
+      "boot_total_r_p05": 17.16,
+      "boot_total_r_p50": 54.15,
+      "boot_mdd_p95_r": 23.55
+    },
+    "outlier_stress": {
+      "removed_top_trades": 12,
+      "trimmed_exp_r": 0.1129,
+      "trimmed_total_r": 24.72
+    }
+  }
+]

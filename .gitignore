@@ -6,6 +6,7 @@ __pycache__/
 .Python
 env/
 venv/
+.venv/
 ENV/
 
 # Sensitive Tokens & Credentials (CRITICAL: Never commit to Git!)
@@ -15,9 +16,11 @@ ENV/
 mcp_oauth_tokens.json
 gemini_config.json
 telegram_config.json
+notification_config.json
 knowledge_base/gemini_quota.json
 knowledge_base/user_pos_alert_state.json
 knowledge_base/signal_state.json
+knowledge_base/tv_mcp_state.json
 *.pem
 *.key
 
@@ -28,6 +31,8 @@ knowledge_base/signal_state.json
 .LSOverride
 knowledge_base/ohlcv_cache/*.json
 knowledge_base/backtest_cache/*
+knowledge_base/parquet_lake/*
+knowledge_base/audit_cache/sp500_1d/
 !knowledge_base/live_watchlists.json
 
 # Browser & Test Profiles
