@@ -1,5 +1,101 @@
 [
   {
+    "id": "evt_20261203_073534",
+    "timestamp": "2026-12-03T07:35:34.992742+00:00",
+    "timestamp_display": "03.12.2026 07:35 UTC",
+    "title": "🔔 TV-Signaländerung: 2 Assets aktualisiert",
+    "type": "SIGNAL_UPDATE",
+    "change_count": 2,
+    "changes": [
+      {
+        "symbol": "TRADEGATE:LOM",
+        "name": "Lockheed Martin (Tradegate)",
+        "category": "Tradegate / EU",
+        "change_type": "HTF_REVERSAL_WATCH",
+        "old_signal": "NEUTRAL",
+        "new_signal": "NEUTRAL",
+        "old_score": 68,
+        "new_score": 68,
+        "price": 557.6,
+        "setup_name": "🔭 HTF Reversal Watch (1D SHORT)",
+        "setup_family": "GENERIC_CONFLUENCE",
+        "entry_range": [
+          557.6,
+          557.6
+        ],
+        "stop_loss": 540.87,
+        "take_profit_2": 591.06,
+        "reasons": [
+          "1D Trend über EMA 233 bullisch",
+          "1W Makro-Trend bullisch bestätigt",
+          "SMC FVG: 4h Bearish Imbalance (549.2 - 566.4)",
+          "SMC FVG: 1D Bearish Imbalance (537.8 - 566.4)"
+        ],
+        "primary_timeframe": "4h",
+        "timeframe_label": "4h Beobachtung",
+        "holding_period": "Konsolidierung",
+        "change_reason": "HTF Trendwende-Alarm (1D SHORT): 1D degencoder Sell-Signal, 1D Reg. Bärische Divergenz.",
+        "note": "🔭 HTF REVERSAL WATCH (1D SHORT): 1D degencoder Sell-Signal, 1D Reg. Bärische Divergenz · Abstand zur EMA233: +6.2% (Stufe-1-Alarm, Auto-Trade wartet auf EMA233/4h-Bestätigung).",
+        "evaluated_by": "quantitative_engine",
+        "htf_reversal_watch": {
+          "direction": "SHORT",
+          "timeframe": "1D",
+          "label": "🔭 1D Reversal Watch (SHORT)",
+          "factors": [
+            "1D degencoder Sell-Signal",
+            "1D Reg. Bärische Divergenz"
+          ],
+          "ema233_distance_pct": 6.25,
+          "invalidation_level": 589.29
+        }
+      },
+      {
+        "symbol": "TRADEGATE:9MW",
+        "name": "Marvell Technology (Tradegate)",
+        "category": "Tradegate / EU",
+        "change_type": "HTF_REVERSAL_WATCH",
+        "old_signal": "NEUTRAL",
+        "new_signal": "NEUTRAL",
+        "old_score": 62,
+        "new_score": 50,
+        "price": 145.48,
+        "setup_name": "Beobachten / Warten auf Short-Trigger am Widerstand",
+        "setup_family": "WAITING_OBSERVATION",
+        "entry_range": [
+          145.16,
+          147.0
+        ],
+        "stop_loss": 148.5,
+        "take_profit_2": 138.8,
+        "reasons": [
+          "HTF-Struktur bärisch (1W BEARISH RSI 42.93; 1D BEARISH RSI 52.38 unter 233 EMA, kein 1D Sell Pocket), während 4h/1h noch BULLISH korrigieren (4h RSI 66.69, 1h RSI 74.13) – kein Short-Einstieg vor bärischem LTF-Strukturbruch (MSS/CHoCH).",
+          "Kurs (145.74) notiert im aktiven Bearish FVG (143.32–147.00, Midline 145.16) bei active_order_block=null; 1h zeigt zwar 'Sell Area (Rotes Kreuz)', jedoch blockieren 'No Trade Zone' auf 4h und 1h sowie das unbewertete Rausch-Signal 'Bear Alignment Ends'.",
+          "VSA & Divergenzen gemischt (4h High Volume mit regulärer bärischer Divergenz, aber 1h Very Low Volume und 1D/1h reguläre bullische Divergenz); ohne bestätigtes Good Sell Signal / Displacement (AX-02) wird der Sektor-Mindestscore von 92% (Tradegate / EU) klar verfehlt."
+        ],
+        "primary_timeframe": "4h",
+        "timeframe_label": "4h Lauerstellung",
+        "holding_period": "Warten auf Trigger",
+        "change_reason": "Risiko-Update: SL/TP angepasst (SL: 148.50, TP2: 138.80).",
+        "note": "Der übergeordnete Bärenmarkt auf 1W/1D stuft die aktuelle 4h/1h-Stärke als Erholungsbewegung am Widerstand (Bearish FVG 143.32–147.00) ein, weshalb Long-Trades strikt verboten sind. Für einen Short fehlen jedoch ein bestätigtes degencoder Good Sell Signal, ein 1h/4h-Strukturbruch (MSS) mit impulsiver bärischer Gegenkerze (AX-01/AX-02) sowie das Verlassen der 4h/1h 'No Trade Zone'. Angesichts der Tradegate/EU-Sektorrestriktion (Min-Score 92%, max. 2x Hebel) und des previous_signal 'NEUTRAL' bleibt das Kapital geschützt auf der Seitenlinie.",
+        "evaluated_by": "gemini-4-hydrogen [high]",
+        "htf_reversal_watch": {
+          "direction": "LONG",
+          "timeframe": "1W",
+          "label": "🔭 1W Reversal Watch (LONG)",
+          "factors": [
+            "1W degencoder Buy-Signal",
+            "1W Reg. Bullische Divergenz"
+          ],
+          "ema233_distance_pct": -22.68,
+          "invalidation_level": 53.92
+        }
+      }
+    ],
+    "notification_sent": false,
+    "provider": "telegram",
+    "raw_message": "🔄 Folgende 2 Einstufungen haben sich geändert:\n\n⚪ Lockheed Martin (Tradegate) (LOM):\n   Score-Sprung: 68% ➔ 68% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1D SHORT): 1D degencoder Sell-Signal, 1D Reg. Bärische Divergenz.\n   📝 KI-Rationale: 🔭 HTF REVERSAL WATCH (1D SHORT): 1D degencoder Sell-Signal, 1D Reg. Bärische Divergenz · Abstand zur EMA233: +6.2% (Stufe-1-Alarm,...\n   Setup: 🔭 HTF Reversal Watch (1D SHORT)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Beobachtung (Konsolidierung)\n\n⚪ Marvell Technology (Tradegate) (9MW):\n   Score-Sprung: 62% ➔ 50% (NEUTRAL)\n   💡 Grund: Risiko-Update: SL/TP angepasst (SL: 148.50, TP2: 138.80).\n   📝 KI-Rationale: Der übergeordnete Bärenmarkt auf 1W/1D stuft die aktuelle 4h/1h-Stärke als Erholungsbewegung am Widerstand (Bearish FVG 143.32–147...\n   Setup: Beobachten / Warten auf Short-Trigger am Widerstand\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
+  },
+  {
     "id": "evt_20261203_060301",
     "timestamp": "2026-12-03T06:03:01.990005+00:00",
     "timestamp_display": "03.12.2026 06:03 UTC",
@@ -21942,47 +22038,5 @@
     "notification_sent": true,
     "provider": "telegram",
     "raw_message": "🔄 Folgende 9 Einstufungen haben sich geändert:\n\n🔴 Alphabet A (Tradegate) (ABEA):\n   Score-Sprung: 93% ➔ 98% (SHORT)\n   💡 Grund: Setup-Update: Wechsel auf '🌟 A+ Konfluenz: degencoder Sell-Pocket & Reversal Trigger' (1D Trend unter EMA 233 bärisch).\n   📝 KI-Rationale: 3-Säulen-Erschöpfung (98%): Makro-Bärenmarkt aktiv, Widerstandszone bestätigt, Sell-Trigger aktiv....\n   Setup: 🌟 A+ Konfluenz: degencoder Sell-Pocket & Reversal Trigger\n   ⏱️ Handlungs-Chart: 1h Chart · 1h Fast Swing (6–24 Std.)\n   Entry: 272.60 | SL: 294.87 | TP2: 197.13\n\n🔴 ETHBTC (ETHBTC):\n   Score-Sprung: 98% ➔ 95% (SHORT)\n   💡 Grund: Setup-Update: Wechsel auf 'Hypothese 1: SMC Order Block [R1] Confirmed Exhaustion' (1D Trend unter EMA 233 bärisch).\n   📝 KI-Rationale: 3-Säulen-Erschöpfung (95%): Makro-Bärenmarkt aktiv, Widerstandszone bestätigt, Sell-Trigger aktiv....\n   Setup: Hypothese 1: SMC Order Block [R1] Confirmed Exhaustion\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Core Swing (2–5 Tage)\n   Entry: 0.03 | SL: 0.03 | TP2: 0.02\n\n🟢 Microsoft (Tradegate) (MSF):\n   Signalwechsel: NEUTRAL ➔ LONG (Score: 93%)\n   💡 Grund: Einstiegssignal: 3-fache Konfluenz bestätigt (Intakter Makro-Bullentrend (1W/1D über 233 EMA) mit versteckter bullischer Divergenz auf 1D als Trendfolgesignal.).\n   📝 KI-Rationale: Microsoft weist eine makellose HTF-Trendstruktur (1W/1D Bullish) auf. Der 4h/1h-Rücksetzer stellt einen gesunden Pullback an die K...\n   Setup: Hypothese 1: SMC Golden Confluence Reversal\n   ⏱️ Handlungs-Chart: 1W Chart · 3D/1W Makro (Mehrere Wochen)\n   Entry: 455.00 | SL: 444.50 | TP2: 515.00\n\n⚪ EOSUSD (EOSUSD):\n   Signalwechsel: LONG ➔ NEUTRAL (Score: 62%)\n   💡 Grund: Ausstieg/Invalidierung: Setup nicht mehr aktiv (Makro-Regime (1W, 3D, 1D) ist intakt bullisch; 4h/1h Konsolidierung ist lediglich ein Rücksetzer im Bullenmarkt.).\n   📝 KI-Rationale: EOS befindet sich in einem gesunden Makro-Aufwärtstrend (1D/1W bullisch), ist jedoch auf Stundenbasis nach einem impulsiven Anstie...\n   Setup: Beobachten / Lauerstellung am Support (Buy the Dip)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n⚪ BATUSD (BATUSD):\n   Signalwechsel: SHORT ➔ NEUTRAL (Score: 52%)\n   💡 Grund: Ausstieg/Invalidierung: Setup nicht mehr aktiv (Makro-Trend auf 1D ist bärisch, womit Long-Setups verschärften Restriktionen unterliegen (Crypto Sektor Cap & Score-Schwelle >= 92%).).\n   📝 KI-Rationale: Trotz des vorliegenden 'Good Buy Signals' auf 1h und eines Grade-A Order Blocks verhindert der übergeordnete 1D-Bärenmarkt ein dir...\n   Setup: Beobachten / Lauerstellung am Support (Buy the Dip)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n⚪ GMX (GMXUSDT):\n   Signalwechsel: SHORT ➔ NEUTRAL (Score: 52%)\n   💡 Grund: Ausstieg/Invalidierung: Setup nicht mehr aktiv (Makro-Trend (1D und 1W) ist klar bärisch, ein Long-Einstieg gegen den übergeordneten Trend ist nach Regelwerk nicht zulässig.).\n   📝 KI-Rationale: GMX zeigt zwar untergeordnete Erholungsansätze auf 1h/4h mit Kaufsignalen, befindet sich jedoch im übergeordneten 1D- und 1W-Bären...\n   Setup: Beobachten / Lauerstellung am Support\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n... und 3 weitere Änderungen.\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
-  },
-  {
-    "id": "evt_20261113_103544",
-    "timestamp": "2026-11-13T10:35:44.255819+00:00",
-    "timestamp_display": "13.11.2026 10:35 UTC",
-    "title": "🔔 TV-Signaländerung: 1 Asset aktualisiert",
-    "type": "SIGNAL_UPDATE",
-    "change_count": 1,
-    "changes": [
-      {
-        "symbol": "XETR:ADS",
-        "name": "Adidas",
-        "category": "Consumer / DAX",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "LONG",
-        "new_signal": "NEUTRAL",
-        "old_score": 95,
-        "new_score": 62,
-        "price": 177.45,
-        "setup_name": "Beobachten / Lauerstellung am Support (Buy the Dip)",
-        "entry_range": [
-          172.5,
-          174.5
-        ],
-        "stop_loss": 169.8,
-        "take_profit_2": 186.0,
-        "reasons": [
-          "1D Makro-Trend ist bullisch, aber der Kurs trifft auf einen gemilderten bärischen 4h Order Block (Grad C).",
-          "4h zeigt ein 'Good Sell Signal' während 1h mit sehr geringem Volumen ('Very Low Volume') konsolidiert.",
-          "Gemäß VSA-Regel fehlt die Volumen-Validierung für den 1h Buy-Trigger; Hysterese gebietet Abstufung auf NEUTRAL."
-        ],
-        "primary_timeframe": "4h",
-        "timeframe_label": "4h Lauerstellung",
-        "holding_period": "Warten auf Trigger",
-        "change_reason": "Ausstieg/Invalidierung: Setup nicht mehr aktiv (1D Makro-Trend ist bullisch, aber der Kurs trifft auf einen gemilderten bärischen 4h Order Block (Grad C).).",
-        "note": "Obwohl die Makro-Struktur auf 1D bullisch bleibt, stoßen wir aktuell auf Widerstand am bärischen Order Block (176.9 - 180.7). Ein direkter Einstieg ist aufgrund der schwachen VSA-Volumenbestätigung und des bärischen 4h-Triggers unzulässig. Wir gehen in Lauerstellung und warten auf einen sauberen Rücksetzer in die Support-Zone, um mit besserem CRV einzusteigen.",
-        "evaluated_by": "gemini-3.5-flash [AQ.Ab8...oFUw]"
-      }
-    ],
-    "notification_sent": false,
-    "provider": "telegram",
-    "raw_message": "🔄 Folgende 1 Einstufungen haben sich geändert:\n\n⚪ Adidas (ADS):\n   Signalwechsel: LONG ➔ NEUTRAL (Score: 62%)\n   💡 Grund: Ausstieg/Invalidierung: Setup nicht mehr aktiv (1D Makro-Trend ist bullisch, aber der Kurs trifft auf einen gemilderten bärischen 4h Order Block (Grad C).).\n   📝 KI-Rationale: Obwohl die Makro-Struktur auf 1D bullisch bleibt, stoßen wir aktuell auf Widerstand am bärischen Order Block (176.9 - 180.7). Ein ...\n   Setup: Beobachten / Lauerstellung am Support (Buy the Dip)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
   }
 ]
