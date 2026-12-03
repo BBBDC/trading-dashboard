@@ -1,5 +1,144 @@
 [
   {
+    "id": "evt_20261203_140502",
+    "timestamp": "2026-12-03T14:05:02.517168+00:00",
+    "timestamp_display": "03.12.2026 14:05 UTC",
+    "title": "🔔 TV-Signaländerung: 3 Assets aktualisiert",
+    "type": "SIGNAL_UPDATE",
+    "change_count": 3,
+    "changes": [
+      {
+        "symbol": "AMEX:DIA",
+        "name": "DIA",
+        "category": "Aktien",
+        "change_type": "HTF_REVERSAL_WATCH",
+        "old_signal": "NEUTRAL",
+        "new_signal": "NEUTRAL",
+        "old_score": 68,
+        "new_score": 68,
+        "price": 512.61,
+        "setup_name": "🔭 HTF Reversal Watch (1W SHORT)",
+        "setup_family": "GENERIC_CONFLUENCE",
+        "entry_range": [
+          512.61,
+          512.61
+        ],
+        "stop_loss": 497.23,
+        "take_profit_2": 543.37,
+        "reasons": [
+          "1D Trend über EMA 233 bullisch",
+          "1W Makro-Trend bullisch bestätigt",
+          "SMC: Kurs im 1D Golden Pocket (514.75 - 516.58)",
+          "SMC FVG: 4h Bearish Imbalance (509.33 - 514.7)"
+        ],
+        "primary_timeframe": "1D",
+        "timeframe_label": "1D Lauerstellung",
+        "holding_period": "Warten auf Trigger",
+        "change_reason": "HTF Trendwende-Alarm (1W SHORT): 1W unter EMA-Fast gekippt, 1W Reg. Bärische Divergenz.",
+        "note": "🔭 HTF REVERSAL WATCH (1W SHORT): 1W unter EMA-Fast gekippt, 1W Reg. Bärische Divergenz · Abstand zur EMA233: +0.0% (Stufe-1-Alarm, Auto-Trade wartet auf EMA233/4h-Bestätigung).",
+        "evaluated_by": "quantitative_engine",
+        "htf_reversal_watch": {
+          "direction": "SHORT",
+          "timeframe": "1W",
+          "label": "🔭 1W Reversal Watch (SHORT)",
+          "factors": [
+            "1W unter EMA-Fast gekippt",
+            "1W Reg. Bärische Divergenz"
+          ],
+          "ema233_distance_pct": 0.01,
+          "invalidation_level": 553.59
+        }
+      },
+      {
+        "symbol": "NASDAQ:PYPL",
+        "name": "PayPal",
+        "category": "Fintech",
+        "change_type": "HTF_REVERSAL_WATCH",
+        "old_signal": "NEUTRAL",
+        "new_signal": "NEUTRAL",
+        "old_score": 52,
+        "new_score": 68,
+        "price": 58.99,
+        "setup_name": "🔭 HTF Reversal Watch (1D SHORT)",
+        "setup_family": "GENERIC_CONFLUENCE",
+        "entry_range": [
+          58.99,
+          58.99
+        ],
+        "stop_loss": 57.22,
+        "take_profit_2": 62.53,
+        "reasons": [
+          "1D Trend über EMA 233 bullisch",
+          "1W Makro-Trend bullisch bestätigt",
+          "SMC FVG: 4h Bearish Imbalance (54.55 - 61.4)",
+          "SMC FVG: 1D Bearish Imbalance (53.68 - 61.37)"
+        ],
+        "primary_timeframe": "4h",
+        "timeframe_label": "4h Beobachtung",
+        "holding_period": "Konsolidierung",
+        "change_reason": "Risiko-Update: SL/TP angepasst (SL: 57.22, TP2: 62.53).",
+        "note": "🔭 HTF REVERSAL WATCH (1D SHORT): 1D degencoder Sell-Signal, 1D VSA Volumen-Spike (1.2x) · Abstand zur EMA233: +3.1% (Stufe-1-Alarm, Auto-Trade wartet auf EMA233/4h-Bestätigung).",
+        "evaluated_by": "quantitative_engine",
+        "htf_reversal_watch": {
+          "direction": "SHORT",
+          "timeframe": "1D",
+          "label": "🔭 1D Reversal Watch (SHORT)",
+          "factors": [
+            "1D degencoder Sell-Signal",
+            "1D VSA Volumen-Spike (1.2x)"
+          ],
+          "ema233_distance_pct": 3.15,
+          "invalidation_level": 64.3
+        }
+      },
+      {
+        "symbol": "CME:BTC1!",
+        "name": "BTC1!",
+        "category": "Aktien",
+        "change_type": "HTF_REVERSAL_WATCH",
+        "old_signal": "NEUTRAL",
+        "new_signal": "NEUTRAL",
+        "old_score": 62,
+        "new_score": 48,
+        "price": 52675.0,
+        "setup_name": "Beobachten / Warten auf Short-Trigger am Widerstand (1D Bearish / 1h No Trade Zone)",
+        "setup_family": "WAITING_OBSERVATION",
+        "entry_range": [
+          54500.0,
+          55500.0
+        ],
+        "stop_loss": 57000.0,
+        "take_profit_2": 47000.0,
+        "reasons": [
+          "HTF-Struktur: Alle vier Timeframes (1W RSI 34.2, 1D RSI 16.25, 4h RSI 21.92, 1h RSI 18.12) sind einheitlich BEARISH. Gemäß Regel 1 und AX-06 (Krypto-Basiswert) sind Gegen-Trend-Longs im 1D-Bärenmarkt strikt untersagt.",
+          "SMC / FVG / GP: Weder ein aktiver Order Block noch ein FVG noch ein Golden Pocket liegen vor (alle null bzw. false). Zwar ist das 1D Buy Pocket aktiv, auf 1h greift jedoch explizit eine 'No Trade Zone', und 4h/1h zeigen nur unbestätigte 'Potential Buy'- bzw. 'Buy Area'-Signale ohne bestätigtes Good Buy Signal.",
+          "VSA / Divergenzen: Auf 4h und 1h tritt 'Climax Volume' auf, jedoch ohne bestätigtes Displacement über die Signalkerze (AX-02 Absorptionsrisiko) und bei widersprüchlichen Divergenzen (4h Versteckte & Reguläre Bärische Divergenz; 1h Bullische vs. Bärische Divergenz)."
+        ],
+        "primary_timeframe": "4h",
+        "timeframe_label": "4h Lauerstellung",
+        "holding_period": "Warten auf Trigger",
+        "change_reason": "Risiko-Update: SL/TP angepasst (SL: 57000.00, TP2: 47000.00).",
+        "note": "Trotz extrem überverkaufter RSI-Werte (1D 16.25 / 1h 18.12) und Climax Volume bleibt CME:BTC1! aufgrund des geschlossenen bärischen Regimes von 1W bis 1h und der aktiven 1h 'No Trade Zone' strikt NEUTRAL. Ein Long verbietet sich ohne bestätigten Sweep, Reclaim und 4h/1D-Strukturbruch (AX-01/AX-06), während ein sofortiger Short bei 52515.0 in die 1D Buy Pocket ein Chasing mit akutem Short-Squeeze-Risiko wäre. Kapitalschutz hat Vorrang: Erst eine Erholung in eine potenzielle Widerstandszone (54500–55500) mit sauberem bärischem Reversal-Trigger oder ein bestätigter HTF-Trendwechsel rechtfertigt eine Neubewertung.",
+        "evaluated_by": "gemini-4-hydrogen [high]",
+        "htf_reversal_watch": {
+          "direction": "LONG",
+          "timeframe": "1D",
+          "label": "🔭 1D Reversal Watch (LONG)",
+          "factors": [
+            "1D degencoder Buy-Signal",
+            "1D Reg. Bullische Divergenz",
+            "1D VSA Volumen-Spike (1.5x)"
+          ],
+          "ema233_distance_pct": -24.18,
+          "invalidation_level": 44489.48
+        }
+      }
+    ],
+    "notification_sent": false,
+    "provider": "telegram",
+    "raw_message": "🔄 Folgende 3 Einstufungen haben sich geändert:\n\n⚪ DIA (DIA):\n   Score-Sprung: 68% ➔ 68% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1W SHORT): 1W unter EMA-Fast gekippt, 1W Reg. Bärische Divergenz.\n   📝 KI-Rationale: 🔭 HTF REVERSAL WATCH (1W SHORT): 1W unter EMA-Fast gekippt, 1W Reg. Bärische Divergenz · Abstand zur EMA233: +0.0% (Stufe-1-Alarm,...\n   Setup: 🔭 HTF Reversal Watch (1W SHORT)\n   ⏱️ Handlungs-Chart: 1D Chart · 1D Lauerstellung (Warten auf Trigger)\n\n⚪ PayPal (PYPL):\n   Score-Sprung: 52% ➔ 68% (NEUTRAL)\n   💡 Grund: Risiko-Update: SL/TP angepasst (SL: 57.22, TP2: 62.53).\n   📝 KI-Rationale: 🔭 HTF REVERSAL WATCH (1D SHORT): 1D degencoder Sell-Signal, 1D VSA Volumen-Spike (1.2x) · Abstand zur EMA233: +3.1% (Stufe-1-Alarm...\n   Setup: 🔭 HTF Reversal Watch (1D SHORT)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Beobachtung (Konsolidierung)\n\n⚪ BTC1! (BTC1!):\n   Score-Sprung: 62% ➔ 48% (NEUTRAL)\n   💡 Grund: Risiko-Update: SL/TP angepasst (SL: 57000.00, TP2: 47000.00).\n   📝 KI-Rationale: Trotz extrem überverkaufter RSI-Werte (1D 16.25 / 1h 18.12) und Climax Volume bleibt CME:BTC1! aufgrund des geschlossenen bärische...\n   Setup: Beobachten / Warten auf Short-Trigger am Widerstand (1D Bearish / 1h No Trade Zone)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
+  },
+  {
     "id": "evt_20261203_133643",
     "timestamp": "2026-12-03T13:36:43.809241+00:00",
     "timestamp_display": "03.12.2026 13:36 UTC",
@@ -20045,48 +20184,5 @@
     "notification_sent": true,
     "provider": "telegram",
     "raw_message": "🔄 Folgende 34 Einstufungen haben sich geändert:\n\n🟢 XYZ (XYZ):\n   Score-Sprung: 95% ➔ 98% (LONG)\n   💡 Grund: Setup-Update: Wechsel auf '🌟 A+ Konfluenz: degencoder Pocket/Trigger & Trendfolge' (1D Trend über EMA 233 bullisch).\n   📝 KI-Rationale: 3-Säulen-Konfluenz (98%): Makro-Trend intakt, Zone bestätigt, Reversal-Trigger aktiv (1D Trend über EMA 233 bullisch)....\n   Setup: 🌟 A+ Konfluenz: degencoder Pocket/Trigger & Trendfolge\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Core Swing (2–5 Tage)\n   Entry: 82.50 | SL: 82.67 | TP2: 84.92\n\n🟢 Microsoft (MSFT):\n   Score-Sprung: 98% ➔ 95% (LONG)\n   💡 Grund: Setup-Update: Wechsel auf 'Hypothese 1: SMC Order Block [R1] Confirmed Retest' (1D Trend über EMA 233 bullisch).\n   📝 KI-Rationale: 3-Säulen-Konfluenz (95%): Makro-Trend intakt, Zone bestätigt, Reversal-Trigger aktiv (1D Trend über EMA 233 bullisch)....\n   Setup: Hypothese 1: SMC Order Block [R1] Confirmed Retest\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Core Swing (2–5 Tage)\n   Entry: 520.66 | SL: 521.85 | TP2: 535.39\n\n🟢 DIA (DIA):\n   Score-Sprung: 98% ➔ 95% (LONG)\n   💡 Grund: Setup-Update: Wechsel auf 'Hypothese 1: SMC Order Block [R1] Confirmed Retest' (1D Trend über EMA 233 bullisch).\n   📝 KI-Rationale: 3-Säulen-Konfluenz (95%): Makro-Trend intakt, Zone bestätigt, Reversal-Trigger aktiv (1D Trend über EMA 233 bullisch)....\n   Setup: Hypothese 1: SMC Order Block [R1] Confirmed Retest\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Core Swing (2–5 Tage)\n   Entry: 517.35 | SL: 509.53 | TP2: 563.49\n\n🟢 Cisco Systems (Tradegate) (CSA):\n   Score-Sprung: 98% ➔ 95% (LONG)\n   💡 Grund: Setup-Update: Wechsel auf 'Hypothese 1: SMC Order Block [R5] Confirmed Retest' (1D Trend über EMA 233 bullisch).\n   📝 KI-Rationale: 3-Säulen-Konfluenz (95%): Makro-Trend intakt, Zone bestätigt, Reversal-Trigger aktiv (1D Trend über EMA 233 bullisch)....\n   Setup: Hypothese 1: SMC Order Block [R5] Confirmed Retest\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Core Swing (2–5 Tage)\n   Entry: 228.16 | SL: 220.39 | TP2: 263.64\n\n🟢 Erdgas Future (NG1!):\n   Score-Sprung: 95% ➔ 95% (LONG)\n   💡 Grund: Setup-Update: Wechsel auf 'Hypothese 1: SMC Order Block [R2] Confirmed Retest' (1D Trend über EMA 233 bullisch).\n   📝 KI-Rationale: 3-Säulen-Konfluenz (95%): Makro-Trend intakt, Zone bestätigt, Reversal-Trigger aktiv (1D Trend über EMA 233 bullisch)....\n   Setup: Hypothese 1: SMC Order Block [R2] Confirmed Retest\n   ⏱️ Handlungs-Chart: 1h Chart · 1h Fast Swing (6–24 Std.)\n   Entry: 3.21 | SL: 3.21 | TP2: 3.35\n\n🟢 DJI (DJI):\n   Score-Sprung: 95% ➔ 95% (LONG)\n   💡 Grund: Setup-Update: Wechsel auf 'Hypothese 1: SMC Order Block [R3] Confirmed Retest' (1D Trend über EMA 233 bullisch).\n   📝 KI-Rationale: 3-Säulen-Konfluenz (95%): Makro-Trend intakt, Zone bestätigt, Reversal-Trigger aktiv (1D Trend über EMA 233 bullisch)....\n   Setup: Hypothese 1: SMC Order Block [R3] Confirmed Retest\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Core Swing (2–5 Tage)\n   Entry: 51,852.56 | SL: 51,794.86 | TP2: 53,936.28\n\n... und 28 weitere Änderungen.\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
-  },
-  {
-    "id": "evt_20261113_153520",
-    "timestamp": "2026-11-13T15:35:20.308974+00:00",
-    "timestamp_display": "13.11.2026 15:35 UTC",
-    "title": "🔔 TV-Signaländerung: 1 Asset aktualisiert",
-    "type": "SIGNAL_UPDATE",
-    "change_count": 1,
-    "changes": [
-      {
-        "symbol": "XETR:ADS",
-        "name": "Adidas",
-        "category": "Consumer / DAX",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "NEUTRAL",
-        "new_signal": "LONG",
-        "old_score": 62,
-        "new_score": 98,
-        "price": 177.9,
-        "setup_name": "🌟 A+ Konfluenz: degencoder Pocket/Trigger & Trendfolge",
-        "entry_range": [
-          176.77,
-          178.56
-        ],
-        "stop_loss": 172.23,
-        "take_profit_2": 199.09,
-        "reasons": [
-          "1D Trend über EMA 233 bullisch",
-          "SMC OB: 4h Bearish Order Block [R1] Retest",
-          "SMC OB: 1D Bullish Order Block [R3] Retest",
-          "🌟 degencoder: 1h Good Buy Signal (Blaues Dreieck Umkehrkerze)"
-        ],
-        "primary_timeframe": "1h",
-        "timeframe_label": "1h Fast Swing",
-        "holding_period": "6–24 Std.",
-        "change_reason": "Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend über EMA 233 bullisch).",
-        "note": "3-Säulen-Konfluenz (98%): Makro-Trend intakt, Zone bestätigt, Reversal-Trigger aktiv (1D Trend über EMA 233 bullisch).",
-        "evaluated_by": "quantitative_engine"
-      }
-    ],
-    "notification_sent": true,
-    "provider": "telegram",
-    "raw_message": "🔄 Folgende 1 Einstufungen haben sich geändert:\n\n🟢 Adidas (ADS):\n   Signalwechsel: NEUTRAL ➔ LONG (Score: 98%)\n   💡 Grund: Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend über EMA 233 bullisch).\n   📝 KI-Rationale: 3-Säulen-Konfluenz (98%): Makro-Trend intakt, Zone bestätigt, Reversal-Trigger aktiv (1D Trend über EMA 233 bullisch)....\n   Setup: 🌟 A+ Konfluenz: degencoder Pocket/Trigger & Trendfolge\n   ⏱️ Handlungs-Chart: 1h Chart · 1h Fast Swing (6–24 Std.)\n   Entry: 176.77 | SL: 172.23 | TP2: 199.09\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
   }
 ]
