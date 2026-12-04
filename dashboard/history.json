@@ -1,5 +1,60 @@
 [
   {
+    "id": "evt_20261204_073411",
+    "timestamp": "2026-12-04T07:34:11.653359+00:00",
+    "timestamp_display": "04.12.2026 07:34 UTC",
+    "title": "🔔 TV-Signaländerung: 1 Asset aktualisiert",
+    "type": "SIGNAL_UPDATE",
+    "change_count": 1,
+    "changes": [
+      {
+        "symbol": "TRADEGATE:LOM",
+        "name": "Lockheed Martin (Tradegate)",
+        "category": "Tradegate / EU",
+        "change_type": "HTF_REVERSAL_WATCH",
+        "old_signal": "NEUTRAL",
+        "new_signal": "NEUTRAL",
+        "old_score": 62,
+        "new_score": 62,
+        "price": 572.4,
+        "setup_name": "🔭 HTF Reversal Watch (1W SHORT)",
+        "setup_family": "GENERIC_CONFLUENCE",
+        "entry_range": [
+          572.4,
+          572.4
+        ],
+        "stop_loss": 555.23,
+        "take_profit_2": 606.74,
+        "reasons": [
+          "1D Trend über EMA 233 bullisch",
+          "1W Makro-Trend bullisch bestätigt",
+          "🟢 degencoder: 1h Sell Area (Rotes Kreuz am Band-Top)",
+          "Aktiv: 1h Reguläre Bullische Divergenz (Reversal)"
+        ],
+        "primary_timeframe": "4h",
+        "timeframe_label": "4h Beobachtung",
+        "holding_period": "Konsolidierung",
+        "change_reason": "HTF Trendwende-Alarm (1W SHORT): 1W degencoder Sell-Signal, 1W Reg. Bärische Divergenz.",
+        "note": "🔭 HTF REVERSAL WATCH (1W SHORT): 1W degencoder Sell-Signal, 1W Reg. Bärische Divergenz · Abstand zur EMA233: +15.2% (Stufe-1-Alarm, Auto-Trade wartet auf EMA233/4h-Bestätigung).",
+        "evaluated_by": "quantitative_engine",
+        "htf_reversal_watch": {
+          "direction": "SHORT",
+          "timeframe": "1W",
+          "label": "🔭 1W Reversal Watch (SHORT)",
+          "factors": [
+            "1W degencoder Sell-Signal",
+            "1W Reg. Bärische Divergenz"
+          ],
+          "ema233_distance_pct": 15.21,
+          "invalidation_level": 630.12
+        }
+      }
+    ],
+    "notification_sent": false,
+    "provider": "telegram",
+    "raw_message": "🔄 Folgende 1 Einstufungen haben sich geändert:\n\n⚪ Lockheed Martin (Tradegate) (LOM):\n   Score-Sprung: 62% ➔ 62% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1W SHORT): 1W degencoder Sell-Signal, 1W Reg. Bärische Divergenz.\n   📝 KI-Rationale: 🔭 HTF REVERSAL WATCH (1W SHORT): 1W degencoder Sell-Signal, 1W Reg. Bärische Divergenz · Abstand zur EMA233: +15.2% (Stufe-1-Alarm...\n   Setup: 🔭 HTF Reversal Watch (1W SHORT)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Beobachtung (Konsolidierung)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
+  },
+  {
     "id": "evt_20261204_070207",
     "timestamp": "2026-12-04T07:02:07.207042+00:00",
     "timestamp_display": "04.12.2026 07:02 UTC",
@@ -16610,192 +16665,5 @@
     "notification_sent": false,
     "provider": "telegram",
     "raw_message": "🔄 Folgende 2 Einstufungen haben sich geändert:\n\n⚪ DJI (DJI):\n   Signalwechsel: LONG ➔ NEUTRAL (Score: 58%)\n   💡 Grund: Ausstieg/Invalidierung: Setup nicht mehr aktiv (HTF-Struktur: 1W- und 1D-Makrotrend sind intakt bullisch und der Kurs notiert im 1D Golden Pocket, jedoch fehlen valide untergeordnete Reversal-Trigger auf 1h/4h.).\n   📝 KI-Rationale: Trotz übergeordnet intaktem 1D-Bullenmarkt verbieten die beidseitigen degencoder 'No Trade Zone'-Meldungen sowie die bärischen Div...\n   Setup: Beobachten / Lauerstellung am Support (Buy the Dip)\n   ⏱️ Handlungs-Chart: 1D Chart · 1D Lauerstellung (Warten auf Trigger)\n\n⚪ NI225 (NI225):\n   Signalwechsel: SHORT ➔ NEUTRAL (Score: 48%)\n   💡 Grund: Ausstieg/Invalidierung: Setup nicht mehr aktiv (HTF-Struktur: Das Makro-Regime auf 1W und 1D ist klar bärisch, doch der 1h-RSI signalisiert mit 1.04 eine historische Überverkaufsextreme mit akuter Short-Squeeze-Gefahr.).\n   📝 KI-Rationale: Der primäre Trend zeigt klar abwärts, doch ein 1h-RSI von 1.04 verbietet aus Risikomanagement-Sicht jeden weiteren Short-Einstieg ...\n   Setup: Beobachten / Warten auf Short-Trigger am Widerstand\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
-  },
-  {
-    "id": "evt_20261115_230752",
-    "timestamp": "2026-11-15T23:07:52.840808+00:00",
-    "timestamp_display": "15.11.2026 23:07 UTC",
-    "title": "🔔 TV-Signaländerung: 6 Assets aktualisiert",
-    "type": "SIGNAL_UPDATE",
-    "change_count": 6,
-    "changes": [
-      {
-        "symbol": "TVC:NI225",
-        "name": "NI225",
-        "category": "Aktien",
-        "change_type": "SETUP_UPDATE",
-        "old_signal": "SHORT",
-        "new_signal": "SHORT",
-        "old_score": 95,
-        "new_score": 90,
-        "price": 61142.13,
-        "setup_name": "Hypothese 1: SMC Order Block Confluence",
-        "entry_range": [
-          61150.0,
-          61800.0
-        ],
-        "stop_loss": 62750.0,
-        "take_profit_2": 57200.0,
-        "reasons": [
-          "Perfekte HTF-Ausrichtung: Sowohl 1W als auch 1D befinden sich in einem klaren Bärenmarkt.",
-          "Versteckte bärische Trendfolge-Divergenz auf 1D sowie reguläre bärische Divergenz auf 4h bei erhöhtem 4h RSI (61.4).",
-          "Strenge Einhaltung der Aktien-Sektorregeln (Min-Score 90%, Max-Hebel 3x) durch vollumfängliche Trendkonfluenz erfüllt."
-        ],
-        "primary_timeframe": "4h",
-        "timeframe_label": "4h Core Swing",
-        "holding_period": "2–5 Tage",
-        "change_reason": "Setup-Update: Wechsel auf 'Hypothese 1: SMC Order Block Confluence' (Perfekte HTF-Ausrichtung: Sowohl 1W als auch 1D befinden sich in einem klaren Bärenmarkt.).",
-        "note": "Der Nikkei 225 zeigt ein klassisches Bearish-Continuation-Muster. Die Erholung im 1h-Chart läuft direkt in den übergeordneten 1D/1W-Abwärtstrend hinein, gestützt durch versteckte bärische Divergenzen. Gemäß den verschärften Lektionen für den Aktiensektor wird die Position konservativ gehebelt (max 3x) und bei Erreichen von TP1 umgehend auf Breakeven abgesichert.",
-        "evaluated_by": "gemini-3.5-flash [AQ.Ab8...kcWw]"
-      },
-      {
-        "symbol": "TVC:DJI",
-        "name": "DJI",
-        "category": "Indizes / Devisen",
-        "change_type": "SETUP_UPDATE",
-        "old_signal": "LONG",
-        "new_signal": "LONG",
-        "old_score": 88,
-        "new_score": 88,
-        "price": 52347.55,
-        "setup_name": "Hypothese 1: SMC Golden Confluence Reversal",
-        "entry_range": [
-          52100.0,
-          52350.0
-        ],
-        "stop_loss": 51650.0,
-        "take_profit_2": 54100.0,
-        "reasons": [
-          "Starke Makro-Konfluenz: 1D und 1W Trends sind intakt bullisch mit Kurs exakt im 1D Fibonacci Golden Pocket.",
-          "Mehrfache bullische Divergenzen auf 1D (regulär & versteckt) sowie 4h unterstützen die Fortsetzung des HTF-Aufwärtstrends.",
-          "Das Chance-Risiko-Verhältnis liegt bei hervorragenden 2.8:1 mit strukturellem Stop-Loss unterhalb des 1D GP Swing-Lows."
-        ],
-        "primary_timeframe": "1W",
-        "timeframe_label": "3D/1W Makro",
-        "holding_period": "Mehrere Wochen",
-        "change_reason": "Setup-Update: Wechsel auf 'Hypothese 1: SMC Golden Confluence Reversal' (Starke Makro-Konfluenz: 1D und 1W Trends sind intakt bullisch mit Kurs exakt im 1D Fibonacci Golden Pocket.).",
-        "note": "Der Dow Jones befindet sich im übergeordneten Bullenmarkt und hält das 1D Golden Pocket bei gleichzeitigen mehrfachen bullischen Divergenzen auf Daily und 4h. Trotz der 'No Trade Zone' auf Mikrobasis bietet die makroökonomische Struktur ein klares Long-Limit-Setup. Einstiege sollten diszipliniert in der GP-Zone gestaffelt werden, während ein Tagesschluss unter 51650 das Setup umgehend entwertet.",
-        "evaluated_by": "gemini-3.5-flash [AQ.Ab8...kcWw]"
-      },
-      {
-        "symbol": "NYMEX:NG1!",
-        "name": "Erdgas Future",
-        "category": "Energie",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "LONG",
-        "new_signal": "NEUTRAL",
-        "old_score": 95,
-        "new_score": 62,
-        "price": 3.23,
-        "setup_name": "Beobachten / Lauerstellung am Support (Sell Pocket & Bearish Divergence)",
-        "entry_range": [
-          3.1,
-          3.18
-        ],
-        "stop_loss": 2.98,
-        "take_profit_2": 3.65,
-        "reasons": [
-          "Widersprüchliche HTF-Signale: 1W ist bärisch, während 1D bullisch ist – erhöhtes Whipsaw-Risiko.",
-          "Der Kurs trifft auf das 1D Institutional Sell Pocket sowie ein 4h 'Sell Area' Signal, was den unmittelbaren Aufwärtsimpuls hemmt.",
-          "Kein frischer bullischer Reversal-Trigger auf 1h/4h bei vorliegender regulärer bärischer Divergenz auf 1D/4h."
-        ],
-        "primary_timeframe": "4h",
-        "timeframe_label": "4h Lauerstellung",
-        "holding_period": "Warten auf Trigger",
-        "change_reason": "Ausstieg/Invalidierung: Setup nicht mehr aktiv (Widersprüchliche HTF-Signale: 1W ist bärisch, während 1D bullisch ist – erhöhtes Whipsaw-Risiko.).",
-        "note": "Erdgas zeigt ein starkes Konfliktsignal zwischen dem 1D-Aufwärtstrend und dem Erreichen des 1D Sell Pockets mit aktiven 4h-Verkaufssignalen. Obwohl das vorherige Signal LONG war, verbietet das Regelwerk ein Chasing in die Verkaufszone hinein. Wir gehen neutral und warten auf einen gesunden Rücksetzer in die Support-Zone um 3.10-3.18 USD mit VSA-Bestätigung.",
-        "evaluated_by": "gemini-3.5-flash [AQ.Ab8...kcWw]"
-      },
-      {
-        "symbol": "TVC:NDX",
-        "name": "NDX",
-        "category": "Indizes / Devisen",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "SHORT",
-        "new_signal": "NEUTRAL",
-        "old_score": 85,
-        "new_score": 50,
-        "price": 27943.7356,
-        "setup_name": "Beobachten / Warten auf Short-Trigger am Widerstand",
-        "entry_range": [
-          28150.0,
-          28350.0
-        ],
-        "stop_loss": 28700.0,
-        "take_profit_2": 26400.0,
-        "reasons": [
-          "Bärisches Makro-Regime (1W & 1D bärisch), jedoch läuft auf 1h eine kontratrendliche Erholungsbewegung (1h bullisch), die regelkonform nicht vorzeitig geshortet werden darf.",
-          "Trigger-Gate verfehlt: 1h signalisiert 'No Trade Zone' ohne aktiven Order Block oder FVG; die Mindest-Score-Hürde für den Sektor 'Indizes / Devisen' (88%) wird bei weitem nicht erreicht.",
-          "Fehlende Volumenbestätigung: VSA zeigt lediglich 'Normal Volume' ohne die bindend vorgeschriebene 1.3x-Volumenexpansion an einem Sell-Trigger-Point."
-        ],
-        "primary_timeframe": "4h",
-        "timeframe_label": "4h Lauerstellung",
-        "holding_period": "Warten auf Trigger",
-        "change_reason": "Ausstieg/Invalidierung: Setup nicht mehr aktiv (Bärisches Makro-Regime (1W & 1D bärisch), jedoch läuft auf 1h eine kontratrendliche Erholungsbewegung (1h bullisch), die regelkonform nicht vorzeitig geshortet werden darf.).",
-        "note": "Obwohl der Nasdaq übergeordnet auf 1W und 1D klar bärisch strukturiert ist, läuft auf 1h eine Bärenmarktrallye gegen den Trend. Das System blockiert vorzeitige Neueinstiege durch die aktive 1h-'No Trade Zone' und fehlende SMC-Zonen. Ein Re-Entry auf der Short-Seite wird erst bei Erreichen der Widerstandszone um 28.250 Punkte mit volumentechnischer Bestätigung (>= 1.3x VSA) und bärischem Trigger geprüft.",
-        "evaluated_by": "gemini-3.8-flash-high [Account 2 Pro (pokeulm@gmail.com)]"
-      },
-      {
-        "symbol": "SP:SPX",
-        "name": "S&P 500",
-        "category": "Indizes",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "SHORT",
-        "new_signal": "NEUTRAL",
-        "old_score": 88,
-        "new_score": 48,
-        "price": 7561.67,
-        "setup_name": "Beobachten / Warten auf Short-Trigger am Widerstand",
-        "entry_range": [
-          7590.0,
-          7625.0
-        ],
-        "stop_loss": 7665.0,
-        "take_profit_2": 7385.0,
-        "reasons": [
-          "HTF-Divergenz & Makro-Konflikt: Der 1W-Trend verbleibt bullisch (RSI 53.55), während der 1D-Trend bärisch ist; ohne strukturelle Konvergenz verbietet sich ein aggressiver Richtungstrade.",
-          "degencoder 'No Trade Zone' auf 4h und 1h aktiv: Es existiert kein valider Reversal-Trigger (weder SMC Order Block noch FVG oder degencoder Sell-Signal) zur Bestätigung des vorherigen Shorts.",
-          "VSA-Restriktion: Das Volumen verharrt auf 'Normal Volume' (< 1.3x Schwellenwert); gemäß striktem Risikomanagement und Hysterese-Regeln wird das Setup zum Kapitalerhalt auf Neutral gesetzt."
-        ],
-        "primary_timeframe": "4h",
-        "timeframe_label": "4h Lauerstellung",
-        "holding_period": "Warten auf Trigger",
-        "change_reason": "Ausstieg/Invalidierung: Setup nicht mehr aktiv (HTF-Divergenz & Makro-Konflikt: Der 1W-Trend verbleibt bullisch (RSI 53.55), während der 1D-Trend bärisch ist; ohne strukturelle Konvergenz verbietet sich ein aggressiver Richtungstrade.).",
-        "note": "Der S&P 500 vollzieht auf 1h-Ebene eine Erholungsbewegung innerhalb einer übergeordneten 1D-Bärenstruktur, stößt jedoch auf widersprüchliche HTF-Vorgaben (1W bullisch). Beide Zeitebenen (4h/1h) befinden sich im 'No Trade Zone'-Modus ohne institutionelle Trigger. Da zudem das Volumen die bindende 1.3x-Expansionshürde verfehlt, stufen wir den Index diszipliniert auf NEUTRAL herab und lauern auf Erschöpfung im 4h-Golden-Pocket-Widerstandsbereich.",
-        "evaluated_by": "gemini-3.8-flash-high [Account 2 Pro (pokeulm@gmail.com)]"
-      },
-      {
-        "symbol": "TVC:PALLADIUM",
-        "name": "Palladium (Spot)",
-        "category": "Edelmetalle",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "SHORT",
-        "new_signal": "NEUTRAL",
-        "old_score": 85,
-        "new_score": 45,
-        "price": 1000.089,
-        "setup_name": "Beobachten / Warten auf Short-Trigger am Widerstand",
-        "entry_range": [
-          1025.0,
-          1045.0
-        ],
-        "stop_loss": 1085.0,
-        "take_profit_2": 865.0,
-        "reasons": [
-          "Makro-Trend ist intakt bärisch (1W/1D/4h/1h), jedoch ist der 1W RSI (28.96) extrem überverkauft und der 1D-Chart weist bullische Divergenzen auf, was Short-Chasing am Tief verbietet.",
-          "Entwerteter SMC-Support: Der vorliegende bullische Order Block ist mit Grad B, Retest-Count R20 und mitigiertem Status institutionell verbraucht (kein frischer Grad A Sweep).",
-          "Trigger-Vakuum & VSA: 1h meldet 'No Trade Zone' bei reinem 'Normal Volume'; Edelmetall-Restriktionen fordern mindestens 88% Score für Einstiege – striktes NEUTRAL."
-        ],
-        "primary_timeframe": "4h",
-        "timeframe_label": "4h Lauerstellung",
-        "holding_period": "Warten auf Trigger",
-        "change_reason": "Ausstieg/Invalidierung: Setup nicht mehr aktiv (Makro-Trend ist intakt bärisch (1W/1D/4h/1h), jedoch ist der 1W RSI (28.96) extrem überverkauft und der 1D-Chart weist bullische Divergenzen auf, was Short-Chasing am Tief verbietet.).",
-        "note": "Palladium notiert unmittelbar in einem bullischen FVG (975.8 - 1002.6), doch der darunterliegende Order Block ist nach 20 Retests vollständig mitigiert und bietet kein verlässliches institutionelles Fundament mehr. In Kombination mit einem extrem überverkauften 1W-RSI (28.96) und einer 1h-'No Trade Zone' verbietet sich sowohl ein Long-Gegen-Trend-Trade als auch ein unüberlegtes Shorten am lokalen Tief. Wir verharren im strikten Kapitalerhaltungsmodus und warten auf eine Erholungsrallye in die 1035er-Widerstandszone für ein asymmetrisches Short-Setup.",
-        "evaluated_by": "gemini-3.8-flash-high [Account 2 Pro (pokeulm@gmail.com)]"
-      }
-    ],
-    "notification_sent": true,
-    "provider": "telegram",
-    "raw_message": "🔄 Folgende 6 Einstufungen haben sich geändert:\n\n🔴 NI225 (NI225):\n   Score-Sprung: 95% ➔ 90% (SHORT)\n   💡 Grund: Setup-Update: Wechsel auf 'Hypothese 1: SMC Order Block Confluence' (Perfekte HTF-Ausrichtung: Sowohl 1W als auch 1D befinden sich in einem klaren Bärenmarkt.).\n   📝 KI-Rationale: Der Nikkei 225 zeigt ein klassisches Bearish-Continuation-Muster. Die Erholung im 1h-Chart läuft direkt in den übergeordneten 1D/1...\n   Setup: Hypothese 1: SMC Order Block Confluence\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Core Swing (2–5 Tage)\n   Entry: 61,150.00 | SL: 62,750.00 | TP2: 57,200.00\n\n🟢 DJI (DJI):\n   Score-Sprung: 88% ➔ 88% (LONG)\n   💡 Grund: Setup-Update: Wechsel auf 'Hypothese 1: SMC Golden Confluence Reversal' (Starke Makro-Konfluenz: 1D und 1W Trends sind intakt bullisch mit Kurs exakt im 1D Fibonacci Golden Pocket.).\n   📝 KI-Rationale: Der Dow Jones befindet sich im übergeordneten Bullenmarkt und hält das 1D Golden Pocket bei gleichzeitigen mehrfachen bullischen D...\n   Setup: Hypothese 1: SMC Golden Confluence Reversal\n   ⏱️ Handlungs-Chart: 1W Chart · 3D/1W Makro (Mehrere Wochen)\n   Entry: 52,100.00 | SL: 51,650.00 | TP2: 54,100.00\n\n⚪ Erdgas Future (NG1!):\n   Signalwechsel: LONG ➔ NEUTRAL (Score: 62%)\n   💡 Grund: Ausstieg/Invalidierung: Setup nicht mehr aktiv (Widersprüchliche HTF-Signale: 1W ist bärisch, während 1D bullisch ist – erhöhtes Whipsaw-Risiko.).\n   📝 KI-Rationale: Erdgas zeigt ein starkes Konfliktsignal zwischen dem 1D-Aufwärtstrend und dem Erreichen des 1D Sell Pockets mit aktiven 4h-Verkauf...\n   Setup: Beobachten / Lauerstellung am Support (Sell Pocket & Bearish Divergence)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n⚪ NDX (NDX):\n   Signalwechsel: SHORT ➔ NEUTRAL (Score: 50%)\n   💡 Grund: Ausstieg/Invalidierung: Setup nicht mehr aktiv (Bärisches Makro-Regime (1W & 1D bärisch), jedoch läuft auf 1h eine kontratrendliche Erholungsbewegung (1h bullisch), die regelkonform nicht vorzeitig geshortet werden darf.).\n   📝 KI-Rationale: Obwohl der Nasdaq übergeordnet auf 1W und 1D klar bärisch strukturiert ist, läuft auf 1h eine Bärenmarktrallye gegen den Trend. Da...\n   Setup: Beobachten / Warten auf Short-Trigger am Widerstand\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n⚪ S&P 500 (SPX):\n   Signalwechsel: SHORT ➔ NEUTRAL (Score: 48%)\n   💡 Grund: Ausstieg/Invalidierung: Setup nicht mehr aktiv (HTF-Divergenz & Makro-Konflikt: Der 1W-Trend verbleibt bullisch (RSI 53.55), während der 1D-Trend bärisch ist; ohne strukturelle Konvergenz verbietet sich ein aggressiver Richtungstrade.).\n   📝 KI-Rationale: Der S&P 500 vollzieht auf 1h-Ebene eine Erholungsbewegung innerhalb einer übergeordneten 1D-Bärenstruktur, stößt jedoch auf widers...\n   Setup: Beobachten / Warten auf Short-Trigger am Widerstand\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n⚪ Palladium (Spot) (PALLADIUM):\n   Signalwechsel: SHORT ➔ NEUTRAL (Score: 45%)\n   💡 Grund: Ausstieg/Invalidierung: Setup nicht mehr aktiv (Makro-Trend ist intakt bärisch (1W/1D/4h/1h), jedoch ist der 1W RSI (28.96) extrem überverkauft und der 1D-Chart weist bullische Divergenzen auf, was Short-Chasing am Tief verbietet.).\n   📝 KI-Rationale: Palladium notiert unmittelbar in einem bullischen FVG (975.8 - 1002.6), doch der darunterliegende Order Block ist nach 20 Retests ...\n   Setup: Beobachten / Warten auf Short-Trigger am Widerstand\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
   }
 ]
