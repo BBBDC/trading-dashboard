@@ -1,5 +1,100 @@
 [
   {
+    "id": "evt_20261204_140606",
+    "timestamp": "2026-12-04T14:06:06.039149+00:00",
+    "timestamp_display": "04.12.2026 14:06 UTC",
+    "title": "🔔 TV-Signaländerung: 2 Assets aktualisiert",
+    "type": "SIGNAL_UPDATE",
+    "change_count": 2,
+    "changes": [
+      {
+        "symbol": "NYSE:NOC",
+        "name": "Northrop Grumman",
+        "category": "Aktien",
+        "change_type": "HTF_REVERSAL_WATCH",
+        "old_signal": "NEUTRAL",
+        "new_signal": "NEUTRAL",
+        "old_score": 54,
+        "new_score": 54,
+        "price": 585.63,
+        "setup_name": "Beobachten / Warten auf Pullback am Support oder bestätigten Short-Trigger (CHoCH + VSA)",
+        "setup_family": "WAITING_OBSERVATION",
+        "entry_range": [
+          555.0,
+          562.0
+        ],
+        "stop_loss": 548.0,
+        "take_profit_2": 594.51,
+        "reasons": [
+          "HTF Struktur: 1W (RSI 53.45), 1D (RSI 71.89), 4h (RSI 87.21) und 1h (RSI 91.63) sind vollständig BULLISH; ein Gegentrend-Short (Min-Score 95%) erfordert zwingend einen nachgewiesenen Strukturbruch (MSS/CHoCH) sowie Reclaim (AX-01), der bislang fehlt.",
+          "SMC / FVG / GP Level: Der Kurs (585.63) notiert im Bearish OB Grad A (579.07–594.51, Midline 586.79, R2, is_sweep: true), der jedoch bereits als 'mitigated: true' markiert ist; ein unberührter Support für einen Pullback-Long fehlt (in_gp: false, active_fvg: null).",
+          "VSA / Divergenz: Trotz 1D_sell_pocket und 'Sell Area (Rotes Kreuz)' auf 4h/1h zeigen 1D und 4h jeweils eine Versteckte Bullische Divergenz bei 4h High Volume, während auf 1h bei extremem RSI (91.63) nur Normal Volume ohne bärisches Displacement (AX-02) vorliegt."
+        ],
+        "primary_timeframe": "4h",
+        "timeframe_label": "4h Lauerstellung",
+        "holding_period": "Warten auf Trigger",
+        "change_reason": "Risiko-Update: SL/TP angepasst (SL: 548.00, TP2: 594.51).",
+        "note": "NOC handelt bei 585.63 direkt an der Midline (586.79) eines bereits mitigierten Grad-A Bearish Order Blocks (579.07–594.51), was bei 4h RSI 87.21 und 1h RSI 91.63 jeden Long-Einstieg strikt ausschließt. Gleichzeitig verbietet AX-01 einen Counter-Trend-Short gegen den intakten 1D/4h-Aufwärtstrend samt versteckter bullischer Divergenzen allein aufgrund von Sell-Pocket, Sell-Area und einem bereits mitigierten OB ohne MSS/CHoCH und impulsives VSA-Displacement (min. 1.5x). Bis zum Abschluss eines strukturellen CHoCH nach unten oder eines gekühlten Pullbacks in Richtung 555.00–562.00 mit bestätigtem Long-Trigger bleiben wir konsequent an der Seitenlinie (NEUTRAL).",
+        "evaluated_by": "gemini-4-hydrogen [high]",
+        "htf_reversal_watch": {
+          "direction": "SHORT",
+          "timeframe": "1D",
+          "label": "🔭 1D Reversal Watch (SHORT)",
+          "factors": [
+            "1D degencoder Sell-Signal",
+            "1D VSA Volumen-Spike (1.2x)"
+          ],
+          "ema233_distance_pct": 8.22,
+          "invalidation_level": 594.51
+        }
+      },
+      {
+        "symbol": "NASDAQ:CRWD",
+        "name": "CrowdStrike",
+        "category": "Cybersecurity",
+        "change_type": "HTF_REVERSAL_WATCH",
+        "old_signal": "NEUTRAL",
+        "new_signal": "NEUTRAL",
+        "old_score": 54,
+        "new_score": 52,
+        "price": 271.62,
+        "setup_name": "Beobachten / Lauerstellung am Support (Buy the Dip)",
+        "setup_family": "WAITING_OBSERVATION",
+        "entry_range": [
+          255.0,
+          260.0
+        ],
+        "stop_loss": 250.0,
+        "take_profit_2": 287.5,
+        "reasons": [
+          "HTF Struktur: 1W (RSI 56.73) und 1D (RSI 69.58) sowie 4h/1h sind geschlossen BULLISH; ein Short gegen den intakten 1D-Bullenmarkt ohne Tagesschluss unter der 233 EMA und ohne 1D-CHoCH ist strikt verboten.",
+          "SMC / FVG / GP Level: Kein aktiver Order Block und kein aktives FVG vorhanden (beide null), weder 1D noch 4h im Golden Pocket (in_gp: false); stattdessen liegt 1D_sell_pocket=true sowie auf 4h/1h jeweils 'Sell Area (Rotes Kreuz)' vor.",
+          "VSA / Divergenz: 4h-RSI liegt bei stark überkauften 83.46 (weit über dem Long-Limit von 62.0) und 1h-RSI bei 81.17; auf 4h zeigen sich bei 'High Volume' eine reguläre bärische Divergenz neben versteckter bullischer Divergenz sowie auf 1D eine versteckte bärische neben regulärer bullischer Divergenz."
+        ],
+        "primary_timeframe": "4h",
+        "timeframe_label": "4h Lauerstellung",
+        "holding_period": "Warten auf Trigger",
+        "change_reason": "HTF Trendwende-Alarm (1D SHORT): 1D degencoder Sell-Signal, 1D VSA Volumen-Spike (1.4x).",
+        "note": "Der übergeordnete Trend auf 1W und 1D ist bullisch, doch bei 271.62 ist der Markt auf 4h (RSI 83.46) und 1h (RSI 81.17) massiv überhitzt und notiert in der 1D-Sell-Pocket sowie 4h/1h-Sell-Areas. Ein Long-Einstieg wäre verbotenes Chasing (4h RSI > 62.0), während ein Short gegen den intakten 1D-Aufwärtstrend ohne abgeschlossenen Sweep, Reclaim und MSS/CHoCH gegen AX-01 verstößt. Position bleibt NEUTRAL; die genannten Preiszonen dienen lediglich als hypothetische Watchlist-Orientierung für einen gesunden Rücksetzer, sofern sich der RSI deutlich unter 62 abkühlt und ein bestätigter Long-Trigger entsteht.",
+        "evaluated_by": "gemini-4-hydrogen [high]",
+        "htf_reversal_watch": {
+          "direction": "SHORT",
+          "timeframe": "1D",
+          "label": "🔭 1D Reversal Watch (SHORT)",
+          "factors": [
+            "1D degencoder Sell-Signal",
+            "1D VSA Volumen-Spike (1.4x)"
+          ],
+          "ema233_distance_pct": 14.35,
+          "invalidation_level": 315.44
+        }
+      }
+    ],
+    "notification_sent": false,
+    "provider": "telegram",
+    "raw_message": "🔄 Folgende 2 Einstufungen haben sich geändert:\n\n⚪ Northrop Grumman (NOC):\n   Score-Sprung: 54% ➔ 54% (NEUTRAL)\n   💡 Grund: Risiko-Update: SL/TP angepasst (SL: 548.00, TP2: 594.51).\n   📝 KI-Rationale: NOC handelt bei 585.63 direkt an der Midline (586.79) eines bereits mitigierten Grad-A Bearish Order Blocks (579.07–594.51), was b...\n   Setup: Beobachten / Warten auf Pullback am Support oder bestätigten Short-Trigger (CHoCH + VSA)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n⚪ CrowdStrike (CRWD):\n   Score-Sprung: 54% ➔ 52% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1D SHORT): 1D degencoder Sell-Signal, 1D VSA Volumen-Spike (1.4x).\n   📝 KI-Rationale: Der übergeordnete Trend auf 1W und 1D ist bullisch, doch bei 271.62 ist der Markt auf 4h (RSI 83.46) und 1h (RSI 81.17) massiv übe...\n   Setup: Beobachten / Lauerstellung am Support (Buy the Dip)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
+  },
+  {
     "id": "evt_20261204_133514",
     "timestamp": "2026-12-04T13:35:14.113574+00:00",
     "timestamp_display": "04.12.2026 13:35 UTC",
@@ -16528,76 +16623,5 @@
     "notification_sent": true,
     "provider": "telegram",
     "raw_message": "🔄 Folgende 18 Einstufungen haben sich geändert:\n\n🔴 Alphabet A (Tradegate) (ABEA):\n   Signalwechsel: NEUTRAL ➔ SHORT (Score: 98%)\n   💡 Grund: Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend unter EMA 233 bärisch).\n   📝 KI-Rationale: 3-Säulen-Erschöpfung (98%): Makro-Bärenmarkt aktiv, Widerstandszone bestätigt, Sell-Trigger aktiv....\n   Setup: 🌟 A+ Konfluenz: degencoder Sell-Pocket & Reversal Trigger\n   ⏱️ Handlungs-Chart: 1W Chart · 3D/1W Makro (Mehrere Wochen)\n   Entry: 266.07 | SL: 275.93 | TP2: 233.95\n\n🟢 DIA (DIA):\n   Score-Sprung: 95% ➔ 88% (LONG)\n   💡 Grund: Konfluenz-Veränderung: Score springt von 95% auf 88% (1D Trend über EMA 233 bullisch).\n   📝 KI-Rationale: 3-Säulen-Konfluenz (88%): Makro-Trend intakt, Zone bestätigt, Reversal-Trigger aktiv (1D Trend über EMA 233 bullisch)....\n   Setup: Hypothese 1: SMC Support Reversal\n   ⏱️ Handlungs-Chart: 1D Chart · 1D Position (1–3 Wochen)\n   Entry: 518.96 | SL: 504.84 | TP2: 587.24\n\n🟢 Accenture (ACN):\n   Score-Sprung: 95% ➔ 88% (LONG)\n   💡 Grund: Konfluenz-Veränderung: Score springt von 95% auf 88% (1D Trend über EMA 233 bullisch).\n   📝 KI-Rationale: 3-Säulen-Konfluenz (88%): Makro-Trend intakt, Zone bestätigt, Reversal-Trigger aktiv (1D Trend über EMA 233 bullisch)....\n   Setup: Hypothese 1: SMC Support Reversal\n   ⏱️ Handlungs-Chart: 1W Chart · 3D/1W Makro (Mehrere Wochen)\n   Entry: 248.49 | SL: 241.72 | TP2: 281.19\n\n⚪ Tesla (TSLA):\n   Signalwechsel: LONG ➔ NEUTRAL (Score: 64%)\n   💡 Grund: Ausstieg/Invalidierung: Setup nicht mehr aktiv (Übergeordnet intakter Bullenmarkt: 1W- und 1D-Trend sind bullisch über dem 233 EMA, wodurch Pro-Trend-Longs die einzig valide strategische Ausrichtung darstellen (kein Countertrend-Short).).\n   📝 KI-Rationale: Trotz übergeordnet bullischer Marktstruktur verbietet das aktive 1D Sell Pocket sowie die 4h/1h bärischen Divergenzen einen unüber...\n   Setup: Beobachten / Lauerstellung am Support (Buy the Dip)\n   ⏱️ Handlungs-Chart: 1D Chart · 1D Lauerstellung (Warten auf Trigger)\n\n⚪ PayPal (PYPL):\n   Signalwechsel: LONG ➔ NEUTRAL (Score: 64%)\n   💡 Grund: Ausstieg/Invalidierung: Setup nicht mehr aktiv (HTF-Trend auf 1D und 1W intakt bullisch (über 233 EMA), Kurs konsolidiert jedoch direkt in einem aktiven 1D Bearish FVG (54.61 - 61.56).).\n   📝 KI-Rationale: PayPal notiert übergeordnet in einem gesunden Bullenmarkt, stößt jedoch im Bereich des Bearish FVG auf spürbaren Widerstand und ze...\n   Setup: Beobachten / Lauerstellung am Support (Buy the Dip)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n⚪ Amazon (AMZN):\n   Signalwechsel: LONG ➔ NEUTRAL (Score: 62%)\n   💡 Grund: Ausstieg/Invalidierung: Setup nicht mehr aktiv (Das Makro-Regime (1W und 1D) ist intakt bullisch über dem 233 EMA, jedoch erfordert die aktuelle Konsolidierung ohne frischen Trigger den Wechsel in die Lauerstellung.).\n   📝 KI-Rationale: Amazon befindet sich in einem sauberen übergeordneten Bullenmarkt, konsolidiert derzeit jedoch im strukturellen Niemandsland ohne ...\n   Setup: Beobachten / Lauerstellung am Support (Buy the Dip)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n... und 12 weitere Änderungen.\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
-  },
-  {
-    "id": "evt_20261116_081332",
-    "timestamp": "2026-11-16T08:13:32.577438+00:00",
-    "timestamp_display": "16.11.2026 08:13 UTC",
-    "title": "🔔 TV-Signaländerung: 2 Assets aktualisiert",
-    "type": "SIGNAL_UPDATE",
-    "change_count": 2,
-    "changes": [
-      {
-        "symbol": "XETR:ADS",
-        "name": "Adidas",
-        "category": "Consumer / DAX",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "LONG",
-        "new_signal": "NEUTRAL",
-        "old_score": 98,
-        "new_score": 70,
-        "price": 177.65,
-        "setup_name": "Beobachten / Lauerstellung am Support (Buy the Dip)",
-        "entry_range": [
-          172.0,
-          174.5
-        ],
-        "stop_loss": 167.8,
-        "take_profit_2": 191.0,
-        "reasons": [
-          "HTF-Trend ist auf 1W und 1D intakt bullisch, jedoch zeigt der 1h-Chart eine 'No Trade Zone'.",
-          "Kein aktiver degencoder Reversal-Trigger oder frischer SMC-Order Block auf den Ausführungsebenen vorhanden.",
-          "1D RSI liegt bei 67.27, was auf eine fortgeschrittene Konsolidierungsnotwendigkeit vor einem nachhaltigen Ausbruch hindeutet."
-        ],
-        "primary_timeframe": "4h",
-        "timeframe_label": "4h Lauerstellung",
-        "holding_period": "Warten auf Trigger",
-        "change_reason": "Ausstieg/Invalidierung: Setup nicht mehr aktiv (HTF-Trend ist auf 1W und 1D intakt bullisch, jedoch zeigt der 1h-Chart eine 'No Trade Zone'.).",
-        "note": "Das vorherige LONG-Signal wird zur Vermeidung von Chasing auf NEUTRAL herabgestuft. Der Makro-Trend ist intakt, aber der untergeordnete Markt bietet aktuell kein asymmetrisches Chance-Risiko-Verhältnis für Neueinstiege. Wir warten auf einen Rücksetzer in eine valide Support-Zone mit neuem Trigger.",
-        "evaluated_by": "gemini-3.5-flash [AQ.Ab8...kcWw]"
-      },
-      {
-        "symbol": "TRADEGATE:ABEA",
-        "name": "Alphabet A (Tradegate)",
-        "category": "Tradegate / EU",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "SHORT",
-        "new_signal": "NEUTRAL",
-        "old_score": 78,
-        "new_score": 62,
-        "price": 266.8,
-        "setup_name": "Beobachten / Warten auf Short-Trigger am Widerstand",
-        "entry_range": [
-          272.0,
-          275.0
-        ],
-        "stop_loss": 279.5,
-        "take_profit_2": 235.0,
-        "reasons": [
-          "HTF-Makrotrend auf 1W und 1D ist intakt bärisch unter der 233 EMA; 1D bestätigt Trendfortsetzung über versteckte bärische Divergenz.",
-          "Kurs notiert innerhalb der aktiven Bearish FVG (254.00 - 289.85), konsolidiert nahe der Midline (271.93), zeigt jedoch noch keine Reversal-Bestätigung.",
-          "VSA signalisiert 'Very Low Volume' auf 4h und 1h ohne degencoder-Trigger; striktes Einhalten der Risikoregeln verbietet aktiven Short ohne relative Volumenvalidierung (min. 1.3x)."
-        ],
-        "primary_timeframe": "4h",
-        "timeframe_label": "4h Lauerstellung",
-        "holding_period": "Warten auf Trigger",
-        "change_reason": "Ausstieg/Invalidierung: Setup nicht mehr aktiv (HTF-Makrotrend auf 1W und 1D ist intakt bärisch unter der 233 EMA; 1D bestätigt Trendfortsetzung über versteckte bärische Divergenz.).",
-        "note": "Obwohl das übergeordnete Makro-Regime klar bärisch ist und Alphabet innerhalb einer massiven Bearish FVG notiert, verbietet das 'Very Low Volume' auf 4h und 1h jegliche voreilige Short-Allokation. Die untergeordnete 1h-Aufwärtsbewegung stellt im Bärenmarkt lediglich eine volumenarme Bärenmarktrallye dar, kein Long-Signal. Ein Short-Einstieg wird erst bei einem validierten Reversal-Trigger an der FVG-Midline (ca. 272-275 EUR) mit dynamischer Volumenexpansion (>1.3x MA) in Betracht gezogen.",
-        "evaluated_by": "gemini-3.8-flash-high [Account 2 Pro (pokeulm@gmail.com)]"
-      }
-    ],
-    "notification_sent": false,
-    "provider": "telegram",
-    "raw_message": "🔄 Folgende 2 Einstufungen haben sich geändert:\n\n⚪ Adidas (ADS):\n   Signalwechsel: LONG ➔ NEUTRAL (Score: 70%)\n   💡 Grund: Ausstieg/Invalidierung: Setup nicht mehr aktiv (HTF-Trend ist auf 1W und 1D intakt bullisch, jedoch zeigt der 1h-Chart eine 'No Trade Zone'.).\n   📝 KI-Rationale: Das vorherige LONG-Signal wird zur Vermeidung von Chasing auf NEUTRAL herabgestuft. Der Makro-Trend ist intakt, aber der untergeor...\n   Setup: Beobachten / Lauerstellung am Support (Buy the Dip)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n⚪ Alphabet A (Tradegate) (ABEA):\n   Signalwechsel: SHORT ➔ NEUTRAL (Score: 62%)\n   💡 Grund: Ausstieg/Invalidierung: Setup nicht mehr aktiv (HTF-Makrotrend auf 1W und 1D ist intakt bärisch unter der 233 EMA; 1D bestätigt Trendfortsetzung über versteckte bärische Divergenz.).\n   📝 KI-Rationale: Obwohl das übergeordnete Makro-Regime klar bärisch ist und Alphabet innerhalb einer massiven Bearish FVG notiert, verbietet das 'V...\n   Setup: Beobachten / Warten auf Short-Trigger am Widerstand\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
   }
 ]
