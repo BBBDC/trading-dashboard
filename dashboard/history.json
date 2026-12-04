@@ -1,5 +1,265 @@
 [
   {
+    "id": "evt_20261204_013313",
+    "timestamp": "2026-12-04T01:33:13.180945+00:00",
+    "timestamp_display": "04.12.2026 01:33 UTC",
+    "title": "🔔 TV-Signaländerung: 6 Assets aktualisiert",
+    "type": "SIGNAL_UPDATE",
+    "change_count": 6,
+    "changes": [
+      {
+        "symbol": "COINBASE:LTCUSD",
+        "name": "LTCUSD",
+        "category": "Crypto",
+        "change_type": "HTF_REVERSAL_WATCH",
+        "old_signal": "NEUTRAL",
+        "new_signal": "NEUTRAL",
+        "old_score": 62,
+        "new_score": 62,
+        "price": 40.203,
+        "setup_name": "🔭 HTF Reversal Watch (3D LONG)",
+        "setup_family": "GENERIC_CONFLUENCE",
+        "entry_range": [
+          40.32,
+          40.32
+        ],
+        "stop_loss": 39.11,
+        "take_profit_2": 42.74,
+        "reasons": [
+          "1D Trend unter EMA 233 bärisch",
+          "1W Makro-Trend bärisch bestätigt",
+          "degencoder: 1h Potential Buy Signal",
+          "🟢 degencoder: 1h Buy Area (Grünes Kreuz am Band-Boden)"
+        ],
+        "primary_timeframe": "4h",
+        "timeframe_label": "4h Beobachtung",
+        "holding_period": "Konsolidierung",
+        "change_reason": "HTF Trendwende-Alarm (3D LONG): 3D degencoder Buy-Signal, 3D VSA Volumen-Spike (1.3x).",
+        "note": "🔭 HTF REVERSAL WATCH (3D LONG): 3D degencoder Buy-Signal, 3D VSA Volumen-Spike (1.3x) · Abstand zur EMA233: -22.1% (Stufe-1-Alarm, Auto-Trade wartet auf EMA233/4h-Bestätigung).",
+        "evaluated_by": "quantitative_engine",
+        "htf_reversal_watch": {
+          "direction": "LONG",
+          "timeframe": "3D",
+          "label": "🔭 3D Reversal Watch (LONG)",
+          "factors": [
+            "3D degencoder Buy-Signal",
+            "3D VSA Volumen-Spike (1.3x)"
+          ],
+          "ema233_distance_pct": -22.1,
+          "invalidation_level": 29.38
+        }
+      },
+      {
+        "symbol": "BITSTAMP:BTCUSD",
+        "name": "BTCUSD",
+        "category": "Crypto",
+        "change_type": "HTF_REVERSAL_WATCH",
+        "old_signal": "NEUTRAL",
+        "new_signal": "NEUTRAL",
+        "old_score": 52,
+        "new_score": 48,
+        "price": 52721.18,
+        "setup_name": "Beobachten / Warten auf Short-Trigger am Widerstand",
+        "setup_family": "WAITING_OBSERVATION",
+        "entry_range": [
+          55500.0,
+          56500.0
+        ],
+        "stop_loss": 58000.0,
+        "take_profit_2": 48000.0,
+        "reasons": [
+          "HTF-Struktur strikt bärisch über alle Zeitebenen (1W/3D/1D/4h/1h BEARISH); ein Gegentrend-Long ist gemäß Krypto-Quarantäne (AX-06) und fehlendem Liquidity Sweep + Reclaim + MSS/CHoCH (AX-01) strikt untersagt.",
+          "Kein strukturelles SMC-Setup aktiv (active_order_block: null, active_fvg: null, in_gp: false); trotz 1D_buy_pocket befindet sich der 1h-Chart in der 'No Trade Zone' und es fehlen 4h-Signale vollständig.",
+          "VSA und Divergenzen widersprüchlich: 4h Climax Volume trifft auf 1h Very Low Volume sowie eine reguläre bärische Divergenz auf 4h und versteckte bärische Divergenz auf 1h ohne bullisches Displacement (AX-02)."
+        ],
+        "primary_timeframe": "1D",
+        "timeframe_label": "1D Lauerstellung",
+        "holding_period": "Warten auf Trigger",
+        "change_reason": "HTF Trendwende-Alarm (1W LONG): 1W degencoder Buy-Signal, 1W VSA Volumen-Spike (1.6x).",
+        "note": "Bei einem 1D-RSI von 18,2 im 1D_buy_pocket ist ein Short am aktuellen Tief ohne Rebound riskant, während Gegentrend-Longs im Sektor Crypto wegen der Quarantäne-Regel (AX-06, Min-Score 92% nur trendkonform) und fehlender AX-01-Bestätigung tabu sind. Der Status bleibt konservativ NEUTRAL (Hysterese zu previous_signal). Ein Einstieg kommt erst nach einer Bärenmarktrallye in den Widerstandsbereich (55.500–56.500 USD) mit bestätigtem Short-Trigger oder nach einem nachhaltigen 1D-Strukturbruch (CHoCH über 233 EMA) infrage.",
+        "evaluated_by": "gemini-4-hydrogen [high]",
+        "htf_reversal_watch": {
+          "direction": "LONG",
+          "timeframe": "1W",
+          "label": "🔭 1W Reversal Watch (LONG)",
+          "factors": [
+            "1W degencoder Buy-Signal",
+            "1W VSA Volumen-Spike (1.6x)"
+          ],
+          "ema233_distance_pct": -26.04,
+          "invalidation_level": 37749.01
+        }
+      },
+      {
+        "symbol": "KRAKEN:DAIEUR",
+        "name": "DAIEUR",
+        "category": "Crypto",
+        "change_type": "HTF_REVERSAL_WATCH",
+        "old_signal": "NEUTRAL",
+        "new_signal": "NEUTRAL",
+        "old_score": 48,
+        "new_score": 48,
+        "price": 0.92432,
+        "setup_name": "Beobachten / Lauerstellung am Support (Buy the Dip)",
+        "setup_family": "WAITING_OBSERVATION",
+        "entry_range": [
+          0.908,
+          0.912
+        ],
+        "stop_loss": 0.902,
+        "take_profit_2": 0.938,
+        "reasons": [
+          "HTF Struktur: 1W (RSI 79.2), 3D (RSI 76.81), 1D (RSI 71.37) sowie 4h (RSI 75.78) und 1h (RSI 61.83) sind durchgängig BULLISH; mangels 1D-CHoCH bleibt ein Gegentrend-Short strikt untersagt (AX-01 & AX-06).",
+          "SMC / FVG / GP Level: Weder auf 1D noch auf 4h liegt ein Golden Pocket vor (in_gp: false), active_order_block und active_fvg sind null, während das 1D_sell_pocket aktiv ist.",
+          "VSA / Divergenz: 4h Climax Volume und 1h Very High Volume treffen bei massiv überkauftem 4h-RSI (75.78 > Limit 62.0) auf 1h Sell Area (Rotes Kreuz) sowie reguläre bärische und versteckte bullische Divergenzen auf 1D und 1h."
+        ],
+        "primary_timeframe": "1D",
+        "timeframe_label": "1D Lauerstellung",
+        "holding_period": "Warten auf Trigger",
+        "change_reason": "HTF Trendwende-Alarm (1D SHORT): 1D degencoder Sell-Signal, 1D Reg. Bärische Divergenz.",
+        "note": "Der übergeordnete Trend ist über alle Zeitebenen bullisch, doch ein Long-Einstieg auf aktuellem Niveau ist wegen 4h-RSI 75.78 (Chasing-Verbot über 62.0) und aktivem 1D_sell_pocket ausgeschlossen. Ein Short-Trade gegen die intakte 1D-Struktur ist gemäß AX-01 (kein Sweep/Reclaim/CHoCH) sowie der Krypto-Quarantäne (AX-06, Sektor-Win-Rate 9.8%) verboten. Da aktuell kein Order Block oder FVG vorliegt, bleibt die Einstufung strikt NEUTRAL; die genannten Werte dienen lediglich als indikative Beobachtungszone für einen strukturell bestätigten Rücksetzer.",
+        "evaluated_by": "gemini-4-hydrogen [high]",
+        "htf_reversal_watch": {
+          "direction": "SHORT",
+          "timeframe": "1D",
+          "label": "🔭 1D Reversal Watch (SHORT)",
+          "factors": [
+            "1D degencoder Sell-Signal",
+            "1D Reg. Bärische Divergenz"
+          ],
+          "ema233_distance_pct": 1.57,
+          "invalidation_level": 0.94
+        }
+      },
+      {
+        "symbol": "COINBASE:BTCUSD",
+        "name": "Bitcoin",
+        "category": "Crypto",
+        "change_type": "HTF_REVERSAL_WATCH",
+        "old_signal": "NEUTRAL",
+        "new_signal": "NEUTRAL",
+        "old_score": 45,
+        "new_score": 48,
+        "price": 52685.08,
+        "setup_name": "Beobachten / Warten auf Short-Trigger am Widerstand",
+        "setup_family": "WAITING_OBSERVATION",
+        "entry_range": [
+          55500.0,
+          56200.0
+        ],
+        "stop_loss": 57300.0,
+        "take_profit_2": 50000.0,
+        "reasons": [
+          "HTF Struktur strikt bärisch: 1W (RSI 29.72), 3D (RSI 17.8), 1D (RSI 18.07), 4h (RSI 32.52) und 1h (RSI 40.52) sind geschlossen BEARISH; AX-06 (Krypto-Quarantäne) verbietet Gegentrend-Longs vollständig, während Hysterese zu previous_signal 'NEUTRAL' gewahrt bleibt.",
+          "Fehlende Zone & No-Trade-Filter: active_order_block und active_fvg sind null, in_gp ist false (1D/4h) und 1h_signals meldet explizit 'No Trade Zone' neben unbestätigtem 'Potential Buy Signal (Dreieck)' und 'Buy Area (Grünes Kreuz)' ohne 4h_signals.",
+          "VSA & Divergenz-Konflikt: 4h zeigt 'Climax Volume' bei gemischten Divergenzen (Versteckte Bullische + Reguläre Bärische Divergenz), während 1h nur 'Very Low Volume' ohne Displacement oder abgeschlossenen Sweep+Reclaim+MSS/CHoCH (AX-01/AX-02) liefert; Short-Chasing bei 1D-RSI 18.07 im 1D_buy_pocket ist unzulässig."
+        ],
+        "primary_timeframe": "1D",
+        "timeframe_label": "1D Lauerstellung",
+        "holding_period": "Warten auf Trigger",
+        "change_reason": "HTF Trendwende-Alarm (1W LONG): 1W degencoder Buy-Signal, 1W VSA Volumen-Spike (1.6x).",
+        "note": "Kapitalerhalt hat Priorität: Der übergeordnete Abwärtstrend (1W/3D/1D/4h/1h BEARISH) ist intakt, doch bei 1D-RSI 18.07 und aktivem 1D_buy_pocket verbietet sich ein Short-Chasing am Tief ebenso wie ein Counter-Trend-Long (AX-06 Krypto-Quarantäne, fehlende AX-01-Strukturwende, 1h 'No Trade Zone'). Da aktuell weder Order Block noch FVG vorliegen (null), bleiben wir strikt NEUTRAL und warten auf eine Bärenmarktrallye in eine neu entstehende Widerstandszone (~55.500–56.200 als hypothetische Watchlist-Zone) mit bestätigtem Short-Trigger und >= 2.5:1 CRV.",
+        "evaluated_by": "gemini-4-hydrogen [high]",
+        "htf_reversal_watch": {
+          "direction": "LONG",
+          "timeframe": "1W",
+          "label": "🔭 1W Reversal Watch (LONG)",
+          "factors": [
+            "1W degencoder Buy-Signal",
+            "1W VSA Volumen-Spike (1.6x)"
+          ],
+          "ema233_distance_pct": -26.03,
+          "invalidation_level": 37749.01
+        }
+      },
+      {
+        "symbol": "BINANCE:BTCUSD",
+        "name": "BTCUSD",
+        "category": "Crypto",
+        "change_type": "HTF_REVERSAL_WATCH",
+        "old_signal": "NEUTRAL",
+        "new_signal": "NEUTRAL",
+        "old_score": 45,
+        "new_score": 48,
+        "price": 52679.66,
+        "setup_name": "Beobachten / Warten auf Short-Trigger am Widerstand",
+        "setup_family": "WAITING_OBSERVATION",
+        "entry_range": [
+          55480.0,
+          56180.0
+        ],
+        "stop_loss": 57280.0,
+        "take_profit_2": 49980.0,
+        "reasons": [
+          "HTF Struktur strikt bärisch: 1W (RSI 29.72), 3D (RSI 17.81), 1D (RSI 17.72), 4h (RSI 32.81) und 1h (RSI 40.15) notieren geschlossen BEARISH; gemäß AX-06 (Krypto-Quarantäne, Sektor-Win-Rate 9.8%) sind ausschließlich trendkonforme Trades ab Score 92 zulässig.",
+          "Fehlende Zone & No-Trade-Filter: active_order_block und active_fvg sind null, in_gp ist false und 1h_signals enthält aktiv 'No Trade Zone'; 'Potential Buy Signal (Dreieck)' und 'Buy Area (Grünes Kreuz)' haben im Bärenmarkt ohne 4h-Konfluenz und ohne AX-01-Validierung keine Einstiegsfreigabe.",
+          "VSA & Divergenz-Konflikt: 4h weist 'Climax Volume' mit widersprüchlichen Divergenzen (Versteckte Bullische + Reguläre Bärische Divergenz) auf, 1h zeigt nur 'Normal Volume' ohne bestätigtes Displacement (AX-02); zudem ist BINANCE:BTCUSD voll korreliert mit COINBASE:BTCUSD (AX-04)."
+        ],
+        "primary_timeframe": "1D",
+        "timeframe_label": "1D Lauerstellung",
+        "holding_period": "Warten auf Trigger",
+        "change_reason": "HTF Trendwende-Alarm (1W LONG): 1W degencoder Buy-Signal, 1W VSA Volumen-Spike (1.6x).",
+        "note": "Auch auf Binance überwiegt die übergeordnete Abwärtsstruktur über alle Zeiteinheiten (1W bis 1h BEARISH), während der 1D-RSI bei 17.72 im 1D_buy_pocket bereits stark überverkauft ist und die 1h-Ebene eine 'No Trade Zone' anzeigt. Ein Long-Einstieg scheitert an AX-06 (Krypto-Quarantäne) und fehlendem Sweep/Reclaim/CHoCH (AX-01), ein sofortiger Short wäre unattraktives Chasing ohne strukturellen Widerstand (OB/FVG null). Wir halten NEUTRAL bei und beobachten eine mögliche Erholung in Richtung ~55.480–56.180 auf einen klaren, trendkonformen Short-Trigger mit mindestens 2.5:1 CRV.",
+        "evaluated_by": "gemini-4-hydrogen [high]",
+        "htf_reversal_watch": {
+          "direction": "LONG",
+          "timeframe": "1W",
+          "label": "🔭 1W Reversal Watch (LONG)",
+          "factors": [
+            "1W degencoder Buy-Signal",
+            "1W VSA Volumen-Spike (1.6x)"
+          ],
+          "ema233_distance_pct": -26.03,
+          "invalidation_level": 37749.01
+        }
+      },
+      {
+        "symbol": "CRYPTOCAP:BTC.D",
+        "name": "BTC Dominanz",
+        "category": "Krypto-Makro",
+        "change_type": "HTF_REVERSAL_WATCH",
+        "old_signal": "NEUTRAL",
+        "new_signal": "NEUTRAL",
+        "old_score": 48,
+        "new_score": 45,
+        "price": 56.706650733556444,
+        "setup_name": "Beobachten / Warten auf Short-Trigger am Widerstand",
+        "setup_family": "WAITING_OBSERVATION",
+        "entry_range": [
+          57.8,
+          58.3
+        ],
+        "stop_loss": 58.85,
+        "take_profit_2": 55.25,
+        "reasons": [
+          "HTF Struktur: Während 1W noch BULLISH ist (RSI 28.47), sind 3D (RSI 24.01), 1D (RSI 17.3), 4h (RSI 22.43) und 1h (RSI 34.72) klar BEARISH; ohne 1D-Trendwechsel ist jedes 4h/1h-Long-Setup ein verbotener Gegentrend-Trade (AX-01 & AX-06).",
+          "SMC / FVG / GP Level: Es liegt ein aktives 1D_buy_pocket vor, jedoch ohne Golden Pocket (in_gp: false) und ohne aktiven Order Block oder FVG (beide null); zudem blockiert auf 1h eine aktive 'No Trade Zone'.",
+          "VSA / Divergenz: 4h Climax Volume und 1h Very High Volume begleiten zwar 4h/1h 'Buy Area (Grünes Kreuz)' und 'Potential Buy Signal (Dreieck)', treffen aber auf versteckte bärische Divergenzen auf 1D und 1h ohne bestätigtes Displacement/MSS."
+        ],
+        "primary_timeframe": "4h",
+        "timeframe_label": "4h Lauerstellung",
+        "holding_period": "Warten auf Trigger",
+        "change_reason": "HTF Trendwende-Alarm (3D LONG): 3D degencoder Buy-Signal, 3D VSA Volumen-Spike (2.8x).",
+        "note": "Die BTC Dominanz ist auf 1D mit einem RSI von 17.3 extrem überverkauft und notiert im 1D_buy_pocket, weshalb ein Short auf diesem Tiefpunkt ohne vorangegangene Erholung an einen Widerstand ein reines Chasing in überverkauftes Terrain wäre. Gleichzeitig verbieten der bärische 1D/4h-Trend, die aktive 1h 'No Trade Zone', fehlende MSS/CHoCH-Bestätigung (AX-01) sowie die Krypto-Makro-Quarantäne (AX-06, 0.0% Sektor-Win-Rate) jeden Long-Versuch. Das Signal bleibt konsequent NEUTRAL, bis eine mögliche Gegenbewegung eine valide Widerstandsstruktur mit klarem Short-Trigger erreicht.",
+        "evaluated_by": "gemini-4-hydrogen [high]",
+        "htf_reversal_watch": {
+          "direction": "LONG",
+          "timeframe": "3D",
+          "label": "🔭 3D Reversal Watch (LONG)",
+          "factors": [
+            "3D degencoder Buy-Signal",
+            "3D VSA Volumen-Spike (2.8x)"
+          ],
+          "ema233_distance_pct": -4.78,
+          "invalidation_level": 55.54
+        }
+      }
+    ],
+    "notification_sent": false,
+    "provider": "telegram",
+    "raw_message": "🔄 Folgende 6 Einstufungen haben sich geändert:\n\n⚪ LTCUSD (LTCUSD):\n   Score-Sprung: 62% ➔ 62% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (3D LONG): 3D degencoder Buy-Signal, 3D VSA Volumen-Spike (1.3x).\n   📝 KI-Rationale: 🔭 HTF REVERSAL WATCH (3D LONG): 3D degencoder Buy-Signal, 3D VSA Volumen-Spike (1.3x) · Abstand zur EMA233: -22.1% (Stufe-1-Alarm,...\n   Setup: 🔭 HTF Reversal Watch (3D LONG)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Beobachtung (Konsolidierung)\n\n⚪ BTCUSD (BTCUSD):\n   Score-Sprung: 52% ➔ 48% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1W LONG): 1W degencoder Buy-Signal, 1W VSA Volumen-Spike (1.6x).\n   📝 KI-Rationale: Bei einem 1D-RSI von 18,2 im 1D_buy_pocket ist ein Short am aktuellen Tief ohne Rebound riskant, während Gegentrend-Longs im Sekto...\n   Setup: Beobachten / Warten auf Short-Trigger am Widerstand\n   ⏱️ Handlungs-Chart: 1D Chart · 1D Lauerstellung (Warten auf Trigger)\n\n⚪ DAIEUR (DAIEUR):\n   Score-Sprung: 48% ➔ 48% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1D SHORT): 1D degencoder Sell-Signal, 1D Reg. Bärische Divergenz.\n   📝 KI-Rationale: Der übergeordnete Trend ist über alle Zeitebenen bullisch, doch ein Long-Einstieg auf aktuellem Niveau ist wegen 4h-RSI 75.78 (Cha...\n   Setup: Beobachten / Lauerstellung am Support (Buy the Dip)\n   ⏱️ Handlungs-Chart: 1D Chart · 1D Lauerstellung (Warten auf Trigger)\n\n⚪ Bitcoin (BTCUSD):\n   Score-Sprung: 45% ➔ 48% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1W LONG): 1W degencoder Buy-Signal, 1W VSA Volumen-Spike (1.6x).\n   📝 KI-Rationale: Kapitalerhalt hat Priorität: Der übergeordnete Abwärtstrend (1W/3D/1D/4h/1h BEARISH) ist intakt, doch bei 1D-RSI 18.07 und aktivem...\n   Setup: Beobachten / Warten auf Short-Trigger am Widerstand\n   ⏱️ Handlungs-Chart: 1D Chart · 1D Lauerstellung (Warten auf Trigger)\n\n⚪ BTCUSD (BTCUSD):\n   Score-Sprung: 45% ➔ 48% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1W LONG): 1W degencoder Buy-Signal, 1W VSA Volumen-Spike (1.6x).\n   📝 KI-Rationale: Auch auf Binance überwiegt die übergeordnete Abwärtsstruktur über alle Zeiteinheiten (1W bis 1h BEARISH), während der 1D-RSI bei 1...\n   Setup: Beobachten / Warten auf Short-Trigger am Widerstand\n   ⏱️ Handlungs-Chart: 1D Chart · 1D Lauerstellung (Warten auf Trigger)\n\n⚪ BTC Dominanz (BTC.D):\n   Score-Sprung: 48% ➔ 45% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (3D LONG): 3D degencoder Buy-Signal, 3D VSA Volumen-Spike (2.8x).\n   📝 KI-Rationale: Die BTC Dominanz ist auf 1D mit einem RSI von 17.3 extrem überverkauft und notiert im 1D_buy_pocket, weshalb ein Short auf diesem ...\n   Setup: Beobachten / Warten auf Short-Trigger am Widerstand\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
+  },
+  {
     "id": "evt_20261203_230139",
     "timestamp": "2026-12-03T23:01:39.388675+00:00",
     "timestamp_display": "03.12.2026 23:01 UTC",
@@ -16317,337 +16577,5 @@
     "notification_sent": true,
     "provider": "telegram",
     "raw_message": "BTCUSD (BINANCE:BTCUSDT) geschlossen mit +97.08% (Manuell durch Nutzer beendet.)"
-  },
-  {
-    "id": "evt_20261113_233126",
-    "timestamp": "2026-11-13T23:31:26.980380+00:00",
-    "timestamp_display": "13.11.2026 23:31 UTC",
-    "title": "🔔 TV-Signaländerung: 11 Assets aktualisiert",
-    "type": "SIGNAL_UPDATE",
-    "change_count": 11,
-    "changes": [
-      {
-        "symbol": "KRAKEN:DOTUSD",
-        "name": "DOTUSD",
-        "category": "Crypto",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "SHORT",
-        "new_signal": "NEUTRAL",
-        "old_score": 85,
-        "new_score": 55,
-        "price": 0.8138,
-        "setup_name": "Beobachten / Lauerstellung am Support",
-        "entry_range": [
-          0.797,
-          0.816
-        ],
-        "stop_loss": 0.785,
-        "take_profit_2": 0.875,
-        "reasons": [
-          "HTF-Trend ist auf 1W, 3D und 1D stark bärisch (1D RSI stark überverkauft bei 25.88).",
-          "Erfreulicher 1h 'Good Buy Signal'-Trigger trifft auf Grad-A Order Block, jedoch ist dieser bereits mitigated und läuft stark gegen das 1D-Makro-Regime.",
-          "Krypto-Sektor-Regeln erfordern für Long-Setups gegen 1D-Bärenmärkte den Nachweis eines strukturellen Trendwechsels (CHoCH) oder 1D Buy Pocket."
-        ],
-        "primary_timeframe": "4h",
-        "timeframe_label": "4h Lauerstellung",
-        "holding_period": "Warten auf Trigger",
-        "change_reason": "Ausstieg/Invalidierung: Setup nicht mehr aktiv (HTF-Trend ist auf 1W, 3D und 1D stark bärisch (1D RSI stark überverkauft bei 25.88).).",
-        "note": "DOT testet zwar erfolgreich den Grad-A Bullish Order Block inkl. 1h 'Good Buy Signal', agiert jedoch in einem extrem angeschlagenen 1D/1W-Abwärtstrend (1D RSI 25.8). Gemäß unseren institutionellen Risikoregeln werden Long-Trades gegen den übergeordneten 1D-Trend ohne 1D-Buy-Pocket nicht freigegeben. Wir beobachten die Bodenbildung an der Unterstützung.",
-        "evaluated_by": "gemini-3.5-flash [AQ.Ab8...kcWw]"
-      },
-      {
-        "symbol": "KRAKEN:KSMUSD",
-        "name": "Kusama",
-        "category": "Crypto",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "SHORT",
-        "new_signal": "NEUTRAL",
-        "old_score": 85,
-        "new_score": 55,
-        "price": 2.97,
-        "setup_name": "Beobachten / Warten auf Short-Trigger am Widerstand",
-        "entry_range": [
-          3.07,
-          3.18
-        ],
-        "stop_loss": 3.29,
-        "take_profit_2": 2.72,
-        "reasons": [
-          " HTF-Struktur (1W/3D/1D) durchgehend bärisch; RSI im Tageschart stark überverkauft (27.57), was zu Bärenmarktrallyes führt.",
-          "1h Buy Area und Reversal-Divergenzen signalisieren Erholungspotenzial, bieten aber kein hochprozentiges Long-Edge gegen den 1D-Trend.",
-          "Versteckte bärische Divergenzen auf 1D und 4h bestätigen das übergeordnete Abwärtsmomentum bei Erholungen."
-        ],
-        "primary_timeframe": "4h",
-        "timeframe_label": "4h Lauerstellung",
-        "holding_period": "Warten auf Trigger",
-        "change_reason": "Ausstieg/Invalidierung: Setup nicht mehr aktiv ( HTF-Struktur (1W/3D/1D) durchgehend bärisch; RSI im Tageschart stark überverkauft (27.57), was zu Bärenmarktrallyes führt.).",
-        "note": "Kusama stabilisiert sich im Bereich des 4h Order Blocks bei 2.91-3.07 USD mit kurzfristigen Buy-Signalen. Da der Makro-Trend extrem bärisch ist, wird kein Long-Risiko eingegangen. Der Fokus liegt auf dem Abwarten einer Erschöpfung der Korrektur im Widerstandsbereich von 3.07-3.18 USD für ein hochwahrscheinliches Short-Setup.",
-        "evaluated_by": "gemini-3.5-flash [AQ.Ab8...oFUw]"
-      },
-      {
-        "symbol": "COINBASE:EOSUSD",
-        "name": "EOSUSD",
-        "category": "Crypto",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "LONG",
-        "new_signal": "NEUTRAL",
-        "old_score": 95,
-        "new_score": 52,
-        "price": 0.7799,
-        "setup_name": "Beobachten / Lauerstellung am Support (Buy the Dip)",
-        "entry_range": [
-          0.742,
-          0.754
-        ],
-        "stop_loss": 0.722,
-        "take_profit_2": 0.848,
-        "reasons": [
-          "HTF-Makro-Regime (1W, 3D, 1D) ist intakt bullisch mit doppelten 1D-Divergenzen; striktes Short-Verbot im Bullenmarkt.",
-          "Taktische Überdehnung: 1h RSI bei 69.59 und 'Sell Area' auf 1h/4h warnen vor unmittelbarem Rücksetzer; Chasing am Hoch verboten.",
-          "Der aktive Bearish OB (Grad B, R5) ist nach 5 Retests strukturell entwertet (Max-2-Touch-Direktive); Lauerstellung auf Retest der Support-Zone bei 0.742-0.754."
-        ],
-        "primary_timeframe": "4h",
-        "timeframe_label": "4h Lauerstellung",
-        "holding_period": "Warten auf Trigger",
-        "change_reason": "Ausstieg/Invalidierung: Setup nicht mehr aktiv (HTF-Makro-Regime (1W, 3D, 1D) ist intakt bullisch mit doppelten 1D-Divergenzen; striktes Short-Verbot im Bullenmarkt.).",
-        "note": "Das übergeordnete Marktumfeld bleibt mit intakter 1D-Trendstruktur und bullischen Divergenzen positiv, doch der überkaufte 1h-RSI (69.59) sowie lokale Sell-Signale verbieten voreilige Zukäufe am lokalen Hoch. Zur Vermeidung von Whipsaws bleiben wir strikt neutral und warten auf einen geordneten Pullback an das Unterstützungsniveau. Ein Re-Entry qualifiziert sich erst nach Abschluss der Konsolidierung mit frischer bullischer Trigger-Bestätigung.",
-        "evaluated_by": "gemini-3.8-flash-high [Account 2 Pro (pokeulm@gmail.com)]"
-      },
-      {
-        "symbol": "BINANCE:AVAXUSDT",
-        "name": "Avalanche",
-        "category": "Crypto",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "SHORT",
-        "new_signal": "NEUTRAL",
-        "old_score": 95,
-        "new_score": 52,
-        "price": 8.186,
-        "setup_name": "Beobachten / Lauerstellung am Support",
-        "entry_range": [
-          8.0,
-          8.18
-        ],
-        "stop_loss": 7.92,
-        "take_profit_2": 8.65,
-        "reasons": [
-          "Makro-Trend (1D/3D/1W) ist eindeutig bärisch; Long-Signale sind gegen den HTF-Trend strikt zu filtern.",
-          "Der bullische 4h Order Block (Grad A) ist bereits mitigated und zeigte auf 4h/1h nur 'Potential Buy' ohne bestätigten Trigger.",
-          "Krypto-Sektor erfordert aufgrund historischer Underperformance einen Mindest-Score von 92% für eine aktive Position."
-        ],
-        "primary_timeframe": "4h",
-        "timeframe_label": "4h Lauerstellung",
-        "holding_period": "Warten auf Trigger",
-        "change_reason": "Ausstieg/Invalidierung: Setup nicht mehr aktiv (Makro-Trend (1D/3D/1W) ist eindeutig bärisch; Long-Signale sind gegen den HTF-Trend strikt zu filtern.).",
-        "note": "AVAX befindet sich in einem intakten übergeordneten Abwärtstrend unter den maßgeblichen HTF-EMAs. Obwohl ein bullischer Grad-A Order Block mit Liquidity Sweep vorliegt, fehlen im aktuellen bärischen Makro-Umfeld die erforderlichen A+-Reversal-Trigger für einen sicheren Long-Einstieg. Wir verbleiben strikt im Kapitalerhaltungs-Modus und beobachten die Unterstützungszone.",
-        "evaluated_by": "gemini-3.5-flash [AQ.Ab8...kcWw]"
-      },
-      {
-        "symbol": "KUCOIN:EWTUSDT",
-        "name": "EWTUSDT",
-        "category": "Crypto",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "SHORT",
-        "new_signal": "NEUTRAL",
-        "old_score": 95,
-        "new_score": 52,
-        "price": 0.26276,
-        "setup_name": "Beobachten / Warten auf Short-Trigger am Widerstand",
-        "entry_range": [
-          0.265,
-          0.272
-        ],
-        "stop_loss": 0.283,
-        "take_profit_2": 0.225,
-        "reasons": [
-          "Makro-Trend (1W, 3D, 1D) durchgehend bärisch; 1D zeigt versteckte bärische Divergenz zur Trendfortsetzung.",
-          "Kein valider Long-Trigger nach Regel 1 (kein Gegen-Trend-Trading) trotz 4h/1h unbestätigter 'Potential Buy' Signale.",
-          "Short-Bias dominiert, aber auf 1h/4h fehlt noch ein finaler bestätigter Reversal-Trigger am Bearish OB (Grad B)."
-        ],
-        "primary_timeframe": "4h",
-        "timeframe_label": "4h Lauerstellung",
-        "holding_period": "Warten auf Trigger",
-        "change_reason": "Ausstieg/Invalidierung: Setup nicht mehr aktiv (Makro-Trend (1W, 3D, 1D) durchgehend bärisch; 1D zeigt versteckte bärische Divergenz zur Trendfortsetzung.).",
-        "note": "Der übergeordnete Markt bleibt stark abwärtsgerichtet (1D RSI bei 34.29). Obwohl untergeordnet Erholungsansätze sichtbar sind, verbieten die institutionellen Regeln den Long-Einstieg gegen den Makro-Trend. Wir verbleiben auf NEUTRAL und warten auf eine Erholung in den Bearish OB (0.268–0.272) mit einem klaren bärischen Trigger für ein valides Short-Setup.",
-        "evaluated_by": "gemini-3.5-flash [AQ.Ab8...kcWw]"
-      },
-      {
-        "symbol": "BINANCE:DOTUSDT",
-        "name": "Polkadot",
-        "category": "Crypto",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "SHORT",
-        "new_signal": "NEUTRAL",
-        "old_score": 85,
-        "new_score": 52,
-        "price": 0.815,
-        "setup_name": "Beobachten / Warten auf Short-Trigger am Widerstand",
-        "entry_range": [
-          0.835,
-          0.855
-        ],
-        "stop_loss": 0.882,
-        "take_profit_2": 0.745,
-        "reasons": [
-          "Übergeordneter Makro-Trend (1W, 3D, 1D) ist strikt bärisch; untergeordnete Long-Signale sind im Bärenmarkt nur temporäre Erholungsbewegungen.",
-          "Trotz 'Good Buy Signal' auf 1h befindet sich der Kurs unterhalb wesentlicher 1D-Resistenzen mit aktiver versteckter bärischer Divergenz auf 4h.",
-          "Aufgrund des Crypto-Sektor-Dämpfers (Win-Rate 7.5%) sind Long-Gegen-Trend-Trades ohne 1D Buy Pocket strikt untersagt."
-        ],
-        "primary_timeframe": "4h",
-        "timeframe_label": "4h Lauerstellung",
-        "holding_period": "Warten auf Trigger",
-        "change_reason": "Ausstieg/Invalidierung: Setup nicht mehr aktiv (Übergeordneter Makro-Trend (1W, 3D, 1D) ist strikt bärisch; untergeordnete Long-Signale sind im Bärenmarkt nur temporäre Erholungsbewegungen.).",
-        "note": "Polkadot zeigt zwar untergeordnete Reversal-Signale an einem retesteten Bullish Order Block (0.797-0.835), jedoch dominiert der übergeordnete 1D-Bärenmarkt. Gemäß den Risikoregeln wird die Bärenmarktrallye nicht gechased. Wir verharren in Lauerstellung auf ein bärisches Reversal-Signal in der Resistance-Zone bei 0.835-0.855 USD.",
-        "evaluated_by": "gemini-3.5-flash [AQ.Ab8...oFUw]"
-      },
-      {
-        "symbol": "COINBASE:BCHUSD",
-        "name": "Bitcoin Cash",
-        "category": "Crypto",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "SHORT",
-        "new_signal": "NEUTRAL",
-        "old_score": 85,
-        "new_score": 52,
-        "price": 221.15,
-        "setup_name": "Beobachten / Warten auf Short-Trigger am Widerstand",
-        "entry_range": [
-          220.06,
-          225.3
-        ],
-        "stop_loss": 231.5,
-        "take_profit_2": 195.0,
-        "reasons": [
-          "Übergeordnete Makro-Struktur (1W, 3D, 1D) ist strikt bärisch unterhalb des 233 EMA.",
-          "Ein 4h Bullish OB (Badge R1) in einem dominanten 1D-Bärenmarkt erfordert strenge Vorsicht; gegen den 1D-Trend wird nicht Long gegangen.",
-          "Das vorherige Signal war SHORT. Gemäß Hysterese-Regel wird kein vorzeitiges Long-Signal ohne 1D-Strukturbruch (CHoCH) vergeben."
-        ],
-        "primary_timeframe": "4h",
-        "timeframe_label": "4h Lauerstellung",
-        "holding_period": "Warten auf Trigger",
-        "change_reason": "Ausstieg/Invalidierung: Setup nicht mehr aktiv (Übergeordnete Makro-Struktur (1W, 3D, 1D) ist strikt bärisch unterhalb des 233 EMA.).",
-        "note": "Obwohl auf dem 1h/4h-Chart bullische Kaufsignale und Divergenzen sichtbar sind, befindet sich das Asset in einem ausgeprägten 1D/1W-Abwärtstrend. Gemäß unseren institutionellen Regeln stellen untergeordnete Erholungen Bärenmarktrallyes dar. Wir bleiben neutral und warten auf Erholungen an den Widerstand für qualitativ hochwertige Short-Setups.",
-        "evaluated_by": "gemini-3.5-flash [AQ.Ab8...kcWw]"
-      },
-      {
-        "symbol": "BINANCE:GMXUSDT",
-        "name": "GMX",
-        "category": "Crypto",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "SHORT",
-        "new_signal": "NEUTRAL",
-        "old_score": 95,
-        "new_score": 48,
-        "price": 7.63,
-        "setup_name": "Beobachten / Warten auf Short-Trigger am Widerstand",
-        "entry_range": [
-          7.85,
-          8.05
-        ],
-        "stop_loss": 8.35,
-        "take_profit_2": 6.75,
-        "reasons": [
-          "Makro-Trend auf 1W und 1D ist klar bärisch; untergeordnete Erholungsbewegungen sind Bärenmarktrallyes und dürfen keinesfalls long gehandelt werden.",
-          "Der aktive Bearish OB ist mit 7 Retests (R7) fraktal vollständig verbraucht (Verletzung der Max-2-Touch-Direktive) und bietet keinen tragfähigen Supply-Widerstand mehr.",
-          "Signalkonflikt: 1h/4h 'Potential Buy Signals' bei 'Very Low Volume' mahnen vor Squeeze-Gefahr; Short-Einstiege erfordern das Erreichen übergeordneter HTF-Widerstände."
-        ],
-        "primary_timeframe": "4h",
-        "timeframe_label": "4h Lauerstellung",
-        "holding_period": "Warten auf Trigger",
-        "change_reason": "Ausstieg/Invalidierung: Setup nicht mehr aktiv (Makro-Trend auf 1W und 1D ist klar bärisch; untergeordnete Erholungsbewegungen sind Bärenmarktrallyes und dürfen keinesfalls long gehandelt werden.).",
-        "note": "Im intakten 1D-Bärenmarkt stellen die aktuellen 1h/4h-Kaufsignale lediglich ein Gegenbewegungspotenzial dar, das institutionell keinesfalls prozyklisch mit Long-Wetten gejagt werden darf. Da der lokale Order Block nach 7 Tests jegliche Supply-Dominanz verloren hat, bestünde bei einem direkten Short akute Gefahr, in einen Bärenmarkt-Squeeze zu geraten. Wir verharren diszipliniert in Beobachtung und warten auf ein Erschöpfungsmuster an der übergeordneten Widerstandszone bei 7.85-8.05 USDT.",
-        "evaluated_by": "gemini-3.8-flash-high [Account 2 Pro (pokeulm@gmail.com)]"
-      },
-      {
-        "symbol": "BINANCE:HYPEUSDT.P",
-        "name": "HYPEUSDT.P",
-        "category": "Crypto",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "SHORT",
-        "new_signal": "NEUTRAL",
-        "old_score": 88,
-        "new_score": 48,
-        "price": 71.48,
-        "setup_name": "Beobachten / Warten auf Short-Trigger am Widerstand",
-        "entry_range": [
-          71.0,
-          72.7
-        ],
-        "stop_loss": 73.8,
-        "take_profit_2": 66.5,
-        "reasons": [
-          "Der 1D-Trend ist bärisch (RSI 36.42), was Long-Gegenwind erzeugt, während 1W/3D noch bullisch tendieren (gemischtes HTF-Bild).",
-          "Bullischer Order Block ist lediglich Grad B und bereits mitigated; 1h zeigt eine reguläre bärische Divergenz.",
-          "Crypto-Hebel-Restrictions und unklare HTF-Konfluenz verbieten ein vorzeitiges Abweichen von der NEUTRAL-Haltung."
-        ],
-        "primary_timeframe": "4h",
-        "timeframe_label": "4h Lauerstellung",
-        "holding_period": "Warten auf Trigger",
-        "change_reason": "Ausstieg/Invalidierung: Setup nicht mehr aktiv (Der 1D-Trend ist bärisch (RSI 36.42), was Long-Gegenwind erzeugt, während 1W/3D noch bullisch tendieren (gemischtes HTF-Bild).).",
-        "note": "HYPEUSDT zeigt einen Zielkonflikt zwischen dem bullischen Wochen-Trend und der bärischen Tages- bzw. 4h-Struktur. Ein Wechsel auf ein Long-Signal ist aufgrund fehlender institutioneller Kaufzonen (keine 1D Buy Pocket, kein GP) ausgeschlossen. Wir verbleiben neutral, bis sich eine klare HTF-Konfluenz am Widerstand oder Support formiert.",
-        "evaluated_by": "gemini-3.5-flash [AQ.Ab8...kcWw]"
-      },
-      {
-        "symbol": "KRAKEN:MOVRUSD",
-        "name": "MOVRUSD",
-        "category": "Crypto",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "SHORT",
-        "new_signal": "NEUTRAL",
-        "old_score": 84,
-        "new_score": 48,
-        "price": 0.9965,
-        "setup_name": "Beobachten / Warten auf Short-Trigger am Widerstand",
-        "entry_range": [
-          1.02,
-          1.05
-        ],
-        "stop_loss": 1.085,
-        "take_profit_2": 0.91,
-        "reasons": [
-          " HTF-Trends (1W/3D/1D) durchgehend bärisch ohne Anzeichen einer strukturellen Bodenbildung.",
-          "Sehr geringes Volumen (Very Low Volume) auf 4h und 1h deutet auf fehlendes institutionelles Kaufinteresse hin.",
-          "Bärische Divergenzen im 4h- und 1h-Timeframe dominieren das Gesamtbild und warnen vor einem Fehlausbruch nach oben."
-        ],
-        "primary_timeframe": "4h",
-        "timeframe_label": "4h Lauerstellung",
-        "holding_period": "Warten auf Trigger",
-        "change_reason": "Ausstieg/Invalidierung: Setup nicht mehr aktiv ( HTF-Trends (1W/3D/1D) durchgehend bärisch ohne Anzeichen einer strukturellen Bodenbildung.).",
-        "note": "MOVRUSD konsolidiert mit extrem geringem Volumen nahe der Parität von 1.00 USD. Potenzielle Kaufsignale auf untergeordneten Zeitebenen besitzen ohne Volumen und ohne 1D-Konfluenz kein valides Edge. Kapitalerhalt hat höchste Priorität; das Asset verbleibt bis zum Erreichen klarer Widerstandszonen auf 'NEUTRAL'.",
-        "evaluated_by": "gemini-3.5-flash [AQ.Ab8...oFUw]"
-      },
-      {
-        "symbol": "KRAKEN:EWTUSD",
-        "name": "EWTUSD",
-        "category": "Crypto",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "SHORT",
-        "new_signal": "NEUTRAL",
-        "old_score": 95,
-        "new_score": 46,
-        "price": 0.262,
-        "setup_name": "Beobachten / Warten auf Short-Trigger am Widerstand",
-        "entry_range": [
-          0.274,
-          0.286
-        ],
-        "stop_loss": 0.298,
-        "take_profit_2": 0.228,
-        "reasons": [
-          "Dominanter Bärenmarkt über 1W, 3D und 1D schließt Trendwende-Wetten trotz untergeordneter Kaufsignale strikt aus.",
-          "Aktiver Bearish OB besitzt lediglich Grad C (Score 75) ohne Sweep; 4h 'Ultra High Volume' mit bullischer Divergenz signalisiert akuten Rebound-Druck.",
-          "Fehlende Konfluenz und mangelnder Sell-Trigger: Gegen die dynamische 1h/4h-Erholungsbewegung verbietet das Risikomanagement jeden verfrühten Short."
-        ],
-        "primary_timeframe": "4h",
-        "timeframe_label": "4h Lauerstellung",
-        "holding_period": "Warten auf Trigger",
-        "change_reason": "Ausstieg/Invalidierung: Setup nicht mehr aktiv (Dominanter Bärenmarkt über 1W, 3D und 1D schließt Trendwende-Wetten trotz untergeordneter Kaufsignale strikt aus.).",
-        "note": "Obgleich EWTUSD makrostrukturell fest in Bärenhand verweilt, signalisiert das Ultra High Volume auf 4h mit Reversal-Divergenz und Buy-Signal eine dynamische Entlastungsrallye aus dem überverkauften 1D-Bereich. Ein Einstieg an der aktuellen Zone scheidet wegen minderwertiger OB-Qualität (Grad C) und bestehender Aufwärtsdynamik aus. Gemäß unseren defensiven Risikokriterien warten wir auf den Abschluss der Erholung und einen validierten Sell-Trigger an der oberen Liquiditätszone bei 0.274-0.286 USD.",
-        "evaluated_by": "gemini-3.8-flash-high [Account 2 Pro (pokeulm@gmail.com)]"
-      }
-    ],
-    "notification_sent": false,
-    "provider": "telegram",
-    "raw_message": "🔄 Folgende 11 Einstufungen haben sich geändert:\n\n⚪ DOTUSD (DOTUSD):\n   Signalwechsel: SHORT ➔ NEUTRAL (Score: 55%)\n   💡 Grund: Ausstieg/Invalidierung: Setup nicht mehr aktiv (HTF-Trend ist auf 1W, 3D und 1D stark bärisch (1D RSI stark überverkauft bei 25.88).).\n   📝 KI-Rationale: DOT testet zwar erfolgreich den Grad-A Bullish Order Block inkl. 1h 'Good Buy Signal', agiert jedoch in einem extrem angeschlagene...\n   Setup: Beobachten / Lauerstellung am Support\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n⚪ Kusama (KSMUSD):\n   Signalwechsel: SHORT ➔ NEUTRAL (Score: 55%)\n   💡 Grund: Ausstieg/Invalidierung: Setup nicht mehr aktiv ( HTF-Struktur (1W/3D/1D) durchgehend bärisch; RSI im Tageschart stark überverkauft (27.57), was zu Bärenmarktrallyes führt.).\n   📝 KI-Rationale: Kusama stabilisiert sich im Bereich des 4h Order Blocks bei 2.91-3.07 USD mit kurzfristigen Buy-Signalen. Da der Makro-Trend extre...\n   Setup: Beobachten / Warten auf Short-Trigger am Widerstand\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n⚪ EOSUSD (EOSUSD):\n   Signalwechsel: LONG ➔ NEUTRAL (Score: 52%)\n   💡 Grund: Ausstieg/Invalidierung: Setup nicht mehr aktiv (HTF-Makro-Regime (1W, 3D, 1D) ist intakt bullisch mit doppelten 1D-Divergenzen; striktes Short-Verbot im Bullenmarkt.).\n   📝 KI-Rationale: Das übergeordnete Marktumfeld bleibt mit intakter 1D-Trendstruktur und bullischen Divergenzen positiv, doch der überkaufte 1h-RSI ...\n   Setup: Beobachten / Lauerstellung am Support (Buy the Dip)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n⚪ Avalanche (AVAXUSDT):\n   Signalwechsel: SHORT ➔ NEUTRAL (Score: 52%)\n   💡 Grund: Ausstieg/Invalidierung: Setup nicht mehr aktiv (Makro-Trend (1D/3D/1W) ist eindeutig bärisch; Long-Signale sind gegen den HTF-Trend strikt zu filtern.).\n   📝 KI-Rationale: AVAX befindet sich in einem intakten übergeordneten Abwärtstrend unter den maßgeblichen HTF-EMAs. Obwohl ein bullischer Grad-A Ord...\n   Setup: Beobachten / Lauerstellung am Support\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n⚪ EWTUSDT (EWTUSDT):\n   Signalwechsel: SHORT ➔ NEUTRAL (Score: 52%)\n   💡 Grund: Ausstieg/Invalidierung: Setup nicht mehr aktiv (Makro-Trend (1W, 3D, 1D) durchgehend bärisch; 1D zeigt versteckte bärische Divergenz zur Trendfortsetzung.).\n   📝 KI-Rationale: Der übergeordnete Markt bleibt stark abwärtsgerichtet (1D RSI bei 34.29). Obwohl untergeordnet Erholungsansätze sichtbar sind, ver...\n   Setup: Beobachten / Warten auf Short-Trigger am Widerstand\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n⚪ Polkadot (DOTUSDT):\n   Signalwechsel: SHORT ➔ NEUTRAL (Score: 52%)\n   💡 Grund: Ausstieg/Invalidierung: Setup nicht mehr aktiv (Übergeordneter Makro-Trend (1W, 3D, 1D) ist strikt bärisch; untergeordnete Long-Signale sind im Bärenmarkt nur temporäre Erholungsbewegungen.).\n   📝 KI-Rationale: Polkadot zeigt zwar untergeordnete Reversal-Signale an einem retesteten Bullish Order Block (0.797-0.835), jedoch dominiert der üb...\n   Setup: Beobachten / Warten auf Short-Trigger am Widerstand\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n... und 5 weitere Änderungen.\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
   }
 ]
