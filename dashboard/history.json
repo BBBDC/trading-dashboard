@@ -1,5 +1,102 @@
 [
   {
+    "id": "evt_20261204_163431",
+    "timestamp": "2026-12-04T16:34:31.442378+00:00",
+    "timestamp_display": "04.12.2026 16:34 UTC",
+    "title": "🔔 TV-Signaländerung: 2 Assets aktualisiert",
+    "type": "SIGNAL_UPDATE",
+    "change_count": 2,
+    "changes": [
+      {
+        "symbol": "TRADEGATE:MSF",
+        "name": "Microsoft (Tradegate)",
+        "category": "Tradegate / EU",
+        "change_type": "HTF_REVERSAL_WATCH",
+        "old_signal": "NEUTRAL",
+        "new_signal": "NEUTRAL",
+        "old_score": 68,
+        "new_score": 68,
+        "price": 417.9,
+        "setup_name": "🔭 HTF Reversal Watch (1D LONG)",
+        "setup_family": "GENERIC_CONFLUENCE",
+        "entry_range": [
+          417.65,
+          417.65
+        ],
+        "stop_loss": 405.12,
+        "take_profit_2": 442.71,
+        "reasons": [
+          "1D Trend unter EMA 233 bärisch",
+          "degencoder: 1D Institutional BUY Pocket (Lower Chaos < RFE 233)",
+          "degencoder: 1D Potential Buy Signal",
+          "🟢 degencoder: 1D Buy Area (Grünes Kreuz am Band-Boden)"
+        ],
+        "primary_timeframe": "1D",
+        "timeframe_label": "1D Lauerstellung",
+        "holding_period": "Warten auf Trigger",
+        "change_reason": "HTF Trendwende-Alarm (1D LONG): 1D degencoder Buy-Signal, 1D VSA Volumen-Spike (1.3x).",
+        "note": "🔭 HTF REVERSAL WATCH (1D LONG): 1D degencoder Buy-Signal, 1D VSA Volumen-Spike (1.3x) · Abstand zur EMA233: -9.0% (Stufe-1-Alarm, Auto-Trade wartet auf EMA233/4h-Bestätigung).",
+        "evaluated_by": "quantitative_engine",
+        "htf_reversal_watch": {
+          "direction": "LONG",
+          "timeframe": "1D",
+          "label": "🔭 1D Reversal Watch (LONG)",
+          "factors": [
+            "1D degencoder Buy-Signal",
+            "1D VSA Volumen-Spike (1.3x)"
+          ],
+          "ema233_distance_pct": -9.04,
+          "invalidation_level": 384.55
+        }
+      },
+      {
+        "symbol": "TRADEGATE:A1TNDG",
+        "name": "A1TNDG (Tradegate)",
+        "category": "Tradegate / EU",
+        "change_type": "HTF_REVERSAL_WATCH",
+        "old_signal": "NEUTRAL",
+        "new_signal": "NEUTRAL",
+        "old_score": 62,
+        "new_score": 68,
+        "price": 95.75,
+        "setup_name": "🔭 HTF Reversal Watch (1D LONG)",
+        "setup_family": "GENERIC_CONFLUENCE",
+        "entry_range": [
+          95.75,
+          95.75
+        ],
+        "stop_loss": 92.88,
+        "take_profit_2": 101.5,
+        "reasons": [
+          "1D Trend unter EMA 233 bärisch",
+          "1W Makro-Trend bärisch bestätigt",
+          "degencoder: 4h Institutional BUY Pocket (Lower Chaos < RFE 233)",
+          "SMC FVG: 1D Bullish Imbalance (95.5 - 96.082)"
+        ],
+        "primary_timeframe": "4h",
+        "timeframe_label": "4h Lauerstellung",
+        "holding_period": "Warten auf Trigger",
+        "change_reason": "HTF Trendwende-Alarm (1D LONG): 1D degencoder Buy-Signal, 1D Reg. Bullische Divergenz.",
+        "note": "🔭 HTF REVERSAL WATCH (1D LONG): 1D degencoder Buy-Signal, 1D Reg. Bullische Divergenz · Abstand zur EMA233: -1.4% (Stufe-1-Alarm, Auto-Trade wartet auf EMA233/4h-Bestätigung).",
+        "evaluated_by": "quantitative_engine",
+        "htf_reversal_watch": {
+          "direction": "LONG",
+          "timeframe": "1D",
+          "label": "🔭 1D Reversal Watch (LONG)",
+          "factors": [
+            "1D degencoder Buy-Signal",
+            "1D Reg. Bullische Divergenz"
+          ],
+          "ema233_distance_pct": -1.42,
+          "invalidation_level": 94.25
+        }
+      }
+    ],
+    "notification_sent": false,
+    "provider": "telegram",
+    "raw_message": "🔄 Folgende 2 Einstufungen haben sich geändert:\n\n⚪ Microsoft (Tradegate) (MSF):\n   Score-Sprung: 68% ➔ 68% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1D LONG): 1D degencoder Buy-Signal, 1D VSA Volumen-Spike (1.3x).\n   📝 KI-Rationale: 🔭 HTF REVERSAL WATCH (1D LONG): 1D degencoder Buy-Signal, 1D VSA Volumen-Spike (1.3x) · Abstand zur EMA233: -9.0% (Stufe-1-Alarm, ...\n   Setup: 🔭 HTF Reversal Watch (1D LONG)\n   ⏱️ Handlungs-Chart: 1D Chart · 1D Lauerstellung (Warten auf Trigger)\n\n⚪ A1TNDG (Tradegate) (A1TNDG):\n   Score-Sprung: 62% ➔ 68% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1D LONG): 1D degencoder Buy-Signal, 1D Reg. Bullische Divergenz.\n   📝 KI-Rationale: 🔭 HTF REVERSAL WATCH (1D LONG): 1D degencoder Buy-Signal, 1D Reg. Bullische Divergenz · Abstand zur EMA233: -1.4% (Stufe-1-Alarm, ...\n   Setup: 🔭 HTF Reversal Watch (1D LONG)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
+  },
+  {
     "id": "evt_20261204_153536",
     "timestamp": "2026-12-04T15:35:36.149123+00:00",
     "timestamp_display": "04.12.2026 15:35 UTC",
@@ -16298,138 +16395,5 @@
     "notification_sent": true,
     "provider": "telegram",
     "raw_message": "🔄 Folgende 1 Einstufungen haben sich geändert:\n\n🔴 Alphabet A (Tradegate) (ABEA):\n   Score-Sprung: 98% ➔ 85% (SHORT)\n   💡 Grund: Konfluenz-Veränderung: Score springt von 98% auf 85% (1D Trend unter EMA 233 bärisch).\n   📝 KI-Rationale: 3-Säulen-Erschöpfung (85%): Makro-Bärenmarkt aktiv, Widerstandszone bestätigt, Sell-Trigger aktiv....\n   Setup: Hypothese 1: Bearish Confluence Reversal\n   ⏱️ Handlungs-Chart: 1W Chart · 3D/1W Makro (Mehrere Wochen)\n   Entry: 260.18 | SL: 269.82 | TP2: 228.78\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
-  },
-  {
-    "id": "evt_20261116_152819",
-    "timestamp": "2026-11-16T15:28:19.895050+00:00",
-    "timestamp_display": "16.11.2026 15:28 UTC",
-    "title": "🔔 TV-Signaländerung: 4 Assets aktualisiert",
-    "type": "SIGNAL_UPDATE",
-    "change_count": 4,
-    "changes": [
-      {
-        "symbol": "TRADEGATE:ABEA",
-        "name": "Alphabet A (Tradegate)",
-        "category": "Tradegate / EU",
-        "change_type": "SETUP_UPDATE",
-        "old_signal": "SHORT",
-        "new_signal": "SHORT",
-        "old_score": 93,
-        "new_score": 98,
-        "price": 260.5,
-        "setup_name": "🌟 A+ Konfluenz: degencoder Sell-Pocket & Reversal Trigger",
-        "entry_range": [
-          266.07,
-          268.73
-        ],
-        "stop_loss": 275.93,
-        "take_profit_2": 233.95,
-        "reasons": [
-          "1D Trend unter EMA 233 bärisch",
-          "1W Makro-Trend bärisch bestätigt",
-          "SMC FVG: 4h Bearish Imbalance (264.0 - 289.85)",
-          "SMC FVG: 1D Bearish Imbalance (264.0 - 281.55)"
-        ],
-        "primary_timeframe": "1W",
-        "timeframe_label": "3D/1W Makro",
-        "holding_period": "Mehrere Wochen",
-        "change_reason": "Setup-Update: Wechsel auf '🌟 A+ Konfluenz: degencoder Sell-Pocket & Reversal Trigger' (1D Trend unter EMA 233 bärisch).",
-        "note": "3-Säulen-Erschöpfung (98%): Makro-Bärenmarkt aktiv, Widerstandszone bestätigt, Sell-Trigger aktiv.",
-        "evaluated_by": "quantitative_engine"
-      },
-      {
-        "symbol": "AMEX:DIA",
-        "name": "DIA",
-        "category": "Aktien",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "NEUTRAL",
-        "new_signal": "LONG",
-        "old_score": 55,
-        "new_score": 88,
-        "price": 520.065,
-        "setup_name": "Hypothese 1: SMC Support Reversal",
-        "entry_range": [
-          518.96,
-          524.2
-        ],
-        "stop_loss": 504.84,
-        "take_profit_2": 587.24,
-        "reasons": [
-          "1D Trend über EMA 233 bullisch",
-          "1W Makro-Trend bullisch bestätigt",
-          "SMC: Kurs im 1D Golden Pocket (525.11 - 526.17)",
-          "Aktiv: 1h Versteckte Bärische Divergenz (Trendfolge)"
-        ],
-        "primary_timeframe": "1D",
-        "timeframe_label": "1D Position",
-        "holding_period": "1–3 Wochen",
-        "change_reason": "Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend über EMA 233 bullisch).",
-        "note": "3-Säulen-Konfluenz (88%): Makro-Trend intakt, Zone bestätigt, Reversal-Trigger aktiv (1D Trend über EMA 233 bullisch).",
-        "evaluated_by": "quantitative_engine"
-      },
-      {
-        "symbol": "NYSE:ACN",
-        "name": "Accenture",
-        "category": "Consulting",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "NEUTRAL",
-        "new_signal": "LONG",
-        "old_score": 50,
-        "new_score": 88,
-        "price": 250.93,
-        "setup_name": "Hypothese 1: SMC Support Reversal",
-        "entry_range": [
-          248.49,
-          250.99
-        ],
-        "stop_loss": 241.72,
-        "take_profit_2": 281.19,
-        "reasons": [
-          "1D Trend über EMA 233 bullisch",
-          "1W Makro-Trend bullisch bestätigt",
-          "SMC FVG: 1D Bullish Imbalance (246.79 - 250.85)",
-          "Aktiv: 1h Reguläre Bullische Divergenz (Reversal)"
-        ],
-        "primary_timeframe": "1W",
-        "timeframe_label": "3D/1W Makro",
-        "holding_period": "Mehrere Wochen",
-        "change_reason": "Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend über EMA 233 bullisch).",
-        "note": "3-Säulen-Konfluenz (88%): Makro-Trend intakt, Zone bestätigt, Reversal-Trigger aktiv (1D Trend über EMA 233 bullisch).",
-        "evaluated_by": "quantitative_engine"
-      },
-      {
-        "symbol": "TVC:DJI",
-        "name": "DJI",
-        "category": "Indizes / Devisen",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "NEUTRAL",
-        "new_signal": "LONG",
-        "old_score": 62,
-        "new_score": 88,
-        "price": 52042.11,
-        "setup_name": "Hypothese 1: SMC Support Reversal",
-        "entry_range": [
-          51807.39,
-          52329.64
-        ],
-        "stop_loss": 50397.31,
-        "take_profit_2": 58622.77,
-        "reasons": [
-          "1D Trend über EMA 233 bullisch",
-          "1W Makro-Trend bullisch bestätigt",
-          "SMC: Kurs im 4h Golden Pocket (51900.09 - 51989.51)",
-          "SMC FVG: 4h Bullish Imbalance (51549.144 - 52350.224)"
-        ],
-        "primary_timeframe": "4h",
-        "timeframe_label": "4h Core Swing",
-        "holding_period": "2–5 Tage",
-        "change_reason": "Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend über EMA 233 bullisch).",
-        "note": "3-Säulen-Konfluenz (88%): Makro-Trend intakt, Zone bestätigt, Reversal-Trigger aktiv (1D Trend über EMA 233 bullisch).",
-        "evaluated_by": "quantitative_engine"
-      }
-    ],
-    "notification_sent": true,
-    "provider": "telegram",
-    "raw_message": "🔄 Folgende 4 Einstufungen haben sich geändert:\n\n🔴 Alphabet A (Tradegate) (ABEA):\n   Score-Sprung: 93% ➔ 98% (SHORT)\n   💡 Grund: Setup-Update: Wechsel auf '🌟 A+ Konfluenz: degencoder Sell-Pocket & Reversal Trigger' (1D Trend unter EMA 233 bärisch).\n   📝 KI-Rationale: 3-Säulen-Erschöpfung (98%): Makro-Bärenmarkt aktiv, Widerstandszone bestätigt, Sell-Trigger aktiv....\n   Setup: 🌟 A+ Konfluenz: degencoder Sell-Pocket & Reversal Trigger\n   ⏱️ Handlungs-Chart: 1W Chart · 3D/1W Makro (Mehrere Wochen)\n   Entry: 266.07 | SL: 275.93 | TP2: 233.95\n\n🟢 DIA (DIA):\n   Signalwechsel: NEUTRAL ➔ LONG (Score: 88%)\n   💡 Grund: Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend über EMA 233 bullisch).\n   📝 KI-Rationale: 3-Säulen-Konfluenz (88%): Makro-Trend intakt, Zone bestätigt, Reversal-Trigger aktiv (1D Trend über EMA 233 bullisch)....\n   Setup: Hypothese 1: SMC Support Reversal\n   ⏱️ Handlungs-Chart: 1D Chart · 1D Position (1–3 Wochen)\n   Entry: 518.96 | SL: 504.84 | TP2: 587.24\n\n🟢 Accenture (ACN):\n   Signalwechsel: NEUTRAL ➔ LONG (Score: 88%)\n   💡 Grund: Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend über EMA 233 bullisch).\n   📝 KI-Rationale: 3-Säulen-Konfluenz (88%): Makro-Trend intakt, Zone bestätigt, Reversal-Trigger aktiv (1D Trend über EMA 233 bullisch)....\n   Setup: Hypothese 1: SMC Support Reversal\n   ⏱️ Handlungs-Chart: 1W Chart · 3D/1W Makro (Mehrere Wochen)\n   Entry: 248.49 | SL: 241.72 | TP2: 281.19\n\n🟢 DJI (DJI):\n   Signalwechsel: NEUTRAL ➔ LONG (Score: 88%)\n   💡 Grund: Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend über EMA 233 bullisch).\n   📝 KI-Rationale: 3-Säulen-Konfluenz (88%): Makro-Trend intakt, Zone bestätigt, Reversal-Trigger aktiv (1D Trend über EMA 233 bullisch)....\n   Setup: Hypothese 1: SMC Support Reversal\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Core Swing (2–5 Tage)\n   Entry: 51,807.39 | SL: 50,397.31 | TP2: 58,622.77\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
   }
 ]
