@@ -1,5 +1,60 @@
 [
   {
+    "id": "evt_20261204_200628",
+    "timestamp": "2026-12-04T20:06:28.644633+00:00",
+    "timestamp_display": "04.12.2026 20:06 UTC",
+    "title": "🔔 TV-Signaländerung: 1 Asset aktualisiert",
+    "type": "SIGNAL_UPDATE",
+    "change_count": 1,
+    "changes": [
+      {
+        "symbol": "CAPITALCOM:ALUMINUM",
+        "name": "ALUMINUM",
+        "category": "Rohstoffe & Metalle",
+        "change_type": "HTF_REVERSAL_WATCH",
+        "old_signal": "NEUTRAL",
+        "new_signal": "NEUTRAL",
+        "old_score": 52,
+        "new_score": 62,
+        "price": 2884.5,
+        "setup_name": "🔭 HTF Reversal Watch (1W LONG)",
+        "setup_family": "GENERIC_CONFLUENCE",
+        "entry_range": [
+          2884.5,
+          2884.5
+        ],
+        "stop_loss": 2797.97,
+        "take_profit_2": 3057.57,
+        "reasons": [
+          "1D Trend unter EMA 233 bärisch",
+          "1W Makro-Trend bärisch bestätigt",
+          "SMC FVG: 4h Bullish Imbalance (2865.75 - 2884.5)",
+          "SMC FVG: 1D Bearish Imbalance (2839.5 - 3040.75)"
+        ],
+        "primary_timeframe": "4h",
+        "timeframe_label": "4h Beobachtung",
+        "holding_period": "Konsolidierung",
+        "change_reason": "Risiko-Update: SL/TP angepasst (SL: 2797.97, TP2: 3057.57).",
+        "note": "🔭 HTF REVERSAL WATCH (1W LONG): 1W degencoder Buy-Signal, 1W VSA Volumen-Spike (12.2x) · Abstand zur EMA233: -13.8% (Stufe-1-Alarm, Auto-Trade wartet auf EMA233/4h-Bestätigung).",
+        "evaluated_by": "quantitative_engine",
+        "htf_reversal_watch": {
+          "direction": "LONG",
+          "timeframe": "1W",
+          "label": "🔭 1W Reversal Watch (LONG)",
+          "factors": [
+            "1W degencoder Buy-Signal",
+            "1W VSA Volumen-Spike (12.2x)"
+          ],
+          "ema233_distance_pct": -13.76,
+          "invalidation_level": 2582.95
+        }
+      }
+    ],
+    "notification_sent": false,
+    "provider": "telegram",
+    "raw_message": "🔄 Folgende 1 Einstufungen haben sich geändert:\n\n⚪ ALUMINUM (ALUMINUM):\n   Score-Sprung: 52% ➔ 62% (NEUTRAL)\n   💡 Grund: Risiko-Update: SL/TP angepasst (SL: 2797.97, TP2: 3057.57).\n   📝 KI-Rationale: 🔭 HTF REVERSAL WATCH (1W LONG): 1W degencoder Buy-Signal, 1W VSA Volumen-Spike (12.2x) · Abstand zur EMA233: -13.8% (Stufe-1-Alarm...\n   Setup: 🔭 HTF Reversal Watch (1W LONG)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Beobachtung (Konsolidierung)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
+  },
+  {
     "id": "evt_20261204_193416",
     "timestamp": "2026-12-04T19:34:16.948402+00:00",
     "timestamp_display": "04.12.2026 19:34 UTC",
@@ -16204,48 +16259,5 @@
     "notification_sent": false,
     "provider": "telegram",
     "raw_message": "🔄 Folgende 5 Einstufungen haben sich geändert:\n\n⚪ Siemens (SIE):\n   Signalwechsel: LONG ➔ NEUTRAL (Score: 62%)\n   💡 Grund: Ausstieg/Invalidierung: Setup nicht mehr aktiv (1D und 1W Makro-Trends sind strikt bullisch mit doppelter bullischer 1D-Divergenz, wodurch kein Short erlaubt ist.).\n   📝 KI-Rationale: Siemens befindet sich in einem gesunden Pullback innerhalb eines intakten übergeordneten Bullentrends. Trotz des Eintauchens in da...\n   Setup: Beobachten / Lauerstellung am Support (Buy the Dip)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n⚪ IBM (Tradegate) (IBM):\n   Signalwechsel: LONG ➔ NEUTRAL (Score: 58%)\n   💡 Grund: Ausstieg/Invalidierung: Setup nicht mehr aktiv (HTF-Regime (1D/1W) bleibt bullisch, 4h und 1h sind jedoch in einer aktiven Korrekturphase.).\n   📝 KI-Rationale: Das starke Climax-Volumen auf 4h erfordert Geduld: Wir springen nicht in ein fallendes Messer, sondern warten auf eine solide Bode...\n   Setup: Beobachten / Lauerstellung am Support (Buy the Dip)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n⚪ Tesla (Tradegate) (TL0):\n   Signalwechsel: LONG ➔ NEUTRAL (Score: 54%)\n   💡 Grund: Ausstieg/Invalidierung: Setup nicht mehr aktiv (Makro-Trend (1D & 1W) ist intakt bullisch über der 233 EMA; der temporäre 1h-Trendwechsel auf bärisch stellt einen gesunden Pullback dar und ist keinesfalls ein Short-Signal.).\n   📝 KI-Rationale: Tesla befindet sich in einer gesunden 4h/1h-Korrekturbewegung innerhalb des intakten 1D-Aufwärtstrends und testet das 4h Golden Po...\n   Setup: Beobachten / Lauerstellung am Support (Buy the Dip)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n⚪ PayPal (Tradegate) (2PP):\n   Signalwechsel: LONG ➔ NEUTRAL (Score: 52%)\n   💡 Grund: Ausstieg/Invalidierung: Setup nicht mehr aktiv (HTF-Trend auf 1D und 1W ist strukturell bullisch (übergeordnet kein CHoCH), jedoch verbieten die aktive 1h-'Sell Area' und 'No Trade Zone' jeglichen prozyklischen Direkteinstieg.).\n   📝 KI-Rationale: Trotz intaktem übergeordnetem 1D-Bullenmarkt konsolidiert PayPal im Bereich des 4h Bullish FVG (53.00 - 53.72 EUR), während auf 1h...\n   Setup: Beobachten / Lauerstellung am Support (Buy the Dip)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n⚪ S&P 500 (Tradegate) (SPX):\n   Signalwechsel: SHORT ➔ NEUTRAL (Score: 48%)\n   💡 Grund: Ausstieg/Invalidierung: Setup nicht mehr aktiv (1D-Trend ist bärisch (unter 233 EMA), steht jedoch im HTF-Konflikt mit dem übergeordnet bullischen 1W-Trend und einer regulären bullischen Divergenz auf 1D.).\n   📝 KI-Rationale: Der S&P 500 auf Tradegate notiert am unteren Rand eines bereits mehrfach mitigierten Grad-B Order Blocks (124.78 EUR) bei gleichze...\n   Setup: Beobachten / Warten auf Short-Trigger am Widerstand\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
-  },
-  {
-    "id": "evt_20261116_235440",
-    "timestamp": "2026-11-16T23:54:40.053379+00:00",
-    "timestamp_display": "16.11.2026 23:54 UTC",
-    "title": "🔔 TV-Signaländerung: 1 Asset aktualisiert",
-    "type": "SIGNAL_UPDATE",
-    "change_count": 1,
-    "changes": [
-      {
-        "symbol": "TRADEGATE:2PP",
-        "name": "PayPal (Tradegate)",
-        "category": "Tradegate / EU",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "NEUTRAL",
-        "new_signal": "LONG",
-        "old_score": 62,
-        "new_score": 95,
-        "price": 53.5,
-        "setup_name": "Hypothese 1: SMC Order Block [R1] Confirmed Retest",
-        "entry_range": [
-          52.79,
-          53.33
-        ],
-        "stop_loss": 52.54,
-        "take_profit_2": 55.6,
-        "reasons": [
-          "1D Trend über EMA 233 bullisch",
-          "1W Makro-Trend bullisch bestätigt",
-          "SMC OB: 4h Bullish Order Block [R1] Retest",
-          "SMC FVG: 4h Bullish Imbalance (53.0 - 53.72)"
-        ],
-        "primary_timeframe": "4h",
-        "timeframe_label": "4h Core Swing",
-        "holding_period": "2–5 Tage",
-        "change_reason": "Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend über EMA 233 bullisch).",
-        "note": "3-Säulen-Konfluenz (95%): Makro-Trend intakt, Zone bestätigt, Reversal-Trigger aktiv (1D Trend über EMA 233 bullisch).",
-        "evaluated_by": "quantitative_engine"
-      }
-    ],
-    "notification_sent": true,
-    "provider": "telegram",
-    "raw_message": "🔄 Folgende 1 Einstufungen haben sich geändert:\n\n🟢 PayPal (Tradegate) (2PP):\n   Signalwechsel: NEUTRAL ➔ LONG (Score: 95%)\n   💡 Grund: Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend über EMA 233 bullisch).\n   📝 KI-Rationale: 3-Säulen-Konfluenz (95%): Makro-Trend intakt, Zone bestätigt, Reversal-Trigger aktiv (1D Trend über EMA 233 bullisch)....\n   Setup: Hypothese 1: SMC Order Block [R1] Confirmed Retest\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Core Swing (2–5 Tage)\n   Entry: 52.79 | SL: 52.54 | TP2: 55.60\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
   }
 ]
