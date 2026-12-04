@@ -1,5 +1,59 @@
 [
   {
+    "id": "evt_20261204_183625",
+    "timestamp": "2026-12-04T18:36:25.331620+00:00",
+    "timestamp_display": "04.12.2026 18:36 UTC",
+    "title": "🔔 TV-Signaländerung: 1 Asset aktualisiert",
+    "type": "SIGNAL_UPDATE",
+    "change_count": 1,
+    "changes": [
+      {
+        "symbol": "NYSE:LMT",
+        "name": "Lockheed Martin",
+        "category": "Aktien",
+        "change_type": "HTF_REVERSAL_WATCH",
+        "old_signal": "NEUTRAL",
+        "new_signal": "NEUTRAL",
+        "old_score": 68,
+        "new_score": 52,
+        "price": 623.21,
+        "setup_name": "Beobachten / Lauerstellung am Support (Buy the Dip)",
+        "setup_family": "WAITING_OBSERVATION",
+        "entry_range": [
+          599.16,
+          604.0
+        ],
+        "stop_loss": 591.0,
+        "take_profit_2": 640.06,
+        "reasons": [
+          "HTF Struktur: 1W (RSI 57.77), 1D (RSI 64.29), 4h und 1h sind durchgängig BULLISH; das 1D-Channel-Regime ist 'Neutral (Im Kanal)', ein struktureller Bruch (CHoCH) gegen den Aufwärtstrend liegt nicht vor.",
+          "SMC / FVG / GP Level: Der Kurs (624.16) notiert oberhalb der Midline (619.61) innerhalb eines Bearish FVG (599.16–640.06), ohne aktiven Order Block, ohne 1D Buy/Sell Pocket und ohne Golden Pocket (in_gp: false).",
+          "VSA / Divergenz: Sowohl 4h als auch 1h zeigen 'Very Low Volume' (keine 1.5x VSA-Bestätigung gemäß AX-02). Ein Long ist wegen 4h RSI 69.65 (> 62.0) und fehlendem Buy-Trigger gesperrt; für einen Short gegen den 1D-Bullenmarkt fehlen Liquidity Sweep, Reclaim und MSS/CHoCH (AX-01) sowie ein 4h-Sell-Signal."
+        ],
+        "primary_timeframe": "4h",
+        "timeframe_label": "4h Lauerstellung",
+        "holding_period": "Warten auf Trigger",
+        "change_reason": "HTF Trendwende-Alarm (1D SHORT): 1D degencoder Sell-Signal, 1D Reg. Bärische Divergenz.",
+        "note": "Lockheed Martin befindet sich im intakten 1D-Bullenmarkt, ist auf 4h (RSI 69.65) jedoch überhitzt und läuft bei sehr geringem Volumen in ein Bearish FVG (599.16–640.06), in dem auf 1h lediglich eine 'Sell Area (Rotes Kreuz)' erscheint. Da für einen Gegentrend-Short gemäß AX-01 sowohl Sweep, Reclaim als auch ein Strukturbruch fehlen und das Volumen schwach ist, bleibt jede Short-Spekulation verboten. Gleichzeitig verbietet der 4h-RSI > 62 das Hinterherlaufen auf der Long-Seite; abwarten auf eine Abkühlung und einen bestätigten Long-Trigger (z. B. Good Buy Signal oder Buy Area mit >=1.5x VSA) an der Unterkante des FVG bei 599.16–604.00.",
+        "evaluated_by": "gemini-4-hydrogen [high]",
+        "htf_reversal_watch": {
+          "direction": "SHORT",
+          "timeframe": "1D",
+          "label": "🔭 1D Reversal Watch (SHORT)",
+          "factors": [
+            "1D degencoder Sell-Signal",
+            "1D Reg. Bärische Divergenz"
+          ],
+          "ema233_distance_pct": 7.0,
+          "invalidation_level": 662.22
+        }
+      }
+    ],
+    "notification_sent": false,
+    "provider": "telegram",
+    "raw_message": "🔄 Folgende 1 Einstufungen haben sich geändert:\n\n⚪ Lockheed Martin (LMT):\n   Score-Sprung: 68% ➔ 52% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1D SHORT): 1D degencoder Sell-Signal, 1D Reg. Bärische Divergenz.\n   📝 KI-Rationale: Lockheed Martin befindet sich im intakten 1D-Bullenmarkt, ist auf 4h (RSI 69.65) jedoch überhitzt und läuft bei sehr geringem Volu...\n   Setup: Beobachten / Lauerstellung am Support (Buy the Dip)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
+  },
+  {
     "id": "evt_20261204_180427",
     "timestamp": "2026-12-04T18:04:27.043622+00:00",
     "timestamp_display": "04.12.2026 18:04 UTC",
@@ -16211,108 +16265,5 @@
     "notification_sent": true,
     "provider": "telegram",
     "raw_message": "🔄 Folgende 2 Einstufungen haben sich geändert:\n\n🟢 PayPal (PYPL):\n   Signalwechsel: NEUTRAL ➔ LONG (Score: 88%)\n   💡 Grund: Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend über EMA 233 bullisch).\n   📝 KI-Rationale: 3-Säulen-Konfluenz (88%): Makro-Trend intakt, Zone bestätigt, Reversal-Trigger aktiv (1D Trend über EMA 233 bullisch)....\n   Setup: Hypothese 1: SMC Support Reversal\n   ⏱️ Handlungs-Chart: 1D Chart · 1D Position (1–3 Wochen)\n   Entry: 58.15 | SL: 56.57 | TP2: 65.79\n\n🔴 S&P 500 (Tradegate) (SPX):\n   Signalwechsel: NEUTRAL ➔ SHORT (Score: 88%)\n   💡 Grund: Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend unter EMA 233 bärisch).\n   📝 KI-Rationale: 3-Säulen-Erschöpfung (88%): Makro-Bärenmarkt aktiv, Widerstandszone bestätigt, Sell-Trigger aktiv....\n   Setup: Hypothese 1: Bearish Confluence Reversal\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Core Swing (2–5 Tage)\n   Entry: 125.91 | SL: 133.40 | TP2: 100.82\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
-  },
-  {
-    "id": "evt_20261116_193615",
-    "timestamp": "2026-11-16T19:36:15.112391+00:00",
-    "timestamp_display": "16.11.2026 19:36 UTC",
-    "title": "🔔 TV-Signaländerung: 3 Assets aktualisiert",
-    "type": "SIGNAL_UPDATE",
-    "change_count": 3,
-    "changes": [
-      {
-        "symbol": "NYSE:XYZ",
-        "name": "XYZ",
-        "category": "Aktien",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "NEUTRAL",
-        "new_signal": "LONG",
-        "old_score": 58,
-        "new_score": 88,
-        "price": 82.59,
-        "setup_name": "Hypothese 1: SMC Support Reversal",
-        "entry_range": [
-          82.21,
-          83.04
-        ],
-        "stop_loss": 79.97,
-        "take_profit_2": 93.02,
-        "reasons": [
-          "1D Trend über EMA 233 bullisch",
-          "1W Makro-Trend bullisch bestätigt",
-          "SMC FVG: 4h Bullish Imbalance (76.5 - 83.66)",
-          "SMC FVG: 1D Bullish Imbalance (79.57 - 83.26)"
-        ],
-        "primary_timeframe": "1W",
-        "timeframe_label": "3D/1W Makro",
-        "holding_period": "Mehrere Wochen",
-        "change_reason": "Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend über EMA 233 bullisch).",
-        "note": "3-Säulen-Konfluenz (88%): Makro-Trend intakt, Zone bestätigt, Reversal-Trigger aktiv (1D Trend über EMA 233 bullisch).",
-        "evaluated_by": "quantitative_engine"
-      },
-      {
-        "symbol": "TRADEGATE:SIE",
-        "name": "Siemens",
-        "category": "Tradegate / EU",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "NEUTRAL",
-        "new_signal": "LONG",
-        "old_score": 54,
-        "new_score": 88,
-        "price": 271.4,
-        "setup_name": "Hypothese 1: SMC Support Reversal",
-        "entry_range": [
-          268.98,
-          271.69
-        ],
-        "stop_loss": 261.66,
-        "take_profit_2": 304.36,
-        "reasons": [
-          "1D Trend über EMA 233 bullisch",
-          "1W Makro-Trend bullisch bestätigt",
-          "SMC: Kurs im 4h Golden Pocket (270.1 - 271.13)",
-          "SMC FVG: 4h Bullish Imbalance (269.0 - 271.4)"
-        ],
-        "primary_timeframe": "4h",
-        "timeframe_label": "4h Core Swing",
-        "holding_period": "2–5 Tage",
-        "change_reason": "Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend über EMA 233 bullisch).",
-        "note": "3-Säulen-Konfluenz (88%): Makro-Trend intakt, Zone bestätigt, Reversal-Trigger aktiv (1D Trend über EMA 233 bullisch).",
-        "evaluated_by": "quantitative_engine"
-      },
-      {
-        "symbol": "TVC:DJI",
-        "name": "DJI",
-        "category": "Indizes / Devisen",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "LONG",
-        "new_signal": "NEUTRAL",
-        "old_score": 88,
-        "new_score": 68,
-        "price": 51615.4,
-        "setup_name": "Beobachten / Lauerstellung am Support (Warten auf Trigger)",
-        "entry_range": [
-          51767.83,
-          51767.83
-        ],
-        "stop_loss": 50214.8,
-        "take_profit_2": 54873.9,
-        "reasons": [
-          "1D Trend unter EMA 233 bärisch",
-          "SMC: Kurs im 4h Golden Pocket (51900.09 - 51989.51)",
-          "SMC FVG: 4h Bullish Imbalance (51549.144 - 52350.224)",
-          "Aktiv: 1h Versteckte Bärische Divergenz (Trendfolge)"
-        ],
-        "primary_timeframe": "4h",
-        "timeframe_label": "4h Lauerstellung",
-        "holding_period": "Warten auf Trigger",
-        "change_reason": "Ausstieg/Invalidierung: Setup nicht mehr aktiv (1D Trend unter EMA 233 bärisch).",
-        "note": "Unterstützungszone erreicht: Der Kurs sitzt in einer validen Zone, wartet jedoch auf einen bestätigenden Reversal-Trigger (Trigger-Sperre aktiv, Score auf 68% gedeckelt).",
-        "evaluated_by": "quantitative_engine"
-      }
-    ],
-    "notification_sent": true,
-    "provider": "telegram",
-    "raw_message": "🔄 Folgende 3 Einstufungen haben sich geändert:\n\n🟢 XYZ (XYZ):\n   Signalwechsel: NEUTRAL ➔ LONG (Score: 88%)\n   💡 Grund: Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend über EMA 233 bullisch).\n   📝 KI-Rationale: 3-Säulen-Konfluenz (88%): Makro-Trend intakt, Zone bestätigt, Reversal-Trigger aktiv (1D Trend über EMA 233 bullisch)....\n   Setup: Hypothese 1: SMC Support Reversal\n   ⏱️ Handlungs-Chart: 1W Chart · 3D/1W Makro (Mehrere Wochen)\n   Entry: 82.21 | SL: 79.97 | TP2: 93.02\n\n🟢 Siemens (SIE):\n   Signalwechsel: NEUTRAL ➔ LONG (Score: 88%)\n   💡 Grund: Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend über EMA 233 bullisch).\n   📝 KI-Rationale: 3-Säulen-Konfluenz (88%): Makro-Trend intakt, Zone bestätigt, Reversal-Trigger aktiv (1D Trend über EMA 233 bullisch)....\n   Setup: Hypothese 1: SMC Support Reversal\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Core Swing (2–5 Tage)\n   Entry: 268.98 | SL: 261.66 | TP2: 304.36\n\n⚪ DJI (DJI):\n   Signalwechsel: LONG ➔ NEUTRAL (Score: 68%)\n   💡 Grund: Ausstieg/Invalidierung: Setup nicht mehr aktiv (1D Trend unter EMA 233 bärisch).\n   📝 KI-Rationale: Unterstützungszone erreicht: Der Kurs sitzt in einer validen Zone, wartet jedoch auf einen bestätigenden Reversal-Trigger (Trigger...\n   Setup: Beobachten / Lauerstellung am Support (Warten auf Trigger)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
   }
 ]
