@@ -1,5 +1,60 @@
 [
   {
+    "id": "evt_20261204_103504",
+    "timestamp": "2026-12-04T10:35:04.734373+00:00",
+    "timestamp_display": "04.12.2026 10:35 UTC",
+    "title": "🔔 TV-Signaländerung: 1 Asset aktualisiert",
+    "type": "SIGNAL_UPDATE",
+    "change_count": 1,
+    "changes": [
+      {
+        "symbol": "TRADEGATE:A1TNDG",
+        "name": "A1TNDG (Tradegate)",
+        "category": "Tradegate / EU",
+        "change_type": "HTF_REVERSAL_WATCH",
+        "old_signal": "NEUTRAL",
+        "new_signal": "NEUTRAL",
+        "old_score": 68,
+        "new_score": 68,
+        "price": 96.49,
+        "setup_name": "🔭 HTF Reversal Watch (1W LONG)",
+        "setup_family": "GENERIC_CONFLUENCE",
+        "entry_range": [
+          96.49,
+          96.49
+        ],
+        "stop_loss": 93.6,
+        "take_profit_2": 102.28,
+        "reasons": [
+          "1D Trend unter EMA 233 bärisch",
+          "1W Makro-Trend bärisch bestätigt",
+          "SMC FVG: 4h Bullish Imbalance (96.121 - 96.7)",
+          "SMC FVG: 1D Bullish Imbalance (96.121 - 96.7)"
+        ],
+        "primary_timeframe": "4h",
+        "timeframe_label": "4h Beobachtung",
+        "holding_period": "Konsolidierung",
+        "change_reason": "HTF Trendwende-Alarm (1W LONG): 1W degencoder Buy-Signal, 1W Reg. Bullische Divergenz.",
+        "note": "🔭 HTF REVERSAL WATCH (1W LONG): 1W degencoder Buy-Signal, 1W Reg. Bullische Divergenz · Abstand zur EMA233: -1.5% (Stufe-1-Alarm, Auto-Trade wartet auf EMA233/4h-Bestätigung).",
+        "evaluated_by": "quantitative_engine",
+        "htf_reversal_watch": {
+          "direction": "LONG",
+          "timeframe": "1W",
+          "label": "🔭 1W Reversal Watch (LONG)",
+          "factors": [
+            "1W degencoder Buy-Signal",
+            "1W Reg. Bullische Divergenz"
+          ],
+          "ema233_distance_pct": -1.47,
+          "invalidation_level": 91.45
+        }
+      }
+    ],
+    "notification_sent": false,
+    "provider": "telegram",
+    "raw_message": "🔄 Folgende 1 Einstufungen haben sich geändert:\n\n⚪ A1TNDG (Tradegate) (A1TNDG):\n   Score-Sprung: 68% ➔ 68% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1W LONG): 1W degencoder Buy-Signal, 1W Reg. Bullische Divergenz.\n   📝 KI-Rationale: 🔭 HTF REVERSAL WATCH (1W LONG): 1W degencoder Buy-Signal, 1W Reg. Bullische Divergenz · Abstand zur EMA233: -1.5% (Stufe-1-Alarm, ...\n   Setup: 🔭 HTF Reversal Watch (1W LONG)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Beobachtung (Konsolidierung)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
+  },
+  {
     "id": "evt_20261204_093135",
     "timestamp": "2026-12-04T09:31:35.066492+00:00",
     "timestamp_display": "04.12.2026 09:31 UTC",
@@ -16447,250 +16502,5 @@
     "notification_sent": false,
     "provider": "telegram",
     "raw_message": "🔄 Folgende 1 Einstufungen haben sich geändert:\n\n🔴 Alphabet A (Tradegate) (ABEA):\n   Score-Sprung: 85% ➔ 78% (SHORT)\n   💡 Grund: Konfluenz-Veränderung: Score springt von 85% auf 78% (Makro-Trend (1D & 1W) strikt bärisch untergeordnet bei RSI 44.28 bzw. 35.87.).\n   📝 KI-Rationale: Alphabet verbleibt in einer übergeordneten bärischen Marktstruktur (1D/1W). Der Test des Bearish FVG um 271.93 EUR bietet bei vorl...\n   Setup: Hypothese 1: Bearish FVG & Divergence Continuation\n   ⏱️ Handlungs-Chart: 1W Chart · 3D/1W Makro (Mehrere Wochen)\n   Entry: 268.35 | SL: 281.50 | TP2: 235.00\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
-  },
-  {
-    "id": "evt_20261116_063235",
-    "timestamp": "2026-11-16T06:32:35.000558+00:00",
-    "timestamp_display": "16.11.2026 06:32 UTC",
-    "title": "🔔 TV-Signaländerung: 8 Assets aktualisiert",
-    "type": "SIGNAL_UPDATE",
-    "change_count": 8,
-    "changes": [
-      {
-        "symbol": "TRADEGATE:ABEA",
-        "name": "Alphabet A (Tradegate)",
-        "category": "Tradegate / EU",
-        "change_type": "SCORE_JUMP",
-        "old_signal": "SHORT",
-        "new_signal": "SHORT",
-        "old_score": 98,
-        "new_score": 85,
-        "price": 268.35,
-        "setup_name": "Hypothese 1: Bearish FVG & Divergence Continuation",
-        "entry_range": [
-          268.35,
-          271.92
-        ],
-        "stop_loss": 277.5,
-        "take_profit_2": 242.0,
-        "reasons": [
-          "Makro-Trend (1D und 1W) ist eindeutig bärisch unter dem 233 EMA.",
-          "Preis reagiert am bärischen 1D/4h FVG (Midline 271.92) mit 1h 'Sell Area' Trigger.",
-          "4h reguläre bärische Divergenz sowie 1D versteckte bärische Divergenz bestätigen den Trendfolge-Short."
-        ],
-        "primary_timeframe": "1W",
-        "timeframe_label": "3D/1W Makro",
-        "holding_period": "Mehrere Wochen",
-        "change_reason": "Konfluenz-Veränderung: Score springt von 98% auf 85% (Makro-Trend (1D und 1W) ist eindeutig bärisch unter dem 233 EMA.).",
-        "note": "Makro- und LTF-Ausrichtung sind kohärent bärisch. Der Rebound an die FVG-Midline bei 271.92 USD bietet mit dem 1h-Verkaufstrigger ein optimales Entry-Fenster. Aufgrund der Sektor-Historie (EU/Tradegate) bleibt der Hebel strikt auf max. 2x begrenzt.",
-        "evaluated_by": "gemini-3.5-flash [AQ.Ab8...kcWw]"
-      },
-      {
-        "symbol": "TRADEGATE:MSF",
-        "name": "Microsoft (Tradegate)",
-        "category": "Tradegate / EU",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "LONG",
-        "new_signal": "NEUTRAL",
-        "old_score": 98,
-        "new_score": 52,
-        "price": 475.15,
-        "setup_name": "Beobachten / Lauerstellung am Support (Buy the Dip)",
-        "entry_range": [
-          464.0,
-          468.0
-        ],
-        "stop_loss": 454.0,
-        "take_profit_2": 512.0,
-        "reasons": [
-          "Makro-Trend auf 1D und 1W intakt bullisch (1D RSI 52.45), jedoch zeigt 1h einen bärischen Gegentrend und 4h befindet sich in einer 'No Trade Zone'.",
-          "Keine aktive HTF-Zone: active_order_block und active_fvg sind null, kein degencoder Buy Pocket aktiv und Kurs notiert außerhalb des Golden Pocket.",
-          "VSA signalisiert lediglich Normal Volume (fehlender >1.3x Volumenspike am Trigger); Sektor 'Tradegate / EU' verlangt wegen historischer Underperformance (20.0% Win-Rate) zwingend Score >= 92% für Markteinstiege."
-        ],
-        "primary_timeframe": "4h",
-        "timeframe_label": "4h Lauerstellung",
-        "holding_period": "Warten auf Trigger",
-        "change_reason": "Ausstieg/Invalidierung: Setup nicht mehr aktiv (Makro-Trend auf 1D und 1W intakt bullisch (1D RSI 52.45), jedoch zeigt 1h einen bärischen Gegentrend und 4h befindet sich in einer 'No Trade Zone'.).",
-        "note": "Microsoft konsolidiert innerhalb des übergeordneten Aufwärtstrends, während die untergeordneten Zeitebenen (1h bärisch, 4h 'No Trade Zone') noch keinen sauberen Bodenabschluss zeigen. Die 1h-Kaufsignale entbehren einer validen HTF-Zone (kein Order Block, kein FVG, kein Golden Pocket) und weisen keine relative Volumenexpansion (>1.3x) auf. Wir bleiben diszipliniert an der Seitenlinie und warten auf einen strukturierten Pullback in den Bereich 464.00–468.00 EUR mit volumenbestätigter Umkehr.",
-        "evaluated_by": "gemini-3.8-flash-high [Account 2 Pro (pokeulm@gmail.com)]"
-      },
-      {
-        "symbol": "TRADEGATE:SPX",
-        "name": "S&P 500 (Tradegate)",
-        "category": "Tradegate / EU",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "SHORT",
-        "new_signal": "NEUTRAL",
-        "old_score": 95,
-        "new_score": 52,
-        "price": 126.24,
-        "setup_name": "Beobachten / Lauerstellung am Widerstand",
-        "entry_range": [
-          126.0,
-          126.5
-        ],
-        "stop_loss": 128.5,
-        "take_profit_2": 118.0,
-        "reasons": [
-          "Übergeordneter 1D-Trend ist bärisch; 1h-Bullenbewegung stellt nur eine untergeordnete Erholung ohne Volumenspike dar.",
-          "Keine aktiven Order Blocks oder FVGs auf 4h/1h; degencoder zeigt 'No Trade Zone'.",
-          "Sektor Tradegate/EU erfordert mindestens 92% Score für Richtungstrades – Volumennachweis (>1.3x) fehlt komplett."
-        ],
-        "primary_timeframe": "4h",
-        "timeframe_label": "4h Lauerstellung",
-        "holding_period": "Warten auf Trigger",
-        "change_reason": "Ausstieg/Invalidierung: Setup nicht mehr aktiv (Übergeordneter 1D-Trend ist bärisch; 1h-Bullenbewegung stellt nur eine untergeordnete Erholung ohne Volumenspike dar.).",
-        "note": "S&P 500 auf Tradegate verbleibt im übergeordneten bärischen Tagestrend. Ohne ein explosives Verkaufsvolumen oder ein klares 4h-Erschöpfungssignal am Widerstand bleibt das Risiko-Nutzen-Verhältnis ungünstig. Wir verharren strikt in Beobachtungsposition.",
-        "evaluated_by": "gemini-3.5-flash [AQ.Ab8...kcWw]"
-      },
-      {
-        "symbol": "TRADEGATE:AMZ",
-        "name": "Amazon (Tradegate)",
-        "category": "Tradegate / EU",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "LONG",
-        "new_signal": "NEUTRAL",
-        "old_score": 88,
-        "new_score": 52,
-        "price": 241.7,
-        "setup_name": "Beobachten / Lauerstellung am Support (Buy the Dip)",
-        "entry_range": [
-          229.0,
-          233.5
-        ],
-        "stop_loss": 222.0,
-        "take_profit_2": 260.0,
-        "reasons": [
-          "1D-Trend ist bullisch über 233 EMA, jedoch notiert der Kurs im 1D Sell Pocket mit regulären bärischen Divergenzen auf 1D und 4h (Chasing-Verbot).",
-          "1W-Trend ist übergeordnet bärisch und das 1h-Zeitfenster verbleibt in der 'No Trade Zone' ohne aktiven Order Block oder FVG.",
-          "Kein bestätigter Reversal-Trigger auf 4h/1h vorhanden; normales VSA-Volumen liefert keine Bestätigung für einen sofortigen Einstieg."
-        ],
-        "primary_timeframe": "1D",
-        "timeframe_label": "1D Lauerstellung",
-        "holding_period": "Warten auf Trigger",
-        "change_reason": "Ausstieg/Invalidierung: Setup nicht mehr aktiv (1D-Trend ist bullisch über 233 EMA, jedoch notiert der Kurs im 1D Sell Pocket mit regulären bärischen Divergenzen auf 1D und 4h (Chasing-Verbot).).",
-        "note": "Amazon weist zwar auf Tagesbasis einen intakten Aufwärtstrend auf, das aktive 1D Sell Pocket und bärische Divergenzen auf 1D/4h verbieten jedoch jegliches Kaufen auf aktuellem Niveau. Gleichzeitig verbietet das institutionelle Regelwerk, gegen den intakten 1D-Bullenmarkt ohne strukturellen Bruch Short zu gehen. Die professionelle Konsequenz ist Neutralität und das Warten auf einen gesunden Pullback in die Support-Zone um 229.0–233.5 EUR, um dort bei bestätigtem Buy-Trigger mit vorteilhaftem CRV einzusteigen.",
-        "evaluated_by": "gemini-3.8-flash-high [Account 2 Pro (pokeulm@gmail.com)]"
-      },
-      {
-        "symbol": "TRADEGATE:PTX",
-        "name": "Palantir (Tradegate)",
-        "category": "Tradegate / EU",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "SHORT",
-        "new_signal": "NEUTRAL",
-        "old_score": 95,
-        "new_score": 50,
-        "price": 152.3,
-        "setup_name": "Beobachten / Warten auf Short-Trigger am Widerstand",
-        "entry_range": [
-          156.5,
-          159.5
-        ],
-        "stop_loss": 164.5,
-        "take_profit_2": 133.0,
-        "reasons": [
-          "1D- und 4h-Trend sind bärisch unterhalb der 233-EMA-Struktur; untergeordnete 1h-Stärke stellt kein Long-Setup dar.",
-          "Weder ein SMC Order Block noch ein FVG ist aktiv; 1h-Signal weist explizit eine 'No Trade Zone' aus.",
-          "Normales VSA-Volumen ohne institutionelle Expansion (< 1.3x); Underperformance des Tradegate-Sektors erfordert strikte Disziplin."
-        ],
-        "primary_timeframe": "4h",
-        "timeframe_label": "4h Lauerstellung",
-        "holding_period": "Warten auf Trigger",
-        "change_reason": "Ausstieg/Invalidierung: Setup nicht mehr aktiv (1D- und 4h-Trend sind bärisch unterhalb der 233-EMA-Struktur; untergeordnete 1h-Stärke stellt kein Long-Setup dar.).",
-        "note": "Palantir verbleibt auf Tages- und 4h-Sicht in einer bärischen Marktstruktur, wodurch kurzfristige Erholungen strikt als Korrektur im Abwärtstrend zu werten sind. Aktuell fehlt jeglicher institutionelle Reversal-Trigger, während die 'No Trade Zone' auf 1h vor voreiligen Aktionen schützt. Wir warten geduldig an der Seitenlinie auf einen strukturellen Retest der Widerstandszone um 156.5–159.5 EUR, bevor ein neuer Short mit asymmetrischem CRV in Betracht gezogen wird.",
-        "evaluated_by": "gemini-3.8-flash-high [Account 2 Pro (pokeulm@gmail.com)]"
-      },
-      {
-        "symbol": "TRADEGATE:SIE",
-        "name": "Siemens",
-        "category": "Tradegate / EU",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "LONG",
-        "new_signal": "NEUTRAL",
-        "old_score": 95,
-        "new_score": 48,
-        "price": 280.0,
-        "setup_name": "Beobachten / Lauerstellung am Support (Buy the Dip)",
-        "entry_range": [
-          268.0,
-          272.0
-        ],
-        "stop_loss": 262.5,
-        "take_profit_2": 302.0,
-        "reasons": [
-          "Übergeordnete Trends (1W/1D) bleiben bullisch, doch auf 4h bremst eine reguläre bärische Divergenz die Aufwärtsdynamik aus.",
-          "Der vorherige Order Block [R6] ist neutralisiert (active_order_block und active_fvg sind null); Kurs notiert ohne Golden Pocket neutral im 1D-Kanal.",
-          "4h-Volumen ist ausgedünnt ('Low Volume'), was auf mangelnde institutionelle Nachfrage hindeutet; 1h befindet sich in einer 'No Trade Zone' ohne Trigger."
-        ],
-        "primary_timeframe": "4h",
-        "timeframe_label": "4h Lauerstellung",
-        "holding_period": "Warten auf Trigger",
-        "change_reason": "Ausstieg/Invalidierung: Setup nicht mehr aktiv (Übergeordnete Trends (1W/1D) bleiben bullisch, doch auf 4h bremst eine reguläre bärische Divergenz die Aufwärtsdynamik aus.).",
-        "note": "Siemens notiert nach dem vorangegangenen Impuls in einer volumenarmen Konsolidierung (4h Low Volume), belastet durch eine 4h bärische Divergenz. Da der frühere Order-Block-Retest abgeschlossen ist und keine neuen degencoder-Trigger vorliegen, ist das Chance-Risiko-Verhältnis für Neupositionierungen unzureichend. Wir warten geduldig auf einen Pullback in die liquide Nachfragezone 268.00–272.00 EUR mit volumenstarker Bestätigung.",
-        "evaluated_by": "gemini-3.8-flash-high [Account 2 Pro (pokeulm@gmail.com)]"
-      },
-      {
-        "symbol": "TRADEGATE:9MW",
-        "name": "Super Micro Computer",
-        "category": "Tradegate / EU",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "SHORT",
-        "new_signal": "NEUTRAL",
-        "old_score": 95,
-        "new_score": 48,
-        "price": 142.2,
-        "setup_name": "Beobachten / Warten auf Short-Trigger am Widerstand",
-        "entry_range": [
-          146.5,
-          149.5
-        ],
-        "stop_loss": 153.8,
-        "take_profit_2": 125.0,
-        "reasons": [
-          "1D-Makrotrend ist übergeordnet bärisch (RSI 37.04); der 1h-Aufwärtsimpuls ist lediglich eine untergeordnete Gegenbewegung im Bärenmarkt.",
-          "Kein aktiver Order Block oder FVG vorhanden (active_order_block: null); 1h-Indikator verharrt in der 'No Trade Zone'.",
-          "Volumenprofil zeigt nur normales Volumen ohne institutionelle VSA-Verkaufsbestätigung (Faktor >= 1.3x); Sector Tradegate/EU erfordert risikobedingt 92% Mindest-Score für Einstiege."
-        ],
-        "primary_timeframe": "4h",
-        "timeframe_label": "4h Lauerstellung",
-        "holding_period": "Warten auf Trigger",
-        "change_reason": "Ausstieg/Invalidierung: Setup nicht mehr aktiv (1D-Makrotrend ist übergeordnet bärisch (RSI 37.04); der 1h-Aufwärtsimpuls ist lediglich eine untergeordnete Gegenbewegung im Bärenmarkt.).",
-        "note": "Super Micro Computer befindet sich im übergeordneten 1D-Bärenmarkt, weshalb die 1h-Erholung als reine Bärenmarktrallye einzustufen ist und keinesfalls Long gehandelt werden darf. Da weder ein aktiver Order Block noch ein valider degencoder-Trigger vorliegt und das 1h-Zeitfenster eine 'No Trade Zone' ausweist, gebietet die Kapitalerhaltung strikte Neutralität. Ein Short-Einstieg wird erst nach einem Pullback in den Widerstandsbereich (146.5–149.5 EUR) bei Vorliegen eines echten Reversal-Triggers und VSA-Volumennachweises geprüft.",
-        "evaluated_by": "gemini-3.8-flash-high [Account 2 Pro (pokeulm@gmail.com)]"
-      },
-      {
-        "symbol": "TRADEGATE:CSA",
-        "name": "Cisco Systems (Tradegate)",
-        "category": "Tradegate / EU",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "LONG",
-        "new_signal": "NEUTRAL",
-        "old_score": 95,
-        "new_score": 46,
-        "price": 227.3,
-        "setup_name": "Beobachten / Lauerstellung am Support (Buy the Dip)",
-        "entry_range": [
-          216.0,
-          220.0
-        ],
-        "stop_loss": 211.5,
-        "take_profit_2": 246.0,
-        "reasons": [
-          "1W-RSI mit 75.01 deutlich überkauft; übergeordneter 1D-Bullenmarkt wird durch einen 1h-Abwärtstrend (BEARISH) korrigiert.",
-          "Früherer SMC-Retest ist ausgelaufen (active_order_block und active_fvg sind null); auf 1h liegt eine 'No Trade Zone' ohne Reversal-Trigger vor.",
-          "1D weist eine reguläre bärische Divergenz auf, während das Volumen auf Normalniveau verharrt; striktes Risikomanagement verbietet Chasing im underperformenden Sektor Tradegate / EU."
-        ],
-        "primary_timeframe": "4h",
-        "timeframe_label": "4h Lauerstellung",
-        "holding_period": "Warten auf Trigger",
-        "change_reason": "Ausstieg/Invalidierung: Setup nicht mehr aktiv (1W-RSI mit 75.01 deutlich überkauft; übergeordneter 1D-Bullenmarkt wird durch einen 1h-Abwärtstrend (BEARISH) korrigiert.).",
-        "note": "Cisco konsolidiert nach einer überhitzten Wochenbewegung (1W RSI > 75), während der frühere SMC-Retest nicht mehr aktiv ist. Ohne frische institutionelle Trigger oder SMC-Zonen verbietet das Risikomanagement ein Chasing auf diesem Bewertungsniveau. Erst ein tieferer Rücklauf in die Unterstützungszone 216.00–220.00 EUR mit bestätigtem Volumen-Reversal rechtfertigt ein erneutes Engagement.",
-        "evaluated_by": "gemini-3.8-flash-high [Account 2 Pro (pokeulm@gmail.com)]"
-      }
-    ],
-    "notification_sent": true,
-    "provider": "telegram",
-    "raw_message": "🔄 Folgende 8 Einstufungen haben sich geändert:\n\n🔴 Alphabet A (Tradegate) (ABEA):\n   Score-Sprung: 98% ➔ 85% (SHORT)\n   💡 Grund: Konfluenz-Veränderung: Score springt von 98% auf 85% (Makro-Trend (1D und 1W) ist eindeutig bärisch unter dem 233 EMA.).\n   📝 KI-Rationale: Makro- und LTF-Ausrichtung sind kohärent bärisch. Der Rebound an die FVG-Midline bei 271.92 USD bietet mit dem 1h-Verkaufstrigger ...\n   Setup: Hypothese 1: Bearish FVG & Divergence Continuation\n   ⏱️ Handlungs-Chart: 1W Chart · 3D/1W Makro (Mehrere Wochen)\n   Entry: 268.35 | SL: 277.50 | TP2: 242.00\n\n⚪ Microsoft (Tradegate) (MSF):\n   Signalwechsel: LONG ➔ NEUTRAL (Score: 52%)\n   💡 Grund: Ausstieg/Invalidierung: Setup nicht mehr aktiv (Makro-Trend auf 1D und 1W intakt bullisch (1D RSI 52.45), jedoch zeigt 1h einen bärischen Gegentrend und 4h befindet sich in einer 'No Trade Zone'.).\n   📝 KI-Rationale: Microsoft konsolidiert innerhalb des übergeordneten Aufwärtstrends, während die untergeordneten Zeitebenen (1h bärisch, 4h 'No Tra...\n   Setup: Beobachten / Lauerstellung am Support (Buy the Dip)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n⚪ S&P 500 (Tradegate) (SPX):\n   Signalwechsel: SHORT ➔ NEUTRAL (Score: 52%)\n   💡 Grund: Ausstieg/Invalidierung: Setup nicht mehr aktiv (Übergeordneter 1D-Trend ist bärisch; 1h-Bullenbewegung stellt nur eine untergeordnete Erholung ohne Volumenspike dar.).\n   📝 KI-Rationale: S&P 500 auf Tradegate verbleibt im übergeordneten bärischen Tagestrend. Ohne ein explosives Verkaufsvolumen oder ein klares 4h-Ers...\n   Setup: Beobachten / Lauerstellung am Widerstand\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n⚪ Amazon (Tradegate) (AMZ):\n   Signalwechsel: LONG ➔ NEUTRAL (Score: 52%)\n   💡 Grund: Ausstieg/Invalidierung: Setup nicht mehr aktiv (1D-Trend ist bullisch über 233 EMA, jedoch notiert der Kurs im 1D Sell Pocket mit regulären bärischen Divergenzen auf 1D und 4h (Chasing-Verbot).).\n   📝 KI-Rationale: Amazon weist zwar auf Tagesbasis einen intakten Aufwärtstrend auf, das aktive 1D Sell Pocket und bärische Divergenzen auf 1D/4h ve...\n   Setup: Beobachten / Lauerstellung am Support (Buy the Dip)\n   ⏱️ Handlungs-Chart: 1D Chart · 1D Lauerstellung (Warten auf Trigger)\n\n⚪ Palantir (Tradegate) (PTX):\n   Signalwechsel: SHORT ➔ NEUTRAL (Score: 50%)\n   💡 Grund: Ausstieg/Invalidierung: Setup nicht mehr aktiv (1D- und 4h-Trend sind bärisch unterhalb der 233-EMA-Struktur; untergeordnete 1h-Stärke stellt kein Long-Setup dar.).\n   📝 KI-Rationale: Palantir verbleibt auf Tages- und 4h-Sicht in einer bärischen Marktstruktur, wodurch kurzfristige Erholungen strikt als Korrektur ...\n   Setup: Beobachten / Warten auf Short-Trigger am Widerstand\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n⚪ Siemens (SIE):\n   Signalwechsel: LONG ➔ NEUTRAL (Score: 48%)\n   💡 Grund: Ausstieg/Invalidierung: Setup nicht mehr aktiv (Übergeordnete Trends (1W/1D) bleiben bullisch, doch auf 4h bremst eine reguläre bärische Divergenz die Aufwärtsdynamik aus.).\n   📝 KI-Rationale: Siemens notiert nach dem vorangegangenen Impuls in einer volumenarmen Konsolidierung (4h Low Volume), belastet durch eine 4h bäris...\n   Setup: Beobachten / Lauerstellung am Support (Buy the Dip)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n... und 2 weitere Änderungen.\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
   }
 ]
