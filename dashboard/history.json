@@ -1,5 +1,186 @@
 [
   {
+    "id": "evt_20261204_053145",
+    "timestamp": "2026-12-04T05:31:45.903459+00:00",
+    "timestamp_display": "04.12.2026 05:31 UTC",
+    "title": "🔔 TV-Signaländerung: 4 Assets aktualisiert",
+    "type": "SIGNAL_UPDATE",
+    "change_count": 4,
+    "changes": [
+      {
+        "symbol": "CRYPTOCAP:TOTAL",
+        "name": "Total Crypto Market Cap",
+        "category": "Krypto-Makro",
+        "change_type": "HTF_REVERSAL_WATCH",
+        "old_signal": "NEUTRAL",
+        "new_signal": "NEUTRAL",
+        "old_score": 54,
+        "new_score": 68,
+        "price": 1837368155357.0,
+        "setup_name": "🔭 HTF Reversal Watch (3D LONG)",
+        "setup_family": "GENERIC_CONFLUENCE",
+        "entry_range": [
+          1836576242955.0,
+          1836576242955.0
+        ],
+        "stop_loss": 1781478955666.35,
+        "take_profit_2": 1946770817532.3,
+        "reasons": [
+          "1D Trend unter EMA 233 bärisch",
+          "degencoder: 1D Institutional BUY Pocket (Lower Chaos < RFE 233)",
+          "degencoder: 1D Potential Buy Signal",
+          "🟢 degencoder: 1D Buy Area (Grünes Kreuz am Band-Boden)"
+        ],
+        "primary_timeframe": "1D",
+        "timeframe_label": "1D Lauerstellung",
+        "holding_period": "Warten auf Trigger",
+        "change_reason": "Risiko-Update: SL/TP angepasst (SL: 1781478955666.35, TP2: 1946770817532.30).",
+        "note": "🔭 HTF REVERSAL WATCH (3D LONG): 3D degencoder Buy-Signal, 3D VSA Volumen-Spike (3.0x) · Abstand zur EMA233: -23.5% (Stufe-1-Alarm, Auto-Trade wartet auf EMA233/4h-Bestätigung).",
+        "evaluated_by": "quantitative_engine",
+        "htf_reversal_watch": {
+          "direction": "LONG",
+          "timeframe": "3D",
+          "label": "🔭 3D Reversal Watch (LONG)",
+          "factors": [
+            "3D degencoder Buy-Signal",
+            "3D VSA Volumen-Spike (3.0x)"
+          ],
+          "ema233_distance_pct": -23.47,
+          "invalidation_level": 1510478358301.35
+        }
+      },
+      {
+        "symbol": "KRAKEN:DAIEUR",
+        "name": "DAIEUR",
+        "category": "Crypto",
+        "change_type": "HTF_REVERSAL_WATCH",
+        "old_signal": "NEUTRAL",
+        "new_signal": "NEUTRAL",
+        "old_score": 48,
+        "new_score": 68,
+        "price": 0.92475,
+        "setup_name": "🔭 HTF Reversal Watch (3D SHORT)",
+        "setup_family": "GENERIC_CONFLUENCE",
+        "entry_range": [
+          0.9247,
+          0.9247
+        ],
+        "stop_loss": 0.9,
+        "take_profit_2": 0.98,
+        "reasons": [
+          "1D Trend über EMA 233 bullisch",
+          "1W Makro-Trend bullisch bestätigt",
+          "degencoder: 1D Institutional SELL Pocket (Upper Chaos > RFE 233)",
+          "🟢 degencoder: 1D Sell Area (Rotes Kreuz am Band-Top)"
+        ],
+        "primary_timeframe": "1D",
+        "timeframe_label": "1D Lauerstellung",
+        "holding_period": "Warten auf Trigger",
+        "change_reason": "HTF Trendwende-Alarm (3D SHORT): 3D degencoder Sell-Signal, 3D VSA Volumen-Spike (1.3x).",
+        "note": "🔭 HTF REVERSAL WATCH (3D SHORT): 3D degencoder Sell-Signal, 3D VSA Volumen-Spike (1.3x) · Abstand zur EMA233: +3.9% (Stufe-1-Alarm, Auto-Trade wartet auf EMA233/4h-Bestätigung).",
+        "evaluated_by": "quantitative_engine",
+        "htf_reversal_watch": {
+          "direction": "SHORT",
+          "timeframe": "3D",
+          "label": "🔭 3D Reversal Watch (SHORT)",
+          "factors": [
+            "3D degencoder Sell-Signal",
+            "3D VSA Volumen-Spike (1.3x)"
+          ],
+          "ema233_distance_pct": 3.9,
+          "invalidation_level": 0.94
+        }
+      },
+      {
+        "symbol": "COINBASE:CRVUSD",
+        "name": "Curve DAO",
+        "category": "Crypto",
+        "change_type": "HTF_REVERSAL_WATCH",
+        "old_signal": "NEUTRAL",
+        "new_signal": "NEUTRAL",
+        "old_score": 62,
+        "new_score": 62,
+        "price": 0.1577,
+        "setup_name": "🔭 HTF Reversal Watch (3D LONG)",
+        "setup_family": "GENERIC_CONFLUENCE",
+        "entry_range": [
+          0.1577,
+          0.1577
+        ],
+        "stop_loss": 0.15,
+        "take_profit_2": 0.17,
+        "reasons": [
+          "1D Trend unter EMA 233 bärisch",
+          "1W Makro-Trend bärisch bestätigt",
+          "degencoder: 1h Potential Buy Signal",
+          "🟢 degencoder: 1h Buy Area (Grünes Kreuz am Band-Boden)"
+        ],
+        "primary_timeframe": "4h",
+        "timeframe_label": "4h Beobachtung",
+        "holding_period": "Konsolidierung",
+        "change_reason": "Risiko-Update: SL/TP angepasst (SL: 0.15, TP2: 0.17).",
+        "note": "🔭 HTF REVERSAL WATCH (3D LONG): 3D degencoder Buy-Signal, 3D VSA Volumen-Spike (1.2x) · Abstand zur EMA233: -43.6% (Stufe-1-Alarm, Auto-Trade wartet auf EMA233/4h-Bestätigung).",
+        "evaluated_by": "quantitative_engine",
+        "htf_reversal_watch": {
+          "direction": "LONG",
+          "timeframe": "3D",
+          "label": "🔭 3D Reversal Watch (LONG)",
+          "factors": [
+            "3D degencoder Buy-Signal",
+            "3D VSA Volumen-Spike (1.2x)"
+          ],
+          "ema233_distance_pct": -43.64,
+          "invalidation_level": 0.09
+        }
+      },
+      {
+        "symbol": "BINANCE:GMXUSDT",
+        "name": "GMX",
+        "category": "Crypto",
+        "change_type": "HTF_REVERSAL_WATCH",
+        "old_signal": "NEUTRAL",
+        "new_signal": "NEUTRAL",
+        "old_score": 62,
+        "new_score": 57,
+        "price": 8.25,
+        "setup_name": "🔭 HTF Reversal Watch (1W SHORT)",
+        "setup_family": "GENERIC_CONFLUENCE",
+        "entry_range": [
+          8.24,
+          8.24
+        ],
+        "stop_loss": 7.99,
+        "take_profit_2": 8.73,
+        "reasons": [
+          "1D Trend über EMA 233 bullisch",
+          "1W Makro-Trend bullisch bestätigt",
+          "Aktiv: 1h Versteckte Bärische Divergenz (Trendfolge)",
+          "Aktiv: 1h Reguläre Bullische Divergenz (Reversal)"
+        ],
+        "primary_timeframe": "4h",
+        "timeframe_label": "4h Beobachtung",
+        "holding_period": "Konsolidierung",
+        "change_reason": "HTF Trendwende-Alarm (1W SHORT): 1W degencoder Sell-Signal, 1W Reg. Bärische Divergenz.",
+        "note": "🔭 HTF REVERSAL WATCH (1W SHORT): 1W degencoder Sell-Signal, 1W Reg. Bärische Divergenz · Abstand zur EMA233: +14.9% (Stufe-1-Alarm, Auto-Trade wartet auf EMA233/4h-Bestätigung).",
+        "evaluated_by": "quantitative_engine",
+        "htf_reversal_watch": {
+          "direction": "SHORT",
+          "timeframe": "1W",
+          "label": "🔭 1W Reversal Watch (SHORT)",
+          "factors": [
+            "1W degencoder Sell-Signal",
+            "1W Reg. Bärische Divergenz"
+          ],
+          "ema233_distance_pct": 14.92,
+          "invalidation_level": 8.84
+        }
+      }
+    ],
+    "notification_sent": false,
+    "provider": "telegram",
+    "raw_message": "🔄 Folgende 4 Einstufungen haben sich geändert:\n\n⚪ Total Crypto Market Cap (TOTAL):\n   Score-Sprung: 54% ➔ 68% (NEUTRAL)\n   💡 Grund: Risiko-Update: SL/TP angepasst (SL: 1781478955666.35, TP2: 1946770817532.30).\n   📝 KI-Rationale: 🔭 HTF REVERSAL WATCH (3D LONG): 3D degencoder Buy-Signal, 3D VSA Volumen-Spike (3.0x) · Abstand zur EMA233: -23.5% (Stufe-1-Alarm,...\n   Setup: 🔭 HTF Reversal Watch (3D LONG)\n   ⏱️ Handlungs-Chart: 1D Chart · 1D Lauerstellung (Warten auf Trigger)\n\n⚪ DAIEUR (DAIEUR):\n   Score-Sprung: 48% ➔ 68% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (3D SHORT): 3D degencoder Sell-Signal, 3D VSA Volumen-Spike (1.3x).\n   📝 KI-Rationale: 🔭 HTF REVERSAL WATCH (3D SHORT): 3D degencoder Sell-Signal, 3D VSA Volumen-Spike (1.3x) · Abstand zur EMA233: +3.9% (Stufe-1-Alarm...\n   Setup: 🔭 HTF Reversal Watch (3D SHORT)\n   ⏱️ Handlungs-Chart: 1D Chart · 1D Lauerstellung (Warten auf Trigger)\n\n⚪ Curve DAO (CRVUSD):\n   Score-Sprung: 62% ➔ 62% (NEUTRAL)\n   💡 Grund: Risiko-Update: SL/TP angepasst (SL: 0.15, TP2: 0.17).\n   📝 KI-Rationale: 🔭 HTF REVERSAL WATCH (3D LONG): 3D degencoder Buy-Signal, 3D VSA Volumen-Spike (1.2x) · Abstand zur EMA233: -43.6% (Stufe-1-Alarm,...\n   Setup: 🔭 HTF Reversal Watch (3D LONG)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Beobachtung (Konsolidierung)\n\n⚪ GMX (GMXUSDT):\n   Score-Sprung: 62% ➔ 57% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1W SHORT): 1W degencoder Sell-Signal, 1W Reg. Bärische Divergenz.\n   📝 KI-Rationale: 🔭 HTF REVERSAL WATCH (1W SHORT): 1W degencoder Sell-Signal, 1W Reg. Bärische Divergenz · Abstand zur EMA233: +14.9% (Stufe-1-Alarm...\n   Setup: 🔭 HTF Reversal Watch (1W SHORT)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Beobachtung (Konsolidierung)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
+  },
+  {
     "id": "evt_20261204_013313",
     "timestamp": "2026-12-04T01:33:13.180945+00:00",
     "timestamp_display": "04.12.2026 01:33 UTC",
@@ -16547,35 +16728,5 @@
     "notification_sent": true,
     "provider": "telegram",
     "raw_message": "🔄 Folgende 1 Einstufungen haben sich geändert:\n\n🔴 GLMRUSDT (GLMRUSDT):\n   Signalwechsel: NEUTRAL ➔ SHORT (Score: 93%)\n   💡 Grund: Einstiegssignal: 3-fache Konfluenz bestätigt (Makro-Trend (1W, 3D, 1D) ist strikt bärisch unterhalb relevanter Moving Averages.).\n   📝 KI-Rationale: GLMRUSDT zeigt eine deutliche Gegentrend-Erholung in einer übergeordneten bärischen Struktur. Sowohl auf dem 4h- als auch auf dem ...\n   Setup: Hypothese 1: degencoder Institutional Sell Signal Confluence\n   ⏱️ Handlungs-Chart: 1h Chart · 1h Fast Swing (6–24 Std.)\n   Entry: 0.01 | SL: 0.01 | TP2: 0.01\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
-  },
-  {
-    "id": "evt_trade_20261115_071108_BTCUSDT",
-    "timestamp": "2026-11-15T07:11:08.875558+00:00",
-    "timestamp_display": "15.11.2026 07:11 UTC",
-    "title": "✅ Trade BINANCE:BTCUSDT geschlossen (+97.1%)",
-    "type": "USER_TRADE_CLOSED",
-    "change_count": 1,
-    "changes": [
-      {
-        "symbol": "BINANCE:BTCUSDT",
-        "name": "BTCUSD",
-        "category": "UserTrade",
-        "change_type": "MANUAL_CLOSE",
-        "old_signal": "SHORT",
-        "new_signal": "CLOSED",
-        "old_score": 0,
-        "new_score": 0,
-        "price": 64486.77,
-        "reasons": [
-          "Realisierter PnL: +97.08% (Basis: +5.39%)",
-          "Manuell durch Nutzer beendet."
-        ],
-        "change_reason": "Manuell durch Nutzer beendet.",
-        "note": "Einstieg: 68.163,00 $, Ausstieg: 64.486,77 $, Hebel: 18x, Dauer: 15Std. 47Min."
-      }
-    ],
-    "notification_sent": true,
-    "provider": "telegram",
-    "raw_message": "BTCUSD (BINANCE:BTCUSDT) geschlossen mit +97.08% (Manuell durch Nutzer beendet.)"
   }
 ]
