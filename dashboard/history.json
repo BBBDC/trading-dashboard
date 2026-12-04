@@ -1,5 +1,60 @@
 [
   {
+    "id": "evt_20261204_180427",
+    "timestamp": "2026-12-04T18:04:27.043622+00:00",
+    "timestamp_display": "04.12.2026 18:04 UTC",
+    "title": "🔔 TV-Signaländerung: 1 Asset aktualisiert",
+    "type": "SIGNAL_UPDATE",
+    "change_count": 1,
+    "changes": [
+      {
+        "symbol": "TRADEGATE:A1TNDG",
+        "name": "A1TNDG (Tradegate)",
+        "category": "Tradegate / EU",
+        "change_type": "HTF_REVERSAL_WATCH",
+        "old_signal": "NEUTRAL",
+        "new_signal": "NEUTRAL",
+        "old_score": 68,
+        "new_score": 68,
+        "price": 95.75,
+        "setup_name": "🔭 HTF Reversal Watch (1W LONG)",
+        "setup_family": "GENERIC_CONFLUENCE",
+        "entry_range": [
+          95.75,
+          95.75
+        ],
+        "stop_loss": 92.88,
+        "take_profit_2": 101.5,
+        "reasons": [
+          "1D Trend unter EMA 233 bärisch",
+          "1W Makro-Trend bärisch bestätigt",
+          "degencoder: 4h Institutional BUY Pocket (Lower Chaos < RFE 233)",
+          "SMC FVG: 1D Bullish Imbalance (95.5 - 96.082)"
+        ],
+        "primary_timeframe": "4h",
+        "timeframe_label": "4h Lauerstellung",
+        "holding_period": "Warten auf Trigger",
+        "change_reason": "HTF Trendwende-Alarm (1W LONG): 1W degencoder Buy-Signal, 1W Reg. Bullische Divergenz.",
+        "note": "🔭 HTF REVERSAL WATCH (1W LONG): 1W degencoder Buy-Signal, 1W Reg. Bullische Divergenz · Abstand zur EMA233: -1.5% (Stufe-1-Alarm, Auto-Trade wartet auf EMA233/4h-Bestätigung).",
+        "evaluated_by": "quantitative_engine",
+        "htf_reversal_watch": {
+          "direction": "LONG",
+          "timeframe": "1W",
+          "label": "🔭 1W Reversal Watch (LONG)",
+          "factors": [
+            "1W degencoder Buy-Signal",
+            "1W Reg. Bullische Divergenz"
+          ],
+          "ema233_distance_pct": -1.47,
+          "invalidation_level": 91.45
+        }
+      }
+    ],
+    "notification_sent": false,
+    "provider": "telegram",
+    "raw_message": "🔄 Folgende 1 Einstufungen haben sich geändert:\n\n⚪ A1TNDG (Tradegate) (A1TNDG):\n   Score-Sprung: 68% ➔ 68% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1W LONG): 1W degencoder Buy-Signal, 1W Reg. Bullische Divergenz.\n   📝 KI-Rationale: 🔭 HTF REVERSAL WATCH (1W LONG): 1W degencoder Buy-Signal, 1W Reg. Bullische Divergenz · Abstand zur EMA233: -1.5% (Stufe-1-Alarm, ...\n   Setup: 🔭 HTF Reversal Watch (1W LONG)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
+  },
+  {
     "id": "evt_20261204_173235",
     "timestamp": "2026-12-04T17:32:35.163486+00:00",
     "timestamp_display": "04.12.2026 17:32 UTC",
@@ -16259,195 +16314,5 @@
     "notification_sent": true,
     "provider": "telegram",
     "raw_message": "🔄 Folgende 3 Einstufungen haben sich geändert:\n\n🟢 XYZ (XYZ):\n   Signalwechsel: NEUTRAL ➔ LONG (Score: 88%)\n   💡 Grund: Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend über EMA 233 bullisch).\n   📝 KI-Rationale: 3-Säulen-Konfluenz (88%): Makro-Trend intakt, Zone bestätigt, Reversal-Trigger aktiv (1D Trend über EMA 233 bullisch)....\n   Setup: Hypothese 1: SMC Support Reversal\n   ⏱️ Handlungs-Chart: 1W Chart · 3D/1W Makro (Mehrere Wochen)\n   Entry: 82.21 | SL: 79.97 | TP2: 93.02\n\n🟢 Siemens (SIE):\n   Signalwechsel: NEUTRAL ➔ LONG (Score: 88%)\n   💡 Grund: Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend über EMA 233 bullisch).\n   📝 KI-Rationale: 3-Säulen-Konfluenz (88%): Makro-Trend intakt, Zone bestätigt, Reversal-Trigger aktiv (1D Trend über EMA 233 bullisch)....\n   Setup: Hypothese 1: SMC Support Reversal\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Core Swing (2–5 Tage)\n   Entry: 268.98 | SL: 261.66 | TP2: 304.36\n\n⚪ DJI (DJI):\n   Signalwechsel: LONG ➔ NEUTRAL (Score: 68%)\n   💡 Grund: Ausstieg/Invalidierung: Setup nicht mehr aktiv (1D Trend unter EMA 233 bärisch).\n   📝 KI-Rationale: Unterstützungszone erreicht: Der Kurs sitzt in einer validen Zone, wartet jedoch auf einen bestätigenden Reversal-Trigger (Trigger...\n   Setup: Beobachten / Lauerstellung am Support (Warten auf Trigger)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
-  },
-  {
-    "id": "evt_20261116_163537",
-    "timestamp": "2026-11-16T16:35:37.054250+00:00",
-    "timestamp_display": "16.11.2026 16:35 UTC",
-    "title": "🔔 TV-Signaländerung: 6 Assets aktualisiert",
-    "type": "SIGNAL_UPDATE",
-    "change_count": 6,
-    "changes": [
-      {
-        "symbol": "TRADEGATE:TL0",
-        "name": "Tesla (Tradegate)",
-        "category": "Tradegate / EU",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "NEUTRAL",
-        "new_signal": "LONG",
-        "old_score": 50,
-        "new_score": 88,
-        "price": 346.5,
-        "setup_name": "Hypothese 1: SMC Support Reversal",
-        "entry_range": [
-          342.09,
-          345.54
-        ],
-        "stop_loss": 332.78,
-        "take_profit_2": 387.1,
-        "reasons": [
-          "1D Trend über EMA 233 bullisch",
-          "1W Makro-Trend bullisch bestätigt",
-          "SMC: Kurs im 4h Golden Pocket (344.1 - 346.35)",
-          "SMC FVG: 4h Bullish Imbalance (340.3 - 346.1)"
-        ],
-        "primary_timeframe": "4h",
-        "timeframe_label": "4h Core Swing",
-        "holding_period": "2–5 Tage",
-        "change_reason": "Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend über EMA 233 bullisch).",
-        "note": "3-Säulen-Konfluenz (88%): Makro-Trend intakt, Zone bestätigt, Reversal-Trigger aktiv (1D Trend über EMA 233 bullisch).",
-        "evaluated_by": "quantitative_engine"
-      },
-      {
-        "symbol": "NASDAQ:GOOG",
-        "name": "Alphabet (Google)",
-        "category": "Big Tech",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "NEUTRAL",
-        "new_signal": "SHORT",
-        "old_score": 48,
-        "new_score": 88,
-        "price": 285.255,
-        "setup_name": "Hypothese 1: Bearish Confluence Reversal",
-        "entry_range": [
-          285.34,
-          288.2
-        ],
-        "stop_loss": 295.92,
-        "take_profit_2": 250.88,
-        "reasons": [
-          "1D Trend unter EMA 233 bärisch",
-          "SMC FVG: 4h Bearish Imbalance (282.44 - 319.72)",
-          "SMC FVG: 1D Bearish Imbalance (281.86 - 319.68)",
-          "Aktiv: 1h Reguläre Bärische Divergenz (Reversal)"
-        ],
-        "primary_timeframe": "4h",
-        "timeframe_label": "4h Core Swing",
-        "holding_period": "2–5 Tage",
-        "change_reason": "Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend unter EMA 233 bärisch).",
-        "note": "3-Säulen-Erschöpfung (88%): Makro-Bärenmarkt aktiv, Widerstandszone bestätigt, Sell-Trigger aktiv.",
-        "evaluated_by": "quantitative_engine"
-      },
-      {
-        "symbol": "TRADEGATE:IBM",
-        "name": "IBM (Tradegate)",
-        "category": "Tradegate / EU",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "NEUTRAL",
-        "new_signal": "LONG",
-        "old_score": 68,
-        "new_score": 88,
-        "price": 223.15,
-        "setup_name": "Hypothese 1: SMC Support Reversal",
-        "entry_range": [
-          220.92,
-          223.15
-        ],
-        "stop_loss": 220.59,
-        "take_profit_2": 230.08,
-        "reasons": [
-          "1D Trend über EMA 233 bullisch",
-          "1W Makro-Trend bullisch bestätigt",
-          "SMC OB: 4h Bullish Order Block [R2] Retest",
-          "SMC FVG: 4h Bearish Imbalance (222.5 - 225.3)"
-        ],
-        "primary_timeframe": "4h",
-        "timeframe_label": "4h Core Swing",
-        "holding_period": "2–5 Tage",
-        "change_reason": "Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend über EMA 233 bullisch).",
-        "note": "3-Säulen-Konfluenz (88%): Makro-Trend intakt, Zone bestätigt, Reversal-Trigger aktiv (1D Trend über EMA 233 bullisch).",
-        "evaluated_by": "quantitative_engine"
-      },
-      {
-        "symbol": "NYSE:ACN",
-        "name": "Accenture",
-        "category": "Consulting",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "LONG",
-        "new_signal": "NEUTRAL",
-        "old_score": 85,
-        "new_score": 62,
-        "price": 251.15,
-        "setup_name": "Beobachten / Lauerstellung am Support (Buy the Dip)",
-        "entry_range": [
-          245.0,
-          248.5
-        ],
-        "stop_loss": 239.8,
-        "take_profit_2": 274.0,
-        "reasons": [
-          "Makro-Trend (1W/1D) ist intakt bullisch, jedoch zeigt die 1h-Struktur einen bärischen Trend mit geringem Volumen (Very Low Volume).",
-          "Fehlende degencoder Reversal-Trigger: Weder auf 4h noch auf 1h liegen aktive 'Good Buy' oder 'Buy Area' Signale vor.",
-          "Das Regelwerk verbietet das Vergeben von LONG-Signalen ohne vorliegenden Reversal-Trigger, um Fakes an unbestätigten Zonen zu vermeiden."
-        ],
-        "primary_timeframe": "4h",
-        "timeframe_label": "4h Lauerstellung",
-        "holding_period": "Warten auf Trigger",
-        "change_reason": "Ausstieg/Invalidierung: Setup nicht mehr aktiv (Makro-Trend (1W/1D) ist intakt bullisch, jedoch zeigt die 1h-Struktur einen bärischen Trend mit geringem Volumen (Very Low Volume).).",
-        "note": "Accenture bleibt übergeordnet auf 1W/1D klar bullisch ausgerichtet. Der aktuelle Rücksetzer im 1h-Timeframe ist ein gesunder Pullback im Aufwärtstrend. Da jedoch aktuell keine konfluenten Reversal-Trigger (wie ein degencoder Buy Signal oder Wyckoff 'No Supply') vorliegen, wird das vorherige LONG-Signal auf NEUTRAL zurückgestuft. Der Fokus liegt auf der Abwertung des Risikos und dem Warten auf eine saubere Bestätigung in der tiefere Support-Zone.",
-        "evaluated_by": "gemini-3.5-flash [AQ.Ab8...j2vQ]"
-      },
-      {
-        "symbol": "AMEX:DIA",
-        "name": "DIA",
-        "category": "Aktien",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "LONG",
-        "new_signal": "NEUTRAL",
-        "old_score": 85,
-        "new_score": 58,
-        "price": 520.04,
-        "setup_name": "Beobachten / Lauerstellung am Support (Buy the Dip)",
-        "entry_range": [
-          512.0,
-          515.5
-        ],
-        "stop_loss": 506.0,
-        "take_profit_2": 535.0,
-        "reasons": [
-          "1D/1W HTF-Aufwärtstrend bleibt unbeschädigt, während der 1h-Trend eine untergeordnete Konsolidierung aufweist.",
-          "Das 4h-Signal 'Bear Alignment Ends' ist ein bloßes Rausch-Signal und darf gemäß Regelwerk keine Bonuspunkte für ein Long-Signal generieren.",
-          "Keine ausrechende Trigger-Konfluenz auf LTF und der Sektor 'Aktien' erfordert nach historischen Lektionen eine erhöhte Selektivität."
-        ],
-        "primary_timeframe": "4h",
-        "timeframe_label": "4h Lauerstellung",
-        "holding_period": "Warten auf Trigger",
-        "change_reason": "Ausstieg/Invalidierung: Setup nicht mehr aktiv (1D/1W HTF-Aufwärtstrend bleibt unbeschädigt, während der 1h-Trend eine untergeordnete Konsolidierung aufweist.).",
-        "note": "Der Dow Jones ETF (DIA) befindet sich in einem intakten übergeordneten Bullenmarkt, konsolidiert jedoch intraday bei sehr niedrigem Volumen. Da 'Bear Alignment Ends' kein valider Entry-Trigger ist und im 1h-Chart noch kein klares Reversal-Muster vorliegt, ist ein vorschneller Einstieg regelwidrig. Wir belassen das Asset im Modus 'Beobachten' und warten auf eine Liquiditätsreaktion an den tieferen Gleitenden Durchschnitten bzw. Supports.",
-        "evaluated_by": "gemini-3.5-flash [AQ.Ab8...j2vQ]"
-      },
-      {
-        "symbol": "TRADEGATE:ABEA",
-        "name": "Alphabet A (Tradegate)",
-        "category": "Tradegate / EU",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "SHORT",
-        "new_signal": "NEUTRAL",
-        "old_score": 85,
-        "new_score": 52,
-        "price": 262.05,
-        "setup_name": "Beobachten / Warten auf Short-Trigger am Widerstand",
-        "entry_range": [
-          268.0,
-          272.0
-        ],
-        "stop_loss": 277.5,
-        "take_profit_2": 242.0,
-        "reasons": [
-          "Makro-Trend (1W/1D/4h) ist strikt bärisch; untergeordnete 'Good Buy'-Signale stellen lediglich Gegentrend-Erholungsversuche (Bärenmarktrallye) dar.",
-          "Verletzung der Tradegate/EU-Sektorregel: EU-Listing zeigt Climax Volume im 1h-Chart vor/außerhalb US-Hauptbörsenzeiten, was zu erhöhter Spread-Gefahr führt.",
-          "Keine makellose HTF-Bärenmarktsituation für direkten Short, aber Longs gegen den 1D-Trend sind gemäß Regelwerk explizit untersagt."
-        ],
-        "primary_timeframe": "4h",
-        "timeframe_label": "4h Lauerstellung",
-        "holding_period": "Warten auf Trigger",
-        "change_reason": "Ausstieg/Invalidierung: Setup nicht mehr aktiv (Makro-Trend (1W/1D/4h) ist strikt bärisch; untergeordnete 'Good Buy'-Signale stellen lediglich Gegentrend-Erholungsversuche (Bärenmarktrallye) dar.).",
-        "note": "Obwohl im 4h/1h-Timeframe ein 'Good Buy Signal' aufleuchtet, befindet sich Alphabet im Tradegate-Listing in einem intakten 1D-Bärenmarkt (RSI 40.05). Gemäß den strikten Multi-Asset-Regeln sind Erholungsbewegungen gegen den Makro-Trend Bärenmarktrallyes und dürfen nicht gelongt werden. Zudem erfordert die Underperformance des Tradegate-Sektors ein vorsichtiges Vorgehen. Wir verbleiben neutral und warten auf eine Korrektur in den Widerstandsbereich für ein sauberes Short-Setup.",
-        "evaluated_by": "gemini-3.5-flash [AQ.Ab8...j2vQ]"
-      }
-    ],
-    "notification_sent": true,
-    "provider": "telegram",
-    "raw_message": "🔄 Folgende 6 Einstufungen haben sich geändert:\n\n🟢 Tesla (Tradegate) (TL0):\n   Signalwechsel: NEUTRAL ➔ LONG (Score: 88%)\n   💡 Grund: Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend über EMA 233 bullisch).\n   📝 KI-Rationale: 3-Säulen-Konfluenz (88%): Makro-Trend intakt, Zone bestätigt, Reversal-Trigger aktiv (1D Trend über EMA 233 bullisch)....\n   Setup: Hypothese 1: SMC Support Reversal\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Core Swing (2–5 Tage)\n   Entry: 342.09 | SL: 332.78 | TP2: 387.10\n\n🔴 Alphabet (Google) (GOOG):\n   Signalwechsel: NEUTRAL ➔ SHORT (Score: 88%)\n   💡 Grund: Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend unter EMA 233 bärisch).\n   📝 KI-Rationale: 3-Säulen-Erschöpfung (88%): Makro-Bärenmarkt aktiv, Widerstandszone bestätigt, Sell-Trigger aktiv....\n   Setup: Hypothese 1: Bearish Confluence Reversal\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Core Swing (2–5 Tage)\n   Entry: 285.34 | SL: 295.92 | TP2: 250.88\n\n🟢 IBM (Tradegate) (IBM):\n   Signalwechsel: NEUTRAL ➔ LONG (Score: 88%)\n   💡 Grund: Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend über EMA 233 bullisch).\n   📝 KI-Rationale: 3-Säulen-Konfluenz (88%): Makro-Trend intakt, Zone bestätigt, Reversal-Trigger aktiv (1D Trend über EMA 233 bullisch)....\n   Setup: Hypothese 1: SMC Support Reversal\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Core Swing (2–5 Tage)\n   Entry: 220.92 | SL: 220.59 | TP2: 230.08\n\n⚪ Accenture (ACN):\n   Signalwechsel: LONG ➔ NEUTRAL (Score: 62%)\n   💡 Grund: Ausstieg/Invalidierung: Setup nicht mehr aktiv (Makro-Trend (1W/1D) ist intakt bullisch, jedoch zeigt die 1h-Struktur einen bärischen Trend mit geringem Volumen (Very Low Volume).).\n   📝 KI-Rationale: Accenture bleibt übergeordnet auf 1W/1D klar bullisch ausgerichtet. Der aktuelle Rücksetzer im 1h-Timeframe ist ein gesunder Pullb...\n   Setup: Beobachten / Lauerstellung am Support (Buy the Dip)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n⚪ DIA (DIA):\n   Signalwechsel: LONG ➔ NEUTRAL (Score: 58%)\n   💡 Grund: Ausstieg/Invalidierung: Setup nicht mehr aktiv (1D/1W HTF-Aufwärtstrend bleibt unbeschädigt, während der 1h-Trend eine untergeordnete Konsolidierung aufweist.).\n   📝 KI-Rationale: Der Dow Jones ETF (DIA) befindet sich in einem intakten übergeordneten Bullenmarkt, konsolidiert jedoch intraday bei sehr niedrige...\n   Setup: Beobachten / Lauerstellung am Support (Buy the Dip)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n⚪ Alphabet A (Tradegate) (ABEA):\n   Signalwechsel: SHORT ➔ NEUTRAL (Score: 52%)\n   💡 Grund: Ausstieg/Invalidierung: Setup nicht mehr aktiv (Makro-Trend (1W/1D/4h) ist strikt bärisch; untergeordnete 'Good Buy'-Signale stellen lediglich Gegentrend-Erholungsversuche (Bärenmarktrallye) dar.).\n   📝 KI-Rationale: Obwohl im 4h/1h-Timeframe ein 'Good Buy Signal' aufleuchtet, befindet sich Alphabet im Tradegate-Listing in einem intakten 1D-Bäre...\n   Setup: Beobachten / Warten auf Short-Trigger am Widerstand\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
   }
 ]
