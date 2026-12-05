@@ -1,5 +1,184 @@
 [
   {
+    "id": "evt_20261205_173612",
+    "timestamp": "2026-12-05T17:36:12.385050+00:00",
+    "timestamp_display": "05.12.2026 17:36 UTC",
+    "title": "🔔 TV-Signaländerung: 4 Assets aktualisiert",
+    "type": "SIGNAL_UPDATE",
+    "change_count": 4,
+    "changes": [
+      {
+        "symbol": "COINBASE:AAVEUSD",
+        "name": "Aave",
+        "category": "Crypto",
+        "change_type": "HTF_REVERSAL_WATCH",
+        "old_signal": "NEUTRAL",
+        "new_signal": "NEUTRAL",
+        "old_score": 68,
+        "new_score": 68,
+        "price": 76.31,
+        "setup_name": "🔭 HTF Reversal Watch (3D LONG)",
+        "setup_family": "GENERIC_CONFLUENCE",
+        "entry_range": [
+          76.68,
+          76.68
+        ],
+        "stop_loss": 74.38,
+        "take_profit_2": 81.28,
+        "reasons": [
+          "1D Trend unter EMA 233 bärisch",
+          "1W Makro-Trend bärisch bestätigt",
+          "degencoder: 4h Institutional BUY Pocket (Lower Chaos < RFE 233)",
+          "🌟 degencoder: 1h Good Buy Signal (Blaues Dreieck Umkehrkerze)"
+        ],
+        "primary_timeframe": "4h",
+        "timeframe_label": "4h Lauerstellung",
+        "holding_period": "Warten auf Trigger",
+        "change_reason": "Risiko-Update: SL/TP angepasst (SL: 74.38, TP2: 81.28).",
+        "note": "🔭 HTF REVERSAL WATCH (3D LONG): 3D degencoder Buy-Signal, 3D VSA Volumen-Spike (1.3x) · Abstand zur EMA233: -37.2% (Stufe-1-Alarm, Auto-Trade wartet auf EMA233/4h-Bestätigung).",
+        "evaluated_by": "quantitative_engine",
+        "htf_reversal_watch": {
+          "direction": "LONG",
+          "timeframe": "3D",
+          "label": "🔭 3D Reversal Watch (LONG)",
+          "factors": [
+            "3D degencoder Buy-Signal",
+            "3D VSA Volumen-Spike (1.3x)"
+          ],
+          "ema233_distance_pct": -37.23,
+          "invalidation_level": 43.37
+        }
+      },
+      {
+        "symbol": "BINANCE:AVAXUSDT",
+        "name": "Avalanche",
+        "category": "Crypto",
+        "change_type": "HTF_REVERSAL_WATCH",
+        "old_signal": "NEUTRAL",
+        "new_signal": "NEUTRAL",
+        "old_score": 68,
+        "new_score": 48,
+        "price": 5.394,
+        "setup_name": "Beobachten / Warten auf Short-Trigger am Widerstand",
+        "setup_family": "WAITING_OBSERVATION",
+        "entry_range": [
+          0.0,
+          0.0
+        ],
+        "stop_loss": 0.0,
+        "take_profit_2": 0.0,
+        "reasons": [
+          "HTF-Struktur komplett bärisch (1W RSI 35.62, 3D RSI 28.24, 1D RSI 23.13, 4h & 1h BEARISH): Gemäß Regel 1 und Krypto-Quarantäne [AX-06] sind Gegentrend-Longs im underperformenden Sektor 'Crypto' strikt untersagt und nur trendkonforme Setups ab Score >= 92% erlaubt.",
+          "Unzureichende Zonen-Konfluenz: 1D_buy_pocket=true und 'Good Buy Signal (Blaues Dreieck)' auf 4h/1h stehen ohne Order Block, FVG oder Golden Pocket isoliert da (active_order_block: null, active_fvg: null, in_gp: false, active_setup: false); die Bedingungen aus [AX-01] (abgeschlossener Sweep, Reclaim und impulsiver MSS/CHoCH) sind nicht erfüllt.",
+          "VSA-Absorption & bärischer Divergenzdruck: 4h und 1h zeigen zwar 'High Volume', jedoch ohne bullischen Trendbruch oder Displacement (nach [AX-02] Verdacht auf Absorption durch die Gegenseite), während auf 1D und 4h jeweils eine versteckte bärische Trendfolge-Divergenz sowie auf 1h widersprüchliche Divergenzen dominieren."
+        ],
+        "primary_timeframe": "4h",
+        "timeframe_label": "4h Lauerstellung",
+        "holding_period": "Warten auf Trigger",
+        "change_reason": "Risiko-Update: SL/TP angepasst (SL: 0.00, TP2: 0.00).",
+        "note": "Avalanche notiert bei 5.412 USD in einem über alle Zeitebenen bärischen Marktumfeld, wobei die versteckten bärischen Divergenzen auf 1D und 4h sowie das hohe Volumen ohne Kursbefreiung auf anhaltenden Angebotsdruck hinweisen. Ein Long-Einstieg allein auf Basis des 1D Buy Pockets und der Good-Buy-Signale verstößt gegen [AX-01], [AX-02], [AX-06] sowie das Klumpenrisiko-Limit [AX-04] im Gleichlauf mit BTCUSD, während ein Short nahe des überverkauften 1D-RSI (23.13) ohne Widerstandskontakt und Sell-Trigger ein schlechtes CRV böte. Die Positionierung bleibt konsequent NEUTRAL, bis entweder eine Bärenmarktrallye ein klares Short-Setup am Widerstand liefert oder ein bestätigter 1D-CHoCH das Makro-Regime dreht.",
+        "evaluated_by": "gemini-4-hydrogen [high]",
+        "htf_reversal_watch": {
+          "direction": "LONG",
+          "timeframe": "1D",
+          "label": "🔭 1D Reversal Watch (LONG)",
+          "factors": [
+            "1D degencoder Buy-Signal",
+            "1D Reg. Bullische Divergenz",
+            "1D VSA Volumen-Spike (2.2x)"
+          ],
+          "ema233_distance_pct": -29.1,
+          "invalidation_level": 3.8
+        }
+      },
+      {
+        "symbol": "BINANCE:HYPEUSDT.P",
+        "name": "HYPEUSDT.P",
+        "category": "Crypto",
+        "change_type": "HTF_REVERSAL_WATCH",
+        "old_signal": "NEUTRAL",
+        "new_signal": "NEUTRAL",
+        "old_score": 50,
+        "new_score": 48,
+        "price": 59.042,
+        "setup_name": "Beobachten / Warten auf Short-Trigger am Widerstand",
+        "setup_family": "WAITING_OBSERVATION",
+        "entry_range": [
+          61.5,
+          62.5
+        ],
+        "stop_loss": 63.7,
+        "take_profit_2": 55.2,
+        "reasons": [
+          "HTF Struktur: Sämtliche Trend-Ebenen (1W, 3D, 1D, 4h, 1h) sind BEARISH (1D RSI 35,22); ein Long auf das 1h 'Good Buy Signal' und 1D Buy Pocket wäre ein Gegentrend-Trade gegen den bestätigten 1D-Bärenmarkt und ist unter AX-06 (Krypto-Quarantäne) sowie Regel 1 strikt untersagt.",
+          "SMC / FVG / GP Level: Der Kurs notiert am Bullish OB (58,31–59,39), dieser weist jedoch nur Grad B, bereits 8 Retests (R8) sowie mitigated=true bei is_sweep=false auf; zudem fehlt ein aktives FVG oder Golden Pocket (1D/4h in_gp=false). Nach AX-01 sind Einstiege ohne abgeschlossenen Liquidity Sweep, Reclaim und MSS/CHoCH verboten.",
+          "VSA / Divergenz: Zwar liegen auf 4h/1h 'High Volume' und bullische Divergenzen vor, doch stehen dem auf 1D, 4h und 1h versteckte bärische Trendfolge-Divergenzen gegenüber; zudem erfordert 'Hypothese 1: degencoder Institutional Buy Pocket Reversal' im Krypto-Sektor einen Mindestscore von >= 92% und makellose 1D-Konfluenz, die hier vollständig fehlt."
+        ],
+        "primary_timeframe": "1D",
+        "timeframe_label": "1D Lauerstellung",
+        "holding_period": "Warten auf Trigger",
+        "change_reason": "Risiko-Update: SL/TP angepasst (SL: 63.70, TP2: 55.20).",
+        "note": "Trotz 1D Buy Pocket und 1h 'Good Buy Signal (Blaues Dreieck)' liegt bei HYPEUSDT.P eine klassische Gegentrend-Falle in einem durchgängig bärischen Marktregime (1W bis 1h BEARISH) vor, während der getestete Bullish OB (58.31–59.39) bereits mitigiert ist und keinen Sweep (is_sweep=false) zeigt. Gemäß AX-01 und AX-06 sind Krypto-Gegentrend-Longs verboten, gleichzeitig verbietet die überverkaufte 1D-Lage (RSI 35,22) im Buy Pocket einen blinden Short-Einstieg auf aktuellem Preis (59.177). Wir bleiben konsequent NEUTRAL und warten entweder auf eine trendkonforme Short-Gelegenheit nach einer Erholungsrallye an übergeordneten Widerstand (61.50–62.50) mit klarem 1h/4h-Trigger oder auf eine vollständige 1D-Strukturwende.",
+        "evaluated_by": "gemini-4-hydrogen [high]",
+        "htf_reversal_watch": {
+          "direction": "LONG",
+          "timeframe": "3D",
+          "label": "🔭 3D Reversal Watch (LONG)",
+          "factors": [
+            "3D degencoder Buy-Signal",
+            "3D VSA Volumen-Spike (2.4x)"
+          ],
+          "ema233_distance_pct": -20.91,
+          "invalidation_level": 39.7
+        }
+      },
+      {
+        "symbol": "BINANCE:GMXUSDT",
+        "name": "GMX",
+        "category": "Crypto",
+        "change_type": "HTF_REVERSAL_WATCH",
+        "old_signal": "NEUTRAL",
+        "new_signal": "NEUTRAL",
+        "old_score": 48,
+        "new_score": 48,
+        "price": 6.44,
+        "setup_name": "Beobachten / Warten auf Short-Trigger am Widerstand",
+        "setup_family": "WAITING_OBSERVATION",
+        "entry_range": [
+          6.65,
+          6.8
+        ],
+        "stop_loss": 7.05,
+        "take_profit_2": 5.75,
+        "reasons": [
+          "HTF Struktur: 1D (RSI 31.52), 3D (RSI 38.0), 4h (RSI 19.72) und 1h (RSI 33.38) sind geschlossen BEARISH (nur 1W ist noch BULLISH mit RSI 53.41). Gemäß Krypto-Quarantäne [AX-06] und Makro-Filter sind Gegentrend-Longs im 1D-Bärenmarkt strikt verboten.",
+          "SMC / FVG / GP Level: Weder ein aktiver Order Block (null) noch ein FVG (null) oder Golden Pocket (1D/4h in_gp: false) liegen vor; trotz 1D_buy_pocket=true sowie 1h/4h 'Good Buy Signal' fehlt nach [AX-01] jeder Nachweis für Sweep, Reclaim und 1D-CHoCH.",
+          "VSA / Divergenz: Auf 4h ('Very High Volume', RSI 19.72) und 1h ('High Volume') steht einer 1h-bullischen Divergenz weiterhin eine versteckte bärische Divergenz auf 1D/4h/1h (sowie regulär bärisch auf 1D) gegenüber, sodass ein Volumen-Reversal ohne Displacement [AX-02] als potenzielle Bärenmarktrallye bzw. Absorption gewertet wird."
+        ],
+        "primary_timeframe": "4h",
+        "timeframe_label": "4h Lauerstellung",
+        "holding_period": "Warten auf Trigger",
+        "change_reason": "HTF Trendwende-Alarm (1D LONG): 1D degencoder Buy-Signal, 1D VSA Volumen-Spike (1.4x).",
+        "note": "Trotz 1D_buy_pocket und Good-Buy-Signalen auf 1h/4h bleibt GMX im intakten 1D/3D-Bärenmarkt und erfüllt weder [AX-01] (Sweep/Reclaim/CHoCH) noch die [AX-06]-Krypto-Quarantäne (Mindestscore 92% und 1D-Trendkonformität). Ein Short direkt bei überverkauftem 4h-RSI von 19.72 ohne bärischen Order Block/FVG wäre jedoch Chasing in eine mögliche Gegenbewegung. Wir halten an NEUTRAL (previous_signal) fest und warten auf eine Erholung mit bestätigtem Short-Trigger oder einen echten 1D-Strukturbruch (CHoCH); die genannten Kurse dienen lediglich als konditionale Richtmarken nach Bestätigung.",
+        "evaluated_by": "gemini-4-hydrogen [high]",
+        "htf_reversal_watch": {
+          "direction": "LONG",
+          "timeframe": "1D",
+          "label": "🔭 1D Reversal Watch (LONG)",
+          "factors": [
+            "1D degencoder Buy-Signal",
+            "1D VSA Volumen-Spike (1.4x)"
+          ],
+          "ema233_distance_pct": -18.81,
+          "invalidation_level": 4.78
+        }
+      }
+    ],
+    "notification_sent": false,
+    "provider": "telegram",
+    "raw_message": "🔄 Folgende 4 Einstufungen haben sich geändert:\n\n⚪ Aave (AAVEUSD):\n   Score-Sprung: 68% ➔ 68% (NEUTRAL)\n   💡 Grund: Risiko-Update: SL/TP angepasst (SL: 74.38, TP2: 81.28).\n   📝 KI-Rationale: 🔭 HTF REVERSAL WATCH (3D LONG): 3D degencoder Buy-Signal, 3D VSA Volumen-Spike (1.3x) · Abstand zur EMA233: -37.2% (Stufe-1-Alarm,...\n   Setup: 🔭 HTF Reversal Watch (3D LONG)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n⚪ Avalanche (AVAXUSDT):\n   Score-Sprung: 68% ➔ 48% (NEUTRAL)\n   💡 Grund: Risiko-Update: SL/TP angepasst (SL: 0.00, TP2: 0.00).\n   📝 KI-Rationale: Avalanche notiert bei 5.412 USD in einem über alle Zeitebenen bärischen Marktumfeld, wobei die versteckten bärischen Divergenzen a...\n   Setup: Beobachten / Warten auf Short-Trigger am Widerstand\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n⚪ HYPEUSDT.P (HYPEUSDT.P):\n   Score-Sprung: 50% ➔ 48% (NEUTRAL)\n   💡 Grund: Risiko-Update: SL/TP angepasst (SL: 63.70, TP2: 55.20).\n   📝 KI-Rationale: Trotz 1D Buy Pocket und 1h 'Good Buy Signal (Blaues Dreieck)' liegt bei HYPEUSDT.P eine klassische Gegentrend-Falle in einem durch...\n   Setup: Beobachten / Warten auf Short-Trigger am Widerstand\n   ⏱️ Handlungs-Chart: 1D Chart · 1D Lauerstellung (Warten auf Trigger)\n\n⚪ GMX (GMXUSDT):\n   Score-Sprung: 48% ➔ 48% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1D LONG): 1D degencoder Buy-Signal, 1D VSA Volumen-Spike (1.4x).\n   📝 KI-Rationale: Trotz 1D_buy_pocket und Good-Buy-Signalen auf 1h/4h bleibt GMX im intakten 1D/3D-Bärenmarkt und erfüllt weder [AX-01] (Sweep/Recla...\n   Setup: Beobachten / Warten auf Short-Trigger am Widerstand\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
+  },
+  {
     "id": "evt_20261205_133413",
     "timestamp": "2026-12-05T13:34:13.933389+00:00",
     "timestamp_display": "05.12.2026 13:34 UTC",
@@ -16411,76 +16590,5 @@
     "notification_sent": true,
     "provider": "telegram",
     "raw_message": "🔄 Folgende 6 Einstufungen haben sich geändert:\n\n🟢 Eli Lilly (Tradegate) (1YD):\n   Signalwechsel: NEUTRAL ➔ LONG (Score: 88%)\n   💡 Grund: Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend über EMA 233 bullisch).\n   📝 KI-Rationale: 3-Säulen-Konfluenz (88%): Makro-Trend intakt, Zone bestätigt, Reversal-Trigger aktiv (1D Trend über EMA 233 bullisch)....\n   Setup: Hypothese 1: SMC Support Reversal\n   ⏱️ Handlungs-Chart: 1D Chart · 1D Position (1–3 Wochen)\n   Entry: 305.09 | SL: 296.79 | TP2: 345.21\n\n🔴 EWTUSDT (EWTUSDT):\n   Signalwechsel: NEUTRAL ➔ SHORT (Score: 88%)\n   💡 Grund: Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend unter EMA 233 bärisch).\n   📝 KI-Rationale: 3-Säulen-Erschöpfung (88%): Makro-Bärenmarkt aktiv, Widerstandszone bestätigt, Sell-Trigger aktiv....\n   Setup: Hypothese 1: Bearish Confluence Reversal\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Core Swing (2–5 Tage)\n   Entry: 0.25 | SL: 0.25 | TP2: 0.24\n\n🔴 Aave (AAVEUSD):\n   Signalwechsel: NEUTRAL ➔ SHORT (Score: 85%)\n   💡 Grund: Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend unter EMA 233 bärisch).\n   📝 KI-Rationale: 3-Säulen-Erschöpfung (85%): Makro-Bärenmarkt aktiv, Widerstandszone bestätigt, Sell-Trigger aktiv....\n   Setup: Hypothese 1: Bearish Confluence Reversal\n   ⏱️ Handlungs-Chart: 1W Chart · 3D/1W Makro (Mehrere Wochen)\n   Entry: 113.53 | SL: 119.45 | TP2: 93.85\n\n⚪ Tesla (Tradegate) (TL0):\n   Signalwechsel: LONG ➔ NEUTRAL (Score: 62%)\n   💡 Grund: Ausstieg/Invalidierung: Setup nicht mehr aktiv (Übergeordneter Makro-Trend ist intakt bullisch (1W & 1D über 233 EMA); die 1h-Schwäche ist ein regulärer Trendfolge-Pullback und darf keinesfalls geshortet werden.).\n   📝 KI-Rationale: Tesla konsolidiert innerhalb des stabilen 1D-Aufwärtstrends gesund in das 4h Golden Pocket und in Richtung der Bullish-FVG-Midline...\n   Setup: Beobachten / Lauerstellung am Support (Buy the Dip)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n⚪ PayPal (Tradegate) (2PP):\n   Signalwechsel: LONG ➔ NEUTRAL (Score: 58%)\n   💡 Grund: Ausstieg/Invalidierung: Setup nicht mehr aktiv (HTF-Marktstruktur auf 1W (RSI 63.8) und 1D (RSI 59.3) intakt bullisch; der frühere SMC Order Block ist jedoch nicht mehr aktiv bestätigt.).\n   📝 KI-Rationale: PayPal verteidigt übergeordnet die Trendstruktur über dem 233 EMA, läuft jedoch unter dem Einfluss 4h-bärischer Divergenzen in ein...\n   Setup: Beobachten / Lauerstellung am Support (Buy the Dip)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n⚪ BATUSD (BATUSD):\n   Signalwechsel: SHORT ➔ NEUTRAL (Score: 54%)\n   💡 Grund: Ausstieg/Invalidierung: Setup nicht mehr aktiv (HTF-Trendstruktur intakt bärisch (1W, 3D, 1D unter 233 EMA); die 1h-Aufwärtsbewegung (RSI 62.51) ist eine untergeordnete Bärenmarktrallye in den FVG-Widerstand.).\n   📝 KI-Rationale: BATUSD befindet sich übergeordnet in einem intakten Abwärtstrend, läuft jedoch im 1h-Bereich mit nachlassendem Volumen in eine kur...\n   Setup: Beobachten / Warten auf Short-Trigger am Widerstand\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
-  },
-  {
-    "id": "evt_20261117_121042",
-    "timestamp": "2026-11-17T12:10:42.272217+00:00",
-    "timestamp_display": "17.11.2026 12:10 UTC",
-    "title": "🔔 TV-Signaländerung: 2 Assets aktualisiert",
-    "type": "SIGNAL_UPDATE",
-    "change_count": 2,
-    "changes": [
-      {
-        "symbol": "BINANCE:BATUSD",
-        "name": "BATUSD",
-        "category": "Crypto",
-        "change_type": "SCORE_JUMP",
-        "old_signal": "SHORT",
-        "new_signal": "SHORT",
-        "old_score": 98,
-        "new_score": 85,
-        "price": 0.1001,
-        "setup_name": "Hypothese 1: SMC Bearish FVG Confluence",
-        "entry_range": [
-          0.0995,
-          0.101
-        ],
-        "stop_loss": 0.1035,
-        "take_profit_2": 0.091,
-        "reasons": [
-          "Strikter Bärischer Makro-Trend auf 1W, 3D und 1D im Einklang mit der übergeordneten Struktur",
-          "Kurs befindet sich exakt im bärischen 4h FVG (0.098 - 0.103) mit versteckter bärischer Trendfolge-Divergenz auf 4h",
-          "Sehr geringes Volumen (Very Low Volume) bei der kurzfristigen 1h Erholung signalisiert fehlendes Kaufinteresse"
-        ],
-        "primary_timeframe": "1W",
-        "timeframe_label": "3D/1W Makro",
-        "holding_period": "Mehrere Wochen",
-        "change_reason": "Konfluenz-Veränderung: Score springt von 98% auf 85% (Strikter Bärischer Makro-Trend auf 1W, 3D und 1D im Einklang mit der übergeordneten Struktur).",
-        "note": "Der übergeordnete Makro-Trend für BATUSD bleibt auf allen höheren Zeitebenen strikt bärisch. Die untergeordnete 1h-Erholung weist sehr geringes Volumen auf und läuft direkt in ein aktives bärisches FVG hinein, das durch eine versteckte bärische Divergenz auf 4h verstärkt wird. Das bärische Signal wird daher beibehalten.",
-        "evaluated_by": "gemini-3.5-flash [AQ.Ab8...kcWw]"
-      },
-      {
-        "symbol": "COINBASE:AAVEUSD",
-        "name": "Aave",
-        "category": "Crypto",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "SHORT",
-        "new_signal": "NEUTRAL",
-        "old_score": 88,
-        "new_score": 65,
-        "price": 113.3,
-        "setup_name": "Beobachten / Warten auf Short-Trigger am Widerstand",
-        "entry_range": [
-          112.5,
-          113.5
-        ],
-        "stop_loss": 115.2,
-        "take_profit_2": 98.0,
-        "reasons": [
-          "1D Makro-Trend ist bärisch, jedoch zeigt 1D eine reguläre bullische Reversal-Divergenz",
-          "Bärischer Order Block auf 4h ist mit Grad B/R3 bereits 3-mal retestet und mitigated",
-          "Fehlen eines klaren degencoder Reversal-Triggers auf 4h/1h verhindert eine Direktplatzierung"
-        ],
-        "primary_timeframe": "4h",
-        "timeframe_label": "4h Lauerstellung",
-        "holding_period": "Warten auf Trigger",
-        "change_reason": "Ausstieg/Invalidierung: Setup nicht mehr aktiv (1D Makro-Trend ist bärisch, jedoch zeigt 1D eine reguläre bullische Reversal-Divergenz).",
-        "note": "Aave befindet sich übergeordnet in einem Bärenmarkt, nähert sich aber einem bereits mehrfach getesteten und geschwächten (mitigated) bärischen Order Block. Zudem zeigt der Tageschart eine bullische Divergenz. Da im Krypto-Sektor gemäß Regelwerk strikte Mindest-Scores (>=92%) gefordert sind und ein frischer Trigger fehlt, wird das Signal auf NEUTRAL herabstudiert.",
-        "evaluated_by": "gemini-3.5-flash [AQ.Ab8...kcWw]"
-      }
-    ],
-    "notification_sent": false,
-    "provider": "telegram",
-    "raw_message": "🔄 Folgende 2 Einstufungen haben sich geändert:\n\n🔴 BATUSD (BATUSD):\n   Score-Sprung: 98% ➔ 85% (SHORT)\n   💡 Grund: Konfluenz-Veränderung: Score springt von 98% auf 85% (Strikter Bärischer Makro-Trend auf 1W, 3D und 1D im Einklang mit der übergeordneten Struktur).\n   📝 KI-Rationale: Der übergeordnete Makro-Trend für BATUSD bleibt auf allen höheren Zeitebenen strikt bärisch. Die untergeordnete 1h-Erholung weist ...\n   Setup: Hypothese 1: SMC Bearish FVG Confluence\n   ⏱️ Handlungs-Chart: 1W Chart · 3D/1W Makro (Mehrere Wochen)\n   Entry: 0.10 | SL: 0.10 | TP2: 0.09\n\n⚪ Aave (AAVEUSD):\n   Signalwechsel: SHORT ➔ NEUTRAL (Score: 65%)\n   💡 Grund: Ausstieg/Invalidierung: Setup nicht mehr aktiv (1D Makro-Trend ist bärisch, jedoch zeigt 1D eine reguläre bullische Reversal-Divergenz).\n   📝 KI-Rationale: Aave befindet sich übergeordnet in einem Bärenmarkt, nähert sich aber einem bereits mehrfach getesteten und geschwächten (mitigate...\n   Setup: Beobachten / Warten auf Short-Trigger am Widerstand\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
   }
 ]
