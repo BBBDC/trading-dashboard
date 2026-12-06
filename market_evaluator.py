@@ -468,6 +468,42 @@ def evaluate_quantitative_confluence(timeframes, asset_info, prev_asset=None):
     if not short_cand_valid and prev_sig == "SHORT" and macro_bearish and bear_points >= 50 and curr_rsi_4h >= 35:
         short_cand_valid = True
 
+    # Blockade-Diagnose ueber die orthogonalen Bedingungen (live long_cand_valid/short_cand_valid unveraendert).
+    # Punkte < 65 wird immer geprueft, ausser Makro oder Trigger fehlt bereits (dort druecken diese direkt < 65).
+    bull_missing: List[str] = []
+    if not macro_bullish:
+        bull_missing.append("Makro bearish")
+    if not (z_bull >= 15 or in_buy_pocket or active_bull_ob is not None):
+        bull_missing.append("keine Zone")
+    if trigger_lock_bull:
+        bull_missing.append("kein Trigger")
+    if not (curr_rsi_4h <= 65):
+        bull_missing.append("RSI > 65")
+    if d_1d and "Overbought" in d_1d.get("channel_position", ""):
+        bull_missing.append("Overbought")
+    if recent_ai_neutral and not has_buy_trigger and bull_points < 80:
+        bull_missing.append("KI-Kaskaden-Sperre")
+    if "Makro bearish" not in bull_missing and "kein Trigger" not in bull_missing:
+        if not (bull_points >= 65 and bull_points > bear_points + 20):
+            bull_missing.append("Gegenkraft / Punkte")
+
+    bear_missing: List[str] = []
+    if not macro_bearish:
+        bear_missing.append("Makro bullish")
+    if not (z_bear >= 15 or in_sell_pocket or active_bear_ob is not None):
+        bear_missing.append("keine Zone")
+    if trigger_lock_bear:
+        bear_missing.append("kein Trigger")
+    if not (curr_rsi_4h >= 35):
+        bear_missing.append("RSI < 35")
+    if d_1d and "Oversold" in d_1d.get("channel_position", ""):
+        bear_missing.append("Oversold")
+    if recent_ai_neutral and not has_sell_trigger and bear_points < 80:
+        bear_missing.append("KI-Kaskaden-Sperre")
+    if "Makro bullish" not in bear_missing and "kein Trigger" not in bear_missing:
+        if not (bear_points >= 65 and bear_points > bull_points + 20):
+            bear_missing.append("Gegenkraft / Punkte")
+
     # -------------------------------------------------------------
     # FINALE SCORE- & SETUP-BESTIMMUNG
     # -------------------------------------------------------------
@@ -579,6 +615,35 @@ def evaluate_quantitative_confluence(timeframes, asset_info, prev_asset=None):
     }
     primary_tf, tf_label, holding_period = derive_asset_timeframe_context(res_asset_probe)
 
+    htf_watch = detect_htf_reversal_watch(timeframes) if signal == "NEUTRAL" else None
+    if htf_watch:
+        w_tf = htf_watch["timeframe"]
+        w_dir = htf_watch["direction"]
+        setup_name = f"🔭 HTF Reversal Watch ({w_tf} {w_dir})"
+        analyst_note = (
+            f"🔭 HTF REVERSAL WATCH ({w_tf} {w_dir}): "
+            f"{', '.join(htf_watch['factors'])} · "
+            f"Abstand zur EMA233: {htf_watch['ema233_distance_pct']:+.1f}% "
+            f"(Stufe-1-Alarm, Auto-Trade wartet auf EMA233/4h-Bestätigung)."
+        )
+
+    if signal == "NEUTRAL":
+        if len(bull_missing) < len(bear_missing) or (len(bull_missing) == len(bear_missing) and bull_points >= bear_points):
+            near_miss_dir = "LONG"
+            missing_conds = bull_missing
+            cand_points, opp_points = bull_points, bear_points
+        else:
+            near_miss_dir = "SHORT"
+            missing_conds = bear_missing
+            cand_points, opp_points = bear_points, bull_points
+        block_reason = missing_conds[0] if missing_conds else "Hysterese"
+    else:
+        near_miss_dir = signal
+        missing_conds = []
+        cand_points = bull_points if signal == "LONG" else bear_points
+        opp_points = bear_points if signal == "LONG" else bull_points
+        block_reason = ""
+
     return {
         "signal": signal,
         "score": score,
@@ -593,8 +658,111 @@ def evaluate_quantitative_confluence(timeframes, asset_info, prev_asset=None):
         "evaluated_by": "quantitative_engine",
         "primary_timeframe": primary_tf,
         "timeframe_label": tf_label,
-        "holding_period": holding_period
+        "holding_period": holding_period,
+        "htf_reversal_watch": htf_watch,
+        "block_reason": block_reason,
+        "missing_conditions": missing_conds,
+        "near_miss_direction": near_miss_dir,
+        "cand_points": cand_points,
+        "opp_points": opp_points,
     }
+
+
+def detect_htf_reversal_watch(timeframes):
+    """
+    Stufe 1 ('HTF Reversal Watch') auf 1W, 3D und 1D:
+    Erkennt fruehe Trendwenden auf hohen Zeitskalen (gegen EMA233), wenn eine
+    HTF-Zone + mindestens 2 unabhaengige Bestaetigungsfaktoren vorliegen.
+    Loest keinen Auto-Trade aus, sondern liefert ein hochpriorisiertes Watch-Signal.
+    """
+    if not isinstance(timeframes, dict):
+        return None
+
+    for tf_key in ("1W", "3D", "1D"):
+        tf_data = timeframes.get(tf_key)
+        if not isinstance(tf_data, dict):
+            continue
+        price = float(tf_data.get("price") or 0.0)
+        ema_trend = float(tf_data.get("ema_trend") or 0.0)
+        ema_fast = float(tf_data.get("ema_fast") or 0.0)
+        if price <= 0 or ema_trend <= 0:
+            continue
+
+        trend = tf_data.get("trend", "")
+        aob = tf_data.get("active_order_block") or {}
+        afvg = tf_data.get("active_fvg") or {}
+        ch_pos = tf_data.get("channel_position", "")
+        divs = " ".join(tf_data.get("divergences") or [])
+        vsa_ratio = float(tf_data.get("vsa_ratio") or 1.0)
+        vsa_cls = tf_data.get("vsa_class", "")
+
+        sigs = list(tf_data.get("active_signals") or [])
+        for r_item in (tf_data.get("recent_signals") or [])[-2:]:
+            sigs.extend(r_item.get("signals") or [])
+        sigs_txt = " | ".join(sigs)
+
+        # Bullishe Bodenbildung unter EMA233
+        if trend == "BEARISH" and price < ema_trend:
+            has_zone = (
+                bool(tf_data.get("in_buy_pocket"))
+                or bool(tf_data.get("in_golden_pocket"))
+                or ("Bullish" in aob.get("type", ""))
+                or ("Bullish" in afvg.get("type", ""))
+                or ("Oversold" in ch_pos)
+            )
+            if has_zone:
+                factors = []
+                if ema_fast > 0 and price > ema_fast:
+                    factors.append(f"{tf_key} EMA-Fast zurückerobert")
+                if any(k in sigs_txt for k in ("Good Buy Signal", "Buy Area", "Potential Buy")):
+                    factors.append(f"{tf_key} degencoder Buy-Signal")
+                if "Reguläre Bullische" in divs:
+                    factors.append(f"{tf_key} Reg. Bullische Divergenz")
+                if vsa_ratio >= 1.5 or "High" in vsa_cls or "Climax" in vsa_cls:
+                    factors.append(f"{tf_key} VSA Volumen-Spike ({vsa_ratio:.1f}x)")
+
+                if len(factors) >= 2:
+                    inv = aob.get("bottom") or tf_data.get("lower_band") or round(price * 0.94, 2)
+                    return {
+                        "direction": "LONG",
+                        "timeframe": tf_key,
+                        "label": f"🔭 {tf_key} Reversal Watch (LONG)",
+                        "factors": factors,
+                        "ema233_distance_pct": round((price - ema_trend) / ema_trend * 100.0, 2),
+                        "invalidation_level": round(float(inv), 2),
+                    }
+
+        # Baerische Topbildung ueber EMA233
+        if trend == "BULLISH" and price > ema_trend:
+            has_zone = (
+                bool(tf_data.get("in_sell_pocket"))
+                or ("Bearish" in aob.get("type", ""))
+                or ("Bearish" in afvg.get("type", ""))
+                or ("Overbought" in ch_pos)
+            )
+            if has_zone:
+                factors = []
+                if ema_fast > 0 and price < ema_fast:
+                    factors.append(f"{tf_key} unter EMA-Fast gekippt")
+                if any(k in sigs_txt for k in ("Good Sell Signal", "Sell Area")):
+                    factors.append(f"{tf_key} degencoder Sell-Signal")
+                if "Reguläre Bärische" in divs:
+                    factors.append(f"{tf_key} Reg. Bärische Divergenz")
+                if vsa_ratio >= 1.5 or "High" in vsa_cls or "Climax" in vsa_cls:
+                    factors.append(f"{tf_key} VSA Volumen-Spike ({vsa_ratio:.1f}x)")
+
+                if len(factors) >= 2:
+                    inv = aob.get("top") or tf_data.get("upper_band") or round(price * 1.06, 2)
+                    return {
+                        "direction": "SHORT",
+                        "timeframe": tf_key,
+                        "label": f"🔭 {tf_key} Reversal Watch (SHORT)",
+                        "factors": factors,
+                        "ema233_distance_pct": round((price - ema_trend) / ema_trend * 100.0, 2),
+                        "invalidation_level": round(float(inv), 2),
+                    }
+
+    return None
 
 
 def derive_asset_timeframe_context(asset):
@@ -714,11 +882,21 @@ def assign_macro_headwind_and_evaluator_labels(analyzed_assets):
         a["benchmark_market"] = f"{bm_name} ({bm_trend})"
 
         ev = str(a.get("evaluated_by", "quantitative_engine"))
-        if "gemini-3.8" in ev or "pro" in ev.lower():
+        ev_lower = ev.lower()
+        if "gemini-4-hydrogen" in ev_lower:
+            if "[high]" in ev_lower or "(high)" in ev_lower:
+                eval_badge = "🤖 Gemini 4 Hydrogen (High)"
+            elif "[medium]" in ev_lower or "(medium)" in ev_lower:
+                eval_badge = "🤖 Gemini 4 Hydrogen (Med)"
+            elif "[low]" in ev_lower or "(low)" in ev_lower:
+                eval_badge = "⚡ Gemini 4 Hydrogen (Low)"
+            else:
+                eval_badge = "🤖 Gemini 4 Hydrogen"
+        elif "gemini-3.8" in ev_lower or "pro" in ev_lower:
             eval_badge = "🤖 Gemini 3.8 Pro"
-        elif "gemini" in ev:
+        elif "gemini" in ev_lower:
             eval_badge = "⚡ Gemini Flash"
-        elif "quantitative" in ev or ev in ("math", "confluence"):
+        elif "quantitative" in ev_lower or ev_lower in ("math", "confluence"):
             eval_badge = "📐 Quantitative Engine"
         else:
             eval_badge = "📐 Algorithmus"
@@ -729,6 +907,191 @@ def assign_macro_headwind_and_evaluator_labels(analyzed_assets):
         a["primary_timeframe"] = tf
         a["timeframe_label"] = tf_lbl
         a["holding_period"] = hp
+
+
+def _load_open_position_symbols():
+    """Lädt Symbole offener KI-Portfolio- und Nutzer-Positionen (Full-Symbol & Base-Ticker uppercase)."""
+    syms = set()
+    sources = [
+        (BASE_DIR / "knowledge_base" / "autonomous_portfolio.json", "active_trades"),
+        (BASE_DIR / "knowledge_base" / "user_positions.json", "positions"),
+    ]
+    for path, key in sources:
+        if not path.exists():
+            continue
+        try:
+            with open(path, "r", encoding="utf-8") as f:
+                data = json.load(f)
+            entries = data.get(key, []) if isinstance(data, dict) else []
+            for entry in entries:
+                if not isinstance(entry, dict):
+                    continue
+                s = str(entry.get("symbol") or "").strip().upper()
+                if s:
+                    syms.add(s)
+                    syms.add(s.split(":")[-1])
+        except Exception:
+            pass
+    return syms
+
+
+def _load_whitelist_symbol_sets():
+    """Lädt aktive PILOT_LIVE- und SHADOW_PAPER-Symbole aus der Triade-Whitelist."""
+    wl_live = set()
+    wl_shadow = set()
+    try:
+        from circuit_breaker import TRIAD_WHITELIST, load_dynamic_triad_whitelist
+        load_dynamic_triad_whitelist()
+        for cell in TRIAD_WHITELIST.values():
+            if not isinstance(cell, dict):
+                continue
+            tier = cell.get("tier")
+            target = wl_live if tier == "PILOT_LIVE" else (wl_shadow if tier == "SHADOW_PAPER" else None)
+            if target is None:
+                continue
+            for raw_sym in (cell.get("symbols") or []):
+                s = str(raw_sym).strip().upper()
+                if s:
+                    target.add(s)
+                    target.add(s.split(":")[-1])
+    except Exception:
+        pass
+    return wl_live, wl_shadow
+
+
+def _tf_has_signal(tf_dict, keywords):
+    if not isinstance(tf_dict, dict):
+        return False
+    sigs = tf_dict.get("active_signals") or []
+    return any(any(kw in str(s) for kw in keywords) for s in sigs)
+
+
+def _tf_ob_matches(tf_dict, kind, require_sweep=False):
+    if not isinstance(tf_dict, dict):
+        return False
+    ob = tf_dict.get("active_order_block")
+    if not isinstance(ob, dict):
+        return False
+    if kind not in str(ob.get("type", "")):
+        return False
+    return bool(ob.get("is_sweep")) if require_sweep else True
+
+
+def _tf_fvg_matches(tf_dict, kind):
+    if not isinstance(tf_dict, dict):
+        return False
+    fvg = tf_dict.get("active_fvg")
+    return isinstance(fvg, dict) and kind in str(fvg.get("type", ""))
+
+
+def evaluate_smart_funnel_candidate(
+    asset_snapshot,
+    prev_asset=None,
+    quant_res=None,
+    open_pos_syms=None,
+    wl_live_syms=None,
+    wl_shadow_syms=None,
+):
+    """
+    Richtungs- und Konfluenz-basierter Smart Funnel für die KI-Stufe 1.
+    Filtert 'No Trade Zone', Alignment-Ends, isolierte Divergenzen und reine Zonen ohne Trigger
+    heraus, lässt aber alle aktiven/offenen Positionen, Whitelist-Treffer und echten Trend-Konfluenzen durch.
+    Rückgabe: (is_candidate: bool, priority_tier: int, funnel_reason: str)
+    """
+    open_pos_syms = open_pos_syms or set()
+    wl_live_syms = wl_live_syms or set()
+    wl_shadow_syms = wl_shadow_syms or set()
+
+    sym = str(asset_snapshot.get("symbol") or "")
+    sym_u = sym.upper()
+    ticker = sym_u.split(":")[-1]
+    tfs = asset_snapshot.get("timeframes") or {}
+    d_1d = tfs.get("1D") or {}
+    d_4h = tfs.get("4h") or {}
+    d_1h = tfs.get("1h") or {}
+
+    m_sig = (quant_res or {}).get("signal", asset_snapshot.get("signal", "NEUTRAL"))
+    m_score = int((quant_res or {}).get("score", asset_snapshot.get("score", 50)) or 50)
+    prev_sig = (prev_asset or {}).get("signal", "NEUTRAL")
+
+    # Tor 1a: Offene Portfolio- oder Nutzer-Positionen haben höchste Priorität
+    if sym_u in open_pos_syms or ticker in open_pos_syms:
+        return True, 4, "OPEN_POSITION"
+
+    # Tor 1b: Aktive oder vorangegangene LONG/SHORT-Setups (inkl. Exit-/Invalidierungsprüfung)
+    if m_sig in ("LONG", "SHORT") or prev_sig in ("LONG", "SHORT"):
+        return True, 3, "ACTIVE_SETUP"
+
+    bull_trig_ltf = ("Good Buy Signal", "Buy Area", "Potential Buy Signal")
+    bull_trig_1d = ("Good Buy Signal",)
+    bear_trig_ltf = ("Good Sell Signal", "Sell Area")
+    bear_trig_1d = ("Good Sell Signal",)
+
+    t_1d = d_1d.get("trend", "NEUTRAL")
+    rsi_4h_raw = d_4h.get("rsi")
+    rsi_4h = float(rsi_4h_raw if rsi_4h_raw is not None else 50.0)
+    ch_1d = str(d_1d.get("channel_position") or "")
+
+    # Tor 2: Bullische Trend-Konfluenz
+    bull_macro_ok = (t_1d == "BULLISH") or bool(d_1d.get("in_buy_pocket"))
+    bull_not_chasing = (rsi_4h <= 65.0) and ("Overbought" not in ch_1d)
+    bull_zone = bool(
+        d_1d.get("in_buy_pocket")
+        or d_4h.get("in_buy_pocket")
+        or d_1d.get("in_golden_pocket")
+        or d_4h.get("in_golden_pocket")
+        or _tf_ob_matches(d_1d, "Bullish")
+        or _tf_ob_matches(d_4h, "Bullish")
+        or _tf_fvg_matches(d_1d, "Bullish")
+        or _tf_fvg_matches(d_4h, "Bullish")
+        or ("Oversold" in ch_1d)
+    )
+    bull_trigger = (
+        _tf_has_signal(d_1h, bull_trig_ltf)
+        or _tf_has_signal(d_4h, bull_trig_ltf)
+        or _tf_has_signal(d_1d, bull_trig_1d)
+    )
+    bull_sweep_ob = _tf_ob_matches(d_1d, "Bullish", require_sweep=True) or _tf_ob_matches(d_4h, "Bullish", require_sweep=True)
+    is_bull_conf = bull_macro_ok and bull_not_chasing and ((bull_zone and bull_trigger) or bull_sweep_ob)
+
+    # Tor 3: Bärische Trend-Konfluenz
+    bear_macro_ok = (t_1d == "BEARISH") or bool(d_1d.get("in_sell_pocket")) or ("Overbought" in ch_1d)
+    bear_not_chasing = (rsi_4h >= 35.0) and ("Oversold" not in ch_1d)
+    bear_zone = bool(
+        d_1d.get("in_sell_pocket")
+        or d_4h.get("in_sell_pocket")
+        or _tf_ob_matches(d_1d, "Bearish")
+        or _tf_ob_matches(d_4h, "Bearish")
+        or _tf_fvg_matches(d_1d, "Bearish")
+        or _tf_fvg_matches(d_4h, "Bearish")
+        or ("Overbought" in ch_1d)
+    )
+    bear_trigger = (
+        _tf_has_signal(d_1h, bear_trig_ltf)
+        or _tf_has_signal(d_4h, bear_trig_ltf)
+        or _tf_has_signal(d_1d, bear_trig_1d)
+    )
+    bear_sweep_ob = _tf_ob_matches(d_1d, "Bearish", require_sweep=True) or _tf_ob_matches(d_4h, "Bearish", require_sweep=True)
+    is_bear_conf = bear_macro_ok and bear_not_chasing and ((bear_zone and bear_trigger) or bear_sweep_ob)
+
+    # Tor 4a: PILOT_LIVE-Whitelist
+    if (sym_u in wl_live_syms or ticker in wl_live_syms) and (
+        bull_zone or bear_zone or bull_trigger or bear_trigger or m_score >= 65
+    ):
+        return True, 2, "WHITELIST_PILOT_LIVE"
+
+    if is_bull_conf:
+        return True, 1, "BULL_TREND_CONFLUENCE"
+    if is_bear_conf:
+        return True, 1, "BEAR_TREND_CONFLUENCE"
+
+    # Tor 4b: SHADOW_PAPER-Whitelist mit Trigger
+    if (sym_u in wl_shadow_syms or ticker in wl_shadow_syms) and m_score >= 68 and (
+        bull_trigger or bear_trigger or bull_sweep_ob or bear_sweep_ob
+    ):
+        return True, 1, "WHITELIST_SHADOW_TRIGGER"
+
+    return False, 0, "FILTERED_QUANT_ONLY"
 
 
 def analyze_all_markets(due_symbols=None, use_gemini=True, force_all=False):
@@ -755,19 +1118,24 @@ def analyze_all_markets(due_symbols=None, use_gemini=True, force_all=False):
 
     gemini_conf = load_gemini_config()
     has_gemini = use_gemini and gemini_conf.get("enabled", True)
+    p_mod = gemini_conf.get("primary_model", "gemini-4-hydrogen")
+    p_eff = gemini_conf.get("primary_effort", "high")
+    f_mod = gemini_conf.get("fallback_model", "gemini-4-hydrogen")
+    f_eff = gemini_conf.get("fallback_effort", "low")
     if has_gemini:
-        p_mod = gemini_conf.get("primary_model", "gemini-3.8-flash-high")
-        f_mod = gemini_conf.get("fallback_model", "gemini-2.5-flash")
-        print("🤖 Gemini KI-Kaskade aktiv:")
-        print(f"   • Stufe 1 (Primary Pro): {p_mod}")
-        print(f"   • Stufe 2 (Fallback AI): {f_mod}")
+        print("🤖 Gemini KI-Kaskade aktiv (Smart Funnel + dynamische Quota-Drosselung):")
+        print(f"   • Stufe 1 (Primary Pro): {p_mod} [{p_eff}]")
+        print(f"   • Stufe 2 (Fallback AI): {f_mod} [{f_eff}]")
         print(f"   • Stufe 3 (Math Core)  : Quantitative SMC & Wyckoff-Engine")
     else:
         print("ℹ️ Verwende quantitative Confluence-Engine (SMC & Wyckoff VSA).")
 
     analyzed_assets = []
     gemini_batch = []
+    due_evaluated_count = 0
     now_utc = datetime.now(timezone.utc)
+    open_pos_syms = _load_open_position_symbols()
+    wl_live_syms, wl_shadow_syms = _load_whitelist_symbol_sets()
 
     # Symbol-zu-Watchlists Lookup aus live_watchlists.json vorbereiten (Sicherheitsanker)
     symbol_wl_map = {}
@@ -918,22 +1286,23 @@ def analyze_all_markets(due_symbols=None, use_gemini=True, force_all=False):
             asset_snapshot.update(quant_res)
 
         analyzed_assets.append(asset_snapshot)
+        due_evaluated_count += 1
 
         if has_gemini:
             prev_sig = asset.get("signal", "NEUTRAL")
             prev_setup = asset.get("setup_name", "")
             m_score = asset_snapshot.get("score", 50)
-            in_gp = bool((d_1d and d_1d.get("in_golden_pocket")) or (d_4h and d_4h.get("in_golden_pocket")))
-            has_divs = bool((d_1d and d_1d.get("divergences")) or (d_4h and d_4h.get("divergences")) or (d_1h and d_1h.get("divergences")))
-            has_degen = bool(
-                (d_1d and (d_1d.get("in_buy_pocket") or d_1d.get("in_sell_pocket") or d_1d.get("active_order_block"))) or
-                (d_4h and (d_4h.get("in_buy_pocket") or d_4h.get("in_sell_pocket") or d_4h.get("active_order_block") or d_4h.get("active_signals"))) or
-                (d_1h and d_1h.get("active_signals"))
-            )
             active_setup = (asset_snapshot.get("signal") in ("LONG", "SHORT")) or (prev_sig in ("LONG", "SHORT"))
 
-            # Smart Funnel: Nur Werte mit echtem Setup-Potenzial (Score >= 65, GP/Divergenzen, degencoder Trigger oder aktives Signal)
-            if m_score >= 65 or in_gp or has_divs or has_degen or active_setup:
+            is_cand, prio_tier, funnel_reason = evaluate_smart_funnel_candidate(
+                asset_snapshot,
+                prev_asset=asset,
+                quant_res=quant_res,
+                open_pos_syms=open_pos_syms,
+                wl_live_syms=wl_live_syms,
+                wl_shadow_syms=wl_shadow_syms,
+            )
+            if is_cand:
                 gemini_batch.append({
                     "symbol": sym,
                     "name": name,
@@ -943,6 +1312,8 @@ def analyze_all_markets(due_symbols=None, use_gemini=True, force_all=False):
                     "previous_setup": prev_setup,
                     "math_score": m_score,
                     "active_setup": active_setup,
+                    "_priority_tier": prio_tier,
+                    "_funnel_reason": funnel_reason,
                     "degencoder": {
                         "1D_buy_pocket": d_1d.get("in_buy_pocket", False) if d_1d else False,
                         "1D_sell_pocket": d_1d.get("in_sell_pocket", False) if d_1d else False,
@@ -962,50 +1333,82 @@ def analyze_all_markets(due_symbols=None, use_gemini=True, force_all=False):
     last_tier_used = "quantitative_confluence"
     ai_success_count = 0
     if has_gemini and gemini_batch:
-        # Smart Funnel: Sortiere nach Dringlichkeit (aktive Setups zuerst, dann Score) und limitiere auf Top-Kandidaten (z. B. 50)
-        gemini_batch.sort(key=lambda x: (1 if x.get("active_setup") else 0, x.get("math_score", 0)), reverse=True)
-        max_ai_candidates = gemini_conf.get("max_ai_candidates", 50)
-        if len(gemini_batch) > max_ai_candidates:
-            print(f"\n🌪️ Smart Funnel aktiv: {len(gemini_batch)} potenzielle Setups gefunden -> Fokussiere KI auf Top {max_ai_candidates} High-Conviction Kandidaten.")
+        # Smart Funnel: Priorisierung (Open Pos -> Active Setup -> Pilot Whitelist -> Math Score)
+        gemini_batch.sort(
+            key=lambda x: (
+                x.get("_priority_tier", 0),
+                1 if x.get("active_setup") else 0,
+                x.get("math_score", 0),
+            ),
+            reverse=True,
+        )
+        max_high_candidates = int(gemini_conf.get("max_high_candidates", 20))
+        max_ai_candidates = int(gemini_conf.get("max_ai_candidates", 36))
+        total_qualified = len(gemini_batch)
+        if total_qualified > max_ai_candidates:
             gemini_batch = gemini_batch[:max_ai_candidates]
 
-        batch_size = gemini_conf.get("batch_size", 5)
-        print(f"\nSende {len(gemini_batch)} gefilterte High-Conviction Assets in Batches von {batch_size} an KI-Kaskade...")
+        high_batch = gemini_batch[:max_high_candidates]
+        overflow_batch = gemini_batch[max_high_candidates:]
+        core_batch = [a for a in high_batch if int(a.get("_priority_tier", 1)) >= 2]
+        scan_batch = [a for a in high_batch if int(a.get("_priority_tier", 1)) < 2]
+        filtered_out_cnt = max(0, due_evaluated_count - total_qualified)
+        print(
+            f"\n🌪️ Smart Funnel: {total_qualified}/{due_evaluated_count} fällige Assets qualifiziert "
+            f"({filtered_out_cnt} lokal auf Math-Core) -> Core/Pilot Prio>=2: {len(core_batch)} [{p_eff}], "
+            f"Trend-Scan Prio 1: {len(scan_batch)} [{p_eff}/Auto], Overflow: {len(overflow_batch)} [low]."
+        )
 
-        # Mapping für schnelles Update
+        batch_size = int(gemini_conf.get("batch_size", 2))
         asset_map = {a["symbol"]: a for a in analyzed_assets}
 
-        for i in range(0, len(gemini_batch), batch_size):
-            chunk = gemini_batch[i:i + batch_size]
-            print(f"  [KI-Batch {i // batch_size + 1}/{(len(gemini_batch) + batch_size - 1) // batch_size}] Analysiere {len(chunk)} Werte...", end="", flush=True)
+        def _run_ai_batches(sub_batch, effort_override=None, label="Primär"):
+            nonlocal last_tier_used, ai_success_count
+            if not sub_batch:
+                return
+            total_b = (len(sub_batch) + batch_size - 1) // batch_size
+            print(f"\nSende {len(sub_batch)} Assets ({label}) in {total_b} Batches von {batch_size} an KI-Kaskade...")
+            for i in range(0, len(sub_batch), batch_size):
+                chunk = sub_batch[i:i + batch_size]
+                chunk_prio = max((int(a.get("_priority_tier", 1)) for a in chunk), default=1)
+                print(f"  [KI-Batch {i // batch_size + 1}/{total_b} | {label}] Analysiere {len(chunk)} Werte...", end="", flush=True)
 
-            ai_results, err, tier_used = evaluate_batch_with_cascade(chunk)
-            last_tier_used = tier_used
-            if ai_results and isinstance(ai_results, list):
-                for item in ai_results:
-                    s = item.get("symbol")
-                    if s in asset_map:
-                        target = asset_map[s]
-                        target["signal"] = item.get("signal", target["signal"])
-                        target["score"] = item.get("score", target["score"])
-                        target["setup_name"] = item.get("setup_name", target["setup_name"])
-                        target["crv"] = item.get("crv", target["crv"])
-                        target["entry_range"] = item.get("entry_range", target["entry_range"])
-                        target["stop_loss"] = item.get("stop_loss", target["stop_loss"])
-                        target["take_profit_1"] = item.get("take_profit_1", target["take_profit_1"])
-                        target["take_profit_2"] = item.get("take_profit_2", target["take_profit_2"])
-                        if item.get("analyst_note"):
-                            target["analyst_note"] = item.get("analyst_note")
-                        if item.get("reasons"):
-                            target["reasons"] = item.get("reasons")
-                        target["evaluated_by"] = tier_used
-                        ai_success_count += 1
-                print(f" ✅ OK ({tier_used})")
-            else:
-                print(f" ℹ️ Math-Fallback ({tier_used})")
-            time.sleep(0.3)
+                ai_results, err, tier_used = evaluate_batch_with_cascade(
+                    chunk, effort_override=effort_override, priority_tier=chunk_prio
+                )
+                last_tier_used = tier_used
+                if ai_results and isinstance(ai_results, list):
+                    for item in ai_results:
+                        s = item.get("symbol")
+                        if s in asset_map:
+                            target = asset_map[s]
+                            target["signal"] = item.get("signal", target["signal"])
+                            target["score"] = item.get("score", target["score"])
+                            target["setup_name"] = item.get("setup_name", target["setup_name"])
+                            target["crv"] = item.get("crv", target["crv"])
+                            target["entry_range"] = item.get("entry_range", target["entry_range"])
+                            target["stop_loss"] = item.get("stop_loss", target["stop_loss"])
+                            target["take_profit_1"] = item.get("take_profit_1", target["take_profit_1"])
+                            target["take_profit_2"] = item.get("take_profit_2", target["take_profit_2"])
+                            if item.get("analyst_note"):
+                                target["analyst_note"] = item.get("analyst_note")
+                            if item.get("reasons"):
+                                target["reasons"] = item.get("reasons")
+                            target["evaluated_by"] = tier_used
+                            ai_success_count += 1
+                    print(f" ✅ OK ({tier_used})")
+                else:
+                    print(f" ℹ️ Math-Fallback ({tier_used})")
+                time.sleep(0.3)
+
+        _run_ai_batches(core_batch, effort_override=None, label=f"Core/Pilot Prio>=2 [{p_eff}]")
+        _run_ai_batches(scan_batch, effort_override=None, label=f"Trend-Scan Prio 1 [{p_eff}]")
+        if overflow_batch:
+            _run_ai_batches(overflow_batch, effort_override="low", label="Overflow [low]")
 
         print(f"KI-Kaskadenauswertung abgeschlossen: {ai_success_count}/{len(gemini_batch)} Assets erfolgreich durch KI bewertet.")
+    elif has_gemini:
+        print(f"\n🌪️ Smart Funnel: 0/{due_evaluated_count} fällige Assets qualifiziert -> 0 KI-Tokens verbraucht (lokaler Math-Core).")
 
     # Makro-Gegenwind der Leitmärkte & Evaluator-Badges ermitteln
     assign_macro_headwind_and_evaluator_labels(analyzed_assets)
@@ -1017,13 +1420,31 @@ def analyze_all_markets(due_symbols=None, use_gemini=True, force_all=False):
     short_c = sum(1 for a in analyzed_assets if a.get("signal") == "SHORT")
     neutral_c = sum(1 for a in analyzed_assets if a.get("signal") == "NEUTRAL")
 
+    # Blockade-Gruende unverzerrt aggregieren: jede fehlende Bedingung zaehlen + reine 1-Blocker separat
+    br_all_counts: Dict[str, int] = {}
+    br_single_counts: Dict[str, int] = {}
+    for a in analyzed_assets:
+        if a.get("signal") == "NEUTRAL":
+            missing_list = a.get("missing_conditions") or ([a["block_reason"]] if a.get("block_reason") else ["Unbekannt"])
+            for cond in missing_list:
+                br_all_counts[cond] = br_all_counts.get(cond, 0) + 1
+            if len(missing_list) == 1:
+                br_single_counts[missing_list[0]] = br_single_counts.get(missing_list[0], 0) + 1
+    db["block_reasons_summary"] = dict(sorted(br_all_counts.items(), key=lambda x: -x[1]))
+    db["single_blocker_summary"] = dict(sorted(br_single_counts.items(), key=lambda x: -x[1]))
+
     db["timestamp"] = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
     db["total_analyzed"] = len(analyzed_assets)
     db["long_count"] = long_c
     db["short_count"] = short_c
     db["neutral_count"] = neutral_c
     db["assets"] = analyzed_assets
-    db["evaluation_engine"] = last_tier_used if (has_gemini and ai_success_count > 0) else "quantitative_confluence"
+    if has_gemini and ai_success_count > 0:
+        db["evaluation_engine"] = last_tier_used
+    elif has_gemini and len(gemini_batch) == 0:
+        db["evaluation_engine"] = f"{p_mod} [{p_eff}] (Smart Funnel: 0 Kandidaten)"
+    else:
+        db["evaluation_engine"] = "quantitative_confluence"
 
     # Autonomes Portfolio, Gedächtnis & Nutzer-Positionen aktualisieren
     try:
@@ -1037,6 +1458,12 @@ def analyze_all_markets(due_symbols=None, use_gemini=True, force_all=False):
         print(f"   👤 Eigene Nutzer-Positionen getrackt: {len(user_pos_data.get('positions', []))} Positionen")
     except Exception as pe:
         print(f"   ⚠️ Portfolio-Update Warnung: {pe}")
+
+    try:
+        from backtest_audit.scanner_nearmiss_shadow import update_and_log_nearmisses
+        db["nearmiss_shadow_summary"] = update_and_log_nearmisses(analyzed_assets)
+    except Exception as nme:
+        print(f"   ⚠️ Beinahe-Shadow Warnung: {nme}")
 
     try:
         from gemini_quota_tracker import get_quota_summary_for_dashboard

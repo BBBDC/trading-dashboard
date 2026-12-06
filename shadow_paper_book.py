@@ -154,6 +154,10 @@ def update_shadow_paper_book(db_assets: List[Dict[str, Any]], now_dt: datetime) 
     closed_trades = book.get("closed_trades", [])
 
     for t in book.get("active_trades", []):
+        ck = str(t.get("cell_key", ""))
+        if ck.startswith("WMA233_8H_") or ck.startswith("NEARMISS_"):
+            remaining_active.append(t)
+            continue
         sym = t["symbol"]
         tf = str(t.get("timeframe") or "1d").lower()
         bars = _fetch_ohlc_for_shadow(sym, tf)
