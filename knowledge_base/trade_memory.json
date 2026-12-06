@@ -1,345 +1,7 @@
 {
-  "updated_at": "2026-12-06T19:00:57.477175+00:00",
-  "total_experience_records": 76,
+  "updated_at": "2026-12-06T19:30:57.058063+00:00",
+  "total_experience_records": 60,
   "learnings": [
-    {
-      "timestamp": "2026-12-01T02:30:46.424104+00:00",
-      "trade_id": "cross_rule_1796092246",
-      "source_book": "INCUBATOR_RESEARCH",
-      "scope": "INCUBATOR",
-      "symbol": "MULTI-ASSET",
-      "name": "Cross-Market Confluence",
-      "category": "Global Heuristic (4h/1D Transfer)",
-      "direction": "NEUTRAL",
-      "result": "WIN",
-      "setup_name": "Synthesized Multi-Timeframe Heuristic",
-      "pnl_leveraged": 0.0,
-      "pnl_raw": 0.0,
-      "text": "Stop-Loss-Platzierung niemals unmittelbar hinter offensichtlichen statischen Widerstands-Levels ohne vorherigen Sweep; bei Counter-Trend-Setups zwingend den übergeordneten Trend-Filter (4h/1D) als Veto-Instanz schalten.",
-      "ai_post_mortem": {
-        "verdict": "RULE",
-        "driver": "Im Verlust-Trade lag der Stop-Loss exakt in der Buy-Side-Liquidity über dem Widerstand (+2.06%). Fraktal gilt für 4h/1D: Wenn der höhere Zeithorizont bullisch expandiert, sind obere Band-Berührungen und Erschöpfungssignale ohne vorherige Liquiditätsabnahme statistisch negativ und müssen geblockt werden.",
-        "actionable_rule": "Stop-Loss-Platzierung niemals unmittelbar hinter offensichtlichen statischen Widerstands-Levels ohne vorherigen Sweep; bei Counter-Trend-Setups zwingend den übergeordneten Trend-Filter (4h/1D) als Veto-Instanz schalten."
-      }
-    },
-    {
-      "timestamp": "2026-12-01T02:30:46.424064+00:00",
-      "trade_id": "cross_rule_1796092246",
-      "source_book": "INCUBATOR_RESEARCH",
-      "scope": "INCUBATOR",
-      "symbol": "MULTI-ASSET",
-      "name": "Cross-Market Confluence",
-      "category": "Global Heuristic (4h/1D Transfer)",
-      "direction": "NEUTRAL",
-      "result": "WIN",
-      "setup_name": "Synthesized Multi-Timeframe Heuristic",
-      "pnl_leveraged": 0.0,
-      "pnl_raw": 0.0,
-      "text": "Kein Mean-Reversion- oder Erschöpfungs-Short an oberen Bändern ohne bestätigten Struktur-Bruch (MSS) und signifikante Volumen-Anomalie (>= 1.8x Durchschnitt).",
-      "ai_post_mortem": {
-        "verdict": "RULE",
-        "driver": "Die 15m-Beobachtung bei AVAXUSDT zeigt fraktal, was auch auf 4h/1D-Charts zu teuren Stop-Outs führt: Schwache 1.2x-Volumenimpulse an Widerstandszonen signalisieren lediglich kurzfristige Gewinnmitnahmen, die im Trend absorbiert werden und als Treibstoff für den Ausbruch über das Widerstands-Level dienen.",
-        "actionable_rule": "Kein Mean-Reversion- oder Erschöpfungs-Short an oberen Bändern ohne bestätigten Struktur-Bruch (MSS) und signifikante Volumen-Anomalie (>= 1.8x Durchschnitt)."
-      }
-    },
-    {
-      "timestamp": "2026-12-01T02:30:46.423986+00:00",
-      "trade_id": "inc_AVAXUSDT_15m_1796085055",
-      "source_book": "INCUBATOR_RESEARCH",
-      "scope": "INCUBATOR",
-      "timeframe": "15m",
-      "symbol": "AVAXUSDT",
-      "name": "Avalanche",
-      "category": "Micro-Incubator (15m)",
-      "direction": "SHORT",
-      "result": "LOSS",
-      "setup_name": "degencoder 15m Confluence Short",
-      "pnl_leveraged": -4.12,
-      "pnl_raw": -2.06,
-      "text": "Beim degencoder 15m Confluence Short darf ein Entry erst nach einem bestätigten Liquidity Sweep über das RFE-Upper-Band mit anschließendem bärischem Close zurück in die Range (MSS) UND echtem VSA-Volumen-Climax (>= 1.8x) ausgelöst werden.",
-      "ai_post_mortem": {
-        "trade_id": "inc_AVAXUSDT_15m_1796085055",
-        "verdict": "LOSS",
-        "driver": "Verfrühter Short-Einstieg an der oberen RFE-Widerstandszone gegen intaktes Aufwärtsmomentum, bei dem lediglich schwacher Verkaufsdruck (1.2x VSA) sofort von Käufern absorbiert und der Stop-Loss über dem offensichtlichen Widerstand abgeräumt wurde.",
-        "technical_warning": "Ein relatives VSA-Volumen von nur 1.2x ist kein echter Klimax- oder Distributions-Surge (erforderlich sind >= 1.8x–2.0x) und hätte zusammen mit dem fehlenden bärischen Market Structure Shift (MSS) bzw. einem bestätigten Liquidity-Sweep-Reclaim vor einem Fehlsignal warnen müssen.",
-        "actionable_rule": "Beim degencoder 15m Confluence Short darf ein Entry erst nach einem bestätigten Liquidity Sweep über das RFE-Upper-Band mit anschließendem bärischem Close zurück in die Range (MSS) UND echtem VSA-Volumen-Climax (>= 1.8x) ausgelöst werden."
-      }
-    },
-    {
-      "timestamp": "2026-12-01T02:00:45.242503+00:00",
-      "trade_id": "cross_rule_1796090445",
-      "source_book": "INCUBATOR_RESEARCH",
-      "scope": "INCUBATOR",
-      "symbol": "MULTI-ASSET",
-      "name": "Cross-Market Confluence",
-      "category": "Global Heuristic (4h/1D Transfer)",
-      "direction": "NEUTRAL",
-      "result": "WIN",
-      "setup_name": "Synthesized Multi-Timeframe Heuristic",
-      "pnl_leveraged": 0.0,
-      "pnl_raw": 0.0,
-      "text": "Liquidity-First-Prinzip: Platziere niemals einen Stop-Loss knapp über einem ungetesteten, offensichtlichen Widerstands-Level; warte ab, bis die dort liegende Stop-Liquidität zuerst abgegriffen wurde (Sweep), bevor Risiko allokiert wird.",
-      "ai_post_mortem": {
-        "verdict": "RULE",
-        "driver": "Der Exit bei 0.1484 (-1.92%) zeigt, dass ein Entry vor dem eigentlichen Stop-Run die eigene Position zur Exit-Liquidität für Ausbruchskäufer macht; auf 4h/1D-Zeitebenen sind unberührte Swing-Highs noch stärkere Magneten für algorithmische Sweeps.",
-        "actionable_rule": "Liquidity-First-Prinzip: Platziere niemals einen Stop-Loss knapp über einem ungetesteten, offensichtlichen Widerstands-Level; warte ab, bis die dort liegende Stop-Liquidität zuerst abgegriffen wurde (Sweep), bevor Risiko allokiert wird."
-      }
-    },
-    {
-      "timestamp": "2026-12-01T02:00:45.242461+00:00",
-      "trade_id": "cross_rule_1796090445",
-      "source_book": "INCUBATOR_RESEARCH",
-      "scope": "INCUBATOR",
-      "symbol": "MULTI-ASSET",
-      "name": "Cross-Market Confluence",
-      "category": "Global Heuristic (4h/1D Transfer)",
-      "direction": "NEUTRAL",
-      "result": "WIN",
-      "setup_name": "Synthesized Multi-Timeframe Heuristic",
-      "pnl_leveraged": 0.0,
-      "pnl_raw": 0.0,
-      "text": "Effort-vs.-Result-Filter: Ein massiver VSA-Volumenanstieg (>2.5x) an einer Widerstandszone ohne unmittelbaren strukturellen Bruch (Displacement) in Handelsrichtung gilt als Absorptions-Warnsignal und verbietet einen antizyklischen Einstieg.",
-      "ai_post_mortem": {
-        "verdict": "RULE",
-        "driver": "Im 15m-ADAUSDT-Trade täuschte ein 3.7x-Volumenspike am oberen Band Verkaufsdruck vor, während institutionelle Nachfrage das Angebot absorbierte und den Stop-Loss über dem Widerstand auslöste – dieselbe Wyckoff-Dynamik führt auf 4h/1D-Charts zu verheerenden Trendfortsetzungs-Squeezes.",
-        "actionable_rule": "Effort-vs.-Result-Filter: Ein massiver VSA-Volumenanstieg (>2.5x) an einer Widerstandszone ohne unmittelbaren strukturellen Bruch (Displacement) in Handelsrichtung gilt als Absorptions-Warnsignal und verbietet einen antizyklischen Einstieg."
-      }
-    },
-    {
-      "timestamp": "2026-12-01T02:00:45.242380+00:00",
-      "trade_id": "inc_ADAUSDT_15m_1796077833",
-      "source_book": "INCUBATOR_RESEARCH",
-      "scope": "INCUBATOR",
-      "timeframe": "15m",
-      "symbol": "ADAUSDT",
-      "name": "Cardano",
-      "category": "Micro-Incubator (15m)",
-      "direction": "SHORT",
-      "result": "LOSS",
-      "setup_name": "degencoder 15m Confluence Short",
-      "pnl_leveraged": -3.84,
-      "pnl_raw": -1.92,
-      "text": "Eröffne bei degencoder-Confluence-Shorts an RFE Upper niemals blind auf das erste Erschöpfungs- oder VSA-Spike-Signal, sondern erst nach einem bestätigten Liquidity-Sweep über den Widerstand inklusive impulsivem Schlusskurs zurück in die Range (MSS/CHoCH).",
-      "ai_post_mortem": {
-        "trade_id": "inc_ADAUSDT_15m_1796077833",
-        "verdict": "LOSS",
-        "driver": "Der 3.7x VSA-Volumenschub am Widerstand entpuppte sich mangels nachfolgendem Abwärts-Displacement als bullische Absorption bzw. Short-Trap, woraufhin Käufer den Widerstand durchbrachen und den Stop-Loss bei 0.1484 abräumten.",
-        "technical_warning": "Ein extremes VSA-Volumen (3.7x) an der RFE-Upper-Zone ohne sofortige starke Abwärtskerze (Effort vs. Result Divergenz) sowie ein fehlender vorheriger Liquidity-Sweep über das Widerstands-Level hätten vor einem bevorstehenden Breakout-Squeeze gewarnt.",
-        "actionable_rule": "Eröffne bei degencoder-Confluence-Shorts an RFE Upper niemals blind auf das erste Erschöpfungs- oder VSA-Spike-Signal, sondern erst nach einem bestätigten Liquidity-Sweep über den Widerstand inklusive impulsivem Schlusskurs zurück in die Range (MSS/CHoCH)."
-      }
-    },
-    {
-      "timestamp": "2026-11-30T23:31:01.115996+00:00",
-      "trade_id": "cross_rule_1796081461",
-      "source_book": "INCUBATOR_RESEARCH",
-      "scope": "INCUBATOR",
-      "symbol": "MULTI-ASSET",
-      "name": "Cross-Market Confluence",
-      "category": "Global Heuristic (4h/1D Transfer)",
-      "direction": "NEUTRAL",
-      "result": "WIN",
-      "setup_name": "Synthesized Multi-Timeframe Heuristic",
-      "pnl_leveraged": 0.0,
-      "pnl_raw": 0.0,
-      "text": "Counter-Trend-Erschöpfungs-Setups gegen den übergeordneten Orderflow erfordern zwingend einen abgeschlossenen Liquidity-Sweep plus anschließenden Struktur-Shift vor Order-Ausführung.",
-      "ai_post_mortem": {
-        "verdict": "RULE",
-        "driver": "Das Auslösen des Stop-Loss unmittelbar über dem Widerstands-Level bei 6.6131 zeigt, dass der Markt noch aktiv Liquidität auf der Oberseite suchte; auf 4h/1D-Zeitskalen schützt das Abwarten des Sweeps davor, selbst zur Ausstiegsliquidität größerer Marktteilnehmer zu werden.",
-        "actionable_rule": "Counter-Trend-Erschöpfungs-Setups gegen den übergeordneten Orderflow erfordern zwingend einen abgeschlossenen Liquidity-Sweep plus anschließenden Struktur-Shift vor Order-Ausführung."
-      }
-    },
-    {
-      "timestamp": "2026-11-30T23:31:01.115750+00:00",
-      "trade_id": "cross_rule_1796081461",
-      "source_book": "INCUBATOR_RESEARCH",
-      "scope": "INCUBATOR",
-      "symbol": "MULTI-ASSET",
-      "name": "Cross-Market Confluence",
-      "category": "Global Heuristic (4h/1D Transfer)",
-      "direction": "NEUTRAL",
-      "result": "WIN",
-      "setup_name": "Synthesized Multi-Timeframe Heuristic",
-      "pnl_leveraged": 0.0,
-      "pnl_raw": 0.0,
-      "text": "Hohes VSA-Volumen (>2.0x) an Widerständen/Band-Extremen darf erst nach einem bestätigten Reject-Close als Umkehrsignal gewertet werden – ansonsten gilt es als Ausbruchswarnung.",
-      "ai_post_mortem": {
-        "verdict": "RULE",
-        "driver": "Auf dem 15m-Chart von AVAXUSDT führte die verfrühte Interpretation von 2.2x Volumen als 'Selling Pressure' direkt in den Stop-Loss; fraktal auf 4h/1D-Ebene bedeutet identische Volumen-Expansion an Key-Levels ohne anschließenden Strukturverlust fast immer die Vorbereitung auf einen impulsiven Ausbruch statt einer Trendwende.",
-        "actionable_rule": "Hohes VSA-Volumen (>2.0x) an Widerständen/Band-Extremen darf erst nach einem bestätigten Reject-Close als Umkehrsignal gewertet werden – ansonsten gilt es als Ausbruchswarnung."
-      }
-    },
-    {
-      "timestamp": "2026-11-30T23:31:01.115684+00:00",
-      "trade_id": "inc_AVAXUSDT_15m_1796077828",
-      "source_book": "INCUBATOR_RESEARCH",
-      "scope": "INCUBATOR",
-      "timeframe": "15m",
-      "symbol": "AVAXUSDT",
-      "name": "Avalanche",
-      "category": "Micro-Incubator (15m)",
-      "direction": "SHORT",
-      "result": "LOSS",
-      "setup_name": "degencoder 15m Confluence Short",
-      "pnl_leveraged": -3.22,
-      "pnl_raw": -1.61,
-      "text": "Bei einem 'degencoder 15m Confluence Short' am RFE Upper niemals blind auf die erste Erschöpfungs-Kerze einsteigen, sondern zwingend den Schlusskurs einer Bestätigungskerze unterhalb des VSA-Signal-Tiefs (oder einen bestätigten 5m-Strukturbruch) abwarten.",
-      "ai_post_mortem": {
-        "trade_id": "inc_AVAXUSDT_15m_1796077828",
-        "verdict": "LOSS",
-        "driver": "Der Short-Einstieg bei 6.508 interpretierte einen 2.2x VSA-Volumen-Spike am oberen RFE-Band fälschlicherweise als Verkaufsdruck, obwohl es sich um institutionelle Breakout-Absorption handelte, die den Stop-Loss bei 6.6131 (+1.61 %) sauber abräumte.",
-        "technical_warning": "Ein echter VSA-Selling-Climax erfordert sofortige Folge-Schwäche (Close unter dem Tief der Signalkerze und abnehmendes Kaufvolumen beim Retest); das Ausbleiben eines Market Structure Shifts (MSS) sowie ein fehlender sauberer Liquidity-Sweep mit sofortiger Rückkehr unter den Widerstand hätten vor einem Short-Squeeze gewarnt.",
-        "actionable_rule": "Bei einem 'degencoder 15m Confluence Short' am RFE Upper niemals blind auf die erste Erschöpfungs-Kerze einsteigen, sondern zwingend den Schlusskurs einer Bestätigungskerze unterhalb des VSA-Signal-Tiefs (oder einen bestätigten 5m-Strukturbruch) abwarten."
-      }
-    },
-    {
-      "timestamp": "2026-11-30T21:04:04.545339+00:00",
-      "trade_id": "cross_rule_1796072644",
-      "source_book": "INCUBATOR_RESEARCH",
-      "scope": "INCUBATOR",
-      "symbol": "MULTI-ASSET",
-      "name": "Cross-Market Confluence",
-      "category": "Global Heuristic (4h/1D Transfer)",
-      "direction": "NEUTRAL",
-      "result": "WIN",
-      "setup_name": "Synthesized Multi-Timeframe Heuristic",
-      "pnl_leveraged": 0.0,
-      "pnl_raw": 0.0,
-      "text": "Fraktale Zeit-Effizienz-Regel: Liefert ein Erschöpfungs-Setup nach 20–24 Kerzen des Entry-Timeframes keinen neuen Impuls in Zielrichtung, wird die Position aktiv über Trailing-Stops abgebaut statt passiv auf den maximalen Time-Stop zu warten.",
-      "ai_post_mortem": {
-        "verdict": "RULE",
-        "driver": "Das Erreichen des 12h-Time-Stops (48 Kerzen im 15m-Chart) im Gewinn belegt, dass das Chance-Risiko-Verhältnis pro Zeiteinheit massiv verfiel; auf 4h (entspricht 8 Tagen) oder 1D wäre eine solche Haltedauer ohne neuen Struktur-Bruch unvertretbares Opportunitäts- und Regime-Risiko.",
-        "actionable_rule": "Fraktale Zeit-Effizienz-Regel: Liefert ein Erschöpfungs-Setup nach 20–24 Kerzen des Entry-Timeframes keinen neuen Impuls in Zielrichtung, wird die Position aktiv über Trailing-Stops abgebaut statt passiv auf den maximalen Time-Stop zu warten."
-      }
-    },
-    {
-      "timestamp": "2026-11-30T21:04:04.545299+00:00",
-      "trade_id": "cross_rule_1796072644",
-      "source_book": "INCUBATOR_RESEARCH",
-      "scope": "INCUBATOR",
-      "symbol": "MULTI-ASSET",
-      "name": "Cross-Market Confluence",
-      "category": "Global Heuristic (4h/1D Transfer)",
-      "direction": "NEUTRAL",
-      "result": "WIN",
-      "setup_name": "Synthesized Multi-Timeframe Heuristic",
-      "pnl_leveraged": 0.0,
-      "pnl_raw": 0.0,
-      "text": "VSA-Intensität bestimmt die Ziel-Ambition: Nur Volumen-Surges >= 1.5x rechtfertigen Swing-Runner; bei schwächerer Bestätigung (1.1x–1.4x) sind strukturelle Take-Profits im Bereich 1.5R–2.0R verbindlich.",
-      "ai_post_mortem": {
-        "verdict": "RULE",
-        "driver": "Im 15m ETHUSDT-Trade reichte der 1.2x-Verkaufsdruck zwar für eine solide +1.6R-Bewegung, aber nicht für einen durchschlagenden Trendbruch, sodass die Position 48 Kerzen lang Kapital band; auf 4h/1D übersetzt sich dies in tagelanges Feststecken mit hohem Reversal-Risiko.",
-        "actionable_rule": "VSA-Intensität bestimmt die Ziel-Ambition: Nur Volumen-Surges >= 1.5x rechtfertigen Swing-Runner; bei schwächerer Bestätigung (1.1x–1.4x) sind strukturelle Take-Profits im Bereich 1.5R–2.0R verbindlich."
-      }
-    },
-    {
-      "timestamp": "2026-11-30T21:04:04.545223+00:00",
-      "trade_id": "inc_ETHUSDT_15m_1796029381",
-      "source_book": "INCUBATOR_RESEARCH",
-      "scope": "INCUBATOR",
-      "timeframe": "15m",
-      "symbol": "ETHUSDT",
-      "name": "Ethereum",
-      "category": "Micro-Incubator (15m)",
-      "direction": "SHORT",
-      "result": "WIN",
-      "setup_name": "degencoder 15m Confluence Short",
-      "pnl_leveraged": 2.9,
-      "pnl_raw": 1.45,
-      "text": "Bei 15m-Konfluenz-Shorts mit VSA < 1.5x sind ab +1.5R verpflichtend Teilgewinne (mind. 50%) zu realisieren und der Stop auf Break-Even oder unter das letzte 15m-Lower-High nachzuziehen, statt die volle Position bis zum 12h-Time-Stop auszusitzen.",
-      "ai_post_mortem": {
-        "trade_id": "inc_ETHUSDT_15m_1796029381",
-        "verdict": "WIN",
-        "driver": "Die präzise Konfluenz aus oberer Widerstands-Zone (RFE Upper), Top-Erschöpfungssignal und anziehendem Verkaufsdruck (VSA 1.2x) erzeugte einen sauberen initialen Abwärtsimpuls mit +1.6R.",
-        "technical_warning": "Ein VSA-Faktor von lediglich 1.2x signalisiert moderates Angebot statt echter Distributions-Kapitulation (>1.8x), was frühzeitig vor einem abflachenden Momentum und dem Verfehlen weiter entfernter Kursziele innerhalb von 12 Stunden gewarnt hätte.",
-        "actionable_rule": "Bei 15m-Konfluenz-Shorts mit VSA < 1.5x sind ab +1.5R verpflichtend Teilgewinne (mind. 50%) zu realisieren und der Stop auf Break-Even oder unter das letzte 15m-Lower-High nachzuziehen, statt die volle Position bis zum 12h-Time-Stop auszusitzen."
-      }
-    },
-    {
-      "timestamp": "2026-11-30T09:03:43.959237+00:00",
-      "trade_id": "cross_rule_1796029423",
-      "source_book": "INCUBATOR_RESEARCH",
-      "scope": "INCUBATOR",
-      "symbol": "MULTI-ASSET",
-      "name": "Cross-Market Confluence",
-      "category": "Global Heuristic (4h/1D Transfer)",
-      "direction": "NEUTRAL",
-      "result": "WIN",
-      "setup_name": "Synthesized Multi-Timeframe Heuristic",
-      "pnl_leveraged": 0.0,
-      "pnl_raw": 0.0,
-      "text": "Relatives Volumen- und Korrelations-Gating bei Gegen-Trend-Signalen: Triggern mehrere korrelierte Krypto-Assets gleichzeitig ein Counter-Trend-Reversal, darf ausschließlich der relative Stärke-Führer mit der höchsten VSA-Absorption (>= 3.5x) allokiert werden.",
-      "ai_post_mortem": {
-        "verdict": "RULE",
-        "driver": "Die synchrone Eröffnung von ETH (3.5x Absorption, +0.08%) und AVAX (2.5x Absorption, -0.79%) verdoppelte das direktionale Makro-Risiko ohne Diversifikation, wobei der schwächere Altcoin im Abwärtstrend sofort Underperformance lieferte.",
-        "actionable_rule": "Relatives Volumen- und Korrelations-Gating bei Gegen-Trend-Signalen: Triggern mehrere korrelierte Krypto-Assets gleichzeitig ein Counter-Trend-Reversal, darf ausschließlich der relative Stärke-Führer mit der höchsten VSA-Absorption (>= 3.5x) allokiert werden."
-      }
-    },
-    {
-      "timestamp": "2026-11-30T09:03:43.959213+00:00",
-      "trade_id": "cross_rule_1796029423",
-      "source_book": "INCUBATOR_RESEARCH",
-      "scope": "INCUBATOR",
-      "symbol": "MULTI-ASSET",
-      "name": "Cross-Market Confluence",
-      "category": "Global Heuristic (4h/1D Transfer)",
-      "direction": "NEUTRAL",
-      "result": "WIN",
-      "setup_name": "Synthesized Multi-Timeframe Heuristic",
-      "pnl_leveraged": 0.0,
-      "pnl_raw": 0.0,
-      "text": "Fraktale Impuls-Frist für Counter-Trend-Overrides: Überstimmt ein Reversal/Sweep-Setup den übergeordneten Trend (auf 30m, 4h oder 1D), gilt ein aggressiver Zeit-Filter von maximal 6 bis 8 Kerzen für sichtbares Displacement — bleibt der Ausbruch aus, handelt es sich um Umverteilung statt Akkumulation.",
-      "ai_post_mortem": {
-        "verdict": "RULE",
-        "driver": "Im Mikro-Inkubator banden beide 30m-Positionen über 40 Kerzen (20h) hinweg Kapital und Risiko-Slots ohne Ertrag, weil eine echte institutionelle Sweep-Absorption unmittelbar Short-Covering auslösen muss.",
-        "actionable_rule": "Fraktale Impuls-Frist für Counter-Trend-Overrides: Überstimmt ein Reversal/Sweep-Setup den übergeordneten Trend (auf 30m, 4h oder 1D), gilt ein aggressiver Zeit-Filter von maximal 6 bis 8 Kerzen für sichtbares Displacement — bleibt der Ausbruch aus, handelt es sich um Umverteilung statt Akkumulation."
-      }
-    },
-    {
-      "timestamp": "2026-11-30T09:03:43.959196+00:00",
-      "trade_id": "inc_AVAXUSDT_30m_1795959090",
-      "source_book": "INCUBATOR_RESEARCH",
-      "scope": "INCUBATOR",
-      "timeframe": "30m",
-      "symbol": "AVAXUSDT",
-      "name": "Avalanche",
-      "category": "Micro-Incubator (30m)",
-      "direction": "LONG",
-      "result": "LOSS",
-      "setup_name": "degencoder 30m Confluence Long",
-      "pnl_leveraged": -1.58,
-      "pnl_raw": -0.79,
-      "text": "Counter-Trend-Overrides bei High-Beta-Altcoins nur noch ab einer strikten Mindest-Absorption von >= 3.5x und niemals zeitgleich als korrelierten Doppel-Entry neben einem Major (BTC/ETH) freigeben.",
-      "ai_post_mortem": {
-        "trade_id": "inc_AVAXUSDT_30m_1795959090",
-        "verdict": "LOSS",
-        "driver": "Die vergleichsweise schwache VSA-Absorption (2.5x) reichte bei einem High-Beta-Altcoin nicht aus, um den übergeordneten Makro-Abwärtstrend zu brechen, sodass der Kurs über 20 Stunden langsam in den Verlust (-0.79% / -0.2R) abrutschte.",
-        "technical_warning": "Die unterdurchschnittliche Absorptions-Ratio (2.5x gegenüber ETH mit 3.5x) bei gleichzeitig korreliertem Einstieg (4 Sekunden Abstand) und fehlendem sofortigen Reclaim oberhalb der Buy Area warnte vor nachlassender Käuferkraft.",
-        "actionable_rule": "Counter-Trend-Overrides bei High-Beta-Altcoins nur noch ab einer strikten Mindest-Absorption von >= 3.5x und niemals zeitgleich als korrelierten Doppel-Entry neben einem Major (BTC/ETH) freigeben."
-      }
-    },
-    {
-      "timestamp": "2026-11-30T09:03:43.959121+00:00",
-      "trade_id": "inc_ETHUSDT_30m_1795959086",
-      "source_book": "INCUBATOR_RESEARCH",
-      "scope": "INCUBATOR",
-      "timeframe": "30m",
-      "symbol": "ETHUSDT",
-      "name": "Ethereum",
-      "category": "Micro-Incubator (30m)",
-      "direction": "LONG",
-      "result": "WIN",
-      "setup_name": "degencoder 30m Confluence Long",
-      "pnl_leveraged": 0.16,
-      "pnl_raw": 0.08,
-      "text": "Bei Counter-Trend-Setups mit überstimmtem Makro-Trend muss innerhalb von 6 Kerzen (3h auf 30m) ein struktureller Impuls Richtung +0.5R erfolgen, ansonsten wird die Position vorzeitig zur Kapitalfreigabe glattgestellt.",
-      "ai_post_mortem": {
-        "trade_id": "inc_ETHUSDT_30m_1795959086",
-        "verdict": "WIN",
-        "driver": "Obwohl der Trade nominal im Plus (+0.08% / 0.0R) schloss, war er operativ ein Dead-Money-Scratch: Die starke VSA-Absorption (3.5x) konnte den Preis zwar gegen den Makro-Abwärtstrend stabilisieren, erzeugte aber keinen nachhaltigen Kaufimpuls.",
-        "technical_warning": "Ausbleibendes bullisches Displacement (keine FVG-Expansion oder 30m Market Structure Shift) innerhalb der ersten 4 bis 6 Kerzen nach dem 3.5x-Volumen-Surge signalisierte eine bloße Verschnaufpause statt echter Trendumkehr.",
-        "actionable_rule": "Bei Counter-Trend-Setups mit überstimmtem Makro-Trend muss innerhalb von 6 Kerzen (3h auf 30m) ein struktureller Impuls Richtung +0.5R erfolgen, ansonsten wird die Position vorzeitig zur Kapitalfreigabe glattgestellt."
-      }
-    },
     {
       "timestamp": "2026-11-26T12:31:43.519925+00:00",
       "trade_id": "cross_rule_1795696303",
@@ -1981,64 +1643,58 @@
     {
       "id": "AX-01",
       "scope": "ALL",
-      "rule": "Ein Einstieg gegen den 4h/1D-Trend ist nur erlaubt, wenn alle drei Bedingungen erfüllt sind: (1) ein abgeschlossener Liquidity Sweep, (2) ein Kerzenschluss zurück über bzw. unter das gesweepte Level (Reclaim), (3) ein Strukturbruch (MSS/CHoCH) mit impulsiver Gegenkerze. Erschöpfungssignale, Orderblocks, RFE-Bänder und R3/R5-Pivots allein sind ein Einstiegsverbot, egal wie viele davon zusammenfallen.",
-      "rationale": "LINK, AVAX, BNB, NEAR, SAP und RHM wurden trotz A- und A+-Konfluenz ohne Strukturbruch direkt ausgestoppt; gestapelte Erschöpfungssignale sind in Trendphasen nur redundant und bilden Liquiditätsziele."
+      "rule": "Setups, Sektoren und Parameter werden ausschließlich nach Erwartungswert (R pro Trade) und Profit Factor bewertet und erst ab n>=20 Trades pro Zelle angepasst. Zellen mit n<10 bleiben neutral. Synthetische Einträge vom Typ 'Global Heuristic' (pnl 0, als WIN markiert) zählen in keiner Statistik. Synonyme Kategorien (Crypto/Krypto/Krypto-Makro) werden vor jeder Auswertung zusammengeführt.",
+      "rationale": "Die Status-Labels widersprechen den Erwartungswerten ('Bearish Confluence Reversal' mit PF 1.71 und 'Big Tech' mit PF 5.56 gelten als UNDERPERFORMING), weil sie an der Trefferquote hängen. Außerdem ergeben Gewinne plus Verluste nur 84 statt 86 Trades, und die meisten Scorecard-Zellen haben n<=3."
     },
     {
       "id": "AX-02",
-      "scope": "ALL",
-      "rule": "Ein Volumen-Spike bestätigt einen Reversal nur, wenn das Volumen mindestens min_vsa_ratio_reversal erreicht und die nächste Kerze jenseits des Extrems der Signalkerze schließt (Displacement). Hohes Volumen ohne Kursreaktion in Signalrichtung gilt als Absorption durch die Gegenseite und ist ein Ausschlussgrund.",
-      "rationale": "LINK fiel bei 1,4x Volumen sofort, blieb bei 2,4x sechs Stunden ohne Bewegung und ETH/RENDER bei 2,8–3,1x zwölf Stunden ohne Bewegung; nur Absorption mit sofortiger Kursreaktion (BTC 1,6x, DOGE 1,8x, XRP 1,9x) wurde profitabel."
+      "scope": "PORTFOLIO",
+      "rule": "Die Anlageklasse Krypto (alle Synonym-Kategorien) handelt nur noch mit Hebel <=2 und einem Mindestscore von Default+4. Zeigen die nächsten 15 Krypto-Trades weiterhin einen PF<0.8, wird Krypto im Portfolio vollständig gesperrt, bis ein vorab festgelegter Forward-Test bestanden ist.",
+      "rationale": "46 Trades mit 4 Gewinnen und rund -393 Prozentpunkten PnL. Gegenüber dem Rest des Portfolios (16 Gewinne aus 40 Trades) ist das die einzige Abweichung im Datensatz, die vermutlich statistisch belastbar ist."
     },
     {
       "id": "AX-03",
-      "scope": "ALL",
-      "rule": "Verfallsregel für die Trade-These: Bewegt sich der Trade innerhalb von 3–6 Kerzen des Einstiegs-Timeframes nicht um mindestens +0,5R in Trade-Richtung, wird er aktiv auf Einstand oder mit kleinem Verlust geschlossen, statt bis zum Time-Stop gehalten. Richtwerte: 5m ca. 30 Min., 15m 45–90 Min., 4h 12–24 h, 1D 3–5 Tage.",
-      "rationale": "LINK (5m, 72 Kerzen), SAP und RHM (15m, 48 Kerzen) liefen ohne Bewegung fast bis zum vollen Stop; der Kapitalabfluss entstand durch das Halten über die gesamte Dauer, nicht durch den Einstieg."
+      "scope": "PORTFOLIO",
+      "rule": "Das Setup 'Hypothese 2: Trend Continuation & Hidden Div' wird für echtes Kapital gesperrt und läuft nur als Paper-Trade weiter. Wieder zugelassen wird es erst nach mindestens 20 Forward-Trades mit PF>=1.2.",
+      "rationale": "17 Trades mit 2 Gewinnen, PF 0.12 und -230 Prozentpunkten PnL: zusammen mit Krypto die größte Verlustquelle des Portfolios."
     },
     {
       "id": "AX-04",
       "scope": "ALL",
-      "rule": "Klumpenrisiko-Grenze (Max-1-Beta): Entstehen gleichgerichtete Signale auf korrelierten Krypto-Assets im selben Scan-Zyklus, wird nur eine Position eröffnet, und zwar die mit der stärksten Volumen-Bestätigung und der klarsten Struktur in Trade-Richtung. Das Gesamtrisiko des Clusters ist auf 1,0R begrenzt, bis die erste Position auf Einstand abgesichert ist.",
-      "rationale": "BNB+AVAX (-2,0R), ETH+RENDER, BTC+SOL und DOGE+XRP wurden jeweils innerhalb von Sekunden eröffnet; das war dieselbe Marktwette doppelt, ohne Diversifikationsgewinn."
+      "rule": "Liquidity Sweeps, Erschöpfungssignale, Orderblocks und RFE-/Pivot-Extreme sind nur Vorbedingungen, keine Einstiegssignale. Ein Einstieg gegen den laufenden Impuls verlangt einen bestätigten Kerzenschluss zurück jenseits des gesweepten Levels und einen Strukturbruch (MSS/CHoCH) auf dem Einstiegs-Timeframe. Mehrere übereinanderliegende Indikator-Konfluenzen ersetzen diese Bestätigung nicht.",
+      "rationale": "Acht dokumentierte Inkubator-Fades (LINK, AVAX, BNB, NEAR, SAP.DE, RHM.DE) wurden trotz Konfluenz der Grade A/A+ ohne Strukturbruch ausgestoppt."
     },
     {
       "id": "AX-05",
       "scope": "ALL",
-      "rule": "Bei Gegentrend-Trades werden bei 1,0–1,5R zwingend 50 % realisiert und der Stop auf Einstand gezogen. Eine Restposition (Runner) darf nur weiterlaufen, wenn das Volumen den Impuls weiter bestätigt. Trendkonforme Trades behalten ihre vollen Ziele; dort ist ein vorzeitiges Teilrealisieren verboten.",
-      "rationale": "RHM (5m) rettete +0,8R nur durch die Teilrealisierung bei TP1; gleichzeitig zeigt der Inkubator (2,2R geplant, -0,095R pro Trade realisiert), dass pauschales Gewinnkappen bei trendkonformen Trades die Rendite vernichtet."
+      "rule": "Gleichgerichtete Signale auf korrelierten Krypto-Assets, die innerhalb derselben Kerze des Einstiegs-Timeframes auslösen, dürfen zusammen höchstens 1.0R Risiko belegen. Belegt wird ein einziger Slot, und zwar nach einer vorab festgelegten Regel (höchster Score, bei Gleichstand höchstes VSA-Verhältnis), nicht nach nachträglicher Einschätzung.",
+      "rationale": "Die Cluster BNB/AVAX, ETH/RENDER, BTC/SOL und DOGE/XRP haben jeweils dieselbe Marktwette doppelt eingegangen, ohne zusätzliche Diversifikation."
     },
     {
       "id": "AX-06",
-      "scope": "PORTFOLIO",
-      "rule": "Krypto-Quarantäne: Portfolio-Trades in Crypto, Krypto und Krypto-Makro sind nur trendkonform mit bestätigtem 1D-Trend zulässig, mit höchstens 2x Hebel und Mindestscore 92. Gegentrend-Trades auf Krypto sind im Portfolio verboten, bis der Krypto-Profit-Faktor über die letzten 20 Trades über 1,2 liegt.",
-      "rationale": "46 Krypto-Trades mit rund 9 % Trefferquote und -393 % Hebel-PnL erklären über 100 % des gesamten Portfolio-Verlusts."
+      "scope": "INCUBATOR",
+      "rule": "Erreicht eine Position nicht innerhalb von 12 Kerzen (5m) bzw. 6 Kerzen (15m und 30m) einen maximalen Buchgewinn (MFE) von mindestens +0.5R, wird sie geschlossen. Für jeden so geschlossenen Trade wird festgehalten, wie er ohne diese Regel ausgegangen wäre, damit sich die Regel nach n>=50 überprüfen lässt.",
+      "rationale": "Mehrere Verlierer (LINK 5m, RHM.DE 15m, ETH/RENDER 15m) bluteten über 48 bis 72 Kerzen ohne Impuls langsam aus. Ob die Regel insgesamt hilft, ist noch nicht belegt, daher die Pflicht zur Gegenrechnung."
     },
     {
       "id": "AX-07",
-      "scope": "PORTFOLIO",
-      "rule": "Das Setup 'Hypothese 2: Trend Continuation & Hidden Div' wird für Echtgeld ausgesetzt und läuft nur im Shadow- oder Inkubator-Modus weiter. Die Wiederzulassung erfordert mindestens 20 Shadow-Trades mit Profit-Faktor ≥ 1,2.",
-      "rationale": "17 Trades mit 11,8 % Trefferquote, Profit-Faktor 0,12 und -230 % Hebel-PnL: Ein Score-Aufschlag reicht hier nicht, das Setup hat nachweislich keinen Vorteil."
+      "scope": "ALL",
+      "rule": "Die Gewinnseite wird geschützt: höchstens eine Teilrealisierung (<=50 %) an TP1, Stop auf Breakeven frühestens bei +1.0R. Weitere pauschale Regeln zu Teilgewinnen oder frühem Breakeven sind verboten, solange der realisierte Durchschnittsgewinn unter 1.8R liegt.",
+      "rationale": "Bei 36 % Trefferquote und -53.8R liegt der realisierte Durchschnittsgewinn bei rund 1.5R statt nominal 2.2R. Frühere Gewinnmitnahmen würden die Break-even-Trefferquote weiter nach oben schieben."
     },
     {
       "id": "AX-08",
       "scope": "ALL",
-      "rule": "Stops werden nie direkt jenseits offensichtlicher, mehrfach getesteter Levels (Retail-Support, R3, Swing-High) gesetzt, ohne dass diese Liquidität vorher abgeholt wurde. Ist der nötige Stop-Abstand größer als etwa 1,5x die ATR des Timeframes, ist der Markt im Impuls-Modus und der Trade wird übersprungen.",
-      "rationale": "Die engen Stops bei LINK über R3 und unter 8,85 wurden als Treibstoff für die Trendfortsetzung abgeholt; der 1,56 % weite 5m-Stop signalisierte bereits Volatilitätsexpansion."
+      "rule": "Ein VSA-Volumenverhältnis allein ist kein Signal, gleich in welcher Höhe. Hohes Volumen gilt nur dann als Absorption, wenn innerhalb von 3 Kerzen eine Kerze in Signalrichtung über dem Extrem der Absorptionskerze schließt.",
+      "rationale": "Die Fälle zeigen keinen monotonen Zusammenhang: 1.4x scheiterte, 1.6x bis 1.9x funktionierte, 2.4x bis 3.1x wurde ohne Folgebewegung absorbiert."
     },
     {
       "id": "AX-09",
-      "scope": "INCUBATOR",
-      "rule": "Drawdown-Bremse: Liegt die Trefferquote der letzten 10 Inkubator-Trades unter 20 % oder deren Summe unter -5R, wird das Risiko pro Trade halbiert. Zugelassen sind dann nur noch Setups mit Sweep [A] plus Strukturbruch, bis die letzten 20 Trades wieder in Summe positiv sind.",
-      "rationale": "Letzte 5 Trades: 0 Gewinne bei -5,1R; letzte 10: 1 Gewinn bei -7,45R. Der Inkubator verschlechtert sich, während das Portfolio sich erholt."
-    },
-    {
-      "id": "AX-10",
-      "scope": "ALL",
-      "rule": "Scorecard-Statusurteile (UNDERPERFORMING, CAUTION, STRONG) erfordern mindestens 5 Trades und werden nach Profit-Faktor und R-Erwartungswert gefällt, nicht nach Trefferquote. Synthetisierte Heuristik-Einträge (MULTI-ASSET, pnl 0) dürfen nie als Gewinne in Statistiken einfließen.",
-      "rationale": "'Bearish Confluence Reversal' (Profit-Faktor 1,71, +52,5 %) und 'Big Tech' (Profit-Faktor 5,56) sind fälschlich als UNDERPERFORMING markiert, während über 20 Synthese-Einträge mit pnl 0 als WIN gelabelt sind und so die Lernbasis verzerren."
+      "scope": "PORTFOLIO",
+      "rule": "Kurzfristige Serien (letzte 5 oder 10 Trades) rechtfertigen keine Lockerung von Score-, Hebel- oder Sektorgrenzen. Gelockert wird nur, wenn seit der letzten Parameteränderung n>=30 Trades mit PF>=1.3 vorliegen.",
+      "rationale": "100 % Trefferquote auf n=5 ist mit Rückkehr zum Mittelwert vereinbar: Die letzten 20 Trades sind mit -41.8 Prozentpunkten weiterhin negativ, und der Inkubator verschlechtert sich parallel (letzte 50 Trades: 30 % Trefferquote, -15R)."
     }
   ],
-  "opus_synthesis_summary": "Fast alle Verluste in beiden Büchern haben dieselbe Ursache: Gegentrend-Einstiege (Shorts gegen den Aufwärtsimpuls, Longs in fallende Kurse), die nur auf gestapelten Erschöpfungs-, Orderblock- oder Pivot-Signalen beruhten, ohne bestätigten Strukturbruch und ohne Kursreaktion nach dem Volumen-Spike. Dazu kamen korrelierte Krypto-Einstiege in mehreren Coins gleichzeitig, die dieselbe Wette doppelt eingingen. Krypto (46 Trades, rund 9 % Trefferquote, -393 % Hebel-PnL) und das Setup 'Trend Continuation & Hidden Div' (17 Trades, 11,8 % Trefferquote, -230 %) verursachen den Großteil des Portfolio-Schadens. Im Inkubator müssten 2,2R geplantes Chance-Risiko-Verhältnis bei 36 % Trefferquote rund +0,15R pro Trade bringen; tatsächlich sind es -0,095R. Gewinner werden also systematisch kleiner realisiert als geplant, während Verlierer bis zum vollen Stop oder späten Time-Stop ausbluten. Die starke Phase im Portfolio (letzte 10 Trades: 80 % Trefferquote) bestätigt die bestehenden Scorecard-Filter und rechtfertigt keine pauschale Verschärfung. Der Inkubator verschlechtert sich dagegen gerade (letzte 10: 1 Gewinn, 9 Verluste, -7,45R).",
-  "opus_synthesis_updated_at": "2026-11-29T19:06:31.361606+00:00"
+  "opus_synthesis_summary": "Fast der gesamte Portfolio-Verlust stammt aus Krypto. Crypto, Krypto und Krypto-Makro zusammen ergeben 46 Trades mit 4 Gewinnen und -393 Prozentpunkten gehebeltem PnL; alle übrigen 40 Trades liegen bei etwa +21 Prozentpunkten. Das Setup 'H2: Trend Continuation & Hidden Div' (n=17, PF 0.12) widerlegt die Annahme in den Trade-Learnings, Trendfolge sei grundsätzlich robuster als Counter-Trend; 'Bearish Confluence Reversal' (n=12, PF 1.71) ist dagegen das einzige Setup mit positivem Ergebnis bei nennenswerter Fallzahl. Im Inkubator setzt sich der nominale Ertrag nicht um: Eine Trefferquote von 36 % bei nominal 2.2R müsste rechnerisch etwa +0.15R pro Trade bringen, tatsächlich sind es -0.088R. Rückgerechnet liegt der realisierte Durchschnittsgewinn nur bei rund 1.5R (Break-even-Trefferquote etwa 39 %), daher würden weitere pauschale Teilgewinn- und Breakeven-Regeln das Kernproblem verschärfen.",
+  "opus_synthesis_updated_at": "2026-12-06T19:06:40.913349+00:00"
 }
