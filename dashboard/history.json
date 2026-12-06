@@ -1,5 +1,59 @@
 [
   {
+    "id": "evt_20261206_053442",
+    "timestamp": "2026-12-06T05:34:42.514740+00:00",
+    "timestamp_display": "06.12.2026 05:34 UTC",
+    "title": "🔔 TV-Signaländerung: 1 Asset aktualisiert",
+    "type": "SIGNAL_UPDATE",
+    "change_count": 1,
+    "changes": [
+      {
+        "symbol": "KRAKEN:LINKUSD",
+        "name": "LINKUSD",
+        "category": "Crypto",
+        "change_type": "HTF_REVERSAL_WATCH",
+        "old_signal": "NEUTRAL",
+        "new_signal": "NEUTRAL",
+        "old_score": 48,
+        "new_score": 52,
+        "price": 7.37163,
+        "setup_name": "Beobachten / Warten auf Short-Trigger am Widerstand (Krypto-Quarantäne)",
+        "setup_family": "WAITING_OBSERVATION",
+        "entry_range": [
+          0.0,
+          0.0
+        ],
+        "stop_loss": 0.0,
+        "take_profit_2": 0.0,
+        "reasons": [
+          "HTF Struktur: 1W (RSI 36.76), 3D (RSI 27.71), 1D (RSI 26.89) sowie 4h/1h sind geschlossen BEARISH; unter Krypto-Quarantäne (AX-06, Sektor-Win-Rate 9.8%) sind Gegentrend-Longs strikt verboten und Shorts nur bei bestätigtem 1D-trendkonformen Trigger (Score >= 92%) zulässig.",
+          "SMC / FVG / GP Level: Weder ein aktiver Order Block (null), ein FVG (null) noch ein Golden Pocket (in_gp: false) liegen vor; das 1D_buy_pocket sowie unbestätigte 4h/1h-'Potential Buy Signal (Dreieck)' und 'Buy Area'-Signale verletzen ohne Sweep, Reclaim und MSS/CHoCH Axiom AX-01.",
+          "VSA / Divergenz: Auf 4h und 1h herrscht 'Very Low Volume' (kein VSA-Spike >= 1.5x und kein Displacement gemäß AX-02); gegenläufige Divergenzen (Reguläre Bullische Div vs. Versteckte Bärische Div, wobei Hypothese 2 nach AX-07 ausgesetzt ist) rechtfertigen bei überverkauftem 1D-RSI weder Long noch Short."
+        ],
+        "primary_timeframe": "4h",
+        "timeframe_label": "4h Lauerstellung",
+        "holding_period": "Warten auf Trigger",
+        "change_reason": "HTF Trendwende-Alarm (1W LONG): 1W degencoder Buy-Signal, 1W VSA Volumen-Spike (1.3x).",
+        "note": "LINKUSD notiert bei 7.37579 in einem intakten, über alle Zeitebenen (1W bis 1h) bärischen Makro-Regime und verbleibt gemäß Hysterese und Krypto-Quarantäne strikt auf NEUTRAL. Obwohl das 1D_buy_pocket aktiv ist und 4h/1h erste potenzielle Buy-Signale samt regulärer bullischer Divergenzen zeigen, fehlen jegliche VSA-Volumenbestätigung ('Very Low Volume'), ein aktiver Order Block/FVG sowie ein abgeschlossener Sweep mit Reclaim und impulsivem CHoCH (AX-01/AX-02). Ein Short in den stark überverkauften 1D-RSI (26.89) hinein wird wegen fehlendem Widerstands-Trigger, ausgesetzter Hypothese 2 (AX-07) und ungünstigem CRV ebenfalls verworfen; erst nach einer Erholung an einen verifizierten bärischen Widerstand mit bestätigtem Short-Trigger (CRV >= 2.5:1) oder einem vollständigen 1D-Strukturbruch wird neu bewertet.",
+        "evaluated_by": "gemini-4-hydrogen [high]",
+        "htf_reversal_watch": {
+          "direction": "LONG",
+          "timeframe": "1W",
+          "label": "🔭 1W Reversal Watch (LONG)",
+          "factors": [
+            "1W degencoder Buy-Signal",
+            "1W VSA Volumen-Spike (1.3x)"
+          ],
+          "ema233_distance_pct": -26.64,
+          "invalidation_level": 3.65
+        }
+      }
+    ],
+    "notification_sent": false,
+    "provider": "telegram",
+    "raw_message": "🔄 Folgende 1 Einstufungen haben sich geändert:\n\n⚪ LINKUSD (LINKUSD):\n   Score-Sprung: 48% ➔ 52% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1W LONG): 1W degencoder Buy-Signal, 1W VSA Volumen-Spike (1.3x).\n   📝 KI-Rationale: LINKUSD notiert bei 7.37579 in einem intakten, über alle Zeitebenen (1W bis 1h) bärischen Makro-Regime und verbleibt gemäß Hystere...\n   Setup: Beobachten / Warten auf Short-Trigger am Widerstand (Krypto-Quarantäne)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
+  },
+  {
     "id": "evt_20261206_013512",
     "timestamp": "2026-12-06T01:35:12.288357+00:00",
     "timestamp_display": "06.12.2026 01:35 UTC",
@@ -16635,78 +16689,5 @@
     "notification_sent": true,
     "provider": "telegram",
     "raw_message": "🔄 Folgende 2 Einstufungen haben sich geändert:\n\n🟢 PayPal (Tradegate) (2PP):\n   Signalwechsel: NEUTRAL ➔ LONG (Score: 95%)\n   💡 Grund: Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend über EMA 233 bullisch).\n   📝 KI-Rationale: 3-Säulen-Konfluenz (95%): Makro-Trend intakt, Zone bestätigt, Reversal-Trigger aktiv (1D Trend über EMA 233 bullisch)....\n   Setup: Hypothese 1: SMC Order Block [R4] Confirmed Retest\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Core Swing (2–5 Tage)\n   Entry: 52.83 | SL: 52.54 | TP2: 55.78\n\n⚪ S&P 500 (Tradegate) (SPX):\n   Signalwechsel: SHORT ➔ NEUTRAL (Score: 52%)\n   💡 Grund: Ausstieg/Invalidierung: Setup nicht mehr aktiv (1D-Trend ist strukturell bärisch unter 233 EMA mit aktiver versteckter bärischer Divergenz; 4h-Erholungen sind reine Bärenmarktrallyes und schließen Longs aus.).\n   📝 KI-Rationale: Der S&P 500 verharrt im übergeordneten 1D-Bärenregime, befindet sich jedoch in einer zerfahrenen Konsolidierung innerhalb eines be...\n   Setup: Beobachten / Warten auf Short-Trigger am Widerstand\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
-  },
-  {
-    "id": "evt_20261117_143410",
-    "timestamp": "2026-11-17T14:34:10.821848+00:00",
-    "timestamp_display": "17.11.2026 14:34 UTC",
-    "title": "🔔 TV-Signaländerung: 2 Assets aktualisiert",
-    "type": "SIGNAL_UPDATE",
-    "change_count": 2,
-    "changes": [
-      {
-        "symbol": "TRADEGATE:1YD",
-        "name": "Eli Lilly (Tradegate)",
-        "category": "Tradegate / EU",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "NEUTRAL",
-        "new_signal": "LONG",
-        "old_score": 64,
-        "new_score": 88,
-        "price": 307.9,
-        "setup_name": "Hypothese 1: SMC Support Reversal",
-        "entry_range": [
-          303.9,
-          306.96
-        ],
-        "stop_loss": 295.63,
-        "take_profit_2": 343.87,
-        "reasons": [
-          "1D Trend über EMA 233 bullisch",
-          "SMC: Kurs im 1D Golden Pocket (307.84 - 310.37)",
-          "Aktiv: 1h Versteckte Bärische Divergenz (Trendfolge)",
-          "Aktiv: 1h Versteckte Bullische Divergenz (Trendfolge)"
-        ],
-        "primary_timeframe": "1D",
-        "timeframe_label": "1D Position",
-        "holding_period": "1–3 Wochen",
-        "change_reason": "Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend über EMA 233 bullisch).",
-        "note": "3-Säulen-Konfluenz (88%): Makro-Trend intakt, Zone bestätigt, Reversal-Trigger aktiv (1D Trend über EMA 233 bullisch).",
-        "evaluated_by": "quantitative_engine"
-      },
-      {
-        "symbol": "TRADEGATE:SPX",
-        "name": "S&P 500 (Tradegate)",
-        "category": "Tradegate / EU",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "NEUTRAL",
-        "new_signal": "SHORT",
-        "old_score": 48,
-        "new_score": 88,
-        "price": 125.96,
-        "setup_name": "Hypothese 1: Bearish Confluence Reversal",
-        "entry_range": [
-          125.55,
-          126.81
-        ],
-        "stop_loss": 133.4,
-        "take_profit_2": 99.2,
-        "reasons": [
-          "1D Trend unter EMA 233 bärisch",
-          "SMC OB: 4h Bearish Order Block [R7] Retest",
-          "SMC: Kurs im 4h Golden Pocket (124.6 - 125.5)",
-          "Aktiv: 1h Reguläre Bullische Divergenz (Reversal)"
-        ],
-        "primary_timeframe": "4h",
-        "timeframe_label": "4h Core Swing",
-        "holding_period": "2–5 Tage",
-        "change_reason": "Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend unter EMA 233 bärisch).",
-        "note": "3-Säulen-Erschöpfung (88%): Makro-Bärenmarkt aktiv, Widerstandszone bestätigt, Sell-Trigger aktiv.",
-        "evaluated_by": "quantitative_engine"
-      }
-    ],
-    "notification_sent": true,
-    "provider": "telegram",
-    "raw_message": "🔄 Folgende 2 Einstufungen haben sich geändert:\n\n🟢 Eli Lilly (Tradegate) (1YD):\n   Signalwechsel: NEUTRAL ➔ LONG (Score: 88%)\n   💡 Grund: Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend über EMA 233 bullisch).\n   📝 KI-Rationale: 3-Säulen-Konfluenz (88%): Makro-Trend intakt, Zone bestätigt, Reversal-Trigger aktiv (1D Trend über EMA 233 bullisch)....\n   Setup: Hypothese 1: SMC Support Reversal\n   ⏱️ Handlungs-Chart: 1D Chart · 1D Position (1–3 Wochen)\n   Entry: 303.90 | SL: 295.63 | TP2: 343.87\n\n🔴 S&P 500 (Tradegate) (SPX):\n   Signalwechsel: NEUTRAL ➔ SHORT (Score: 88%)\n   💡 Grund: Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend unter EMA 233 bärisch).\n   📝 KI-Rationale: 3-Säulen-Erschöpfung (88%): Makro-Bärenmarkt aktiv, Widerstandszone bestätigt, Sell-Trigger aktiv....\n   Setup: Hypothese 1: Bearish Confluence Reversal\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Core Swing (2–5 Tage)\n   Entry: 125.55 | SL: 133.40 | TP2: 99.20\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
   }
 ]
