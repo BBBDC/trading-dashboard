@@ -14,14 +14,17 @@ import os
 import sys
 import time
 import json
+import fcntl
 import argparse
 from pathlib import Path
 from datetime import datetime, timezone
 
 BASE_DIR = Path(__file__).resolve().parent
+ENABLE_LEGACY_AI_INCUBATOR = False  # Archiviert & deaktiviert gemaess Opus-5.5-Audit (Hard-Stop -16.05R)
 DB_FILE = BASE_DIR / "dashboard" / "market_analysis_db.json"
 CHARTS_DIR = BASE_DIR / "dashboard" / "charts"
 DASHBOARD_HTML = BASE_DIR / "dashboard" / "index.html"
+LOCK_FILE = BASE_DIR / ".update_dashboard.lock"
 
 
 def stage_banner(title):
@@ -31,6 +34,34 @@ def stage_banner(title):
 
 
 def run_pipeline(force_download=False, skip_download=False, git_push=False, force_all=False, collect_only=False):
+    LOCK_FILE.parent.mkdir(parents=True, exist_ok=True)
+    lock_fd = open(LOCK_FILE, "w", encoding="utf-8")
+    try:
+        fcntl.flock(lock_fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        lock_fd.close()
+        print("⏸️ Pipeline-Lock aktiv: Ein anderer update_dashboard.py Lauf ist bereits aktiv. Überspringe überlappenden Start.")
+        return
+
+    try:
+        lock_fd.write(f"pid={os.getpid()} started={datetime.now(timezone.utc).isoformat()}\n")
+        lock_fd.flush()
+        _run_pipeline_locked(
+            force_download=force_download,
+            skip_download=skip_download,
+            git_push=git_push,
+            force_all=force_all,
+            collect_only=collect_only,
+        )
+    finally:
+        try:
+            fcntl.flock(lock_fd, fcntl.LOCK_UN)
+        except Exception:
+            pass
+        lock_fd.close()
+
+
+def _run_pipeline_locked(force_download=False, skip_download=False, git_push=False, force_all=False, collect_only=False):
     start_time = time.time()
     stage_banner("🚀 STARTE TRADINGVIEW SUPER-ANALYST MASTER PIPELINE")
 
@@ -40,7 +71,18 @@ def run_pipeline(force_download=False, skip_download=False, git_push=False, forc
         from ai_quota_sentinel import update_and_check_quotas
         print("🤖 [AI Quota Sentinel] Prüfe Claude Opus 5.5 & Grok Build 4.7 Limits...")
         ai_state = update_and_check_quotas()
-        print(f"   🏛️ Claude Opus 5.5: {ai_state['claude']['session_used_pct']}% verbraucht (Status: {ai_state['claude']['status']}, Effort: {ai_state['claude']['active_effort']})")
+        print(
+            f"   🏛️ Claude Opus 5.5: 5h {ai_state['claude']['session_used_pct']}% | "
+            f"Woche {ai_state['claude'].get('week_used_pct', 0)}% "
+            f"(Status: {ai_state['claude']['status']}, Effort: {ai_state['claude']['active_effort']})"
+        )
+        g_st = ai_state.get("gemini", {})
+        if g_st:
+            print(
+                f"   ⚡ Gemini 4 Pro: 5h {g_st.get('five_hour_remaining_pct', 100.0):.1f}% frei | "
+                f"Woche {g_st.get('weekly_remaining_pct', 100.0):.1f}% frei (Pace {g_st.get('pace_ratio', 1.0):.2f}x | "
+                f"Core={g_st.get('effective_effort_core', 'high')}, Scan={g_st.get('effective_effort_scan', 'high')})"
+            )
         print(f"   ⚡ Grok Build 4.7: {ai_state['grok']['estimated_pct']}% Last (Status: {ai_state['grok']['status']}, Effort: {ai_state['grok']['active_effort']})")
     except Exception as e:
         print(f"⚠️ Warnung beim AI Quota Sentinel Check: {e}")
@@ -95,11 +137,19 @@ def run_pipeline(force_download=False, skip_download=False, git_push=False, forc
         print("Aktualisiere stündliche Live-Kurse, Portfolio & AI-Incubator...")
         from market_evaluator import analyze_all_markets
         analyze_all_markets(due_symbols=[])
+        if ENABLE_LEGACY_AI_INCUBATOR:
+            try:
+                from ai_incubator import run_incubator_cycle
+                run_incubator_cycle()
+            except Exception as e:
+                print(f"Warnung beim AI-Incubator (Zwischen-Scan): {e}")
+        else:
+            print("⏸️ AI Incubator (5m/15m) archiviert & deaktiviert gemäß Opus-Audit (Hard-Stop -16.05R).")
         try:
-            from ai_incubator import run_incubator_cycle
-            run_incubator_cycle()
+            from opus_portfolio_incubator import run_opus_portfolio_incubator
+            run_opus_portfolio_incubator()
         except Exception as e:
-            print(f"Warnung beim AI-Incubator (Zwischen-Scan): {e}")
+            print(f"Warnung beim Opus-Portfolio-Inkubator (Zwischen-Scan): {e}")
         import subprocess
         subprocess.run([sys.executable, str(BASE_DIR / "build_dashboard.py")], check=True)
         if git_push:
@@ -128,13 +178,21 @@ def run_pipeline(force_download=False, skip_download=False, git_push=False, forc
         chart_cmd.extend(["--symbols", ",".join(due_symbols)])
     subprocess.run(chart_cmd, check=True)
 
-    # STAGE 4.8: AI Paper-Trading Incubator & Post-Mortem Lab (15m/30m)
-    stage_banner("STUFE 4.8: AI Incubator & Rapid Post-Mortem Lab (15m/30m)")
+    # STAGE 4.8: AI Paper-Trading Incubator & Opus Portfolio Incubator
+    stage_banner("STUFE 4.8: AI Incubator Status & Opus Portfolio Incubator")
+    if ENABLE_LEGACY_AI_INCUBATOR:
+        try:
+            from ai_incubator import run_incubator_cycle
+            run_incubator_cycle()
+        except Exception as e:
+            print(f"Warnung beim AI-Incubator: {e}")
+    else:
+        print("⏸️ Legacy AI Incubator (5m/15m) archiviert & deaktiviert gemäß Opus-Audit (Hard-Stop -16.05R).")
     try:
-        from ai_incubator import run_incubator_cycle
-        run_incubator_cycle()
+        from opus_portfolio_incubator import run_opus_portfolio_incubator
+        run_opus_portfolio_incubator()
     except Exception as e:
-        print(f"Warnung beim AI-Incubator: {e}")
+        print(f"Warnung beim Opus-Portfolio-Inkubator: {e}")
 
     # STAGE 5: Dashboard & Historie kompilieren
     stage_banner("STUFE 5: HTML-Dashboard & Live-Historie aktualisieren")
@@ -161,6 +219,17 @@ def run_pipeline(force_download=False, skip_download=False, git_push=False, forc
         print(f"LONG-Setups      : {long_cnt}")
         print(f"SHORT-Setups     : {short_cnt}")
         print(f"NEUTRAL (Wait)   : {neutral_cnt}")
+        br_sum = db.get("block_reasons_summary") or {}
+        if br_sum:
+            br_str = " · ".join(f"{k}: {v}" for k, v in list(br_sum.items())[:5])
+            print(f"Fehlende Bed.    : {br_str}")
+        sb_sum = db.get("single_blocker_summary") or {}
+        if sb_sum:
+            sb_str = " · ".join(f"{k}: {v}" for k, v in list(sb_sum.items())[:4])
+            print(f"1-Blocker (Nah)  : {sb_str}")
+        nm_sum = db.get("nearmiss_shadow_summary") or {}
+        if nm_sum:
+            print(f"Beinahe-Shadow   : {nm_sum.get('active_count', 0)} offen / {nm_sum.get('closed_count', 0)}/{nm_sum.get('evaluation_target', 50)} geschlossen (E[R]={nm_sum.get('expectancy_r', 0.0):+.3f})")
         print("-" * 65)
         print("TOP 5 HIGH-CONVICTION SETUPS:")
         top_assets = [a for a in db.get("assets", []) if a.get("signal") != "NEUTRAL"][:5]
