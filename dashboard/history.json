@@ -1,5 +1,101 @@
 [
   {
+    "id": "evt_20261207_053325",
+    "timestamp": "2026-12-07T05:33:25.578319+00:00",
+    "timestamp_display": "07.12.2026 05:33 UTC",
+    "title": "🔔 TV-Signaländerung: 2 Assets aktualisiert",
+    "type": "SIGNAL_UPDATE",
+    "change_count": 2,
+    "changes": [
+      {
+        "symbol": "KRAKEN:LINKUSD",
+        "name": "LINKUSD",
+        "category": "Crypto",
+        "change_type": "HTF_REVERSAL_WATCH",
+        "old_signal": "NEUTRAL",
+        "new_signal": "NEUTRAL",
+        "old_score": 68,
+        "new_score": 62,
+        "price": 7.70063,
+        "setup_name": "🔭 HTF Reversal Watch (3D LONG)",
+        "setup_family": "GENERIC_CONFLUENCE",
+        "entry_range": [
+          7.69,
+          7.69
+        ],
+        "stop_loss": 7.46,
+        "take_profit_2": 8.15,
+        "reasons": [
+          "1D Trend unter EMA 233 bärisch",
+          "1W Makro-Trend bärisch bestätigt",
+          "Aktiv: 1h Reguläre Bärische Divergenz (Reversal)",
+          "Aktiv: 1h Versteckte Bullische Divergenz (Trendfolge)"
+        ],
+        "primary_timeframe": "4h",
+        "timeframe_label": "4h Beobachtung",
+        "holding_period": "Konsolidierung",
+        "change_reason": "HTF Trendwende-Alarm (3D LONG): 3D degencoder Buy-Signal, 3D VSA Volumen-Spike (1.4x).",
+        "note": "🔭 HTF REVERSAL WATCH (3D LONG): 3D degencoder Buy-Signal, 3D VSA Volumen-Spike (1.4x) · Abstand zur EMA233: -27.4% (Stufe-1-Alarm, Auto-Trade wartet auf EMA233/4h-Bestätigung).",
+        "evaluated_by": "quantitative_engine",
+        "htf_reversal_watch": {
+          "direction": "LONG",
+          "timeframe": "3D",
+          "label": "🔭 3D Reversal Watch (LONG)",
+          "factors": [
+            "3D degencoder Buy-Signal",
+            "3D VSA Volumen-Spike (1.4x)"
+          ],
+          "ema233_distance_pct": -27.36,
+          "invalidation_level": 4.85
+        }
+      },
+      {
+        "symbol": "KRAKEN:DAIEUR",
+        "name": "DAIEUR",
+        "category": "Crypto",
+        "change_type": "HTF_REVERSAL_WATCH",
+        "old_signal": "NEUTRAL",
+        "new_signal": "NEUTRAL",
+        "old_score": 52,
+        "new_score": 50,
+        "price": 0.92414,
+        "setup_name": "Beobachten / HTF Reversal Watch (1D Sell Pocket ohne Trigger & CHoCH)",
+        "setup_family": "WAITING_OBSERVATION",
+        "entry_range": [
+          0.918,
+          0.921
+        ],
+        "stop_loss": 0.915,
+        "take_profit_2": 0.93075,
+        "reasons": [
+          "HTF Struktur: 1W (RSI 79.05), 3D (RSI 78.71), 1D (RSI 67.3), 4h und 1h sind durchgängig BULLISH; trotz überhitzter 1W/3D-RSI-Werte liegt keinerlei bärischer Strukturbruch (CHoCH/MSS nach AX-04) vor.",
+          "SMC / FVG / degencoder: Zwar ist 1D_sell_pocket aktiv und der 4h-Kurs liegt im Golden Pocket (in_gp: true), es fehlen jedoch sämtliche 4h- und 1h-degencoder-Trigger (beide leer), ein aktiver Order Block (null) sowie ein FVG (null) — ohne Trigger bleibt das Signal zwingend NEUTRAL.",
+          "VSA / Divergenz & Governor: 4h und 1h weisen 'Very Low Volume' auf (kein VSA >= 1.3x); zudem kollidieren reguläre bärische Divergenzen (1D/4h/1h) mit einer versteckten bullischen Divergenz (1D/4h) und einem überverkauften 1h-RSI (27.46) bei strengem Krypto-Mindestscore von 92%."
+        ],
+        "primary_timeframe": "4h",
+        "timeframe_label": "4h Lauerstellung",
+        "holding_period": "Warten auf Trigger",
+        "change_reason": "HTF Trendwende-Alarm (1D SHORT): 1D degencoder Sell-Signal, 1D Reg. Bärische Divergenz.",
+        "note": "Bei DAIEUR (0.92414) treffen extrem überkaufte HTF-Oszillatoren (1W RSI 79.05, 3D RSI 78.71) und ein aktives 1D Sell Pocket auf fehlende LTF-Einstiegstrigger, leere Order-Block-/FVG-Daten und 'Very Low Volume' auf 4h und 1h. Da weder ein bullischer Trigger im 4h-Golden-Pocket noch ein bestätigter bärischer CHoCH/MSS für das HTF-Reversal-Szenario vorliegt, verbietet sich gemäß Trigger-Pflicht und AX-04 jede Positionseröffnung. Kapitalerhalt hat Vorrang: Das Signal verbleibt im Modus NEUTRAL, bis entweder ein bestätigter Strukturbruch auf 4h/1D oder ein sauberer Support-Test im Bereich 0.9180–0.9210 mit validem degencoder-Trigger entsteht.",
+        "evaluated_by": "gemini-4-hydrogen [high]",
+        "htf_reversal_watch": {
+          "direction": "SHORT",
+          "timeframe": "1D",
+          "label": "🔭 1D Reversal Watch (SHORT)",
+          "factors": [
+            "1D degencoder Sell-Signal",
+            "1D Reg. Bärische Divergenz"
+          ],
+          "ema233_distance_pct": 1.55,
+          "invalidation_level": 0.94
+        }
+      }
+    ],
+    "notification_sent": false,
+    "provider": "telegram",
+    "raw_message": "🔄 Folgende 2 Einstufungen haben sich geändert:\n\n⚪ LINKUSD (LINKUSD):\n   Score-Sprung: 68% ➔ 62% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (3D LONG): 3D degencoder Buy-Signal, 3D VSA Volumen-Spike (1.4x).\n   📝 KI-Rationale: 🔭 HTF REVERSAL WATCH (3D LONG): 3D degencoder Buy-Signal, 3D VSA Volumen-Spike (1.4x) · Abstand zur EMA233: -27.4% (Stufe-1-Alarm,...\n   Setup: 🔭 HTF Reversal Watch (3D LONG)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Beobachtung (Konsolidierung)\n\n⚪ DAIEUR (DAIEUR):\n   Score-Sprung: 52% ➔ 50% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1D SHORT): 1D degencoder Sell-Signal, 1D Reg. Bärische Divergenz.\n   📝 KI-Rationale: Bei DAIEUR (0.92414) treffen extrem überkaufte HTF-Oszillatoren (1W RSI 79.05, 3D RSI 78.71) und ein aktives 1D Sell Pocket auf fe...\n   Setup: Beobachten / HTF Reversal Watch (1D Sell Pocket ohne Trigger & CHoCH)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
+  },
+  {
     "id": "evt_20261206_133528",
     "timestamp": "2026-12-06T13:35:28.154175+00:00",
     "timestamp_display": "06.12.2026 13:35 UTC",
@@ -16341,258 +16437,5 @@
     "notification_sent": true,
     "provider": "telegram",
     "raw_message": "🔄 Folgende 3 Einstufungen haben sich geändert:\n\n🟢 Apple (Tradegate) (APC):\n   Signalwechsel: NEUTRAL ➔ LONG (Score: 88%)\n   💡 Grund: Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend über EMA 233 bullisch).\n   📝 KI-Rationale: 3-Säulen-Konfluenz (88%): Makro-Trend intakt, Zone bestätigt, Reversal-Trigger aktiv (1D Trend über EMA 233 bullisch)....\n   Setup: Hypothese 1: SMC Support Reversal\n   ⏱️ Handlungs-Chart: 1W Chart · 3D/1W Makro (Mehrere Wochen)\n   Entry: 316.35 | SL: 307.74 | TP2: 357.96\n\n🟢 Eli Lilly (Tradegate) (1YD):\n   Signalwechsel: NEUTRAL ➔ LONG (Score: 88%)\n   💡 Grund: Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend über EMA 233 bullisch).\n   📝 KI-Rationale: 3-Säulen-Konfluenz (88%): Makro-Trend intakt, Zone bestätigt, Reversal-Trigger aktiv (1D Trend über EMA 233 bullisch)....\n   Setup: Hypothese 1: SMC Support Reversal\n   ⏱️ Handlungs-Chart: 1D Chart · 1D Position (1–3 Wochen)\n   Entry: 304.05 | SL: 295.77 | TP2: 344.06\n\n🟢 PayPal (Tradegate) (2PP):\n   Score-Sprung: 95% ➔ 85% (LONG)\n   💡 Grund: Konfluenz-Veränderung: Score springt von 95% auf 85% (1D Trend über EMA 233 bullisch).\n   📝 KI-Rationale: 3-Säulen-Konfluenz (85%): Makro-Trend intakt, Zone bestätigt, Reversal-Trigger aktiv (1D Trend über EMA 233 bullisch)....\n   Setup: Hypothese 1: SMC Support Reversal\n   ⏱️ Handlungs-Chart: 1W Chart · 3D/1W Makro (Mehrere Wochen)\n   Entry: 53.07 | SL: 51.63 | TP2: 60.04\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
-  },
-  {
-    "id": "evt_20261117_163031",
-    "timestamp": "2026-11-17T16:30:31.974941+00:00",
-    "timestamp_display": "17.11.2026 16:30 UTC",
-    "title": "🔔 TV-Signaländerung: 8 Assets aktualisiert",
-    "type": "SIGNAL_UPDATE",
-    "change_count": 8,
-    "changes": [
-      {
-        "symbol": "TRADEGATE:SAP",
-        "name": "SAP SE",
-        "category": "Tradegate / EU",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "NEUTRAL",
-        "new_signal": "LONG",
-        "old_score": 62,
-        "new_score": 98,
-        "price": 201.7,
-        "setup_name": "🌟 A+ Konfluenz: degencoder Pocket/Trigger & Trendfolge",
-        "entry_range": [
-          200.14,
-          202.15
-        ],
-        "stop_loss": 188.86,
-        "take_profit_2": 246.86,
-        "reasons": [
-          "1D Trend über EMA 233 bullisch",
-          "1W Makro-Trend bullisch bestätigt",
-          "degencoder: 4h Institutional BUY Pocket (Lower Chaos < RFE 233)",
-          "🌟 degencoder: 1h Good Buy Signal (Blaues Dreieck Umkehrkerze)"
-        ],
-        "primary_timeframe": "1h",
-        "timeframe_label": "1h Fast Swing",
-        "holding_period": "6–24 Std.",
-        "change_reason": "Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend über EMA 233 bullisch).",
-        "note": "3-Säulen-Konfluenz (98%): Makro-Trend intakt, Zone bestätigt, Reversal-Trigger aktiv (1D Trend über EMA 233 bullisch).",
-        "evaluated_by": "quantitative_engine"
-      },
-      {
-        "symbol": "TRADEGATE:2PP",
-        "name": "PayPal (Tradegate)",
-        "category": "Tradegate / EU",
-        "change_type": "SETUP_UPDATE",
-        "old_signal": "LONG",
-        "new_signal": "LONG",
-        "old_score": 95,
-        "new_score": 95,
-        "price": 53.2,
-        "setup_name": "Hypothese 1: SMC Order Block [R5] Confirmed Retest",
-        "entry_range": [
-          52.62,
-          53.15
-        ],
-        "stop_loss": 52.54,
-        "take_profit_2": 54.79,
-        "reasons": [
-          "1D Trend über EMA 233 bullisch",
-          "1W Makro-Trend bullisch bestätigt",
-          "SMC OB: 4h Bullish Order Block [R5] Retest",
-          "SMC FVG: 4h Bullish Imbalance (53.0 - 53.72)"
-        ],
-        "primary_timeframe": "4h",
-        "timeframe_label": "4h Core Swing",
-        "holding_period": "2–5 Tage",
-        "change_reason": "Setup-Update: Wechsel auf 'Hypothese 1: SMC Order Block [R5] Confirmed Retest' (1D Trend über EMA 233 bullisch).",
-        "note": "3-Säulen-Konfluenz (95%): Makro-Trend intakt, Zone bestätigt, Reversal-Trigger aktiv (1D Trend über EMA 233 bullisch).",
-        "evaluated_by": "quantitative_engine"
-      },
-      {
-        "symbol": "TRADEGATE:TL0",
-        "name": "Tesla (Tradegate)",
-        "category": "Tradegate / EU",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "NEUTRAL",
-        "new_signal": "LONG",
-        "old_score": 62,
-        "new_score": 88,
-        "price": 346.3,
-        "setup_name": "Hypothese 1: SMC Support Reversal",
-        "entry_range": [
-          340.06,
-          343.49
-        ],
-        "stop_loss": 330.8,
-        "take_profit_2": 384.8,
-        "reasons": [
-          "1D Trend über EMA 233 bullisch",
-          "1W Makro-Trend bullisch bestätigt",
-          "SMC: Kurs im 4h Golden Pocket (344.1 - 346.35)",
-          "SMC FVG: 4h Bullish Imbalance (340.3 - 346.1)"
-        ],
-        "primary_timeframe": "4h",
-        "timeframe_label": "4h Core Swing",
-        "holding_period": "2–5 Tage",
-        "change_reason": "Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend über EMA 233 bullisch).",
-        "note": "3-Säulen-Konfluenz (88%): Makro-Trend intakt, Zone bestätigt, Reversal-Trigger aktiv (1D Trend über EMA 233 bullisch).",
-        "evaluated_by": "quantitative_engine"
-      },
-      {
-        "symbol": "TRADEGATE:SIE",
-        "name": "Siemens",
-        "category": "Tradegate / EU",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "NEUTRAL",
-        "new_signal": "LONG",
-        "old_score": 62,
-        "new_score": 88,
-        "price": 270.3,
-        "setup_name": "Hypothese 1: SMC Support Reversal",
-        "entry_range": [
-          268.44,
-          271.14
-        ],
-        "stop_loss": 261.13,
-        "take_profit_2": 303.75,
-        "reasons": [
-          "1D Trend über EMA 233 bullisch",
-          "1W Makro-Trend bullisch bestätigt",
-          "SMC: Kurs im 4h Golden Pocket (271.82 - 272.77)",
-          "SMC FVG: 4h Bullish Imbalance (269.0 - 271.4)"
-        ],
-        "primary_timeframe": "4h",
-        "timeframe_label": "4h Core Swing",
-        "holding_period": "2–5 Tage",
-        "change_reason": "Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend über EMA 233 bullisch).",
-        "note": "3-Säulen-Konfluenz (88%): Makro-Trend intakt, Zone bestätigt, Reversal-Trigger aktiv (1D Trend über EMA 233 bullisch).",
-        "evaluated_by": "quantitative_engine"
-      },
-      {
-        "symbol": "TRADEGATE:SPX",
-        "name": "S&P 500 (Tradegate)",
-        "category": "Tradegate / EU",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "NEUTRAL",
-        "new_signal": "SHORT",
-        "old_score": 52,
-        "new_score": 88,
-        "price": 128.16,
-        "setup_name": "Hypothese 1: Bearish Confluence Reversal",
-        "entry_range": [
-          126.03,
-          127.29
-        ],
-        "stop_loss": 133.4,
-        "take_profit_2": 101.36,
-        "reasons": [
-          "1D Trend unter EMA 233 bärisch",
-          "SMC OB: 4h Bearish Order Block [R8] Retest",
-          "Aktiv: 1h Versteckte Bärische Divergenz (Trendfolge)",
-          "Aktiv: 1h Reguläre Bullische Divergenz (Reversal)"
-        ],
-        "primary_timeframe": "4h",
-        "timeframe_label": "4h Core Swing",
-        "holding_period": "2–5 Tage",
-        "change_reason": "Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend unter EMA 233 bärisch).",
-        "note": "3-Säulen-Erschöpfung (88%): Makro-Bärenmarkt aktiv, Widerstandszone bestätigt, Sell-Trigger aktiv.",
-        "evaluated_by": "quantitative_engine"
-      },
-      {
-        "symbol": "NYSE:CAG",
-        "name": "Conagra Brands",
-        "category": "Consumer",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "NEUTRAL",
-        "new_signal": "LONG",
-        "old_score": 50,
-        "new_score": 88,
-        "price": 15.22,
-        "setup_name": "Hypothese 1: SMC Support Reversal",
-        "entry_range": [
-          15.09,
-          15.24
-        ],
-        "stop_loss": 14.68,
-        "take_profit_2": 17.07,
-        "reasons": [
-          "1D Trend über EMA 233 bullisch",
-          "1W Makro-Trend bullisch bestätigt",
-          "SMC OB: 4h Bearish Order Block [R2] Retest",
-          "SMC: Kurs im 1D Golden Pocket (15.17 - 15.29)"
-        ],
-        "primary_timeframe": "4h",
-        "timeframe_label": "4h Core Swing",
-        "holding_period": "2–5 Tage",
-        "change_reason": "Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend über EMA 233 bullisch).",
-        "note": "3-Säulen-Konfluenz (88%): Makro-Trend intakt, Zone bestätigt, Reversal-Trigger aktiv (1D Trend über EMA 233 bullisch).",
-        "evaluated_by": "quantitative_engine"
-      },
-      {
-        "symbol": "NASDAQ:GOOG",
-        "name": "Alphabet (Google)",
-        "category": "Big Tech",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "SHORT",
-        "new_signal": "NEUTRAL",
-        "old_score": 85,
-        "new_score": 62,
-        "price": 278.47,
-        "setup_name": "Beobachten / Warten auf Short-Trigger am Widerstand",
-        "entry_range": [
-          278.56,
-          278.56
-        ],
-        "stop_loss": 270.2,
-        "take_profit_2": 295.27,
-        "reasons": [
-          "1D Trend unter EMA 233 bärisch",
-          "Aktiv: 4h Versteckte Bärische Divergenz (Trendfolge)",
-          "Aktiv: 1D Versteckte Bärische Divergenz (Trendfolge)",
-          "Aktiv: 1D Reguläre Bullische Divergenz (Reversal)"
-        ],
-        "primary_timeframe": "4h",
-        "timeframe_label": "4h Lauerstellung",
-        "holding_period": "Warten auf Trigger",
-        "change_reason": "Ausstieg/Invalidierung: Setup nicht mehr aktiv (1D Trend unter EMA 233 bärisch).",
-        "note": "Makro-Bärenmarkt aktiv: Temporäre Erholungen auf 1h/4h stellen Bärenmarktrallyes dar.",
-        "evaluated_by": "quantitative_engine"
-      },
-      {
-        "symbol": "TRADEGATE:1YD",
-        "name": "Eli Lilly (Tradegate)",
-        "category": "Tradegate / EU",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "LONG",
-        "new_signal": "NEUTRAL",
-        "old_score": 88,
-        "new_score": 60,
-        "price": 307.6,
-        "setup_name": "Beobachten / Warten auf Short-Trigger am Widerstand",
-        "entry_range": [
-          302.7,
-          302.7
-        ],
-        "stop_loss": 293.62,
-        "take_profit_2": 320.86,
-        "reasons": [
-          "1D Trend unter EMA 233 bärisch",
-          "1W Makro-Trend bärisch bestätigt",
-          "SMC FVG: 1D Bullish Imbalance (287.95 - 305.0)",
-          "Aktiv: 1h Reguläre Bärische Divergenz (Reversal)"
-        ],
-        "primary_timeframe": "4h",
-        "timeframe_label": "4h Lauerstellung",
-        "holding_period": "Warten auf Trigger",
-        "change_reason": "Ausstieg/Invalidierung: Setup nicht mehr aktiv (1D Trend unter EMA 233 bärisch).",
-        "note": "Makro-Bärenmarkt aktiv: Temporäre Erholungen auf 1h/4h stellen Bärenmarktrallyes dar.",
-        "evaluated_by": "quantitative_engine"
-      }
-    ],
-    "notification_sent": true,
-    "provider": "telegram",
-    "raw_message": "🔄 Folgende 8 Einstufungen haben sich geändert:\n\n🟢 SAP SE (SAP):\n   Signalwechsel: NEUTRAL ➔ LONG (Score: 98%)\n   💡 Grund: Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend über EMA 233 bullisch).\n   📝 KI-Rationale: 3-Säulen-Konfluenz (98%): Makro-Trend intakt, Zone bestätigt, Reversal-Trigger aktiv (1D Trend über EMA 233 bullisch)....\n   Setup: 🌟 A+ Konfluenz: degencoder Pocket/Trigger & Trendfolge\n   ⏱️ Handlungs-Chart: 1h Chart · 1h Fast Swing (6–24 Std.)\n   Entry: 200.14 | SL: 188.86 | TP2: 246.86\n\n🟢 PayPal (Tradegate) (2PP):\n   Score-Sprung: 95% ➔ 95% (LONG)\n   💡 Grund: Setup-Update: Wechsel auf 'Hypothese 1: SMC Order Block [R5] Confirmed Retest' (1D Trend über EMA 233 bullisch).\n   📝 KI-Rationale: 3-Säulen-Konfluenz (95%): Makro-Trend intakt, Zone bestätigt, Reversal-Trigger aktiv (1D Trend über EMA 233 bullisch)....\n   Setup: Hypothese 1: SMC Order Block [R5] Confirmed Retest\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Core Swing (2–5 Tage)\n   Entry: 52.62 | SL: 52.54 | TP2: 54.79\n\n🟢 Tesla (Tradegate) (TL0):\n   Signalwechsel: NEUTRAL ➔ LONG (Score: 88%)\n   💡 Grund: Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend über EMA 233 bullisch).\n   📝 KI-Rationale: 3-Säulen-Konfluenz (88%): Makro-Trend intakt, Zone bestätigt, Reversal-Trigger aktiv (1D Trend über EMA 233 bullisch)....\n   Setup: Hypothese 1: SMC Support Reversal\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Core Swing (2–5 Tage)\n   Entry: 340.06 | SL: 330.80 | TP2: 384.80\n\n🟢 Siemens (SIE):\n   Signalwechsel: NEUTRAL ➔ LONG (Score: 88%)\n   💡 Grund: Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend über EMA 233 bullisch).\n   📝 KI-Rationale: 3-Säulen-Konfluenz (88%): Makro-Trend intakt, Zone bestätigt, Reversal-Trigger aktiv (1D Trend über EMA 233 bullisch)....\n   Setup: Hypothese 1: SMC Support Reversal\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Core Swing (2–5 Tage)\n   Entry: 268.44 | SL: 261.13 | TP2: 303.75\n\n🔴 S&P 500 (Tradegate) (SPX):\n   Signalwechsel: NEUTRAL ➔ SHORT (Score: 88%)\n   💡 Grund: Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend unter EMA 233 bärisch).\n   📝 KI-Rationale: 3-Säulen-Erschöpfung (88%): Makro-Bärenmarkt aktiv, Widerstandszone bestätigt, Sell-Trigger aktiv....\n   Setup: Hypothese 1: Bearish Confluence Reversal\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Core Swing (2–5 Tage)\n   Entry: 126.03 | SL: 133.40 | TP2: 101.36\n\n🟢 Conagra Brands (CAG):\n   Signalwechsel: NEUTRAL ➔ LONG (Score: 88%)\n   💡 Grund: Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend über EMA 233 bullisch).\n   📝 KI-Rationale: 3-Säulen-Konfluenz (88%): Makro-Trend intakt, Zone bestätigt, Reversal-Trigger aktiv (1D Trend über EMA 233 bullisch)....\n   Setup: Hypothese 1: SMC Support Reversal\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Core Swing (2–5 Tage)\n   Entry: 15.09 | SL: 14.68 | TP2: 17.07\n\n... und 2 weitere Änderungen.\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
   }
 ]
