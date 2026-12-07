@@ -1,5 +1,60 @@
 [
   {
+    "id": "evt_20261207_163354",
+    "timestamp": "2026-12-07T16:33:54.677266+00:00",
+    "timestamp_display": "07.12.2026 16:33 UTC",
+    "title": "🔔 TV-Signaländerung: 1 Asset aktualisiert",
+    "type": "SIGNAL_UPDATE",
+    "change_count": 1,
+    "changes": [
+      {
+        "symbol": "TRADEGATE:A1TNDG",
+        "name": "A1TNDG (Tradegate)",
+        "category": "Tradegate / EU",
+        "change_type": "HTF_REVERSAL_WATCH",
+        "old_signal": "NEUTRAL",
+        "new_signal": "NEUTRAL",
+        "old_score": 52,
+        "new_score": 55,
+        "price": 94.75,
+        "setup_name": "Beobachten / Warten auf Strukturbruch (CHoCH) bzw. Short-Trigger am Widerstand",
+        "setup_family": "WAITING_OBSERVATION",
+        "entry_range": [
+          0.0,
+          0.0
+        ],
+        "stop_loss": 0.0,
+        "take_profit_2": 0.0,
+        "reasons": [
+          "HTF/LTF-Struktur: Alle Zeitebenen (1W RSI 27.35, 1D RSI 39.75 im neutralen Kanal, 4h RSI 41.61, 1h RSI 42.08) sind BEARISH; ein Long gegen den intakten 1D-Bärenmarkt ist gemäß Counter-Trend-Gate (Min-Score 95%) und Sektor-Filter 'Tradegate / EU' (Underperforming, Min-Score 92%) bei math_score 68 und active_setup=false ausgeschlossen.",
+          "SMC / FVG / GP Level: Kein aktiver Order Block (null), kein aktives FVG (null) und kein Golden Pocket (1D & 4h in_gp=false); lediglich 1D_buy_pocket=true sowie 4h/1h Potential Buy Signal (Dreieck) und Buy Area (Grünes Kreuz) ohne bestätigtes Good Buy Signal.",
+          "VSA / Divergenz: 4h und 1h zeigen Climax Volume sowie reguläre/versteckte bullische Divergenzen (1D/4h), auf 1h besteht jedoch zugleich eine versteckte bärische Divergenz; gemäß AX-04 und AX-08 fehlt ein bestätigter Kerzenschluss mit MSS/CHoCH auf 1h/4h."
+        ],
+        "primary_timeframe": "4h",
+        "timeframe_label": "4h Lauerstellung",
+        "holding_period": "Warten auf Trigger",
+        "change_reason": "Risiko-Update: SL/TP angepasst (SL: 0.00, TP2: 0.00).",
+        "note": "A1TNDG (94.75) befindet sich übergeordnet auf 1W, 1D, 4h und 1h in einem intakten Bärenmarkt, notiert jedoch bereits im 1D degencoder Buy Pocket bei stark überverkauftem 1W-RSI (27.35) und Climax Volume auf 4h/1h. Ein Long-Einstieg wäre ein hochriskanter Counter-Trend-Trade ohne aktiven Order Block, FVG oder Golden Pocket und ohne bestätigten Strukturbruch (MSS/CHoCH, AX-04/AX-08), während ein Short direkt in das 1D Buy Pocket und die bullischen 1D/4h-Divergenzen hinein ein negatives Chance-Risiko-Profil aufweist. Zur Kapitalerhaltung und Hysterese-Wahrung (previous_signal=NEUTRAL) bleibt die Einstufung strikt NEUTRAL; ein Setup wird erst bei klarem 4h/1h-CHoCH mit Struktur-Retest oder nach einer Bärenmarktrallye am Widerstand mit validem Short-Trigger relevant.",
+        "evaluated_by": "gemini-4-hydrogen [high]",
+        "htf_reversal_watch": {
+          "direction": "LONG",
+          "timeframe": "1D",
+          "label": "🔭 1D Reversal Watch (LONG)",
+          "factors": [
+            "1D degencoder Buy-Signal",
+            "1D Reg. Bullische Divergenz",
+            "1D VSA Volumen-Spike (5.3x)"
+          ],
+          "ema233_distance_pct": -2.32,
+          "invalidation_level": 91.69
+        }
+      }
+    ],
+    "notification_sent": false,
+    "provider": "telegram",
+    "raw_message": "🔄 Folgende 1 Einstufungen haben sich geändert:\n\n⚪ A1TNDG (Tradegate) (A1TNDG):\n   Score-Sprung: 52% ➔ 55% (NEUTRAL)\n   💡 Grund: Risiko-Update: SL/TP angepasst (SL: 0.00, TP2: 0.00).\n   📝 KI-Rationale: A1TNDG (94.75) befindet sich übergeordnet auf 1W, 1D, 4h und 1h in einem intakten Bärenmarkt, notiert jedoch bereits im 1D degenco...\n   Setup: Beobachten / Warten auf Strukturbruch (CHoCH) bzw. Short-Trigger am Widerstand\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
+  },
+  {
     "id": "evt_20261207_140535",
     "timestamp": "2026-12-07T14:05:35.013884+00:00",
     "timestamp_display": "07.12.2026 14:05 UTC",
@@ -16766,78 +16821,5 @@
     "notification_sent": false,
     "provider": "telegram",
     "raw_message": "🔄 Folgende 2 Einstufungen haben sich geändert:\n\n⚪ Apple (Tradegate) (APC):\n   Signalwechsel: LONG ➔ NEUTRAL (Score: 58%)\n   💡 Grund: Ausstieg/Invalidierung: Setup nicht mehr aktiv (Makro-Trend (1W & 1D) ist intakt bullisch über dem 233 EMA; die 1h-Schwäche stellt einen klassischen taktischen Pullback dar (kein Short-Signal).).\n   📝 KI-Rationale: Apple konsolidiert im Rahmen eines gesunden Rücksetzers innerhalb des übergeordneten Bullenmarktes und läuft die institutionelle I...\n   Setup: Beobachten / Lauerstellung am Support (Buy the Dip)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n⚪ S&P 500 (Tradegate) (SPX):\n   Signalwechsel: SHORT ➔ NEUTRAL (Score: 52%)\n   💡 Grund: Ausstieg/Invalidierung: Setup nicht mehr aktiv (1D-Makrotrend ist bärisch, während 4h und 1h Erholungsbewegungen zeigen (Whipsaw-Gefahr).).\n   📝 KI-Rationale: Der S&P 500 auf Tradegate befindet sich in einer untergeordneten Bärenmarktrallye gegen den übergeordneten 1D-Abwärtstrend. Da der...\n   Setup: Beobachten / Warten auf Short-Trigger am Widerstand\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
-  },
-  {
-    "id": "evt_20261118_110650",
-    "timestamp": "2026-11-18T11:06:50.612067+00:00",
-    "timestamp_display": "18.11.2026 11:06 UTC",
-    "title": "🔔 TV-Signaländerung: 2 Assets aktualisiert",
-    "type": "SIGNAL_UPDATE",
-    "change_count": 2,
-    "changes": [
-      {
-        "symbol": "TRADEGATE:SPX",
-        "name": "S&P 500 (Tradegate)",
-        "category": "Tradegate / EU",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "NEUTRAL",
-        "new_signal": "SHORT",
-        "old_score": 52,
-        "new_score": 91,
-        "price": 129.88,
-        "setup_name": "Hypothese 2: degencoder Indicator Sell Signal",
-        "entry_range": [
-          129.72,
-          131.02
-        ],
-        "stop_loss": 133.4,
-        "take_profit_2": 118.01,
-        "reasons": [
-          "1D Trend unter EMA 233 bärisch",
-          "SMC OB: 4h Bearish Order Block [R12] Retest",
-          "🌟 degencoder: 1h Good Sell Signal (Kreis Top-Erschöpfung)",
-          "Aktiv: 1h Versteckte Bullische Divergenz (Trendfolge)"
-        ],
-        "primary_timeframe": "1h",
-        "timeframe_label": "1h Fast Swing",
-        "holding_period": "6–24 Std.",
-        "change_reason": "Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend unter EMA 233 bärisch).",
-        "note": "3-Säulen-Erschöpfung (91%): Makro-Bärenmarkt aktiv, Widerstandszone bestätigt, Sell-Trigger aktiv.",
-        "evaluated_by": "quantitative_engine"
-      },
-      {
-        "symbol": "TRADEGATE:APC",
-        "name": "Apple (Tradegate)",
-        "category": "Tradegate / EU",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "NEUTRAL",
-        "new_signal": "LONG",
-        "old_score": 68,
-        "new_score": 88,
-        "price": 319.85,
-        "setup_name": "Hypothese 1: SMC Support Reversal",
-        "entry_range": [
-          316.45,
-          319.64
-        ],
-        "stop_loss": 307.83,
-        "take_profit_2": 358.1,
-        "reasons": [
-          "1D Trend über EMA 233 bullisch",
-          "1W Makro-Trend bullisch bestätigt",
-          "SMC FVG: 4h Bullish Imbalance (314.75 - 319.55)",
-          "SMC FVG: 1D Bullish Imbalance (316.0 - 320.1)"
-        ],
-        "primary_timeframe": "1W",
-        "timeframe_label": "3D/1W Makro",
-        "holding_period": "Mehrere Wochen",
-        "change_reason": "Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend über EMA 233 bullisch).",
-        "note": "3-Säulen-Konfluenz (88%): Makro-Trend intakt, Zone bestätigt, Reversal-Trigger aktiv (1D Trend über EMA 233 bullisch).",
-        "evaluated_by": "quantitative_engine"
-      }
-    ],
-    "notification_sent": true,
-    "provider": "telegram",
-    "raw_message": "🔄 Folgende 2 Einstufungen haben sich geändert:\n\n🔴 S&P 500 (Tradegate) (SPX):\n   Signalwechsel: NEUTRAL ➔ SHORT (Score: 91%)\n   💡 Grund: Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend unter EMA 233 bärisch).\n   📝 KI-Rationale: 3-Säulen-Erschöpfung (91%): Makro-Bärenmarkt aktiv, Widerstandszone bestätigt, Sell-Trigger aktiv....\n   Setup: Hypothese 2: degencoder Indicator Sell Signal\n   ⏱️ Handlungs-Chart: 1h Chart · 1h Fast Swing (6–24 Std.)\n   Entry: 129.72 | SL: 133.40 | TP2: 118.01\n\n🟢 Apple (Tradegate) (APC):\n   Signalwechsel: NEUTRAL ➔ LONG (Score: 88%)\n   💡 Grund: Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend über EMA 233 bullisch).\n   📝 KI-Rationale: 3-Säulen-Konfluenz (88%): Makro-Trend intakt, Zone bestätigt, Reversal-Trigger aktiv (1D Trend über EMA 233 bullisch)....\n   Setup: Hypothese 1: SMC Support Reversal\n   ⏱️ Handlungs-Chart: 1W Chart · 3D/1W Makro (Mehrere Wochen)\n   Entry: 316.45 | SL: 307.83 | TP2: 358.10\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
   }
 ]
