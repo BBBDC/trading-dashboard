@@ -1,5 +1,60 @@
 [
   {
+    "id": "evt_20261207_080154",
+    "timestamp": "2026-12-07T08:01:54.201510+00:00",
+    "timestamp_display": "07.12.2026 08:01 UTC",
+    "title": "🔔 TV-Signaländerung: 1 Asset aktualisiert",
+    "type": "SIGNAL_UPDATE",
+    "change_count": 1,
+    "changes": [
+      {
+        "symbol": "XETR:MUV2",
+        "name": "Munich Re",
+        "category": "Deutsche Aktien",
+        "change_type": "HTF_REVERSAL_WATCH",
+        "old_signal": "NEUTRAL",
+        "new_signal": "NEUTRAL",
+        "old_score": 62,
+        "new_score": 62,
+        "price": 571.4,
+        "setup_name": "🔭 HTF Reversal Watch (1W SHORT)",
+        "setup_family": "GENERIC_CONFLUENCE",
+        "entry_range": [
+          571.4,
+          571.4
+        ],
+        "stop_loss": 554.26,
+        "take_profit_2": 605.68,
+        "reasons": [
+          "1D Trend über EMA 233 bullisch",
+          "1W Makro-Trend bullisch bestätigt",
+          "degencoder: 1h Potential Buy Signal",
+          "🟢 degencoder: 1h Buy Area (Grünes Kreuz am Band-Boden)"
+        ],
+        "primary_timeframe": "4h",
+        "timeframe_label": "4h Beobachtung",
+        "holding_period": "Konsolidierung",
+        "change_reason": "HTF Trendwende-Alarm (1W SHORT): 1W degencoder Sell-Signal, 1W VSA Volumen-Spike (1.2x).",
+        "note": "🔭 HTF REVERSAL WATCH (1W SHORT): 1W degencoder Sell-Signal, 1W VSA Volumen-Spike (1.2x) · Abstand zur EMA233: +8.4% (Stufe-1-Alarm, Auto-Trade wartet auf EMA233/4h-Bestätigung).",
+        "evaluated_by": "quantitative_engine",
+        "htf_reversal_watch": {
+          "direction": "SHORT",
+          "timeframe": "1W",
+          "label": "🔭 1W Reversal Watch (SHORT)",
+          "factors": [
+            "1W degencoder Sell-Signal",
+            "1W VSA Volumen-Spike (1.2x)"
+          ],
+          "ema233_distance_pct": 8.42,
+          "invalidation_level": 645.75
+        }
+      }
+    ],
+    "notification_sent": false,
+    "provider": "telegram",
+    "raw_message": "🔄 Folgende 1 Einstufungen haben sich geändert:\n\n⚪ Munich Re (MUV2):\n   Score-Sprung: 62% ➔ 62% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1W SHORT): 1W degencoder Sell-Signal, 1W VSA Volumen-Spike (1.2x).\n   📝 KI-Rationale: 🔭 HTF REVERSAL WATCH (1W SHORT): 1W degencoder Sell-Signal, 1W VSA Volumen-Spike (1.2x) · Abstand zur EMA233: +8.4% (Stufe-1-Alarm...\n   Setup: 🔭 HTF Reversal Watch (1W SHORT)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Beobachtung (Konsolidierung)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
+  },
+  {
     "id": "evt_20261207_073438",
     "timestamp": "2026-12-07T07:34:38.230575+00:00",
     "timestamp_display": "07.12.2026 07:34 UTC",
@@ -16363,108 +16418,5 @@
     "notification_sent": false,
     "provider": "telegram",
     "raw_message": "🔄 Folgende 1 Einstufungen haben sich geändert:\n\n🔴 UKX (UKX):\n   Score-Sprung: 98% ➔ 85% (SHORT)\n   💡 Grund: Konfluenz-Veränderung: Score springt von 98% auf 85% (1D Trend unter EMA 233 bärisch).\n   📝 KI-Rationale: 3-Säulen-Erschöpfung (85%): Makro-Bärenmarkt aktiv, Widerstandszone bestätigt, Sell-Trigger aktiv....\n   Setup: Hypothese 1: Bearish Confluence Reversal\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Core Swing (2–5 Tage)\n   Entry: 10,668.48 | SL: 11,064.01 | TP2: 9,380.34\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
-  },
-  {
-    "id": "evt_20261117_210058",
-    "timestamp": "2026-11-17T21:00:58.510295+00:00",
-    "timestamp_display": "17.11.2026 21:00 UTC",
-    "title": "🔔 TV-Signaländerung: 3 Assets aktualisiert",
-    "type": "SIGNAL_UPDATE",
-    "change_count": 3,
-    "changes": [
-      {
-        "symbol": "TRADEGATE:2PP",
-        "name": "PayPal (Tradegate)",
-        "category": "Tradegate / EU",
-        "change_type": "SCORE_JUMP",
-        "old_signal": "LONG",
-        "new_signal": "LONG",
-        "old_score": 85,
-        "new_score": 95,
-        "price": 52.95,
-        "setup_name": "Hypothese 1: SMC Order Block [R6] Confirmed Retest",
-        "entry_range": [
-          52.7,
-          53.23
-        ],
-        "stop_loss": 52.54,
-        "take_profit_2": 55.15,
-        "reasons": [
-          "1D Trend über EMA 233 bullisch",
-          "1W Makro-Trend bullisch bestätigt",
-          "SMC OB: 4h Bullish Order Block [R6] Retest",
-          "SMC FVG: 4h Bullish Imbalance (52.08 - 53.15)"
-        ],
-        "primary_timeframe": "4h",
-        "timeframe_label": "4h Core Swing",
-        "holding_period": "2–5 Tage",
-        "change_reason": "Konfluenz-Veränderung: Score springt von 85% auf 95% (1D Trend über EMA 233 bullisch).",
-        "note": "3-Säulen-Konfluenz (95%): Makro-Trend intakt, Zone bestätigt, Reversal-Trigger aktiv (1D Trend über EMA 233 bullisch).",
-        "evaluated_by": "quantitative_engine"
-      },
-      {
-        "symbol": "TRADEGATE:TL0",
-        "name": "Tesla (Tradegate)",
-        "category": "Tradegate / EU",
-        "change_type": "SCORE_JUMP",
-        "old_signal": "LONG",
-        "new_signal": "LONG",
-        "old_score": 98,
-        "new_score": 88,
-        "price": 344.9,
-        "setup_name": "Hypothese 1: SMC Support Reversal",
-        "entry_range": [
-          341.0,
-          344.44
-        ],
-        "stop_loss": 331.72,
-        "take_profit_2": 385.85,
-        "reasons": [
-          "1D Trend über EMA 233 bullisch",
-          "1W Makro-Trend bullisch bestätigt",
-          "SMC: Kurs im 4h Golden Pocket (343.36 - 345.57)",
-          "SMC FVG: 4h Bullish Imbalance (339.05 - 344.2)"
-        ],
-        "primary_timeframe": "4h",
-        "timeframe_label": "4h Core Swing",
-        "holding_period": "2–5 Tage",
-        "change_reason": "Konfluenz-Veränderung: Score springt von 98% auf 88% (1D Trend über EMA 233 bullisch).",
-        "note": "3-Säulen-Konfluenz (88%): Makro-Trend intakt, Zone bestätigt, Reversal-Trigger aktiv (1D Trend über EMA 233 bullisch).",
-        "evaluated_by": "quantitative_engine"
-      },
-      {
-        "symbol": "TRADEGATE:SIE",
-        "name": "Siemens",
-        "category": "Tradegate / EU",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "LONG",
-        "new_signal": "NEUTRAL",
-        "old_score": 88,
-        "new_score": 60,
-        "price": 270.8,
-        "setup_name": "Beobachten / Warten auf Short-Trigger am Widerstand",
-        "entry_range": [
-          270.05,
-          270.05
-        ],
-        "stop_loss": 261.95,
-        "take_profit_2": 286.25,
-        "reasons": [
-          "1D Trend unter EMA 233 bärisch",
-          "SMC FVG: 4h Bullish Imbalance (269.0 - 271.4)",
-          "Aktiv: 1h Reguläre Bullische Divergenz (Reversal)",
-          "Aktiv: 1h Versteckte Bärische Divergenz (Trendfolge)"
-        ],
-        "primary_timeframe": "4h",
-        "timeframe_label": "4h Lauerstellung",
-        "holding_period": "Warten auf Trigger",
-        "change_reason": "Ausstieg/Invalidierung: Setup nicht mehr aktiv (1D Trend unter EMA 233 bärisch).",
-        "note": "Makro-Bärenmarkt aktiv: Temporäre Erholungen auf 1h/4h stellen Bärenmarktrallyes dar.",
-        "evaluated_by": "quantitative_engine"
-      }
-    ],
-    "notification_sent": true,
-    "provider": "telegram",
-    "raw_message": "🔄 Folgende 3 Einstufungen haben sich geändert:\n\n🟢 PayPal (Tradegate) (2PP):\n   Score-Sprung: 85% ➔ 95% (LONG)\n   💡 Grund: Konfluenz-Veränderung: Score springt von 85% auf 95% (1D Trend über EMA 233 bullisch).\n   📝 KI-Rationale: 3-Säulen-Konfluenz (95%): Makro-Trend intakt, Zone bestätigt, Reversal-Trigger aktiv (1D Trend über EMA 233 bullisch)....\n   Setup: Hypothese 1: SMC Order Block [R6] Confirmed Retest\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Core Swing (2–5 Tage)\n   Entry: 52.70 | SL: 52.54 | TP2: 55.15\n\n🟢 Tesla (Tradegate) (TL0):\n   Score-Sprung: 98% ➔ 88% (LONG)\n   💡 Grund: Konfluenz-Veränderung: Score springt von 98% auf 88% (1D Trend über EMA 233 bullisch).\n   📝 KI-Rationale: 3-Säulen-Konfluenz (88%): Makro-Trend intakt, Zone bestätigt, Reversal-Trigger aktiv (1D Trend über EMA 233 bullisch)....\n   Setup: Hypothese 1: SMC Support Reversal\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Core Swing (2–5 Tage)\n   Entry: 341.00 | SL: 331.72 | TP2: 385.85\n\n⚪ Siemens (SIE):\n   Signalwechsel: LONG ➔ NEUTRAL (Score: 60%)\n   💡 Grund: Ausstieg/Invalidierung: Setup nicht mehr aktiv (1D Trend unter EMA 233 bärisch).\n   📝 KI-Rationale: Makro-Bärenmarkt aktiv: Temporäre Erholungen auf 1h/4h stellen Bärenmarktrallyes dar....\n   Setup: Beobachten / Warten auf Short-Trigger am Widerstand\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
   }
 ]
