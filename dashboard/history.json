@@ -1,5 +1,59 @@
 [
   {
+    "id": "evt_20261207_173246",
+    "timestamp": "2026-12-07T17:32:46.977075+00:00",
+    "timestamp_display": "07.12.2026 17:32 UTC",
+    "title": "🔔 TV-Signaländerung: 1 Asset aktualisiert",
+    "type": "SIGNAL_UPDATE",
+    "change_count": 1,
+    "changes": [
+      {
+        "symbol": "CRYPTOCAP:TOTAL",
+        "name": "Total Crypto Market Cap",
+        "category": "Krypto-Makro",
+        "change_type": "HTF_REVERSAL_WATCH",
+        "old_signal": "NEUTRAL",
+        "new_signal": "NEUTRAL",
+        "old_score": 58,
+        "new_score": 52,
+        "price": 1702282809263.0,
+        "setup_name": "Beobachten / Warten auf Short-Trigger am Widerstand",
+        "setup_family": "WAITING_OBSERVATION",
+        "entry_range": [
+          1737262172222.0,
+          1794614371660.0
+        ],
+        "stop_loss": 1815000000000.0,
+        "take_profit_2": 1560000000000.0,
+        "reasons": [
+          "HTF-Struktur: 1D (RSI 25.88) und 3D (RSI 26.71) sind klar BEARISH (1W noch BULLISH bei überverkauftem RSI 31.92); Erholungen bis in den Widerstand gelten im 1D-Bärenmarkt als Bärenmarktrallyes, weshalb trotz 1D_buy_pocket (true) kein LONG-Signal gegen den 1D/3D/4h/1h-Abwärtstrend zulässig ist.",
+          "SMC / FVG / Trigger-Gate: Der Kurs (1,703 Bio.) handelt aktuell innerhalb eines aktiven Bearish FVG (1,680 Bio. bis 1,795 Bio., Midline 1,737 Bio.), doch ohne aktiven Order Block und bei vollständig leeren degencoder-Triggern auf 4h ([]) und 1h ([]) greift das empirische Konfluenz-Gate (Score max. 68 %, AX-04).",
+          "VSA & Divergenzen: Auf 1D und 4h zeigen sich reguläre bullische Reversal-Divergenzen bei stark überverkauftem 1D/3D-RSI, während das Volumen auf 4h ('Low Volume') und 1h ('Normal Volume') keinen bestätigten VSA-Reversal-Impuls (>= 1.3x / AX-08) liefert."
+        ],
+        "primary_timeframe": "1D",
+        "timeframe_label": "1D Lauerstellung",
+        "holding_period": "Warten auf Trigger",
+        "change_reason": "HTF Trendwende-Alarm (1D LONG): 1D degencoder Buy-Signal, 1D Reg. Bullische Divergenz.",
+        "note": "Die Marktlage befindet sich im Spannungsfeld zwischen dem aktiven Bearish FVG als übergeordnetem Widerstand und einem stark überverkauften 1D/3D-Regime samt 1D Buy Pocket und bullischen Divergenzen auf 1D/4h. Da im Sektor Krypto-Makro (Status CAUTION, Min-Score >= 90 % bzw. >= 93 % nach AX-02, max. 2x Hebel) weder ein 1h/4h-Trigger noch ein struktureller CHoCH vorliegt, wird 'NEUTRAL' beibehalten. Ein Short-Einstieg wird erst nach einem Test der Bearish-FVG-Zone (Midline bis Top: 1,737–1,795 Bio.) mit bestätigtem bärischem Trigger ('Good Sell Signal' oder bärischer Divergenz), VSA-Bestätigung und MSS/CHoCH nach unten scharfgeschaltet.",
+        "evaluated_by": "gemini-4-hydrogen [high]",
+        "htf_reversal_watch": {
+          "direction": "LONG",
+          "timeframe": "1D",
+          "label": "🔭 1D Reversal Watch (LONG)",
+          "factors": [
+            "1D degencoder Buy-Signal",
+            "1D Reg. Bullische Divergenz"
+          ],
+          "ema233_distance_pct": -24.11,
+          "invalidation_level": 1272483451033.33
+        }
+      }
+    ],
+    "notification_sent": false,
+    "provider": "telegram",
+    "raw_message": "🔄 Folgende 1 Einstufungen haben sich geändert:\n\n⚪ Total Crypto Market Cap (TOTAL):\n   Score-Sprung: 58% ➔ 52% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1D LONG): 1D degencoder Buy-Signal, 1D Reg. Bullische Divergenz.\n   📝 KI-Rationale: Die Marktlage befindet sich im Spannungsfeld zwischen dem aktiven Bearish FVG als übergeordnetem Widerstand und einem stark überve...\n   Setup: Beobachten / Warten auf Short-Trigger am Widerstand\n   ⏱️ Handlungs-Chart: 1D Chart · 1D Lauerstellung (Warten auf Trigger)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
+  },
+  {
     "id": "evt_20261207_170437",
     "timestamp": "2026-12-07T17:04:37.330388+00:00",
     "timestamp_display": "07.12.2026 17:04 UTC",
@@ -16805,47 +16859,5 @@
     "notification_sent": true,
     "provider": "telegram",
     "raw_message": "🔄 Folgende 2 Einstufungen haben sich geändert:\n\n🔴 EWTUSDT (EWTUSDT):\n   Signalwechsel: NEUTRAL ➔ SHORT (Score: 88%)\n   💡 Grund: Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend unter EMA 233 bärisch).\n   📝 KI-Rationale: 3-Säulen-Erschöpfung (88%): Makro-Bärenmarkt aktiv, Widerstandszone bestätigt, Sell-Trigger aktiv....\n   Setup: Hypothese 1: Bearish Confluence Reversal\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Core Swing (2–5 Tage)\n   Entry: 0.25 | SL: 0.25 | TP2: 0.24\n\n🟢 Erdgas Future (NG1!):\n   Signalwechsel: NEUTRAL ➔ LONG (Score: 85%)\n   💡 Grund: Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend über EMA 233 bullisch).\n   📝 KI-Rationale: 3-Säulen-Konfluenz (85%): Makro-Trend intakt, Zone bestätigt, Reversal-Trigger aktiv (1D Trend über EMA 233 bullisch)....\n   Setup: Hypothese 1: SMC Support Reversal\n   ⏱️ Handlungs-Chart: 1W Chart · 3D/1W Makro (Mehrere Wochen)\n   Entry: 3.18 | SL: 3.10 | TP2: 3.59\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
-  },
-  {
-    "id": "evt_20261118_120510",
-    "timestamp": "2026-11-18T12:05:10.234369+00:00",
-    "timestamp_display": "18.11.2026 12:05 UTC",
-    "title": "🔔 TV-Signaländerung: 1 Asset aktualisiert",
-    "type": "SIGNAL_UPDATE",
-    "change_count": 1,
-    "changes": [
-      {
-        "symbol": "NYMEX:NG1!",
-        "name": "Erdgas Future",
-        "category": "Energie",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "LONG",
-        "new_signal": "NEUTRAL",
-        "old_score": 89,
-        "new_score": 62,
-        "price": 3.208,
-        "setup_name": "Beobachten / Lauerstellung am Support (Bullish FVG Retest)",
-        "entry_range": [
-          3.04,
-          3.118
-        ],
-        "stop_loss": 2.985,
-        "take_profit_2": 3.52,
-        "reasons": [
-          "Makro-Trend (1W & 1D) klar bullisch mit intakter Struktur über dem 233 EMA.",
-          "4h und 1h degencoder 'Good Sell' Gegen-Signale mahnen zur Vorsicht vor unmittelbaren Longs auf aktuellem Niveau.",
-          "Ein gesunder Rücksetzer in die Bullish FVG Zone (3.04 - 3.118) bietet potenzielle Asymmetrie nach Konsolidierung."
-        ],
-        "primary_timeframe": "4h",
-        "timeframe_label": "4h Lauerstellung",
-        "holding_period": "Warten auf Trigger",
-        "change_reason": "Ausstieg/Invalidierung: Setup nicht mehr aktiv (Makro-Trend (1W & 1D) klar bullisch mit intakter Struktur über dem 233 EMA.).",
-        "note": "Obwohl der 1D-Makrotrend unbestritten bullisch bleibt, signalisieren die untergeordneten 4h/1h 'Good Sell'-Trigger kurzfristigen Verkaufsdruck. Wir jagen den Kursen auf aktuellem Niveau (3.181) nicht hinterher. Eine Neuevaluierung für Long-Einstiege erfolgt erst bei einem kontrollierten Retest der bullischen FVG-Zone um 3.04-3.118 mit neuem Reversal-Trigger.",
-        "evaluated_by": "gemini-3.5-flash [AQ.Ab8...kcWw]"
-      }
-    ],
-    "notification_sent": false,
-    "provider": "telegram",
-    "raw_message": "🔄 Folgende 1 Einstufungen haben sich geändert:\n\n⚪ Erdgas Future (NG1!):\n   Signalwechsel: LONG ➔ NEUTRAL (Score: 62%)\n   💡 Grund: Ausstieg/Invalidierung: Setup nicht mehr aktiv (Makro-Trend (1W & 1D) klar bullisch mit intakter Struktur über dem 233 EMA.).\n   📝 KI-Rationale: Obwohl der 1D-Makrotrend unbestritten bullisch bleibt, signalisieren die untergeordneten 4h/1h 'Good Sell'-Trigger kurzfristigen V...\n   Setup: Beobachten / Lauerstellung am Support (Bullish FVG Retest)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
   }
 ]
