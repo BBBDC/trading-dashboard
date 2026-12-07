@@ -1,5 +1,59 @@
 [
   {
+    "id": "evt_20261207_073438",
+    "timestamp": "2026-12-07T07:34:38.230575+00:00",
+    "timestamp_display": "07.12.2026 07:34 UTC",
+    "title": "🔔 TV-Signaländerung: 1 Asset aktualisiert",
+    "type": "SIGNAL_UPDATE",
+    "change_count": 1,
+    "changes": [
+      {
+        "symbol": "TRADEGATE:A1TNDG",
+        "name": "A1TNDG (Tradegate)",
+        "category": "Tradegate / EU",
+        "change_type": "HTF_REVERSAL_WATCH",
+        "old_signal": "NEUTRAL",
+        "new_signal": "NEUTRAL",
+        "old_score": 52,
+        "new_score": 55,
+        "price": 94.5,
+        "setup_name": "Beobachten / Lauerstellung am Support (1D Buy Pocket ohne CHoCH & VSA-Bestätigung)",
+        "setup_family": "WAITING_OBSERVATION",
+        "entry_range": [
+          92.5,
+          94.5
+        ],
+        "stop_loss": 89.5,
+        "take_profit_2": 114.5,
+        "reasons": [
+          "HTF Struktur: Alle Timeframes (1W RSI 27.35, 1D RSI 38.15, 4h RSI 40.14, 1h RSI 39.84) sind BEARISH; ohne bestätigten Strukturbruch (MSS/CHoCH) gemäß [AX-04] bleibt jeder Konter-Long im Bärenmarkt unzulässig (Counter-Trend Min-Score 95%, Sektor 'Tradegate / EU' Min-Score 92%).",
+          "SMC / FVG / GP Level: Zwar liegt ein 1D Buy Pocket vor, jedoch fehlen sowohl ein Golden Pocket (in_gp: false) als auch aktive Order Blocks oder FVGs (beide null), und auf 4h/1h liegen nur 'Buy Area (Grünes Kreuz)' sowie 'Potential Buy Signal (Dreieck)' statt eines bestätigten 'Good Buy Signal' vor.",
+          "VSA / Divergenz: Auf 4h und 1h herrscht 'Very Low Volume', womit das Governor-Minimum (Min VSA Reversal = 1.3x) sowie [AX-08] verfehlt werden; zudem wirkt auf 4h eine versteckte bärische Divergenz den bullischen Divergenzen entgegen."
+        ],
+        "primary_timeframe": "4h",
+        "timeframe_label": "4h Lauerstellung",
+        "holding_period": "Warten auf Trigger",
+        "change_reason": "Risiko-Update: SL/TP angepasst (SL: 89.50, TP2: 114.50).",
+        "note": "Trotz aktivem 1D Buy Pocket sowie Buy-Area- und Potential-Buy-Signalen auf 4h/1h bei 94.5 befinden sich 1W, 1D, 4h und 1h geschlossen im bärischen Trend ohne bestätigten Strukturbruch (MSS/CHoCH). Da zudem sowohl auf 4h als auch auf 1h 'Very Low Volume' herrscht (VSA < 1.3x), kein Order Block oder FVG hinterlegt ist und das Buy-Pocket-Setup historisch schwach performte (30.0% Win-Rate), untersagen [AX-04] und der Quant-Governor einen verfrühten Counter-Trend-Einstieg. Kapitalerhalt hat Vorrang: Erst ein dynamischer Kerzenschluss mit Volumenschub (>= 1.3x) und klarem 1h/4h-CHoCH über das letzte Swing-High würde die Beobachtungszone (92.5–94.5) für ein maximal mit 2x gehebeltes Long-Setup aktivieren.",
+        "evaluated_by": "gemini-4-hydrogen [high]",
+        "htf_reversal_watch": {
+          "direction": "LONG",
+          "timeframe": "1D",
+          "label": "🔭 1D Reversal Watch (LONG)",
+          "factors": [
+            "1D degencoder Buy-Signal",
+            "1D Reg. Bullische Divergenz"
+          ],
+          "ema233_distance_pct": -2.67,
+          "invalidation_level": 92.84
+        }
+      }
+    ],
+    "notification_sent": false,
+    "provider": "telegram",
+    "raw_message": "🔄 Folgende 1 Einstufungen haben sich geändert:\n\n⚪ A1TNDG (Tradegate) (A1TNDG):\n   Score-Sprung: 52% ➔ 55% (NEUTRAL)\n   💡 Grund: Risiko-Update: SL/TP angepasst (SL: 89.50, TP2: 114.50).\n   📝 KI-Rationale: Trotz aktivem 1D Buy Pocket sowie Buy-Area- und Potential-Buy-Signalen auf 4h/1h bei 94.5 befinden sich 1W, 1D, 4h und 1h geschlos...\n   Setup: Beobachten / Lauerstellung am Support (1D Buy Pocket ohne CHoCH & VSA-Bestätigung)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
+  },
+  {
     "id": "evt_20261207_060404",
     "timestamp": "2026-12-07T06:04:04.064922+00:00",
     "timestamp_display": "07.12.2026 06:04 UTC",
@@ -16412,108 +16466,5 @@
     "notification_sent": true,
     "provider": "telegram",
     "raw_message": "🔄 Folgende 3 Einstufungen haben sich geändert:\n\n🟢 PayPal (Tradegate) (2PP):\n   Score-Sprung: 85% ➔ 95% (LONG)\n   💡 Grund: Konfluenz-Veränderung: Score springt von 85% auf 95% (1D Trend über EMA 233 bullisch).\n   📝 KI-Rationale: 3-Säulen-Konfluenz (95%): Makro-Trend intakt, Zone bestätigt, Reversal-Trigger aktiv (1D Trend über EMA 233 bullisch)....\n   Setup: Hypothese 1: SMC Order Block [R6] Confirmed Retest\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Core Swing (2–5 Tage)\n   Entry: 52.70 | SL: 52.54 | TP2: 55.15\n\n🟢 Tesla (Tradegate) (TL0):\n   Score-Sprung: 98% ➔ 88% (LONG)\n   💡 Grund: Konfluenz-Veränderung: Score springt von 98% auf 88% (1D Trend über EMA 233 bullisch).\n   📝 KI-Rationale: 3-Säulen-Konfluenz (88%): Makro-Trend intakt, Zone bestätigt, Reversal-Trigger aktiv (1D Trend über EMA 233 bullisch)....\n   Setup: Hypothese 1: SMC Support Reversal\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Core Swing (2–5 Tage)\n   Entry: 341.00 | SL: 331.72 | TP2: 385.85\n\n⚪ Siemens (SIE):\n   Signalwechsel: LONG ➔ NEUTRAL (Score: 60%)\n   💡 Grund: Ausstieg/Invalidierung: Setup nicht mehr aktiv (1D Trend unter EMA 233 bärisch).\n   📝 KI-Rationale: Makro-Bärenmarkt aktiv: Temporäre Erholungen auf 1h/4h stellen Bärenmarktrallyes dar....\n   Setup: Beobachten / Warten auf Short-Trigger am Widerstand\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
-  },
-  {
-    "id": "evt_20261117_195553",
-    "timestamp": "2026-11-17T19:55:53.074211+00:00",
-    "timestamp_display": "17.11.2026 19:55 UTC",
-    "title": "🔔 TV-Signaländerung: 3 Assets aktualisiert",
-    "type": "SIGNAL_UPDATE",
-    "change_count": 3,
-    "changes": [
-      {
-        "symbol": "TRADEGATE:TL0",
-        "name": "Tesla (Tradegate)",
-        "category": "Tradegate / EU",
-        "change_type": "SCORE_JUMP",
-        "old_signal": "LONG",
-        "new_signal": "LONG",
-        "old_score": 88,
-        "new_score": 98,
-        "price": 344.95,
-        "setup_name": "🌟 A+ Konfluenz: degencoder Pocket/Trigger & Trendfolge",
-        "entry_range": [
-          341.25,
-          344.69
-        ],
-        "stop_loss": 331.96,
-        "take_profit_2": 386.14,
-        "reasons": [
-          "1D Trend über EMA 233 bullisch",
-          "1W Makro-Trend bullisch bestätigt",
-          "SMC: Kurs im 4h Golden Pocket (344.1 - 346.35)",
-          "SMC FVG: 4h Bullish Imbalance (339.05 - 344.2)"
-        ],
-        "primary_timeframe": "4h",
-        "timeframe_label": "4h Core Swing",
-        "holding_period": "2–5 Tage",
-        "change_reason": "Konfluenz-Veränderung: Score springt von 88% auf 98% (1D Trend über EMA 233 bullisch).",
-        "note": "3-Säulen-Konfluenz (98%): Makro-Trend intakt, Zone bestätigt, Reversal-Trigger aktiv (1D Trend über EMA 233 bullisch).",
-        "evaluated_by": "quantitative_engine"
-      },
-      {
-        "symbol": "TVC:UKX",
-        "name": "UKX",
-        "category": "Aktien",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "LONG",
-        "new_signal": "SHORT",
-        "old_score": 95,
-        "new_score": 98,
-        "price": 10689.86,
-        "setup_name": "🌟 A+ Konfluenz: degencoder Sell-Pocket & Reversal Trigger",
-        "entry_range": [
-          10668.48,
-          10775.38
-        ],
-        "stop_loss": 11243.43,
-        "take_profit_2": 8752.37,
-        "reasons": [
-          "1D Trend unter EMA 233 bärisch",
-          "degencoder: 1D Institutional SELL Pocket (Upper Chaos > RFE 233)",
-          "SMC OB: 4h Bullish Order Block [R7] Retest",
-          "SMC: Kurs im 4h Golden Pocket (10680.28 - 10694.2)"
-        ],
-        "primary_timeframe": "4h",
-        "timeframe_label": "4h Core Swing",
-        "holding_period": "2–5 Tage",
-        "change_reason": "Signal-Drehung (LONG ➔ SHORT): Marktstruktur hat gedreht (1D Trend unter EMA 233 bärisch).",
-        "note": "3-Säulen-Erschöpfung (98%): Makro-Bärenmarkt aktiv, Widerstandszone bestätigt, Sell-Trigger aktiv.",
-        "evaluated_by": "quantitative_engine"
-      },
-      {
-        "symbol": "NYSE:ACN",
-        "name": "Accenture",
-        "category": "Consulting",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "NEUTRAL",
-        "new_signal": "LONG",
-        "old_score": 62,
-        "new_score": 88,
-        "price": 240.34,
-        "setup_name": "Hypothese 1: SMC Support Reversal",
-        "entry_range": [
-          239.37,
-          241.78
-        ],
-        "stop_loss": 236.91,
-        "take_profit_2": 256.67,
-        "reasons": [
-          "1D Trend über EMA 233 bullisch",
-          "1W Makro-Trend bullisch bestätigt",
-          "SMC OB: 4h Bullish Order Block [R2] Retest",
-          "Aktiv: 1h Versteckte Bärische Divergenz (Trendfolge)"
-        ],
-        "primary_timeframe": "4h",
-        "timeframe_label": "4h Core Swing",
-        "holding_period": "2–5 Tage",
-        "change_reason": "Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend über EMA 233 bullisch).",
-        "note": "3-Säulen-Konfluenz (88%): Makro-Trend intakt, Zone bestätigt, Reversal-Trigger aktiv (1D Trend über EMA 233 bullisch).",
-        "evaluated_by": "quantitative_engine"
-      }
-    ],
-    "notification_sent": true,
-    "provider": "telegram",
-    "raw_message": "🔄 Folgende 3 Einstufungen haben sich geändert:\n\n🟢 Tesla (Tradegate) (TL0):\n   Score-Sprung: 88% ➔ 98% (LONG)\n   💡 Grund: Konfluenz-Veränderung: Score springt von 88% auf 98% (1D Trend über EMA 233 bullisch).\n   📝 KI-Rationale: 3-Säulen-Konfluenz (98%): Makro-Trend intakt, Zone bestätigt, Reversal-Trigger aktiv (1D Trend über EMA 233 bullisch)....\n   Setup: 🌟 A+ Konfluenz: degencoder Pocket/Trigger & Trendfolge\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Core Swing (2–5 Tage)\n   Entry: 341.25 | SL: 331.96 | TP2: 386.14\n\n🔴 UKX (UKX):\n   Signalwechsel: LONG ➔ SHORT (Score: 98%)\n   💡 Grund: Signal-Drehung (LONG ➔ SHORT): Marktstruktur hat gedreht (1D Trend unter EMA 233 bärisch).\n   📝 KI-Rationale: 3-Säulen-Erschöpfung (98%): Makro-Bärenmarkt aktiv, Widerstandszone bestätigt, Sell-Trigger aktiv....\n   Setup: 🌟 A+ Konfluenz: degencoder Sell-Pocket & Reversal Trigger\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Core Swing (2–5 Tage)\n   Entry: 10,668.48 | SL: 11,243.43 | TP2: 8,752.37\n\n🟢 Accenture (ACN):\n   Signalwechsel: NEUTRAL ➔ LONG (Score: 88%)\n   💡 Grund: Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend über EMA 233 bullisch).\n   📝 KI-Rationale: 3-Säulen-Konfluenz (88%): Makro-Trend intakt, Zone bestätigt, Reversal-Trigger aktiv (1D Trend über EMA 233 bullisch)....\n   Setup: Hypothese 1: SMC Support Reversal\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Core Swing (2–5 Tage)\n   Entry: 239.37 | SL: 236.91 | TP2: 256.67\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
   }
 ]
