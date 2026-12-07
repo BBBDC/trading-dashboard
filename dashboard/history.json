@@ -1,5 +1,100 @@
 [
   {
+    "id": "evt_20261207_193341",
+    "timestamp": "2026-12-07T19:33:41.892156+00:00",
+    "timestamp_display": "07.12.2026 19:33 UTC",
+    "title": "🔔 TV-Signaländerung: 2 Assets aktualisiert",
+    "type": "SIGNAL_UPDATE",
+    "change_count": 2,
+    "changes": [
+      {
+        "symbol": "TRADEGATE:A1TNDG",
+        "name": "A1TNDG (Tradegate)",
+        "category": "Tradegate / EU",
+        "change_type": "HTF_REVERSAL_WATCH",
+        "old_signal": "NEUTRAL",
+        "new_signal": "NEUTRAL",
+        "old_score": 46,
+        "new_score": 54,
+        "price": 94.75,
+        "setup_name": "Beobachten / Warten auf Strukturbruch (CHoCH) bzw. Short-Trigger am Widerstand",
+        "setup_family": "WAITING_OBSERVATION",
+        "entry_range": [
+          0.0,
+          0.0
+        ],
+        "stop_loss": 0.0,
+        "take_profit_2": 0.0,
+        "reasons": [
+          "HTF-Struktur strikt bärisch: 1W (RSI 27,35), 1D (RSI 39,75), 4h (RSI 41,61) und 1h (RSI 42,08) notieren geschlossen BEARISH; zudem liegen auf 1D, 4h und 1h versteckte bärische Divergenzen (Trendfolge) vor.",
+          "Fehlende SMC- und Trigger-Bestätigung: Weder ein aktiver Order Block noch ein aktives FVG oder Golden Pocket (1D/4h in_gp: false) sind vorhanden; neben dem 1D Buy Pocket und 'Buy Area (Grünes Kreuz)' gibt es auf 4h/1h nur 'Potential Buy Signal (Dreieck)', aber keinen bestätigten MSS/CHoCH (AX-04).",
+          "VSA & Risiko-Governance: Climax Volume auf 4h/1h und reguläre bullische Divergenzen (1D/4h) sind ohne bestätigten Kerzenschluss über dem Absorptionsextrem kein Signal (AX-08); der Sektor 'Tradegate / EU' ist Underperforming (33,3% WR, -53,7% PnL, Min-Score 92%) und ein Counter-Trend-Long erfordert >= 95%."
+        ],
+        "primary_timeframe": "4h",
+        "timeframe_label": "4h Lauerstellung",
+        "holding_period": "Warten auf Trigger",
+        "change_reason": "Risiko-Update: SL/TP angepasst (SL: 0.00, TP2: 0.00).",
+        "note": "Bei aktuell 94,75 zeigt A1TNDG zwar ein 1D Buy Pocket, Climax Volume und bullische Divergenzen bei überverkauftem 1W-RSI (27,35), doch stehen dem ein durchgängig bärischer Trend über alle Zeiteinheiten sowie versteckte bärische Divergenzen entgegen. Gemäß AX-04 und AX-08 sind Erschöpfungs- und Buy-Pocket-Signale ohne aktiven Order Block, FVG und bestätigten Strukturbruch (CHoCH/MSS) lediglich Vorbedingungen und rechtfertigen keinen Gegen-Trend-Einstieg (Counter-Trend-Hürde 95%, Sektor-Hürde 92%, Buy-Pocket-Dämpfer 92%). Ein Short in die überverkaufte 1D-Buy-Pocket-Zone hinein bietet ebenfalls kein Edge; das Signal bleibt aus Hysterese- und Kapitalerhaltgründen NEUTRAL ohne aktive Entry-, Stop- oder Zielmarken.",
+        "evaluated_by": "gemini-4-hydrogen [high]",
+        "htf_reversal_watch": {
+          "direction": "LONG",
+          "timeframe": "1W",
+          "label": "🔭 1W Reversal Watch (LONG)",
+          "factors": [
+            "1W degencoder Buy-Signal",
+            "1W Reg. Bullische Divergenz"
+          ],
+          "ema233_distance_pct": -3.43,
+          "invalidation_level": 91.32
+        }
+      },
+      {
+        "symbol": "TRADEGATE:45C",
+        "name": "CrowdStrike (Tradegate)",
+        "category": "Tradegate / EU",
+        "change_type": "HTF_REVERSAL_WATCH",
+        "old_signal": "NEUTRAL",
+        "new_signal": "NEUTRAL",
+        "old_score": 50,
+        "new_score": 52,
+        "price": 227.75,
+        "setup_name": "Beobachten / Lauerstellung am Support (Buy the Dip)",
+        "setup_family": "WAITING_OBSERVATION",
+        "entry_range": [
+          220.0,
+          223.0
+        ],
+        "stop_loss": 215.0,
+        "take_profit_2": 247.5,
+        "reasons": [
+          "HTF-Struktur: 1W (RSI 66.14), 1D (RSI 54.94, Neutral im Kanal) und 4h (RSI 34.09) bleiben übergeordnet BULLISCH; der 1h-Rücksetzer (BEARISH, RSI 20.29) ist kein Short-Trigger gegen das 1D-Regime (Hysterese auf previous_signal NEUTRAL).",
+          "SMC / Zonen-Check: Aktuell fehlen aktive Kaufzonen (1D_buy_pocket: false, in_gp: false, active_order_block: null, active_fvg: null), während 1D_sell_pocket aktiv ist und der 1h-Chart in der 'No Trade Zone' notiert.",
+          "VSA, Divergenzen & Sektor-Filter: Auf 4h kollidieren 'Good Sell Signal (Kreis)' und reguläre bärische Divergenz mit versteckter bullischer Divergenz (AX-03 gesperrt) bei High Volume ohne bestätigten Reversal-Trigger (AX-04); Sektor 'Tradegate / EU' verlangt als Underperformer (33.3% WR, -53.7% PnL) zwingend Score >= 92% und max. 2x Hebel."
+        ],
+        "primary_timeframe": "4h",
+        "timeframe_label": "4h Lauerstellung",
+        "holding_period": "Warten auf Trigger",
+        "change_reason": "HTF Trendwende-Alarm (1D SHORT): 1D degencoder Sell-Signal, 1D VSA Volumen-Spike (1.3x).",
+        "note": "Kapitalerhalt hat Priorität: Trotz intaktem 1W/1D-Aufwärtstrend ist bei CrowdStrike (227.75) weder ein aktiver Order Block, ein FVG noch ein Golden Pocket oder ein valider bullischer Reversal-Trigger vorhanden, während gleichzeitig eine 1D_sell_pocket und ein 4h 'Good Sell Signal (Kreis)' vor Long-Chasing warnen. Ein Short gegen das bullische 1D/4h-Regime bei tief überverkauftem 1h-RSI (20.29) und aktiver 'No Trade Zone' wäre ohne bestätigten 1D/4h-Strukturbruch (CHoCH, AX-04) reines Rauschen. Die genannten Preiszonen dienen lediglich als vorläufige Orientierung für die Lauerstellung; ein Einstieg wird erst nach Ausbildung einer validen Support-Zone, bestätigtem bullischem Trigger und Erreichen der Sektor-Schwelle von >= 92% geprüft.",
+        "evaluated_by": "gemini-4-hydrogen [high]",
+        "htf_reversal_watch": {
+          "direction": "SHORT",
+          "timeframe": "1D",
+          "label": "🔭 1D Reversal Watch (SHORT)",
+          "factors": [
+            "1D degencoder Sell-Signal",
+            "1D VSA Volumen-Spike (1.3x)"
+          ],
+          "ema233_distance_pct": 5.16,
+          "invalidation_level": 293.39
+        }
+      }
+    ],
+    "notification_sent": false,
+    "provider": "telegram",
+    "raw_message": "🔄 Folgende 2 Einstufungen haben sich geändert:\n\n⚪ A1TNDG (Tradegate) (A1TNDG):\n   Score-Sprung: 46% ➔ 54% (NEUTRAL)\n   💡 Grund: Risiko-Update: SL/TP angepasst (SL: 0.00, TP2: 0.00).\n   📝 KI-Rationale: Bei aktuell 94,75 zeigt A1TNDG zwar ein 1D Buy Pocket, Climax Volume und bullische Divergenzen bei überverkauftem 1W-RSI (27,35), ...\n   Setup: Beobachten / Warten auf Strukturbruch (CHoCH) bzw. Short-Trigger am Widerstand\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n⚪ CrowdStrike (Tradegate) (45C):\n   Score-Sprung: 50% ➔ 52% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1D SHORT): 1D degencoder Sell-Signal, 1D VSA Volumen-Spike (1.3x).\n   📝 KI-Rationale: Kapitalerhalt hat Priorität: Trotz intaktem 1W/1D-Aufwärtstrend ist bei CrowdStrike (227.75) weder ein aktiver Order Block, ein FV...\n   Setup: Beobachten / Lauerstellung am Support (Buy the Dip)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
+  },
+  {
     "id": "evt_20261207_183342",
     "timestamp": "2026-12-07T18:33:42.629476+00:00",
     "timestamp_display": "07.12.2026 18:33 UTC",
@@ -16781,106 +16876,5 @@
     "notification_sent": true,
     "provider": "telegram",
     "raw_message": "🔄 Folgende 1 Einstufungen haben sich geändert:\n\n🔴 S&P 500 (Tradegate) (SPX):\n   Score-Sprung: 91% ➔ 88% (SHORT)\n   💡 Grund: Setup-Update: Wechsel auf 'Hypothese 1: Bearish Confluence Reversal' (1D Trend unter EMA 233 bärisch).\n   📝 KI-Rationale: 3-Säulen-Erschöpfung (88%): Makro-Bärenmarkt aktiv, Widerstandszone bestätigt, Sell-Trigger aktiv....\n   Setup: Hypothese 1: Bearish Confluence Reversal\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Core Swing (2–5 Tage)\n   Entry: 129.64 | SL: 133.40 | TP2: 117.65\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
-  },
-  {
-    "id": "evt_20261118_124532",
-    "timestamp": "2026-11-18T12:45:32.630999+00:00",
-    "timestamp_display": "18.11.2026 12:45 UTC",
-    "title": "🔔 TV-Signaländerung: 3 Assets aktualisiert",
-    "type": "SIGNAL_UPDATE",
-    "change_count": 3,
-    "changes": [
-      {
-        "symbol": "TRADEGATE:SPX",
-        "name": "S&P 500 (Tradegate)",
-        "category": "Tradegate / EU",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "NEUTRAL",
-        "new_signal": "SHORT",
-        "old_score": 52,
-        "new_score": 91,
-        "price": 130.06,
-        "setup_name": "Hypothese 2: degencoder Indicator Sell Signal",
-        "entry_range": [
-          129.34,
-          130.64
-        ],
-        "stop_loss": 133.4,
-        "take_profit_2": 116.3,
-        "reasons": [
-          "1D Trend unter EMA 233 bärisch",
-          "SMC OB: 4h Bearish Order Block [R13] Retest",
-          "🌟 degencoder: 1h Good Sell Signal (Kreis Top-Erschöpfung)",
-          "Aktiv: 1h Versteckte Bullische Divergenz (Trendfolge)"
-        ],
-        "primary_timeframe": "1h",
-        "timeframe_label": "1h Fast Swing",
-        "holding_period": "6–24 Std.",
-        "change_reason": "Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend unter EMA 233 bärisch).",
-        "note": "3-Säulen-Erschöpfung (91%): Makro-Bärenmarkt aktiv, Widerstandszone bestätigt, Sell-Trigger aktiv.",
-        "evaluated_by": "quantitative_engine"
-      },
-      {
-        "symbol": "NYMEX:NG1!",
-        "name": "Erdgas Future",
-        "category": "Energie",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "LONG",
-        "new_signal": "NEUTRAL",
-        "old_score": 85,
-        "new_score": 62,
-        "price": 3.252,
-        "setup_name": "Beobachten / Lauerstellung am Support (Bullish FVG Retest)",
-        "entry_range": [
-          3.04,
-          3.118
-        ],
-        "stop_loss": 2.985,
-        "take_profit_2": 3.52,
-        "reasons": [
-          "Makro-Trend (1W & 1D) klar bullisch mit intakter Struktur über dem 233 EMA.",
-          "4h und 1h degencoder 'Good Sell' Gegen-Signale mahnen zur Vorsicht vor unmittelbaren Longs auf aktuellem Niveau.",
-          "Ein gesunder Rücksetzer in die Bullish FVG Zone (3.04 - 3.118) bietet potenzielle Asymmetrie nach Konsolidierung."
-        ],
-        "primary_timeframe": "4h",
-        "timeframe_label": "4h Lauerstellung",
-        "holding_period": "Warten auf Trigger",
-        "change_reason": "Ausstieg/Invalidierung: Setup nicht mehr aktiv (Makro-Trend (1W & 1D) klar bullisch mit intakter Struktur über dem 233 EMA.).",
-        "note": "Obwohl der 1D-Makrotrend unbestritten bullisch bleibt, signalisieren die untergeordneten 4h/1h 'Good Sell'-Trigger kurzfristigen Verkaufsdruck. Wir jagen den Kursen auf aktuellem Niveau (3.181) nicht hinterher. Eine Neuevaluierung für Long-Einstiege erfolgt erst bei einem kontrollierten Retest der bullischen FVG-Zone um 3.04-3.118 mit neuem Reversal-Trigger.",
-        "evaluated_by": "gemini-3.5-flash [AQ.Ab8...kcWw]"
-      },
-      {
-        "symbol": "KUCOIN:EWTUSDT",
-        "name": "EWTUSDT",
-        "category": "Crypto",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "SHORT",
-        "new_signal": "NEUTRAL",
-        "old_score": 88,
-        "new_score": 52,
-        "price": 0.24688,
-        "setup_name": "Beobachten / Warten auf Short-Trigger am Widerstand",
-        "entry_range": [
-          0.0,
-          0.0
-        ],
-        "stop_loss": 0.0,
-        "take_profit_2": 0.0,
-        "reasons": [
-          "Makro-Trend (1W, 1D, 3D) übergeordnet stark bärisch unter den Haupt-EMAs.",
-          "Keine validen institutional Buy Pockets oder aktiven SMC Order Blocks vorhanden.",
-          "Erholung auf 1h ist eine untergeordnete Bärenmarktrallye mit RSI nahe Überkaufungsbereich (69.69) bei sehr geringem Volumen (VSA Low Volume)."
-        ],
-        "primary_timeframe": "4h",
-        "timeframe_label": "4h Lauerstellung",
-        "holding_period": "Warten auf Trigger",
-        "change_reason": "Ausstieg/Invalidierung: Setup nicht mehr aktiv (Makro-Trend (1W, 1D, 3D) übergeordnet stark bärisch unter den Haupt-EMAs.).",
-        "note": "EWTUSDT befindet sich übergeordnet in einem klaren Abwärtstrend. Die untergeordnete Erholung auf dem 1h-Chart stellt kein Kaufsignal dar, sondern bietet bei fehlendem Volumen und drohender Erschöpfung lediglich ein Beobachtungsszenario für spätere Short-Setups an höheren Widerständen. Gemäß Regelwerk bleibt die Einstufung strikt NEUTRAL.",
-        "evaluated_by": "gemini-3.5-flash [AQ.Ab8...j2vQ]"
-      }
-    ],
-    "notification_sent": true,
-    "provider": "telegram",
-    "raw_message": "🔄 Folgende 3 Einstufungen haben sich geändert:\n\n🔴 S&P 500 (Tradegate) (SPX):\n   Signalwechsel: NEUTRAL ➔ SHORT (Score: 91%)\n   💡 Grund: Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend unter EMA 233 bärisch).\n   📝 KI-Rationale: 3-Säulen-Erschöpfung (91%): Makro-Bärenmarkt aktiv, Widerstandszone bestätigt, Sell-Trigger aktiv....\n   Setup: Hypothese 2: degencoder Indicator Sell Signal\n   ⏱️ Handlungs-Chart: 1h Chart · 1h Fast Swing (6–24 Std.)\n   Entry: 129.34 | SL: 133.40 | TP2: 116.30\n\n⚪ Erdgas Future (NG1!):\n   Signalwechsel: LONG ➔ NEUTRAL (Score: 62%)\n   💡 Grund: Ausstieg/Invalidierung: Setup nicht mehr aktiv (Makro-Trend (1W & 1D) klar bullisch mit intakter Struktur über dem 233 EMA.).\n   📝 KI-Rationale: Obwohl der 1D-Makrotrend unbestritten bullisch bleibt, signalisieren die untergeordneten 4h/1h 'Good Sell'-Trigger kurzfristigen V...\n   Setup: Beobachten / Lauerstellung am Support (Bullish FVG Retest)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n⚪ EWTUSDT (EWTUSDT):\n   Signalwechsel: SHORT ➔ NEUTRAL (Score: 52%)\n   💡 Grund: Ausstieg/Invalidierung: Setup nicht mehr aktiv (Makro-Trend (1W, 1D, 3D) übergeordnet stark bärisch unter den Haupt-EMAs.).\n   📝 KI-Rationale: EWTUSDT befindet sich übergeordnet in einem klaren Abwärtstrend. Die untergeordnete Erholung auf dem 1h-Chart stellt kein Kaufsign...\n   Setup: Beobachten / Warten auf Short-Trigger am Widerstand\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
   }
 ]
