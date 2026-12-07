@@ -1,5 +1,59 @@
 [
   {
+    "id": "evt_20261207_210334",
+    "timestamp": "2026-12-07T21:03:34.731796+00:00",
+    "timestamp_display": "07.12.2026 21:03 UTC",
+    "title": "🔔 TV-Signaländerung: 1 Asset aktualisiert",
+    "type": "SIGNAL_UPDATE",
+    "change_count": 1,
+    "changes": [
+      {
+        "symbol": "TRADEGATE:NTH",
+        "name": "Northrop Grumman (Tradegate)",
+        "category": "Tradegate / EU",
+        "change_type": "HTF_REVERSAL_WATCH",
+        "old_signal": "NEUTRAL",
+        "new_signal": "NEUTRAL",
+        "old_score": 55,
+        "new_score": 46,
+        "price": 530.0,
+        "setup_name": "Beobachten / Lauerstellung am Support (Buy the Dip)",
+        "setup_family": "WAITING_OBSERVATION",
+        "entry_range": [
+          515.0,
+          524.4
+        ],
+        "stop_loss": 505.0,
+        "take_profit_2": 558.2,
+        "reasons": [
+          "HTF Struktur: 1W (RSI 62.49) und 1D (RSI 63.81) sind übergeordnet BULLISH, während 4h und 1h bärisch korrigieren. Ein Short gegen den intakten 1D-Bullenmarkt ist verboten, gleichzeitig signalisieren 4h und 1h explizit 'No Trade Zone' sowie 'Bull Alignment Ends'.",
+          "SMC / FVG / GP Level: Der Kurs (530.0) notiert direkt im Bearish FVG (524.4–558.2, Midline 541.3) bei aktivem 1D_sell_pocket, während weder ein Golden Pocket (in_gp: false) noch ein aktiver Order Block (null) als Long-Support vorliegen.",
+          "VSA / Divergenz: Auf 1D und 4h besteht eine Reguläre Bärische Divergenz; auf 1h zeigt sich bei überverkauftem RSI (28.94) und High Volume zwar eine Reguläre Bullische Divergenz, jedoch zeitgleich auch eine Reguläre Bärische Divergenz ohne bestätigten Strukturbruch (AX-04/AX-08)."
+        ],
+        "primary_timeframe": "1D",
+        "timeframe_label": "1D Lauerstellung",
+        "holding_period": "Warten auf Trigger",
+        "change_reason": "HTF Trendwende-Alarm (1D SHORT): 1D degencoder Sell-Signal, 1D Reg. Bärische Divergenz.",
+        "note": "Klassische 'No Trade Zone' in einem unterperformenden Sektor (Tradegate/EU, Min-Score 92%): Der übergeordnete 1D-Trend ist bullisch, steht aber durch das 1D Sell Pocket, die 1D bärische Divergenz und das Bearish FVG unter kurzfristigem Abgabedruck. Ohne bullischen Reversal-Trigger (Good Buy Signal / Buy Area) und bestätigten 4h/1h-Strukturbruch (CHoCH) bleibt das Signal strikt NEUTRAL. Beobachtet wird die untere FVG-Kante bei 524.4 als potenzielle Support-Zone für einen späteren Dip-Einstieg mit Zielen an FVG-Midline (541.3) und FVG-Top (558.2).",
+        "evaluated_by": "gemini-4-hydrogen [high]",
+        "htf_reversal_watch": {
+          "direction": "SHORT",
+          "timeframe": "1D",
+          "label": "🔭 1D Reversal Watch (SHORT)",
+          "factors": [
+            "1D degencoder Sell-Signal",
+            "1D Reg. Bärische Divergenz"
+          ],
+          "ema233_distance_pct": 5.57,
+          "invalidation_level": 571.01
+        }
+      }
+    ],
+    "notification_sent": false,
+    "provider": "telegram",
+    "raw_message": "🔄 Folgende 1 Einstufungen haben sich geändert:\n\n⚪ Northrop Grumman (Tradegate) (NTH):\n   Score-Sprung: 55% ➔ 46% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1D SHORT): 1D degencoder Sell-Signal, 1D Reg. Bärische Divergenz.\n   📝 KI-Rationale: Klassische 'No Trade Zone' in einem unterperformenden Sektor (Tradegate/EU, Min-Score 92%): Der übergeordnete 1D-Trend ist bullisc...\n   Setup: Beobachten / Lauerstellung am Support (Buy the Dip)\n   ⏱️ Handlungs-Chart: 1D Chart · 1D Lauerstellung (Warten auf Trigger)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
+  },
+  {
     "id": "evt_20261207_200409",
     "timestamp": "2026-12-07T20:04:09.376252+00:00",
     "timestamp_display": "07.12.2026 20:04 UTC",
@@ -16785,108 +16839,5 @@
     "notification_sent": false,
     "provider": "telegram",
     "raw_message": "🔄 Folgende 4 Einstufungen haben sich geändert:\n\n⚪ PayPal (PYPL):\n   Signalwechsel: LONG ➔ NEUTRAL (Score: 64%)\n   💡 Grund: Ausstieg/Invalidierung: Setup nicht mehr aktiv (HTF-Struktur (1W & 1D) ist übergeordnet intakt bullisch; der 1h-Abwärtstrend ist ein reiner Korrektur-Pullback und verbietet Short-Aktionen.).\n   📝 KI-Rationale: PayPal befindet sich im übergeordneten Aufwärtstrend und hat das 1D Golden Pocket erreicht, kämpft jedoch noch mit der Midline der...\n   Setup: Beobachten / Lauerstellung am Support (Buy the Dip)\n   ⏱️ Handlungs-Chart: 1D Chart · 1D Lauerstellung (Warten auf Trigger)\n\n⚪ Cisco Systems (Tradegate) (CSA):\n   Signalwechsel: LONG ➔ NEUTRAL (Score: 64%)\n   💡 Grund: Ausstieg/Invalidierung: Setup nicht mehr aktiv (Makro-Regime (1W & 1D) intakt bullisch über der 233 EMA; der 4h/1h-Rücksetzer ist eine gesunde Korrektur im Aufwärtstrend und rechtfertigt keinesfalls einen Short.).\n   📝 KI-Rationale: Cisco Systems befindet sich nach dem jüngsten Pullback auf den Intraday-Zeiteinheiten (4h RSI 30,32) im überverkauften Bereich, wä...\n   Setup: Beobachten / Lauerstellung am Support (Buy the Dip)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n⚪ Conagra Brands (CAG):\n   Signalwechsel: LONG ➔ NEUTRAL (Score: 60%)\n   💡 Grund: Ausstieg/Invalidierung: Setup nicht mehr aktiv (Makro-Trendstruktur bullisch: 1W- und 1D-Trend sind übergeordnet aufwärtsgerichtet (1D RSI bei 51.22), doch die 4h 'No Trade Zone' verbietet verfrühte Long-Einstiege.).\n   📝 KI-Rationale: Conagra Brands befindet sich in einem intakten 1D-Bullenmarkt, konsolidiert jedoch auf 4h in einer 'No Trade Zone' bei sehr gering...\n   Setup: Beobachten / Lauerstellung am Support (Buy the Dip)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n⚪ Accenture (ACN):\n   Signalwechsel: LONG ➔ NEUTRAL (Score: 56%)\n   💡 Grund: Ausstieg/Invalidierung: Setup nicht mehr aktiv (Makro-Trend (1W & 1D) ist stabil bullisch; der 4h/1h-Trendbruch nach unten ist als gesunder Rücksetzer zu werten und schließt Short-Setups kategorisch aus.).\n   📝 KI-Rationale: Accenture testet die Unterkante der 4h Bullish FVG, während das 1D-Makroregime intakt bullisch bleibt. Das Vorliegen einer 'No Tra...\n   Setup: Beobachten / Lauerstellung am Support (Buy the Dip)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
-  },
-  {
-    "id": "evt_20261118_162705",
-    "timestamp": "2026-11-18T16:27:05.846551+00:00",
-    "timestamp_display": "18.11.2026 16:27 UTC",
-    "title": "🔔 TV-Signaländerung: 3 Assets aktualisiert",
-    "type": "SIGNAL_UPDATE",
-    "change_count": 3,
-    "changes": [
-      {
-        "symbol": "TRADEGATE:CSA",
-        "name": "Cisco Systems (Tradegate)",
-        "category": "Tradegate / EU",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "NEUTRAL",
-        "new_signal": "LONG",
-        "old_score": 62,
-        "new_score": 98,
-        "price": 213.0,
-        "setup_name": "🌟 A+ Konfluenz: degencoder Pocket/Trigger & Trendfolge",
-        "entry_range": [
-          209.91,
-          212.02
-        ],
-        "stop_loss": 194.62,
-        "take_profit_2": 271.03,
-        "reasons": [
-          "1D Trend über EMA 233 bullisch",
-          "1W Makro-Trend bullisch bestätigt",
-          "degencoder: 4h Institutional BUY Pocket (Lower Chaos < RFE 233)",
-          "degencoder: 1h Potential Buy Signal"
-        ],
-        "primary_timeframe": "4h",
-        "timeframe_label": "4h Core Swing",
-        "holding_period": "2–5 Tage",
-        "change_reason": "Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend über EMA 233 bullisch).",
-        "note": "3-Säulen-Konfluenz (98%): Makro-Trend intakt, Zone bestätigt, Reversal-Trigger aktiv (1D Trend über EMA 233 bullisch).",
-        "evaluated_by": "quantitative_engine"
-      },
-      {
-        "symbol": "TRADEGATE:SPX",
-        "name": "S&P 500 (Tradegate)",
-        "category": "Tradegate / EU",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "SHORT",
-        "new_signal": "NEUTRAL",
-        "old_score": 88,
-        "new_score": 68,
-        "price": 132.0,
-        "setup_name": "Beobachten / Warten auf Short-Trigger am Widerstand",
-        "entry_range": [
-          131.66,
-          131.66
-        ],
-        "stop_loss": 127.71,
-        "take_profit_2": 139.56,
-        "reasons": [
-          "1D Trend über EMA 233 bullisch",
-          "1W Makro-Trend bullisch bestätigt",
-          "SMC OB: 4h Bearish Order Block [R13] Retest",
-          "SMC FVG: 4h Bearish Imbalance (130.48 - 134.28)"
-        ],
-        "primary_timeframe": "4h",
-        "timeframe_label": "4h Lauerstellung",
-        "holding_period": "Warten auf Trigger",
-        "change_reason": "Ausstieg/Invalidierung: Setup nicht mehr aktiv (1D Trend über EMA 233 bullisch).",
-        "note": "Widerstandszone erreicht: Keine vorzeitige Positionierung ohne Reversal-Bestätigung (Trigger-Sperre aktiv).",
-        "evaluated_by": "quantitative_engine"
-      },
-      {
-        "symbol": "NYSE:XYZ",
-        "name": "XYZ",
-        "category": "Aktien",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "LONG",
-        "new_signal": "NEUTRAL",
-        "old_score": 88,
-        "new_score": 68,
-        "price": 78.57,
-        "setup_name": "Beobachten / Lauerstellung am Support (Warten auf Trigger)",
-        "entry_range": [
-          78.82,
-          78.82
-        ],
-        "stop_loss": 76.46,
-        "take_profit_2": 83.55,
-        "reasons": [
-          "1D Trend unter EMA 233 bärisch",
-          "SMC: Kurs im 1D Golden Pocket (78.27 - 78.82)",
-          "SMC FVG: 4h Bullish Imbalance (77.35 - 86.41)",
-          "SMC FVG: 1D Bullish Imbalance (77.35 - 81.82)"
-        ],
-        "primary_timeframe": "4h",
-        "timeframe_label": "4h Lauerstellung",
-        "holding_period": "Warten auf Trigger",
-        "change_reason": "Ausstieg/Invalidierung: Setup nicht mehr aktiv (1D Trend unter EMA 233 bärisch).",
-        "note": "Unterstützungszone erreicht: Der Kurs sitzt in einer validen Zone, wartet jedoch auf einen bestätigenden Reversal-Trigger (Trigger-Sperre aktiv, Score auf 68% gedeckelt).",
-        "evaluated_by": "quantitative_engine"
-      }
-    ],
-    "notification_sent": true,
-    "provider": "telegram",
-    "raw_message": "🔄 Folgende 3 Einstufungen haben sich geändert:\n\n🟢 Cisco Systems (Tradegate) (CSA):\n   Signalwechsel: NEUTRAL ➔ LONG (Score: 98%)\n   💡 Grund: Einstiegssignal: 3-fache Konfluenz bestätigt (1D Trend über EMA 233 bullisch).\n   📝 KI-Rationale: 3-Säulen-Konfluenz (98%): Makro-Trend intakt, Zone bestätigt, Reversal-Trigger aktiv (1D Trend über EMA 233 bullisch)....\n   Setup: 🌟 A+ Konfluenz: degencoder Pocket/Trigger & Trendfolge\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Core Swing (2–5 Tage)\n   Entry: 209.91 | SL: 194.62 | TP2: 271.03\n\n⚪ S&P 500 (Tradegate) (SPX):\n   Signalwechsel: SHORT ➔ NEUTRAL (Score: 68%)\n   💡 Grund: Ausstieg/Invalidierung: Setup nicht mehr aktiv (1D Trend über EMA 233 bullisch).\n   📝 KI-Rationale: Widerstandszone erreicht: Keine vorzeitige Positionierung ohne Reversal-Bestätigung (Trigger-Sperre aktiv)....\n   Setup: Beobachten / Warten auf Short-Trigger am Widerstand\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n⚪ XYZ (XYZ):\n   Signalwechsel: LONG ➔ NEUTRAL (Score: 68%)\n   💡 Grund: Ausstieg/Invalidierung: Setup nicht mehr aktiv (1D Trend unter EMA 233 bärisch).\n   📝 KI-Rationale: Unterstützungszone erreicht: Der Kurs sitzt in einer validen Zone, wartet jedoch auf einen bestätigenden Reversal-Trigger (Trigger...\n   Setup: Beobachten / Lauerstellung am Support (Warten auf Trigger)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
   }
 ]
