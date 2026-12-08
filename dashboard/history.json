@@ -1,5 +1,59 @@
 [
   {
+    "id": "evt_20261208_153444",
+    "timestamp": "2026-12-08T15:34:44.892340+00:00",
+    "timestamp_display": "08.12.2026 15:34 UTC",
+    "title": "🔔 TV-Signaländerung: 1 Asset aktualisiert",
+    "type": "SIGNAL_UPDATE",
+    "change_count": 1,
+    "changes": [
+      {
+        "symbol": "NASDAQ:TSLA",
+        "name": "Tesla",
+        "category": "EV / Auto",
+        "change_type": "HTF_REVERSAL_WATCH",
+        "old_signal": "NEUTRAL",
+        "new_signal": "NEUTRAL",
+        "old_score": 50,
+        "new_score": 52,
+        "price": 358.705,
+        "setup_name": "Beobachten / Warten auf Short-Trigger am Widerstand",
+        "setup_family": "WAITING_OBSERVATION",
+        "entry_range": [
+          370.0,
+          375.0
+        ],
+        "stop_loss": 383.0,
+        "take_profit_2": 338.15,
+        "reasons": [
+          "HTF-Struktur strikt bärisch: Sowohl 1W (RSI 48.6) als auch 1D (RSI 37.08) befinden sich im Bärenmarkt; ein direkter Short bei 4h-RSI 12.44 und 1h-RSI 9.52 wäre jedoch extremes Chasing in überverkauftem Terrain.",
+          "SMC / Zone: Der Kurs notiert innerhalb des 1D degencoder Buy Pockets an der Midline (356.14) eines Grad-A Bullish Order Blocks (338.15–374.12), der mit 11 Retests (R11) jedoch bereits mitigiert ist und keine frische institutionelle Nachfrage garantiert.",
+          "Trigger & VSA/Divergenz: Weder auf 4h noch auf 1h liegen degencoder Buy- oder Sell-Signale vor; zudem zeigen 4h (High Volume) und 1h (Very Low Volume) weiterhin versteckte bärische Trendfolge-Divergenzen ohne bestätigten Strukturbruch (CHoCH)."
+        ],
+        "primary_timeframe": "1D",
+        "timeframe_label": "1D Lauerstellung",
+        "holding_period": "Warten auf Trigger",
+        "change_reason": "Risiko-Update: SL/TP angepasst (SL: 383.00, TP2: 338.15).",
+        "note": "Tesla befindet sich in einem intakten 1W/1D-Abwärtstrend, ist auf 4h (RSI 12.44) und 1h (RSI 9.52) jedoch extrem überverkauft und testet das 1D Buy Pocket. Ohne bestätigten 1h/4h-Reversal-Trigger und klaren Strukturbruch (CHoCH) ist ein antizyklischer Long gemäß Opus-Konfluenz-Gate (Counter-Trend Min-Score 95%) ausgeschlossen. Wir bleiben neutral und warten entweder auf eine Erholung an die OB-Oberkante (370–375) für einen Short-Trigger mit CRV >= 2.5 oder auf ein sauberes Reversal-Setup mit VSA-Bestätigung.",
+        "evaluated_by": "gemini-4-hydrogen [medium]",
+        "htf_reversal_watch": {
+          "direction": "LONG",
+          "timeframe": "1D",
+          "label": "🔭 1D Reversal Watch (LONG)",
+          "factors": [
+            "1D degencoder Buy-Signal",
+            "1D VSA Volumen-Spike (1.8x)"
+          ],
+          "ema233_distance_pct": -7.13,
+          "invalidation_level": 338.15
+        }
+      }
+    ],
+    "notification_sent": false,
+    "provider": "telegram",
+    "raw_message": "🔄 Folgende 1 Einstufungen haben sich geändert:\n\n⚪ Tesla (TSLA):\n   Score-Sprung: 50% ➔ 52% (NEUTRAL)\n   💡 Grund: Risiko-Update: SL/TP angepasst (SL: 383.00, TP2: 338.15).\n   📝 KI-Rationale: Tesla befindet sich in einem intakten 1W/1D-Abwärtstrend, ist auf 4h (RSI 12.44) und 1h (RSI 9.52) jedoch extrem überverkauft und ...\n   Setup: Beobachten / Warten auf Short-Trigger am Widerstand\n   ⏱️ Handlungs-Chart: 1D Chart · 1D Lauerstellung (Warten auf Trigger)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
+  },
+  {
     "id": "evt_20261208_150422",
     "timestamp": "2026-12-08T15:04:22.743719+00:00",
     "timestamp_display": "08.12.2026 15:04 UTC",
@@ -16932,48 +16986,5 @@
     "notification_sent": true,
     "provider": "telegram",
     "raw_message": "🔄 Folgende 1 Einstufungen haben sich geändert:\n\n🔴 Alphabet A (Tradegate) (ABEA):\n   Signalwechsel: NEUTRAL ➔ SHORT (Score: 92%)\n   💡 Grund: Einstiegssignal: 3-fache Konfluenz bestätigt (HTF Struktur: 1W (RSI 39.67) und 1D (RSI 45.81) sind klar BEARISH mit versteckter bärischer Divergenz auf 1D.).\n   📝 KI-Rationale: Strikte Trendfolge-Short-Konfluenz im intakten 1W/1D-Bärenmarkt direkt am Bearish FVG mit 4h Good Sell Signal. Wegen 'No Trade Zon...\n   Setup: Hypothese 1: Bearish FVG & Trendfolge Short\n   ⏱️ Handlungs-Chart: 1W Chart · 3D/1W Makro (Mehrere Wochen)\n   Entry: 265.50 | SL: 291.00 | TP2: 205.00\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
-  },
-  {
-    "id": "evt_20261119_141000",
-    "timestamp": "2026-11-19T14:10:00.614722+00:00",
-    "timestamp_display": "19.11.2026 14:10 UTC",
-    "title": "🔔 TV-Signaländerung: 1 Asset aktualisiert",
-    "type": "SIGNAL_UPDATE",
-    "change_count": 1,
-    "changes": [
-      {
-        "symbol": "NASDAQ:TSLA",
-        "name": "Tesla",
-        "category": "EV / Auto",
-        "change_type": "SIGNAL_CHANGE",
-        "old_signal": "LONG",
-        "new_signal": "NEUTRAL",
-        "old_score": 88,
-        "new_score": 60,
-        "price": 383.72,
-        "setup_name": "Beobachten / Lauerstellung am Support (Buy the Dip)",
-        "setup_family": "WAITING_OBSERVATION",
-        "entry_range": [
-          376.0,
-          382.0
-        ],
-        "stop_loss": 368.0,
-        "take_profit_2": 415.0,
-        "reasons": [
-          "HTF Struktur: 1W und 1D sind BULLISH, der Kurs notiert im 1D Golden Pocket (in_gp: true).",
-          "SMC / Trigger-Gate: 4h befindet sich explizit in der 'No Trade Zone', 1h liefert keine degencoder-Kaufsignale und es liegt kein aktiver Order Block vor.",
-          "VSA / Divergenz: Sehr geringes Volumen (Very Low Volume) auf 4h und 1h sowie gemischte Divergenzen (reguläre bärische Divergenz auf 1D/4h) ohne bestätigten Reversal-Trigger."
-        ],
-        "primary_timeframe": "1D",
-        "timeframe_label": "1D Lauerstellung",
-        "holding_period": "Warten auf Trigger",
-        "change_reason": "Ausstieg/Invalidierung: Setup nicht mehr aktiv (HTF Struktur: 1W und 1D sind BULLISH, der Kurs notiert im 1D Golden Pocket (in_gp: true).).",
-        "note": "Trotz intaktem 1D-Aufwärtstrend und Positionierung im Golden Pocket verbietet das Konfluenz-Gate einen Long-Einstieg, da auf 4h die 'No Trade Zone' aktiv ist und jeglicher degencoder-Trigger fehlt. Das Kapital bleibt geschützt, bis ein klares 'Good Buy Signal' oder 'Buy Area' mit Volumenbestätigung auf 1h/4h erscheint.",
-        "evaluated_by": "gemini-4-hydrogen [low]"
-      }
-    ],
-    "notification_sent": false,
-    "provider": "telegram",
-    "raw_message": "🔄 Folgende 1 Einstufungen haben sich geändert:\n\n⚪ Tesla (TSLA):\n   Signalwechsel: LONG ➔ NEUTRAL (Score: 60%)\n   💡 Grund: Ausstieg/Invalidierung: Setup nicht mehr aktiv (HTF Struktur: 1W und 1D sind BULLISH, der Kurs notiert im 1D Golden Pocket (in_gp: true).).\n   📝 KI-Rationale: Trotz intaktem 1D-Aufwärtstrend und Positionierung im Golden Pocket verbietet das Konfluenz-Gate einen Long-Einstieg, da auf 4h di...\n   Setup: Beobachten / Lauerstellung am Support (Buy the Dip)\n   ⏱️ Handlungs-Chart: 1D Chart · 1D Lauerstellung (Warten auf Trigger)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
   }
 ]
