@@ -1,5 +1,60 @@
 [
   {
+    "id": "evt_20261209_190216",
+    "timestamp": "2026-12-09T19:02:16.091800+00:00",
+    "timestamp_display": "09.12.2026 19:02 UTC",
+    "title": "🔔 TV-Signaländerung: 1 Asset aktualisiert",
+    "type": "SIGNAL_UPDATE",
+    "change_count": 1,
+    "changes": [
+      {
+        "symbol": "TVC:UKX",
+        "name": "UKX",
+        "category": "Aktien",
+        "change_type": "HTF_REVERSAL_WATCH",
+        "old_signal": "NEUTRAL",
+        "new_signal": "NEUTRAL",
+        "old_score": 68,
+        "new_score": 68,
+        "price": 10978.18,
+        "setup_name": "🔭 HTF Reversal Watch (1D SHORT)",
+        "setup_family": "GENERIC_CONFLUENCE",
+        "entry_range": [
+          10978.18,
+          10978.18
+        ],
+        "stop_loss": 10648.83,
+        "take_profit_2": 11636.87,
+        "reasons": [
+          "1D Trend über EMA 233 bullisch",
+          "1W Makro-Trend bullisch bestätigt",
+          "degencoder: 1D Institutional SELL Pocket (Upper Chaos > RFE 233)",
+          "🟢 degencoder: 1D Sell Area (Rotes Kreuz am Band-Top)"
+        ],
+        "primary_timeframe": "1D",
+        "timeframe_label": "1D Lauerstellung",
+        "holding_period": "Warten auf Trigger",
+        "change_reason": "HTF Trendwende-Alarm (1D SHORT): 1D degencoder Sell-Signal, 1D Reg. Bärische Divergenz.",
+        "note": "🔭 HTF REVERSAL WATCH (1D SHORT): 1D degencoder Sell-Signal, 1D Reg. Bärische Divergenz · Abstand zur EMA233: +2.4% (Stufe-1-Alarm, Auto-Trade wartet auf EMA233/4h-Bestätigung).",
+        "evaluated_by": "quantitative_engine",
+        "htf_reversal_watch": {
+          "direction": "SHORT",
+          "timeframe": "1D",
+          "label": "🔭 1D Reversal Watch (SHORT)",
+          "factors": [
+            "1D degencoder Sell-Signal",
+            "1D Reg. Bärische Divergenz"
+          ],
+          "ema233_distance_pct": 2.4,
+          "invalidation_level": 11271.14
+        }
+      }
+    ],
+    "notification_sent": false,
+    "provider": "telegram",
+    "raw_message": "🔄 Folgende 1 Einstufungen haben sich geändert:\n\n⚪ UKX (UKX):\n   Score-Sprung: 68% ➔ 68% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1D SHORT): 1D degencoder Sell-Signal, 1D Reg. Bärische Divergenz.\n   📝 KI-Rationale: 🔭 HTF REVERSAL WATCH (1D SHORT): 1D degencoder Sell-Signal, 1D Reg. Bärische Divergenz · Abstand zur EMA233: +2.4% (Stufe-1-Alarm,...\n   Setup: 🔭 HTF Reversal Watch (1D SHORT)\n   ⏱️ Handlungs-Chart: 1D Chart · 1D Lauerstellung (Warten auf Trigger)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
+  },
+  {
     "id": "evt_20261209_180330",
     "timestamp": "2026-12-09T18:03:30.750581+00:00",
     "timestamp_display": "09.12.2026 18:03 UTC",
@@ -15535,102 +15590,5 @@
     "notification_sent": false,
     "provider": "telegram",
     "raw_message": "🔄 Folgende 1 Einstufungen haben sich geändert:\n\n⚪ EURCRC (EURCRC):\n   Score-Sprung: 60% ➔ 60% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1W LONG): 1W degencoder Buy-Signal, 1W Reg. Bullische Divergenz.\n   📝 KI-Rationale: 🔭 HTF REVERSAL WATCH (1W LONG): 1W degencoder Buy-Signal, 1W Reg. Bullische Divergenz · Abstand zur EMA233: -3.5% (Stufe-1-Alarm, ...\n   Setup: 🔭 HTF Reversal Watch (1W LONG)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Beobachtung (Konsolidierung)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
-  },
-  {
-    "id": "evt_20261127_133519",
-    "timestamp": "2026-11-27T13:35:19.645376+00:00",
-    "timestamp_display": "27.11.2026 13:35 UTC",
-    "title": "🔔 TV-Signaländerung: 2 Assets aktualisiert",
-    "type": "SIGNAL_UPDATE",
-    "change_count": 2,
-    "changes": [
-      {
-        "symbol": "TRADEGATE:A1TNDG",
-        "name": "A1TNDG (Tradegate)",
-        "category": "Tradegate / EU",
-        "change_type": "HTF_REVERSAL_WATCH",
-        "old_signal": "NEUTRAL",
-        "new_signal": "NEUTRAL",
-        "old_score": 68,
-        "new_score": 68,
-        "price": 97.21,
-        "setup_name": "🔭 HTF Reversal Watch (1D LONG)",
-        "setup_family": "GENERIC_CONFLUENCE",
-        "entry_range": [
-          97.21,
-          97.21
-        ],
-        "stop_loss": 94.29,
-        "take_profit_2": 103.04,
-        "reasons": [
-          "1D Trend unter EMA 233 bärisch",
-          "1W Makro-Trend bärisch bestätigt",
-          "degencoder: 4h Institutional BUY Pocket (Lower Chaos < RFE 233)",
-          "SMC FVG: 4h Bearish Imbalance (95.5 - 95.7)"
-        ],
-        "primary_timeframe": "4h",
-        "timeframe_label": "4h Lauerstellung",
-        "holding_period": "Warten auf Trigger",
-        "change_reason": "HTF Trendwende-Alarm (1D LONG): 1D EMA-Fast zurückerobert, 1D degencoder Buy-Signal.",
-        "note": "🔭 HTF REVERSAL WATCH (1D LONG): 1D EMA-Fast zurückerobert, 1D degencoder Buy-Signal · Abstand zur EMA233: -0.2% (Stufe-1-Alarm, Auto-Trade wartet auf EMA233/4h-Bestätigung).",
-        "evaluated_by": "quantitative_engine",
-        "htf_reversal_watch": {
-          "direction": "LONG",
-          "timeframe": "1D",
-          "label": "🔭 1D Reversal Watch (LONG)",
-          "factors": [
-            "1D EMA-Fast zurückerobert",
-            "1D degencoder Buy-Signal"
-          ],
-          "ema233_distance_pct": -0.25,
-          "invalidation_level": 93.92
-        }
-      },
-      {
-        "symbol": "TRADEGATE:NTH",
-        "name": "Northrop Grumman (Tradegate)",
-        "category": "Tradegate / EU",
-        "change_type": "HTF_REVERSAL_WATCH",
-        "old_signal": "NEUTRAL",
-        "new_signal": "NEUTRAL",
-        "old_score": 61,
-        "new_score": 61,
-        "price": 507.6,
-        "setup_name": "🔭 HTF Reversal Watch (1D SHORT)",
-        "setup_family": "GENERIC_CONFLUENCE",
-        "entry_range": [
-          507.6,
-          507.6
-        ],
-        "stop_loss": 492.37,
-        "take_profit_2": 538.06,
-        "reasons": [
-          "1D Trend über EMA 233 bullisch",
-          "1W Makro-Trend bullisch bestätigt",
-          "SMC FVG: 1D Bearish Imbalance (506.8 - 524.6)",
-          "Aktiv: 1h Versteckte Bullische Divergenz (Trendfolge)"
-        ],
-        "primary_timeframe": "4h",
-        "timeframe_label": "4h Beobachtung",
-        "holding_period": "Konsolidierung",
-        "change_reason": "HTF Trendwende-Alarm (1D SHORT): 1D degencoder Sell-Signal, 1D Reg. Bärische Divergenz.",
-        "note": "🔭 HTF REVERSAL WATCH (1D SHORT): 1D degencoder Sell-Signal, 1D Reg. Bärische Divergenz · Abstand zur EMA233: +4.0% (Stufe-1-Alarm, Auto-Trade wartet auf EMA233/4h-Bestätigung).",
-        "evaluated_by": "quantitative_engine",
-        "htf_reversal_watch": {
-          "direction": "SHORT",
-          "timeframe": "1D",
-          "label": "🔭 1D Reversal Watch (SHORT)",
-          "factors": [
-            "1D degencoder Sell-Signal",
-            "1D Reg. Bärische Divergenz"
-          ],
-          "ema233_distance_pct": 3.99,
-          "invalidation_level": 527.27
-        }
-      }
-    ],
-    "notification_sent": false,
-    "provider": "telegram",
-    "raw_message": "🔄 Folgende 2 Einstufungen haben sich geändert:\n\n⚪ A1TNDG (Tradegate) (A1TNDG):\n   Score-Sprung: 68% ➔ 68% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1D LONG): 1D EMA-Fast zurückerobert, 1D degencoder Buy-Signal.\n   📝 KI-Rationale: 🔭 HTF REVERSAL WATCH (1D LONG): 1D EMA-Fast zurückerobert, 1D degencoder Buy-Signal · Abstand zur EMA233: -0.2% (Stufe-1-Alarm, Au...\n   Setup: 🔭 HTF Reversal Watch (1D LONG)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n⚪ Northrop Grumman (Tradegate) (NTH):\n   Score-Sprung: 61% ➔ 61% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1D SHORT): 1D degencoder Sell-Signal, 1D Reg. Bärische Divergenz.\n   📝 KI-Rationale: 🔭 HTF REVERSAL WATCH (1D SHORT): 1D degencoder Sell-Signal, 1D Reg. Bärische Divergenz · Abstand zur EMA233: +4.0% (Stufe-1-Alarm,...\n   Setup: 🔭 HTF Reversal Watch (1D SHORT)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Beobachtung (Konsolidierung)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
   }
 ]
