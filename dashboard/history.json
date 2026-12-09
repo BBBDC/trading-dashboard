@@ -1,5 +1,60 @@
 [
   {
+    "id": "evt_20261209_110152",
+    "timestamp": "2026-12-09T11:01:52.840248+00:00",
+    "timestamp_display": "09.12.2026 11:01 UTC",
+    "title": "🔔 TV-Signaländerung: 1 Asset aktualisiert",
+    "type": "SIGNAL_UPDATE",
+    "change_count": 1,
+    "changes": [
+      {
+        "symbol": "OANDA:SPX500USD",
+        "name": "SPX500USD",
+        "category": "Crypto",
+        "change_type": "HTF_REVERSAL_WATCH",
+        "old_signal": "NEUTRAL",
+        "new_signal": "NEUTRAL",
+        "old_score": 68,
+        "new_score": 68,
+        "price": 7257.08,
+        "setup_name": "🔭 HTF Reversal Watch (1D LONG)",
+        "setup_family": "GENERIC_CONFLUENCE",
+        "entry_range": [
+          7257.08,
+          7257.08
+        ],
+        "stop_loss": 7039.37,
+        "take_profit_2": 7692.5,
+        "reasons": [
+          "1D Trend unter EMA 233 bärisch",
+          "1W Makro-Trend bärisch bestätigt",
+          "SMC FVG: 4h Bullish Imbalance (7196.78 - 7268.44)",
+          "SMC FVG: 1D Bullish Imbalance (7199.31 - 7304.94)"
+        ],
+        "primary_timeframe": "4h",
+        "timeframe_label": "4h Beobachtung",
+        "holding_period": "Konsolidierung",
+        "change_reason": "HTF Trendwende-Alarm (1D LONG): 1D degencoder Buy-Signal, 1D Reg. Bullische Divergenz.",
+        "note": "🔭 HTF REVERSAL WATCH (1D LONG): 1D degencoder Buy-Signal, 1D Reg. Bullische Divergenz · Abstand zur EMA233: -2.9% (Stufe-1-Alarm, Auto-Trade wartet auf EMA233/4h-Bestätigung).",
+        "evaluated_by": "quantitative_engine",
+        "htf_reversal_watch": {
+          "direction": "LONG",
+          "timeframe": "1D",
+          "label": "🔭 1D Reversal Watch (LONG)",
+          "factors": [
+            "1D degencoder Buy-Signal",
+            "1D Reg. Bullische Divergenz"
+          ],
+          "ema233_distance_pct": -2.93,
+          "invalidation_level": 6978.06
+        }
+      }
+    ],
+    "notification_sent": false,
+    "provider": "telegram",
+    "raw_message": "🔄 Folgende 1 Einstufungen haben sich geändert:\n\n⚪ SPX500USD (SPX500USD):\n   Score-Sprung: 68% ➔ 68% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1D LONG): 1D degencoder Buy-Signal, 1D Reg. Bullische Divergenz.\n   📝 KI-Rationale: 🔭 HTF REVERSAL WATCH (1D LONG): 1D degencoder Buy-Signal, 1D Reg. Bullische Divergenz · Abstand zur EMA233: -2.9% (Stufe-1-Alarm, ...\n   Setup: 🔭 HTF Reversal Watch (1D LONG)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Beobachtung (Konsolidierung)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
+  },
+  {
     "id": "evt_20261209_103329",
     "timestamp": "2026-12-09T10:33:29.712653+00:00",
     "timestamp_display": "09.12.2026 10:33 UTC",
@@ -15454,272 +15509,5 @@
     "notification_sent": false,
     "provider": "telegram",
     "raw_message": "🔄 Folgende 1 Einstufungen haben sich geändert:\n\n⚪ US 10Y Rendite (US10Y):\n   Score-Sprung: 62% ➔ 62% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1W SHORT): 1W unter EMA-Fast gekippt, 1W degencoder Sell-Signal, 1W Reg. Bärische Divergenz.\n   📝 KI-Rationale: 🔭 HTF REVERSAL WATCH (1W SHORT): 1W unter EMA-Fast gekippt, 1W degencoder Sell-Signal, 1W Reg. Bärische Divergenz · Abstand zur EM...\n   Setup: 🔭 HTF Reversal Watch (1W SHORT)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Beobachtung (Konsolidierung)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
-  },
-  {
-    "id": "evt_20261126_230106",
-    "timestamp": "2026-11-26T23:01:06.096506+00:00",
-    "timestamp_display": "26.11.2026 23:01 UTC",
-    "title": "🔔 TV-Signaländerung: 6 Assets aktualisiert",
-    "type": "SIGNAL_UPDATE",
-    "change_count": 6,
-    "changes": [
-      {
-        "symbol": "SP:SPX",
-        "name": "S&P 500",
-        "category": "Indizes",
-        "change_type": "HTF_REVERSAL_WATCH",
-        "old_signal": "NEUTRAL",
-        "new_signal": "NEUTRAL",
-        "old_score": 68,
-        "new_score": 68,
-        "price": 7182.78,
-        "setup_name": "🔭 HTF Reversal Watch (1D LONG)",
-        "setup_family": "GENERIC_CONFLUENCE",
-        "entry_range": [
-          7182.78,
-          7182.78
-        ],
-        "stop_loss": 6967.3,
-        "take_profit_2": 7613.75,
-        "reasons": [
-          "1D Trend unter EMA 233 bärisch",
-          "1W Makro-Trend bärisch bestätigt",
-          "degencoder: 1D Institutional BUY Pocket (Lower Chaos < RFE 233)",
-          "degencoder: 1D Potential Buy Signal"
-        ],
-        "primary_timeframe": "1D",
-        "timeframe_label": "1D Lauerstellung",
-        "holding_period": "Warten auf Trigger",
-        "change_reason": "HTF Trendwende-Alarm (1D LONG): 1D degencoder Buy-Signal, 1D Reg. Bullische Divergenz.",
-        "note": "🔭 HTF REVERSAL WATCH (1D LONG): 1D degencoder Buy-Signal, 1D Reg. Bullische Divergenz · Abstand zur EMA233: -4.2% (Stufe-1-Alarm, Auto-Trade wartet auf EMA233/4h-Bestätigung).",
-        "evaluated_by": "quantitative_engine",
-        "htf_reversal_watch": {
-          "direction": "LONG",
-          "timeframe": "1D",
-          "label": "🔭 1D Reversal Watch (LONG)",
-          "factors": [
-            "1D degencoder Buy-Signal",
-            "1D Reg. Bullische Divergenz"
-          ],
-          "ema233_distance_pct": -4.2,
-          "invalidation_level": 6532.01
-        }
-      },
-      {
-        "symbol": "TVC:NDX",
-        "name": "NDX",
-        "category": "Indizes / Devisen",
-        "change_type": "HTF_REVERSAL_WATCH",
-        "old_signal": "NEUTRAL",
-        "new_signal": "NEUTRAL",
-        "old_score": 68,
-        "new_score": 68,
-        "price": 26046.8967,
-        "setup_name": "🔭 HTF Reversal Watch (1D LONG)",
-        "setup_family": "GENERIC_CONFLUENCE",
-        "entry_range": [
-          26046.9,
-          26046.9
-        ],
-        "stop_loss": 25265.49,
-        "take_profit_2": 27609.71,
-        "reasons": [
-          "1D Trend unter EMA 233 bärisch",
-          "1W Makro-Trend bärisch bestätigt",
-          "degencoder: 1D Institutional BUY Pocket (Lower Chaos < RFE 233)",
-          "degencoder: 1D Potential Buy Signal"
-        ],
-        "primary_timeframe": "1D",
-        "timeframe_label": "1D Lauerstellung",
-        "holding_period": "Warten auf Trigger",
-        "change_reason": "HTF Trendwende-Alarm (1D LONG): 1D degencoder Buy-Signal, 1D Reg. Bullische Divergenz, 1D VSA Volumen-Spike (2.0x).",
-        "note": "🔭 HTF REVERSAL WATCH (1D LONG): 1D degencoder Buy-Signal, 1D Reg. Bullische Divergenz, 1D VSA Volumen-Spike (2.0x) · Abstand zur EMA233: -7.8% (Stufe-1-Alarm, Auto-Trade wartet auf EMA233/4h-Bestätigung).",
-        "evaluated_by": "quantitative_engine",
-        "htf_reversal_watch": {
-          "direction": "LONG",
-          "timeframe": "1D",
-          "label": "🔭 1D Reversal Watch (LONG)",
-          "factors": [
-            "1D degencoder Buy-Signal",
-            "1D Reg. Bullische Divergenz",
-            "1D VSA Volumen-Spike (2.0x)"
-          ],
-          "ema233_distance_pct": -7.82,
-          "invalidation_level": 22994.36
-        }
-      },
-      {
-        "symbol": "TVC:DJI",
-        "name": "DJI",
-        "category": "Indizes / Devisen",
-        "change_type": "HTF_REVERSAL_WATCH",
-        "old_signal": "NEUTRAL",
-        "new_signal": "NEUTRAL",
-        "old_score": 68,
-        "new_score": 68,
-        "price": 50182.95,
-        "setup_name": "🔭 HTF Reversal Watch (1D LONG)",
-        "setup_family": "GENERIC_CONFLUENCE",
-        "entry_range": [
-          50182.95,
-          50182.95
-        ],
-        "stop_loss": 48677.46,
-        "take_profit_2": 53193.93,
-        "reasons": [
-          "1D Trend unter EMA 233 bärisch",
-          "1W Makro-Trend bärisch bestätigt",
-          "degencoder: 1D Institutional BUY Pocket (Lower Chaos < RFE 233)",
-          "degencoder: 1D Potential Buy Signal"
-        ],
-        "primary_timeframe": "1D",
-        "timeframe_label": "1D Lauerstellung",
-        "holding_period": "Warten auf Trigger",
-        "change_reason": "HTF Trendwende-Alarm (1D LONG): 1D EMA-Fast zurückerobert, 1D degencoder Buy-Signal, 1D VSA Volumen-Spike (1.9x).",
-        "note": "🔭 HTF REVERSAL WATCH (1D LONG): 1D EMA-Fast zurückerobert, 1D degencoder Buy-Signal, 1D VSA Volumen-Spike (1.9x) · Abstand zur EMA233: -2.1% (Stufe-1-Alarm, Auto-Trade wartet auf EMA233/4h-Bestätigung).",
-        "evaluated_by": "quantitative_engine",
-        "htf_reversal_watch": {
-          "direction": "LONG",
-          "timeframe": "1D",
-          "label": "🔭 1D Reversal Watch (LONG)",
-          "factors": [
-            "1D EMA-Fast zurückerobert",
-            "1D degencoder Buy-Signal",
-            "1D VSA Volumen-Spike (1.9x)"
-          ],
-          "ema233_distance_pct": -2.14,
-          "invalidation_level": 46004.27
-        }
-      },
-      {
-        "symbol": "TVC:SILVER",
-        "name": "Silber (Spot)",
-        "category": "Edelmetalle",
-        "change_type": "HTF_REVERSAL_WATCH",
-        "old_signal": "NEUTRAL",
-        "new_signal": "NEUTRAL",
-        "old_score": 62,
-        "new_score": 62,
-        "price": 41.473,
-        "setup_name": "🔭 HTF Reversal Watch (1W LONG)",
-        "setup_family": "GENERIC_CONFLUENCE",
-        "entry_range": [
-          41.56,
-          41.56
-        ],
-        "stop_loss": 40.31,
-        "take_profit_2": 44.05,
-        "reasons": [
-          "1D Trend unter EMA 233 bärisch",
-          "1W Makro-Trend bärisch bestätigt",
-          "Aktiv: 1h Versteckte Bullische Divergenz (Trendfolge)",
-          "Aktiv: 1h Reguläre Bärische Divergenz (Reversal)"
-        ],
-        "primary_timeframe": "4h",
-        "timeframe_label": "4h Beobachtung",
-        "holding_period": "Konsolidierung",
-        "change_reason": "HTF Trendwende-Alarm (1W LONG): 1W degencoder Buy-Signal, 1W VSA Volumen-Spike (14.3x).",
-        "note": "🔭 HTF REVERSAL WATCH (1W LONG): 1W degencoder Buy-Signal, 1W VSA Volumen-Spike (14.3x) · Abstand zur EMA233: -32.8% (Stufe-1-Alarm, Auto-Trade wartet auf EMA233/4h-Bestätigung).",
-        "evaluated_by": "quantitative_engine",
-        "htf_reversal_watch": {
-          "direction": "LONG",
-          "timeframe": "1W",
-          "label": "🔭 1W Reversal Watch (LONG)",
-          "factors": [
-            "1W degencoder Buy-Signal",
-            "1W VSA Volumen-Spike (14.3x)"
-          ],
-          "ema233_distance_pct": -32.75,
-          "invalidation_level": 28.9
-        }
-      },
-      {
-        "symbol": "TVC:PLATINUM",
-        "name": "Platin (Spot)",
-        "category": "Edelmetalle",
-        "change_type": "HTF_REVERSAL_WATCH",
-        "old_signal": "NEUTRAL",
-        "new_signal": "NEUTRAL",
-        "old_score": 62,
-        "new_score": 62,
-        "price": 1291.897,
-        "setup_name": "🔭 HTF Reversal Watch (1W LONG)",
-        "setup_family": "GENERIC_CONFLUENCE",
-        "entry_range": [
-          1291.9,
-          1291.9
-        ],
-        "stop_loss": 1253.14,
-        "take_profit_2": 1369.41,
-        "reasons": [
-          "1D Trend unter EMA 233 bärisch",
-          "1W Makro-Trend bärisch bestätigt",
-          "Aktiv: 1h Versteckte Bullische Divergenz (Trendfolge)",
-          "Aktiv: 1h Reguläre Bärische Divergenz (Reversal)"
-        ],
-        "primary_timeframe": "4h",
-        "timeframe_label": "4h Beobachtung",
-        "holding_period": "Konsolidierung",
-        "change_reason": "HTF Trendwende-Alarm (1W LONG): 1W degencoder Buy-Signal, 1W VSA Volumen-Spike (14.7x).",
-        "note": "🔭 HTF REVERSAL WATCH (1W LONG): 1W degencoder Buy-Signal, 1W VSA Volumen-Spike (14.7x) · Abstand zur EMA233: -25.9% (Stufe-1-Alarm, Auto-Trade wartet auf EMA233/4h-Bestätigung).",
-        "evaluated_by": "quantitative_engine",
-        "htf_reversal_watch": {
-          "direction": "LONG",
-          "timeframe": "1W",
-          "label": "🔭 1W Reversal Watch (LONG)",
-          "factors": [
-            "1W degencoder Buy-Signal",
-            "1W VSA Volumen-Spike (14.7x)"
-          ],
-          "ema233_distance_pct": -25.85,
-          "invalidation_level": 1009.43
-        }
-      },
-      {
-        "symbol": "TVC:GOLD",
-        "name": "Gold (Spot)",
-        "category": "Edelmetalle",
-        "change_type": "HTF_REVERSAL_WATCH",
-        "old_signal": "NEUTRAL",
-        "new_signal": "NEUTRAL",
-        "old_score": 62,
-        "new_score": 56,
-        "price": 3565.99,
-        "setup_name": "🔭 HTF Reversal Watch (1W LONG)",
-        "setup_family": "GENERIC_CONFLUENCE",
-        "entry_range": [
-          3566.86,
-          3566.86
-        ],
-        "stop_loss": 3459.85,
-        "take_profit_2": 3780.87,
-        "reasons": [
-          "1D Trend unter EMA 233 bärisch",
-          "1W Makro-Trend bärisch bestätigt",
-          "Aktiv: 1h Versteckte Bullische Divergenz (Trendfolge)",
-          "Aktiv: 1h Reguläre Bärische Divergenz (Reversal)"
-        ],
-        "primary_timeframe": "4h",
-        "timeframe_label": "4h Beobachtung",
-        "holding_period": "Konsolidierung",
-        "change_reason": "HTF Trendwende-Alarm (1W LONG): 1W degencoder Buy-Signal, 1W Reg. Bullische Divergenz.",
-        "note": "🔭 HTF REVERSAL WATCH (1W LONG): 1W degencoder Buy-Signal, 1W Reg. Bullische Divergenz · Abstand zur EMA233: -15.1% (Stufe-1-Alarm, Auto-Trade wartet auf EMA233/4h-Bestätigung).",
-        "evaluated_by": "quantitative_engine",
-        "htf_reversal_watch": {
-          "direction": "LONG",
-          "timeframe": "1W",
-          "label": "🔭 1W Reversal Watch (LONG)",
-          "factors": [
-            "1W degencoder Buy-Signal",
-            "1W Reg. Bullische Divergenz"
-          ],
-          "ema233_distance_pct": -15.06,
-          "invalidation_level": 3038.17
-        }
-      }
-    ],
-    "notification_sent": false,
-    "provider": "telegram",
-    "raw_message": "🔄 Folgende 6 Einstufungen haben sich geändert:\n\n⚪ S&P 500 (SPX):\n   Score-Sprung: 68% ➔ 68% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1D LONG): 1D degencoder Buy-Signal, 1D Reg. Bullische Divergenz.\n   📝 KI-Rationale: 🔭 HTF REVERSAL WATCH (1D LONG): 1D degencoder Buy-Signal, 1D Reg. Bullische Divergenz · Abstand zur EMA233: -4.2% (Stufe-1-Alarm, ...\n   Setup: 🔭 HTF Reversal Watch (1D LONG)\n   ⏱️ Handlungs-Chart: 1D Chart · 1D Lauerstellung (Warten auf Trigger)\n\n⚪ NDX (NDX):\n   Score-Sprung: 68% ➔ 68% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1D LONG): 1D degencoder Buy-Signal, 1D Reg. Bullische Divergenz, 1D VSA Volumen-Spike (2.0x).\n   📝 KI-Rationale: 🔭 HTF REVERSAL WATCH (1D LONG): 1D degencoder Buy-Signal, 1D Reg. Bullische Divergenz, 1D VSA Volumen-Spike (2.0x) · Abstand zur E...\n   Setup: 🔭 HTF Reversal Watch (1D LONG)\n   ⏱️ Handlungs-Chart: 1D Chart · 1D Lauerstellung (Warten auf Trigger)\n\n⚪ DJI (DJI):\n   Score-Sprung: 68% ➔ 68% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1D LONG): 1D EMA-Fast zurückerobert, 1D degencoder Buy-Signal, 1D VSA Volumen-Spike (1.9x).\n   📝 KI-Rationale: 🔭 HTF REVERSAL WATCH (1D LONG): 1D EMA-Fast zurückerobert, 1D degencoder Buy-Signal, 1D VSA Volumen-Spike (1.9x) · Abstand zur EMA...\n   Setup: 🔭 HTF Reversal Watch (1D LONG)\n   ⏱️ Handlungs-Chart: 1D Chart · 1D Lauerstellung (Warten auf Trigger)\n\n⚪ Silber (Spot) (SILVER):\n   Score-Sprung: 62% ➔ 62% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1W LONG): 1W degencoder Buy-Signal, 1W VSA Volumen-Spike (14.3x).\n   📝 KI-Rationale: 🔭 HTF REVERSAL WATCH (1W LONG): 1W degencoder Buy-Signal, 1W VSA Volumen-Spike (14.3x) · Abstand zur EMA233: -32.8% (Stufe-1-Alarm...\n   Setup: 🔭 HTF Reversal Watch (1W LONG)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Beobachtung (Konsolidierung)\n\n⚪ Platin (Spot) (PLATINUM):\n   Score-Sprung: 62% ➔ 62% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1W LONG): 1W degencoder Buy-Signal, 1W VSA Volumen-Spike (14.7x).\n   📝 KI-Rationale: 🔭 HTF REVERSAL WATCH (1W LONG): 1W degencoder Buy-Signal, 1W VSA Volumen-Spike (14.7x) · Abstand zur EMA233: -25.9% (Stufe-1-Alarm...\n   Setup: 🔭 HTF Reversal Watch (1W LONG)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Beobachtung (Konsolidierung)\n\n⚪ Gold (Spot) (GOLD):\n   Score-Sprung: 62% ➔ 56% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1W LONG): 1W degencoder Buy-Signal, 1W Reg. Bullische Divergenz.\n   📝 KI-Rationale: 🔭 HTF REVERSAL WATCH (1W LONG): 1W degencoder Buy-Signal, 1W Reg. Bullische Divergenz · Abstand zur EMA233: -15.1% (Stufe-1-Alarm,...\n   Setup: 🔭 HTF Reversal Watch (1W LONG)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Beobachtung (Konsolidierung)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
   }
 ]
