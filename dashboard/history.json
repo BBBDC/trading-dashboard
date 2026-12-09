@@ -1,5 +1,60 @@
 [
   {
+    "id": "evt_20261209_193322",
+    "timestamp": "2026-12-09T19:33:22.617307+00:00",
+    "timestamp_display": "09.12.2026 19:33 UTC",
+    "title": "🔔 TV-Signaländerung: 1 Asset aktualisiert",
+    "type": "SIGNAL_UPDATE",
+    "change_count": 1,
+    "changes": [
+      {
+        "symbol": "TRADEGATE:AMD",
+        "name": "AMD (Tradegate)",
+        "category": "Tradegate / EU",
+        "change_type": "HTF_REVERSAL_WATCH",
+        "old_signal": "NEUTRAL",
+        "new_signal": "NEUTRAL",
+        "old_score": 68,
+        "new_score": 68,
+        "price": 394.3,
+        "setup_name": "🔭 HTF Reversal Watch (1D LONG)",
+        "setup_family": "GENERIC_CONFLUENCE",
+        "entry_range": [
+          396.45,
+          396.45
+        ],
+        "stop_loss": 384.56,
+        "take_profit_2": 420.24,
+        "reasons": [
+          "1D Trend unter EMA 233 bärisch",
+          "1W Makro-Trend bärisch bestätigt",
+          "SMC OB: 1D Bullish Order Block [R20] Retest",
+          "SMC: Kurs im 4h Golden Pocket (396.55 - 399.45)"
+        ],
+        "primary_timeframe": "4h",
+        "timeframe_label": "4h Lauerstellung",
+        "holding_period": "Warten auf Trigger",
+        "change_reason": "HTF Trendwende-Alarm (1D LONG): 1D degencoder Buy-Signal, 1D Reg. Bullische Divergenz.",
+        "note": "🔭 HTF REVERSAL WATCH (1D LONG): 1D degencoder Buy-Signal, 1D Reg. Bullische Divergenz · Abstand zur EMA233: -10.4% (Stufe-1-Alarm, Auto-Trade wartet auf EMA233/4h-Bestätigung).",
+        "evaluated_by": "quantitative_engine",
+        "htf_reversal_watch": {
+          "direction": "LONG",
+          "timeframe": "1D",
+          "label": "🔭 1D Reversal Watch (LONG)",
+          "factors": [
+            "1D degencoder Buy-Signal",
+            "1D Reg. Bullische Divergenz"
+          ],
+          "ema233_distance_pct": -10.4,
+          "invalidation_level": 359.75
+        }
+      }
+    ],
+    "notification_sent": false,
+    "provider": "telegram",
+    "raw_message": "🔄 Folgende 1 Einstufungen haben sich geändert:\n\n⚪ AMD (Tradegate) (AMD):\n   Score-Sprung: 68% ➔ 68% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1D LONG): 1D degencoder Buy-Signal, 1D Reg. Bullische Divergenz.\n   📝 KI-Rationale: 🔭 HTF REVERSAL WATCH (1D LONG): 1D degencoder Buy-Signal, 1D Reg. Bullische Divergenz · Abstand zur EMA233: -10.4% (Stufe-1-Alarm,...\n   Setup: 🔭 HTF Reversal Watch (1D LONG)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
+  },
+  {
     "id": "evt_20261209_190216",
     "timestamp": "2026-12-09T19:02:16.091800+00:00",
     "timestamp_display": "09.12.2026 19:02 UTC",
@@ -15535,60 +15590,5 @@
     "notification_sent": false,
     "provider": "telegram",
     "raw_message": "🔄 Folgende 6 Einstufungen haben sich geändert:\n\n⚪ Realty Income (O):\n   Score-Sprung: 62% ➔ 62% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1D SHORT): 1D degencoder Sell-Signal, 1D VSA Volumen-Spike (1.3x).\n   📝 KI-Rationale: 🔭 HTF REVERSAL WATCH (1D SHORT): 1D degencoder Sell-Signal, 1D VSA Volumen-Spike (1.3x) · Abstand zur EMA233: +5.0% (Stufe-1-Alarm...\n   Setup: 🔭 HTF Reversal Watch (1D SHORT)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Beobachtung (Konsolidierung)\n\n⚪ CrowdStrike (CRWD):\n   Score-Sprung: 55% ➔ 60% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1D LONG): 1D degencoder Buy-Signal, 1D Reg. Bullische Divergenz.\n   📝 KI-Rationale: CrowdStrike weist mit dem 1D Buy Pocket, den bullischen 1D-Divergenzen und dem aktiven Bullish FVG (189.65–220.50) zwar eine konst...\n   Setup: Beobachten / Lauerstellung am Support (1D Buy Pocket & Bullish FVG)\n   ⏱️ Handlungs-Chart: 1D Chart · 1D Lauerstellung (Warten auf Trigger)\n\n⚪ GLD (GLD):\n   Score-Sprung: 54% ➔ 56% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1D LONG): 1D degencoder Buy-Signal, 1D Reg. Bullische Divergenz, 1D VSA Volumen-Spike (1.2x).\n   📝 KI-Rationale: Trotz aktivem 1D Buy Pocket und bullischen Divergenzen auf 1D/4h bleibt AMEX:GLD strikt NEUTRAL, da das Makro-Regime auf 1W, 1D un...\n   Setup: Beobachten / Lauerstellung auf Reversal-Trigger (1D Buy Pocket)\n   ⏱️ Handlungs-Chart: 1D Chart · 1D Lauerstellung (Warten auf Trigger)\n\n⚪ AMD (AMD):\n   Score-Sprung: 48% ➔ 55% (NEUTRAL)\n   💡 Grund: Risiko-Update: SL/TP angepasst (SL: 394.50, TP2: 480.00).\n   📝 KI-Rationale: AMD befindet sich übergeordnet in einem intakten Abwärtstrend (1W/1D/4h bärisch), weshalb trotz des 1D Buy Pockets und der regulär...\n   Setup: Beobachten / Lauerstellung am Support (Kein Trigger)\n   ⏱️ Handlungs-Chart: 1D Chart · 1D Lauerstellung (Warten auf Trigger)\n\n⚪ Amazon (AMZN):\n   Score-Sprung: 54% ➔ 52% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1D LONG): 1D EMA-Fast zurückerobert, 1D degencoder Buy-Signal, 1D Reg. Bullische Divergenz.\n   📝 KI-Rationale: Bei NASDAQ:AMZN greifen mehrere harte Ausschlusskriterien gleichzeitig: Der Sektor Big Tech ist als UNDERPERFORMING eingestuft (Mi...\n   Setup: Beobachten / Lauerstellung am Support (No Trade Zone)\n   ⏱️ Handlungs-Chart: 1D Chart · 1D Lauerstellung (Warten auf Trigger)\n\n⚪ Broadcom (AVGO):\n   Score-Sprung: 49% ➔ 52% (NEUTRAL)\n   💡 Grund: Risiko-Update: SL/TP angepasst (SL: 322.00, TP2: 278.00).\n   📝 KI-Rationale: Die aktuelle 1h-Erholung bei 311.81 USD ist auf extrem dünnem Volumen (Very Low Volume, RSI 94.8) heißgelaufen und stellt im intak...\n   Setup: Beobachten / Warten auf Short-Trigger am Widerstand\n   ⏱️ Handlungs-Chart: 1D Chart · 1D Lauerstellung (Warten auf Trigger)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
-  },
-  {
-    "id": "evt_20261127_153736",
-    "timestamp": "2026-11-27T15:37:36.930848+00:00",
-    "timestamp_display": "27.11.2026 15:37 UTC",
-    "title": "🔔 TV-Signaländerung: 1 Asset aktualisiert",
-    "type": "SIGNAL_UPDATE",
-    "change_count": 1,
-    "changes": [
-      {
-        "symbol": "FX_IDC:EURCRC",
-        "name": "EURCRC",
-        "category": "Indizes / Devisen",
-        "change_type": "HTF_REVERSAL_WATCH",
-        "old_signal": "NEUTRAL",
-        "new_signal": "NEUTRAL",
-        "old_score": 60,
-        "new_score": 60,
-        "price": 487.37,
-        "setup_name": "🔭 HTF Reversal Watch (1W LONG)",
-        "setup_family": "GENERIC_CONFLUENCE",
-        "entry_range": [
-          487.47,
-          487.47
-        ],
-        "stop_loss": 472.85,
-        "take_profit_2": 516.72,
-        "reasons": [
-          "1D Trend unter EMA 233 bärisch",
-          "1W Makro-Trend bärisch bestätigt",
-          "SMC FVG: 1D Bullish Imbalance (476.2 - 489.59)",
-          "Aktiv: 1h Reguläre Bärische Divergenz (Reversal)"
-        ],
-        "primary_timeframe": "4h",
-        "timeframe_label": "4h Beobachtung",
-        "holding_period": "Konsolidierung",
-        "change_reason": "HTF Trendwende-Alarm (1W LONG): 1W degencoder Buy-Signal, 1W Reg. Bullische Divergenz.",
-        "note": "🔭 HTF REVERSAL WATCH (1W LONG): 1W degencoder Buy-Signal, 1W Reg. Bullische Divergenz · Abstand zur EMA233: -3.5% (Stufe-1-Alarm, Auto-Trade wartet auf EMA233/4h-Bestätigung).",
-        "evaluated_by": "quantitative_engine",
-        "htf_reversal_watch": {
-          "direction": "LONG",
-          "timeframe": "1W",
-          "label": "🔭 1W Reversal Watch (LONG)",
-          "factors": [
-            "1W degencoder Buy-Signal",
-            "1W Reg. Bullische Divergenz"
-          ],
-          "ema233_distance_pct": -3.49,
-          "invalidation_level": 456.68
-        }
-      }
-    ],
-    "notification_sent": false,
-    "provider": "telegram",
-    "raw_message": "🔄 Folgende 1 Einstufungen haben sich geändert:\n\n⚪ EURCRC (EURCRC):\n   Score-Sprung: 60% ➔ 60% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1W LONG): 1W degencoder Buy-Signal, 1W Reg. Bullische Divergenz.\n   📝 KI-Rationale: 🔭 HTF REVERSAL WATCH (1W LONG): 1W degencoder Buy-Signal, 1W Reg. Bullische Divergenz · Abstand zur EMA233: -3.5% (Stufe-1-Alarm, ...\n   Setup: 🔭 HTF Reversal Watch (1W LONG)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Beobachtung (Konsolidierung)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
   }
 ]
