@@ -1,5 +1,104 @@
 [
   {
+    "id": "evt_20261210_103317",
+    "timestamp": "2026-12-10T10:33:17.733995+00:00",
+    "timestamp_display": "10.12.2026 10:33 UTC",
+    "title": "🔔 TV-Signaländerung: 2 Assets aktualisiert",
+    "type": "SIGNAL_UPDATE",
+    "change_count": 2,
+    "changes": [
+      {
+        "symbol": "TRADEGATE:6NE",
+        "name": "6NE (Tradegate)",
+        "category": "Tradegate / EU",
+        "change_type": "HTF_REVERSAL_WATCH",
+        "old_signal": "NEUTRAL",
+        "new_signal": "NEUTRAL",
+        "old_score": 62,
+        "new_score": 68,
+        "price": 6.72,
+        "setup_name": "🔭 HTF Reversal Watch (1D LONG)",
+        "setup_family": "GENERIC_CONFLUENCE",
+        "entry_range": [
+          6.72,
+          6.72
+        ],
+        "stop_loss": 6.52,
+        "take_profit_2": 7.12,
+        "reasons": [
+          "1D Trend unter EMA 233 bärisch",
+          "1W Makro-Trend bärisch bestätigt",
+          "SMC FVG: 4h Bullish Imbalance (6.214 - 6.754)",
+          "SMC FVG: 1D Bullish Imbalance (6.514 - 6.716)"
+        ],
+        "primary_timeframe": "4h",
+        "timeframe_label": "4h Beobachtung",
+        "holding_period": "Konsolidierung",
+        "change_reason": "HTF Trendwende-Alarm (1D LONG): 1D EMA-Fast zurückerobert, 1D degencoder Buy-Signal, 1D Reg. Bullische Divergenz, 1D VSA Volumen-Spike (1.5x).",
+        "note": "🔭 HTF REVERSAL WATCH (1D LONG): 1D EMA-Fast zurückerobert, 1D degencoder Buy-Signal, 1D Reg. Bullische Divergenz, 1D VSA Volumen-Spike (1.5x) · Abstand zur EMA233: -4.3% (Stufe-1-Alarm, Auto-Trade wartet auf EMA233/4h-Bestätigung).",
+        "evaluated_by": "quantitative_engine",
+        "htf_reversal_watch": {
+          "direction": "LONG",
+          "timeframe": "1D",
+          "label": "🔭 1D Reversal Watch (LONG)",
+          "factors": [
+            "1D EMA-Fast zurückerobert",
+            "1D degencoder Buy-Signal",
+            "1D Reg. Bullische Divergenz",
+            "1D VSA Volumen-Spike (1.5x)"
+          ],
+          "ema233_distance_pct": -4.27,
+          "invalidation_level": 6.1
+        }
+      },
+      {
+        "symbol": "TRADEGATE:9MW",
+        "name": "Marvell Technology (Tradegate)",
+        "category": "Tradegate / EU",
+        "change_type": "HTF_REVERSAL_WATCH",
+        "old_signal": "NEUTRAL",
+        "new_signal": "NEUTRAL",
+        "old_score": 62,
+        "new_score": 62,
+        "price": 138.5,
+        "setup_name": "🔭 HTF Reversal Watch (1W LONG)",
+        "setup_family": "GENERIC_CONFLUENCE",
+        "entry_range": [
+          138.5,
+          138.5
+        ],
+        "stop_loss": 134.34,
+        "take_profit_2": 146.81,
+        "reasons": [
+          "1D Trend unter EMA 233 bärisch",
+          "1W Makro-Trend bärisch bestätigt",
+          "Aktiv: 1h Reguläre Bärische Divergenz (Reversal)",
+          "Aktiv: 1h Reguläre Bullische Divergenz (Reversal)"
+        ],
+        "primary_timeframe": "4h",
+        "timeframe_label": "4h Beobachtung",
+        "holding_period": "Konsolidierung",
+        "change_reason": "HTF Trendwende-Alarm (1W LONG): 1W degencoder Buy-Signal, 1W Reg. Bullische Divergenz.",
+        "note": "🔭 HTF REVERSAL WATCH (1W LONG): 1W degencoder Buy-Signal, 1W Reg. Bullische Divergenz · Abstand zur EMA233: -20.6% (Stufe-1-Alarm, Auto-Trade wartet auf EMA233/4h-Bestätigung).",
+        "evaluated_by": "quantitative_engine",
+        "htf_reversal_watch": {
+          "direction": "LONG",
+          "timeframe": "1W",
+          "label": "🔭 1W Reversal Watch (LONG)",
+          "factors": [
+            "1W degencoder Buy-Signal",
+            "1W Reg. Bullische Divergenz"
+          ],
+          "ema233_distance_pct": -20.58,
+          "invalidation_level": 55.06
+        }
+      }
+    ],
+    "notification_sent": false,
+    "provider": "telegram",
+    "raw_message": "🔄 Folgende 2 Einstufungen haben sich geändert:\n\n⚪ 6NE (Tradegate) (6NE):\n   Score-Sprung: 62% ➔ 68% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1D LONG): 1D EMA-Fast zurückerobert, 1D degencoder Buy-Signal, 1D Reg. Bullische Divergenz, 1D VSA Volumen-Spike (1.5x).\n   📝 KI-Rationale: 🔭 HTF REVERSAL WATCH (1D LONG): 1D EMA-Fast zurückerobert, 1D degencoder Buy-Signal, 1D Reg. Bullische Divergenz, 1D VSA Volumen-S...\n   Setup: 🔭 HTF Reversal Watch (1D LONG)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Beobachtung (Konsolidierung)\n\n⚪ Marvell Technology (Tradegate) (9MW):\n   Score-Sprung: 62% ➔ 62% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1W LONG): 1W degencoder Buy-Signal, 1W Reg. Bullische Divergenz.\n   📝 KI-Rationale: 🔭 HTF REVERSAL WATCH (1W LONG): 1W degencoder Buy-Signal, 1W Reg. Bullische Divergenz · Abstand zur EMA233: -20.6% (Stufe-1-Alarm,...\n   Setup: 🔭 HTF Reversal Watch (1W LONG)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Beobachtung (Konsolidierung)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
+  },
+  {
     "id": "evt_20261210_073303",
     "timestamp": "2026-12-10T07:33:03.898201+00:00",
     "timestamp_display": "10.12.2026 07:33 UTC",
@@ -15186,143 +15285,5 @@
     "notification_sent": false,
     "provider": "telegram",
     "raw_message": "🔄 Folgende 3 Einstufungen haben sich geändert:\n\n⚪ RPLUSD (RPLUSD):\n   Score-Sprung: 55% ➔ 62% (NEUTRAL)\n   💡 Grund: Risiko-Update: SL/TP angepasst (SL: 1.21, TP2: 1.33).\n   📝 KI-Rationale: 🔭 HTF REVERSAL WATCH (1W LONG): 1W degencoder Buy-Signal, 1W Reg. Bullische Divergenz, 1W VSA Volumen-Spike (3.3x) · Abstand zur E...\n   Setup: 🔭 HTF Reversal Watch (1W LONG)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Beobachtung (Konsolidierung)\n\n⚪ EOSUSD (EOSUSD):\n   Score-Sprung: 56% ➔ 60% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1D LONG): 1D degencoder Buy-Signal, 1D Reg. Bullische Divergenz.\n   📝 KI-Rationale: 🔭 HTF REVERSAL WATCH (1D LONG): 1D degencoder Buy-Signal, 1D Reg. Bullische Divergenz · Abstand zur EMA233: -19.6% (Stufe-1-Alarm,...\n   Setup: 🔭 HTF Reversal Watch (1D LONG)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Beobachtung (Konsolidierung)\n\n⚪ LYXEUSDT (LYXEUSDT):\n   Score-Sprung: 48% ➔ 52% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1D SHORT): 1D degencoder Sell-Signal, 1D Reg. Bärische Divergenz.\n   📝 KI-Rationale: Kapitalerhalt hat oberste Priorität: Trotz intaktem bullischem Makro-Trend (1W/3D/1D) und dem Anlaufen des Bullish FVG (0.270–0.28...\n   Setup: Beobachten / Lauerstellung am Support (HTF Bullisch vs. 1D Sell Pocket, Kein Trigger)\n   ⏱️ Handlungs-Chart: 1D Chart · 1D Lauerstellung (Warten auf Trigger)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
-  },
-  {
-    "id": "evt_20261127_213307",
-    "timestamp": "2026-11-27T21:33:07.230157+00:00",
-    "timestamp_display": "27.11.2026 21:33 UTC",
-    "title": "🔔 TV-Signaländerung: 3 Assets aktualisiert",
-    "type": "SIGNAL_UPDATE",
-    "change_count": 3,
-    "changes": [
-      {
-        "symbol": "COINBASE:BTCUSD",
-        "name": "Bitcoin",
-        "category": "Crypto",
-        "change_type": "HTF_REVERSAL_WATCH",
-        "old_signal": "NEUTRAL",
-        "new_signal": "NEUTRAL",
-        "old_score": 62,
-        "new_score": 62,
-        "price": 59746.27,
-        "setup_name": "🔭 HTF Reversal Watch (3D LONG)",
-        "setup_family": "GENERIC_CONFLUENCE",
-        "entry_range": [
-          59759.37,
-          59759.37
-        ],
-        "stop_loss": 57966.59,
-        "take_profit_2": 63344.93,
-        "reasons": [
-          "1D Trend unter EMA 233 bärisch",
-          "1W Makro-Trend bärisch bestätigt",
-          "Aktiv: 1h Reguläre Bärische Divergenz (Reversal)",
-          "Aktiv: 4h Versteckte Bullische Divergenz (Trendfolge)"
-        ],
-        "primary_timeframe": "4h",
-        "timeframe_label": "4h Beobachtung",
-        "holding_period": "Konsolidierung",
-        "change_reason": "HTF Trendwende-Alarm (3D LONG): 3D degencoder Buy-Signal, 3D VSA Volumen-Spike (1.2x).",
-        "note": "🔭 HTF REVERSAL WATCH (3D LONG): 3D degencoder Buy-Signal, 3D VSA Volumen-Spike (1.2x) · Abstand zur EMA233: -19.0% (Stufe-1-Alarm, Auto-Trade wartet auf EMA233/4h-Bestätigung).",
-        "evaluated_by": "quantitative_engine",
-        "htf_reversal_watch": {
-          "direction": "LONG",
-          "timeframe": "3D",
-          "label": "🔭 3D Reversal Watch (LONG)",
-          "factors": [
-            "3D degencoder Buy-Signal",
-            "3D VSA Volumen-Spike (1.2x)"
-          ],
-          "ema233_distance_pct": -19.01,
-          "invalidation_level": 46738.61
-        }
-      },
-      {
-        "symbol": "BINANCE:BTCUSD",
-        "name": "BTCUSD",
-        "category": "Crypto",
-        "change_type": "HTF_REVERSAL_WATCH",
-        "old_signal": "NEUTRAL",
-        "new_signal": "NEUTRAL",
-        "old_score": 62,
-        "new_score": 62,
-        "price": 59808.99,
-        "setup_name": "🔭 HTF Reversal Watch (3D LONG)",
-        "setup_family": "GENERIC_CONFLUENCE",
-        "entry_range": [
-          59808.99,
-          59808.99
-        ],
-        "stop_loss": 58014.72,
-        "take_profit_2": 63397.53,
-        "reasons": [
-          "1D Trend unter EMA 233 bärisch",
-          "1W Makro-Trend bärisch bestätigt",
-          "Aktiv: 1h Reguläre Bärische Divergenz (Reversal)",
-          "Aktiv: 4h Versteckte Bullische Divergenz (Trendfolge)"
-        ],
-        "primary_timeframe": "4h",
-        "timeframe_label": "4h Beobachtung",
-        "holding_period": "Konsolidierung",
-        "change_reason": "HTF Trendwende-Alarm (3D LONG): 3D degencoder Buy-Signal, 3D VSA Volumen-Spike (1.2x).",
-        "note": "🔭 HTF REVERSAL WATCH (3D LONG): 3D degencoder Buy-Signal, 3D VSA Volumen-Spike (1.2x) · Abstand zur EMA233: -19.0% (Stufe-1-Alarm, Auto-Trade wartet auf EMA233/4h-Bestätigung).",
-        "evaluated_by": "quantitative_engine",
-        "htf_reversal_watch": {
-          "direction": "LONG",
-          "timeframe": "3D",
-          "label": "🔭 3D Reversal Watch (LONG)",
-          "factors": [
-            "3D degencoder Buy-Signal",
-            "3D VSA Volumen-Spike (1.2x)"
-          ],
-          "ema233_distance_pct": -19.01,
-          "invalidation_level": 46738.61
-        }
-      },
-      {
-        "symbol": "KUCOIN:LYXEUSDT",
-        "name": "LYXEUSDT",
-        "category": "Crypto",
-        "change_type": "HTF_REVERSAL_WATCH",
-        "old_signal": "NEUTRAL",
-        "new_signal": "NEUTRAL",
-        "old_score": 52,
-        "new_score": 52,
-        "price": 0.2673,
-        "setup_name": "Beobachten / Lauerstellung am Support (HTF Bullisch vs. 1D Sell Pocket, Kein Trigger)",
-        "setup_family": "WAITING_OBSERVATION",
-        "entry_range": [
-          0.252,
-          0.258
-        ],
-        "stop_loss": 0.244,
-        "take_profit_2": 0.305,
-        "reasons": [
-          "HTF-Struktur (1W RSI 53.83, 3D RSI 55.21, 1D RSI 54.4) ist geschlossen BULLISH im neutralen Kanal, weshalb ein Short gegen den intakten Makro-Trend strikt ausgeschlossen ist; Hysterese stützt Beibehaltung von NEUTRAL.",
-          "Konflikt durch aktives 1D Sell Pocket bei gleichzeitigem Fehlen von SMC-Strukturen (active_order_block: null, active_fvg: null, in_gp: false) sowie aktiver 'No Trade Zone' auf dem 4h-Chart.",
-          "Taktisch sind 4h (RSI 46.42) und 1h (RSI 39.77) bärisch bei 'Very Low Volume' (VSA unter Governor-Minimum von 1.5x) ohne Long-Trigger ('Good Buy Signal'/'Buy Area') – Einstieg verletzt Crypto-Cluster-Schwelle von 92% [AX-01]."
-        ],
-        "primary_timeframe": "1D",
-        "timeframe_label": "1D Lauerstellung",
-        "holding_period": "Warten auf Trigger",
-        "change_reason": "HTF Trendwende-Alarm (3D SHORT): 3D degencoder Sell-Signal, 3D Reg. Bärische Divergenz.",
-        "note": "LYXEUSDT konsolidiert auf 4h/1h innerhalb eines intakten übergeordneten Aufwärtstrends, stößt jedoch auf das aktive 1D Sell Pocket und befindet sich auf 4h in der 'No Trade Zone' bei sehr geringem Volumen. Da weder Order Block, FVG noch Golden Pocket definiert sind und kein Reversal-Trigger vorliegt, bleibt Kapitalerhalt oberstes Gebot; die angegebenen Kursmarken dienen lediglich als unverbindliche Beobachtungsreferenz unterhalb des aktuellen Kurses (0.2673). Ein Long wird erst nach abgeschlossenem Pullback mit bestätigtem 1h/4h-Trigger und Volumenanstieg (>= 1.5x VSA) bei Score >= 92% [AX-01] relevant.",
-        "evaluated_by": "gemini-4-hydrogen [high]",
-        "htf_reversal_watch": {
-          "direction": "SHORT",
-          "timeframe": "3D",
-          "label": "🔭 3D Reversal Watch (SHORT)",
-          "factors": [
-            "3D degencoder Sell-Signal",
-            "3D Reg. Bärische Divergenz"
-          ],
-          "ema233_distance_pct": 16.22,
-          "invalidation_level": 0.54
-        }
-      }
-    ],
-    "notification_sent": false,
-    "provider": "telegram",
-    "raw_message": "🔄 Folgende 3 Einstufungen haben sich geändert:\n\n⚪ Bitcoin (BTCUSD):\n   Score-Sprung: 62% ➔ 62% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (3D LONG): 3D degencoder Buy-Signal, 3D VSA Volumen-Spike (1.2x).\n   📝 KI-Rationale: 🔭 HTF REVERSAL WATCH (3D LONG): 3D degencoder Buy-Signal, 3D VSA Volumen-Spike (1.2x) · Abstand zur EMA233: -19.0% (Stufe-1-Alarm,...\n   Setup: 🔭 HTF Reversal Watch (3D LONG)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Beobachtung (Konsolidierung)\n\n⚪ BTCUSD (BTCUSD):\n   Score-Sprung: 62% ➔ 62% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (3D LONG): 3D degencoder Buy-Signal, 3D VSA Volumen-Spike (1.2x).\n   📝 KI-Rationale: 🔭 HTF REVERSAL WATCH (3D LONG): 3D degencoder Buy-Signal, 3D VSA Volumen-Spike (1.2x) · Abstand zur EMA233: -19.0% (Stufe-1-Alarm,...\n   Setup: 🔭 HTF Reversal Watch (3D LONG)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Beobachtung (Konsolidierung)\n\n⚪ LYXEUSDT (LYXEUSDT):\n   Score-Sprung: 52% ➔ 52% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (3D SHORT): 3D degencoder Sell-Signal, 3D Reg. Bärische Divergenz.\n   📝 KI-Rationale: LYXEUSDT konsolidiert auf 4h/1h innerhalb eines intakten übergeordneten Aufwärtstrends, stößt jedoch auf das aktive 1D Sell Pocket...\n   Setup: Beobachten / Lauerstellung am Support (HTF Bullisch vs. 1D Sell Pocket, Kein Trigger)\n   ⏱️ Handlungs-Chart: 1D Chart · 1D Lauerstellung (Warten auf Trigger)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
   }
 ]
