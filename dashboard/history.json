@@ -1,5 +1,101 @@
 [
   {
+    "id": "evt_20261210_170501",
+    "timestamp": "2026-12-10T17:05:01.368175+00:00",
+    "timestamp_display": "10.12.2026 17:05 UTC",
+    "title": "🔔 TV-Signaländerung: 2 Assets aktualisiert",
+    "type": "SIGNAL_UPDATE",
+    "change_count": 2,
+    "changes": [
+      {
+        "symbol": "NASDAQ:META",
+        "name": "Meta Platforms",
+        "category": "Big Tech",
+        "change_type": "HTF_REVERSAL_WATCH",
+        "old_signal": "NEUTRAL",
+        "new_signal": "NEUTRAL",
+        "old_score": 68,
+        "new_score": 68,
+        "price": 650.14,
+        "setup_name": "🔭 HTF Reversal Watch (1D SHORT)",
+        "setup_family": "GENERIC_CONFLUENCE",
+        "entry_range": [
+          650.61,
+          650.61
+        ],
+        "stop_loss": 631.09,
+        "take_profit_2": 689.65,
+        "reasons": [
+          "1D Trend über EMA 233 bullisch",
+          "1W Makro-Trend bullisch bestätigt",
+          "SMC FVG: 4h Bearish Imbalance (650.21 - 690.0)",
+          "SMC FVG: 1D Bearish Imbalance (648.04 - 689.68)"
+        ],
+        "primary_timeframe": "4h",
+        "timeframe_label": "4h Beobachtung",
+        "holding_period": "Konsolidierung",
+        "change_reason": "HTF Trendwende-Alarm (1D SHORT): 1D degencoder Sell-Signal, 1D Reg. Bärische Divergenz.",
+        "note": "🔭 HTF REVERSAL WATCH (1D SHORT): 1D degencoder Sell-Signal, 1D Reg. Bärische Divergenz · Abstand zur EMA233: +1.9% (Stufe-1-Alarm, Auto-Trade wartet auf EMA233/4h-Bestätigung).",
+        "evaluated_by": "quantitative_engine",
+        "htf_reversal_watch": {
+          "direction": "SHORT",
+          "timeframe": "1D",
+          "label": "🔭 1D Reversal Watch (SHORT)",
+          "factors": [
+            "1D degencoder Sell-Signal",
+            "1D Reg. Bärische Divergenz"
+          ],
+          "ema233_distance_pct": 1.93,
+          "invalidation_level": 727.54
+        }
+      },
+      {
+        "symbol": "NYSE:IBM",
+        "name": "IBM",
+        "category": "Enterprise Tech",
+        "change_type": "HTF_REVERSAL_WATCH",
+        "old_signal": "NEUTRAL",
+        "new_signal": "NEUTRAL",
+        "old_score": 68,
+        "new_score": 50,
+        "price": 280.55,
+        "setup_name": "Beobachten / Warten auf Short-Trigger am Widerstand",
+        "setup_family": "WAITING_OBSERVATION",
+        "entry_range": [
+          280.25,
+          282.5
+        ],
+        "stop_loss": 285.5,
+        "take_profit_2": 259.0,
+        "reasons": [
+          "HTF-Struktur (1W/1D/4h/1h alle BULLISH, 1D-RSI 69.56): Ein Short gegen den intakten 1D-Bullenmarkt ist ohne bestätigten 1D-Strukturbruch (Tagesschlusskurs unter 233 EMA & CHoCH) unzulässig; zugleich verbietet die überhitzte 1D-Lage im 1D Sell Pocket jedes Long-Chasing.",
+          "SMC / FVG / GP Level: Kurs notiert im degencoder 1D Sell Pocket ohne aktiven Order Block (null) oder aktives FVG (null) und außerhalb des Golden Pockets (in_gp: false); math_score (68) und active_setup (false) verfehlen das Sektor-/Governor-Minimum (88%/89% bzw. 95% Counter-Trend).",
+          "VSA / Divergenz: Auf 4h liegt ein 'Good Sell Signal (Kreis)' samt regulären bärischen Divergenzen (1D/4h/1h) vor, jedoch fehlt mit 'Low Volume' auf 4h und 1h die zwingende VSA-Bestätigung (>= 1.3x) sowie ein bestätigter MSS/CHoCH gemäß AX-04."
+        ],
+        "primary_timeframe": "4h",
+        "timeframe_label": "4h Lauerstellung",
+        "holding_period": "Warten auf Trigger",
+        "change_reason": "Risiko-Update: SL/TP angepasst (SL: 285.50, TP2: 259.00).",
+        "note": "IBM befindet sich auf allen Zeitebenen (1W bis 1h) im bullischen Trend, notiert jedoch bei einem erhöhten 1D-RSI von 69.56 im 1D Sell Pocket mit regulären bärischen Divergenzen und einem 4h 'Good Sell Signal'. Gemäß Regime-Trennung und AX-04 reicht dieses Erschöpfungssignal bei 'Low Volume' ohne MSS/CHoCH und 1D-Strukturbruch nicht für einen Counter-Trend-Short (Governor-Schwelle 95%), während ein Long wegen fehlender Support-Zone und Sell-Pocket-Nähe ebenfalls ausscheidet. Mangels aktivem Order Block oder FVG bleiben die genannten Preiszonen rein konditionale Orientierungsmarken unter Beibehaltung von 'NEUTRAL' (Hysterese), bis entweder ein sauberer Pullback an echten Support oder ein bestätigter Strukturbruch unter die 233 EMA mit Volumen >= 1.3x erfolgt.",
+        "evaluated_by": "gemini-4-hydrogen [high]",
+        "htf_reversal_watch": {
+          "direction": "SHORT",
+          "timeframe": "1D",
+          "label": "🔭 1D Reversal Watch (SHORT)",
+          "factors": [
+            "1D degencoder Sell-Signal",
+            "1D Reg. Bärische Divergenz"
+          ],
+          "ema233_distance_pct": 12.81,
+          "invalidation_level": 312.12
+        }
+      }
+    ],
+    "notification_sent": false,
+    "provider": "telegram",
+    "raw_message": "🔄 Folgende 2 Einstufungen haben sich geändert:\n\n⚪ Meta Platforms (META):\n   Score-Sprung: 68% ➔ 68% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1D SHORT): 1D degencoder Sell-Signal, 1D Reg. Bärische Divergenz.\n   📝 KI-Rationale: 🔭 HTF REVERSAL WATCH (1D SHORT): 1D degencoder Sell-Signal, 1D Reg. Bärische Divergenz · Abstand zur EMA233: +1.9% (Stufe-1-Alarm,...\n   Setup: 🔭 HTF Reversal Watch (1D SHORT)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Beobachtung (Konsolidierung)\n\n⚪ IBM (IBM):\n   Score-Sprung: 68% ➔ 50% (NEUTRAL)\n   💡 Grund: Risiko-Update: SL/TP angepasst (SL: 285.50, TP2: 259.00).\n   📝 KI-Rationale: IBM befindet sich auf allen Zeitebenen (1W bis 1h) im bullischen Trend, notiert jedoch bei einem erhöhten 1D-RSI von 69.56 im 1D S...\n   Setup: Beobachten / Warten auf Short-Trigger am Widerstand\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
+  },
+  {
     "id": "evt_20261210_163349",
     "timestamp": "2026-12-10T16:33:49.131782+00:00",
     "timestamp_display": "10.12.2026 16:33 UTC",
@@ -15190,59 +15286,5 @@
     "notification_sent": false,
     "provider": "telegram",
     "raw_message": "🔄 Folgende 2 Einstufungen haben sich geändert:\n\n⚪ GMX (GMXUSDT):\n   Score-Sprung: 68% ➔ 52% (NEUTRAL)\n   💡 Grund: Risiko-Update: SL/TP angepasst (SL: 7.75, TP2: 9.35).\n   📝 KI-Rationale: Trotz intaktem bullischem Makro-Regime (1W/3D/1D) ist ein Long-Einstieg bei 8.48 USD im 1D Sell Pocket ohne Order-Block-, FVG- ode...\n   Setup: Beobachten / Lauerstellung am Support (Buy the Dip)\n   ⏱️ Handlungs-Chart: 1D Chart · 1D Lauerstellung (Warten auf Trigger)\n\n⚪ LYXEUSDT (LYXEUSDT):\n   Score-Sprung: 52% ➔ 52% (NEUTRAL)\n   💡 Grund: Risiko-Update: SL/TP angepasst (SL: 0.26, TP2: 0.31).\n   📝 KI-Rationale: Trotz intaktem bullischem Makro-Regime (1W/3D/1D über Struktur) verbietet sich aktuell jeder Einstieg, da LYXEUSDT direkt am unter...\n   Setup: Beobachten / Lauerstellung am Support (Buy the Dip)\n   ⏱️ Handlungs-Chart: 1D Chart · 1D Lauerstellung (Warten auf Trigger)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
-  },
-  {
-    "id": "evt_20261129_173154",
-    "timestamp": "2026-11-29T17:31:54.559378+00:00",
-    "timestamp_display": "29.11.2026 17:31 UTC",
-    "title": "🔔 TV-Signaländerung: 1 Asset aktualisiert",
-    "type": "SIGNAL_UPDATE",
-    "change_count": 1,
-    "changes": [
-      {
-        "symbol": "KUCOIN:LYXEUSDT",
-        "name": "LYXEUSDT",
-        "category": "Crypto",
-        "change_type": "HTF_REVERSAL_WATCH",
-        "old_signal": "NEUTRAL",
-        "new_signal": "NEUTRAL",
-        "old_score": 50,
-        "new_score": 52,
-        "price": 0.3128,
-        "setup_name": "Beobachten / Lauerstellung am Support (Buy the Dip)",
-        "setup_family": "WAITING_OBSERVATION",
-        "entry_range": [
-          0.286,
-          0.294
-        ],
-        "stop_loss": 0.276,
-        "take_profit_2": 0.328,
-        "reasons": [
-          "HTF-Struktur intakt bullisch: 1W (RSI 64.22), 3D (RSI 59.81), 1D (RSI 60.65), 4h (RSI 54.62) und 1h (RSI 48.30) sind geschlossen BULLISH, sodass Shorts gegen den 1D-Trend ohne CHoCH strikt verboten sind.",
-          "Ungünstige Zonen-Konfluenz für Longs: Der Kurs notiert im 1D_sell_pocket (true) ohne aktives Golden Pocket (1D/4h in_gp: false), ohne Order Block oder FVG sowie ohne degencoder-Trigger (4h_signals: [], 1h_signals: []).",
-          "VSA & Regel-Filter: Auf 4h und 1h herrscht jeweils 'Very Low Volume' ohne Reversal-Impuls; vorhandene versteckte bullische Divergenzen dürfen nach AX-02 ('Hypothese 2: Trend Continuation & Hidden Div' gesperrt) nicht live gehandelt werden und kollidieren zudem mit regulären bärischen Divergenzen auf 1D und 1h."
-        ],
-        "primary_timeframe": "1D",
-        "timeframe_label": "1D Lauerstellung",
-        "holding_period": "Warten auf Trigger",
-        "change_reason": "Risiko-Update: SL/TP angepasst (SL: 0.28, TP2: 0.33).",
-        "note": "Trotz durchgängig bullischem Multi-Timeframe-Trend befindet sich LYXEUSDT im 1D Sell Pocket mit regulären bärischen Divergenzen auf 1D und 1h, sodass ein Long-Einstieg am aktuellen Niveau (0.3128) Chasing ohne Konfluenz und Trigger wäre. Da im Krypto-Cluster nach AX-01 (historisch 9.8% Win-Rate, -253.8% PnL) mindestens Score 92 nötig ist und 'Hypothese 2: Trend Continuation & Hidden Div' gemäß AX-02 gesperrt bleibt, kommt kein Trade infrage. Ein Einstieg wird erst nach einem gesunden Pullback in die Unterstützungszone (0.286–0.294) mit frischem Liquiditäts-Sweep [A], VSA >= 1.8x und bestätigtem 1h/4h-Kaufsignal validiert.",
-        "evaluated_by": "gemini-4-hydrogen [high]",
-        "htf_reversal_watch": {
-          "direction": "SHORT",
-          "timeframe": "1D",
-          "label": "🔭 1D Reversal Watch (SHORT)",
-          "factors": [
-            "1D degencoder Sell-Signal",
-            "1D Reg. Bärische Divergenz"
-          ],
-          "ema233_distance_pct": 30.33,
-          "invalidation_level": 0.51
-        }
-      }
-    ],
-    "notification_sent": false,
-    "provider": "telegram",
-    "raw_message": "🔄 Folgende 1 Einstufungen haben sich geändert:\n\n⚪ LYXEUSDT (LYXEUSDT):\n   Score-Sprung: 50% ➔ 52% (NEUTRAL)\n   💡 Grund: Risiko-Update: SL/TP angepasst (SL: 0.28, TP2: 0.33).\n   📝 KI-Rationale: Trotz durchgängig bullischem Multi-Timeframe-Trend befindet sich LYXEUSDT im 1D Sell Pocket mit regulären bärischen Divergenzen au...\n   Setup: Beobachten / Lauerstellung am Support (Buy the Dip)\n   ⏱️ Handlungs-Chart: 1D Chart · 1D Lauerstellung (Warten auf Trigger)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
   }
 ]
