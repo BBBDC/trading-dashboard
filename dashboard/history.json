@@ -1,5 +1,60 @@
 [
   {
+    "id": "evt_20261210_153617",
+    "timestamp": "2026-12-10T15:36:17.121529+00:00",
+    "timestamp_display": "10.12.2026 15:36 UTC",
+    "title": "🔔 TV-Signaländerung: 1 Asset aktualisiert",
+    "type": "SIGNAL_UPDATE",
+    "change_count": 1,
+    "changes": [
+      {
+        "symbol": "FX_IDC:EURIDR",
+        "name": "EURIDR",
+        "category": "Indizes / Devisen",
+        "change_type": "HTF_REVERSAL_WATCH",
+        "old_signal": "NEUTRAL",
+        "new_signal": "NEUTRAL",
+        "old_score": 68,
+        "new_score": 68,
+        "price": 19746.0,
+        "setup_name": "🔭 HTF Reversal Watch (1W LONG)",
+        "setup_family": "GENERIC_CONFLUENCE",
+        "entry_range": [
+          19759.0,
+          19759.0
+        ],
+        "stop_loss": 19166.23,
+        "take_profit_2": 20944.54,
+        "reasons": [
+          "1D Trend unter EMA 233 bärisch",
+          "1W Makro-Trend bärisch bestätigt",
+          "degencoder: 4h Institutional BUY Pocket (Lower Chaos < RFE 233)",
+          "SMC: Kurs im 1D Golden Pocket (19756.75 - 19788.91)"
+        ],
+        "primary_timeframe": "4h",
+        "timeframe_label": "4h Lauerstellung",
+        "holding_period": "Warten auf Trigger",
+        "change_reason": "HTF Trendwende-Alarm (1W LONG): 1W EMA-Fast zurückerobert, 1W Reg. Bullische Divergenz.",
+        "note": "🔭 HTF REVERSAL WATCH (1W LONG): 1W EMA-Fast zurückerobert, 1W Reg. Bullische Divergenz · Abstand zur EMA233: -0.1% (Stufe-1-Alarm, Auto-Trade wartet auf EMA233/4h-Bestätigung).",
+        "evaluated_by": "quantitative_engine",
+        "htf_reversal_watch": {
+          "direction": "LONG",
+          "timeframe": "1W",
+          "label": "🔭 1W Reversal Watch (LONG)",
+          "factors": [
+            "1W EMA-Fast zurückerobert",
+            "1W Reg. Bullische Divergenz"
+          ],
+          "ema233_distance_pct": -0.09,
+          "invalidation_level": 18378.41
+        }
+      }
+    ],
+    "notification_sent": false,
+    "provider": "telegram",
+    "raw_message": "🔄 Folgende 1 Einstufungen haben sich geändert:\n\n⚪ EURIDR (EURIDR):\n   Score-Sprung: 68% ➔ 68% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1W LONG): 1W EMA-Fast zurückerobert, 1W Reg. Bullische Divergenz.\n   📝 KI-Rationale: 🔭 HTF REVERSAL WATCH (1W LONG): 1W EMA-Fast zurückerobert, 1W Reg. Bullische Divergenz · Abstand zur EMA233: -0.1% (Stufe-1-Alarm,...\n   Setup: 🔭 HTF Reversal Watch (1W LONG)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
+  },
+  {
     "id": "evt_20261210_150456",
     "timestamp": "2026-12-10T15:04:56.427837+00:00",
     "timestamp_display": "10.12.2026 15:04 UTC",
@@ -15189,59 +15244,5 @@
     "notification_sent": false,
     "provider": "telegram",
     "raw_message": "🔄 Folgende 1 Einstufungen haben sich geändert:\n\n⚪ ether.fi (ETHFIUSDT):\n   Score-Sprung: 62% ➔ 60% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1D LONG): 1D degencoder Buy-Signal, 1D Reg. Bullische Divergenz.\n   📝 KI-Rationale: 🔭 HTF REVERSAL WATCH (1D LONG): 1D degencoder Buy-Signal, 1D Reg. Bullische Divergenz · Abstand zur EMA233: -26.5% (Stufe-1-Alarm,...\n   Setup: 🔭 HTF Reversal Watch (1D LONG)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Beobachtung (Konsolidierung)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
-  },
-  {
-    "id": "evt_20261129_053206",
-    "timestamp": "2026-11-29T05:32:06.925833+00:00",
-    "timestamp_display": "29.11.2026 05:32 UTC",
-    "title": "🔔 TV-Signaländerung: 1 Asset aktualisiert",
-    "type": "SIGNAL_UPDATE",
-    "change_count": 1,
-    "changes": [
-      {
-        "symbol": "BINANCE:GMXUSDT",
-        "name": "GMX",
-        "category": "Crypto",
-        "change_type": "HTF_REVERSAL_WATCH",
-        "old_signal": "NEUTRAL",
-        "new_signal": "NEUTRAL",
-        "old_score": 54,
-        "new_score": 52,
-        "price": 8.54,
-        "setup_name": "Beobachten / Lauerstellung am Support (Buy the Dip)",
-        "setup_family": "WAITING_OBSERVATION",
-        "entry_range": [
-          7.8,
-          8.0
-        ],
-        "stop_loss": 7.5,
-        "take_profit_2": 9.5,
-        "reasons": [
-          "HTF-Struktur intakt bullisch: 1W (RSI 58.89), 3D (RSI 56.28), 1D (RSI 62.35), 4h und 1h sind geschlossen BULLISH; ein Short gegen diesen intakten 1D-Bullenmarkt ist ohne strukturellen Bruch strikt verboten.",
-          "Overbought- & Chasing-Filter blockiert Long: Der Kurs steht im 1D_sell_pocket mit 4h 'Sell Area (Rotes Kreuz)' bei einem 4h-RSI von 67.16 (über dem Governor-Limit von max. 62.0), während active_order_block, active_fvg und in_gp auf null/false stehen.",
-          "VSA- & Sektor-Disziplin (AX-01/AX-03): Sowohl 4h als auch 1h weisen 'Very Low Volume' auf; neben der 4h regulären bärischen Divergenz stehen versteckte bullische Divergenzen, und im Underperforming-Sektor 'Crypto' (9.8% WR) sind weder >= 92% (Trendfolge) noch >= 95% mit >= 2.5x VSA und BOS (High-Beta-Gegentrend) erfüllt."
-        ],
-        "primary_timeframe": "4h",
-        "timeframe_label": "4h Lauerstellung",
-        "holding_period": "Warten auf Trigger",
-        "change_reason": "HTF Trendwende-Alarm (1W SHORT): 1W degencoder Sell-Signal, 1W Reg. Bärische Divergenz.",
-        "note": "GMX befindet sich über alle Zeitebenen hinweg in einem intakten Aufwärtstrend, läuft jedoch kurzfristig mit einem 4h-RSI von 67.16 bei sehr niedrigem Volumen direkt in das 1D Sell Pocket und ein 4h-Sell-Area-Signal hinein. Long-Einstiege hier wären unzulässiges Chasing oberhalb des RSI-Limits (62.0), während Shorts ohne bestätigten 1D/4h-Strukturbruch und >= 2.5x VSA-Impuls gegen die übergeordnete Trendrichtung verstoßen würden. Kapitalerhalt erfordert Geduld: Erst ein gesunder Rücksetzer in die Support-Zone 7.80–8.00 mit Abkühlung des 4h-RSI unter 62 sowie bestätigtem Reversal-Trigger und VSA >= 1.5x validiert einen neuen Buy-the-Dip-Einstieg.",
-        "evaluated_by": "gemini-4-hydrogen [high]",
-        "htf_reversal_watch": {
-          "direction": "SHORT",
-          "timeframe": "1W",
-          "label": "🔭 1W Reversal Watch (SHORT)",
-          "factors": [
-            "1W degencoder Sell-Signal",
-            "1W Reg. Bärische Divergenz"
-          ],
-          "ema233_distance_pct": 17.52,
-          "invalidation_level": 8.84
-        }
-      }
-    ],
-    "notification_sent": false,
-    "provider": "telegram",
-    "raw_message": "🔄 Folgende 1 Einstufungen haben sich geändert:\n\n⚪ GMX (GMXUSDT):\n   Score-Sprung: 54% ➔ 52% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1W SHORT): 1W degencoder Sell-Signal, 1W Reg. Bärische Divergenz.\n   📝 KI-Rationale: GMX befindet sich über alle Zeitebenen hinweg in einem intakten Aufwärtstrend, läuft jedoch kurzfristig mit einem 4h-RSI von 67.16...\n   Setup: Beobachten / Lauerstellung am Support (Buy the Dip)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
   }
 ]
