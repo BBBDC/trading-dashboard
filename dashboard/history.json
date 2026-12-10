@@ -1,5 +1,143 @@
 [
   {
+    "id": "evt_20261210_150456",
+    "timestamp": "2026-12-10T15:04:56.427837+00:00",
+    "timestamp_display": "10.12.2026 15:04 UTC",
+    "title": "🔔 TV-Signaländerung: 3 Assets aktualisiert",
+    "type": "SIGNAL_UPDATE",
+    "change_count": 3,
+    "changes": [
+      {
+        "symbol": "TRADEGATE:RY6",
+        "name": "Realty Income (Tradegate)",
+        "category": "Tradegate / EU",
+        "change_type": "HTF_REVERSAL_WATCH",
+        "old_signal": "NEUTRAL",
+        "new_signal": "NEUTRAL",
+        "old_score": 61,
+        "new_score": 68,
+        "price": 54.8,
+        "setup_name": "🔭 HTF Reversal Watch (1D SHORT)",
+        "setup_family": "GENERIC_CONFLUENCE",
+        "entry_range": [
+          54.8,
+          54.8
+        ],
+        "stop_loss": 53.16,
+        "take_profit_2": 58.09,
+        "reasons": [
+          "1D Trend über EMA 233 bullisch",
+          "1W Makro-Trend bullisch bestätigt",
+          "SMC FVG: 4h Bearish Imbalance (54.8 - 55.1)",
+          "SMC FVG: 1D Bearish Imbalance (54.8 - 55.1)"
+        ],
+        "primary_timeframe": "4h",
+        "timeframe_label": "4h Beobachtung",
+        "holding_period": "Konsolidierung",
+        "change_reason": "HTF Trendwende-Alarm (1D SHORT): 1D degencoder Sell-Signal, 1D Reg. Bärische Divergenz.",
+        "note": "🔭 HTF REVERSAL WATCH (1D SHORT): 1D degencoder Sell-Signal, 1D Reg. Bärische Divergenz · Abstand zur EMA233: +3.7% (Stufe-1-Alarm, Auto-Trade wartet auf EMA233/4h-Bestätigung).",
+        "evaluated_by": "quantitative_engine",
+        "htf_reversal_watch": {
+          "direction": "SHORT",
+          "timeframe": "1D",
+          "label": "🔭 1D Reversal Watch (SHORT)",
+          "factors": [
+            "1D degencoder Sell-Signal",
+            "1D Reg. Bärische Divergenz"
+          ],
+          "ema233_distance_pct": 3.73,
+          "invalidation_level": 57.2
+        }
+      },
+      {
+        "symbol": "TRADEGATE:9MW",
+        "name": "Marvell Technology (Tradegate)",
+        "category": "Tradegate / EU",
+        "change_type": "HTF_REVERSAL_WATCH",
+        "old_signal": "NEUTRAL",
+        "new_signal": "NEUTRAL",
+        "old_score": 62,
+        "new_score": 59,
+        "price": 143.26,
+        "setup_name": "🔭 HTF Reversal Watch (1W LONG)",
+        "setup_family": "GENERIC_CONFLUENCE",
+        "entry_range": [
+          143.78,
+          143.78
+        ],
+        "stop_loss": 139.47,
+        "take_profit_2": 152.41,
+        "reasons": [
+          "1D Trend unter EMA 233 bärisch",
+          "1W Makro-Trend bärisch bestätigt",
+          "SMC: Kurs im 4h Golden Pocket (143.41 - 144.21)",
+          "Aktiv: 1h Versteckte Bullische Divergenz (Trendfolge)"
+        ],
+        "primary_timeframe": "4h",
+        "timeframe_label": "4h Lauerstellung",
+        "holding_period": "Warten auf Trigger",
+        "change_reason": "HTF Trendwende-Alarm (1W LONG): 1W degencoder Buy-Signal, 1W Reg. Bullische Divergenz.",
+        "note": "🔭 HTF REVERSAL WATCH (1W LONG): 1W degencoder Buy-Signal, 1W Reg. Bullische Divergenz · Abstand zur EMA233: -20.6% (Stufe-1-Alarm, Auto-Trade wartet auf EMA233/4h-Bestätigung).",
+        "evaluated_by": "quantitative_engine",
+        "htf_reversal_watch": {
+          "direction": "LONG",
+          "timeframe": "1W",
+          "label": "🔭 1W Reversal Watch (LONG)",
+          "factors": [
+            "1W degencoder Buy-Signal",
+            "1W Reg. Bullische Divergenz"
+          ],
+          "ema233_distance_pct": -20.58,
+          "invalidation_level": 55.06
+        }
+      },
+      {
+        "symbol": "NYMEX:NG1!",
+        "name": "Erdgas Future",
+        "category": "Energie",
+        "change_type": "HTF_REVERSAL_WATCH",
+        "old_signal": "NEUTRAL",
+        "new_signal": "NEUTRAL",
+        "old_score": 62,
+        "new_score": 52,
+        "price": 3.907,
+        "setup_name": "Beobachten / Lauerstellung am Support (Buy the Dip)",
+        "setup_family": "WAITING_OBSERVATION",
+        "entry_range": [
+          3.58,
+          3.66
+        ],
+        "stop_loss": 3.46,
+        "take_profit_2": 4.26,
+        "reasons": [
+          "Makro- und Mikro-Trend sind geschlossen bullisch auf 1W (RSI 62,6), 1D (RSI 68,02), 4h (RSI 74,39) und 1h (RSI 73,53); ein Short gegen den intakten 1D-Bullenmarkt ist ohne 1D-Strukturbruch (CHoCH) gemäß Regel 1 & 3 strikt verboten.",
+          "Ein Long-Einstieg am aktuellen Kurs von 3,91 ist ausgeschlossen: Der 4h-RSI von 74,39 überschreitet das Governor-Limit (max. 64,0) deutlich, es liegen 1D_sell_pocket sowie 4h/1h 'Sell Area (Rotes Kreuz)' vor und es fehlen Golden Pocket, Order Block sowie FVG (alle inaktiv/null).",
+          "Auf 1D und 4h zeigen sich reguläre bärische Divergenzen bei 'High Volume' (4h) bzw. 'Very High Volume' (1h), was akutes Pullback-Risiko signalisiert, während versteckte bullische Divergenzen auf 1D/1h die übergeordnete Trendbasis stützen."
+        ],
+        "primary_timeframe": "4h",
+        "timeframe_label": "4h Lauerstellung",
+        "holding_period": "Warten auf Trigger",
+        "change_reason": "Risiko-Update: SL/TP angepasst (SL: 3.46, TP2: 4.26).",
+        "note": "Erdgas (NYMEX:NG1!) befindet sich bei 3,91 in einem intakten Bullenmarkt, ist taktisch jedoch mit einem 4h-RSI von 74,39 im 1D Sell Pocket massiv überkauft, sodass Long-Chasing verboten ist. Gleichzeitig fehlt für einen Short sowohl ein bestätigtes 'Good Sell Signal' als auch ein Strukturbruch (MSS/CHoCH) gegen den bullischen 1D-Trend. Wir verharren diszipliniert in Lauerstellung und warten auf einen geordneten Rücksetzer in Richtung 3,58–3,66 zur Abkühlung des 4h-RSI (< 64) inklusive bullischem Reversal-Trigger.",
+        "evaluated_by": "gemini-4-hydrogen [high]",
+        "htf_reversal_watch": {
+          "direction": "SHORT",
+          "timeframe": "1D",
+          "label": "🔭 1D Reversal Watch (SHORT)",
+          "factors": [
+            "1D degencoder Sell-Signal",
+            "1D Reg. Bärische Divergenz"
+          ],
+          "ema233_distance_pct": 18.48,
+          "invalidation_level": 4.29
+        }
+      }
+    ],
+    "notification_sent": false,
+    "provider": "telegram",
+    "raw_message": "🔄 Folgende 3 Einstufungen haben sich geändert:\n\n⚪ Realty Income (Tradegate) (RY6):\n   Score-Sprung: 61% ➔ 68% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1D SHORT): 1D degencoder Sell-Signal, 1D Reg. Bärische Divergenz.\n   📝 KI-Rationale: 🔭 HTF REVERSAL WATCH (1D SHORT): 1D degencoder Sell-Signal, 1D Reg. Bärische Divergenz · Abstand zur EMA233: +3.7% (Stufe-1-Alarm,...\n   Setup: 🔭 HTF Reversal Watch (1D SHORT)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Beobachtung (Konsolidierung)\n\n⚪ Marvell Technology (Tradegate) (9MW):\n   Score-Sprung: 62% ➔ 59% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1W LONG): 1W degencoder Buy-Signal, 1W Reg. Bullische Divergenz.\n   📝 KI-Rationale: 🔭 HTF REVERSAL WATCH (1W LONG): 1W degencoder Buy-Signal, 1W Reg. Bullische Divergenz · Abstand zur EMA233: -20.6% (Stufe-1-Alarm,...\n   Setup: 🔭 HTF Reversal Watch (1W LONG)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n⚪ Erdgas Future (NG1!):\n   Score-Sprung: 62% ➔ 52% (NEUTRAL)\n   💡 Grund: Risiko-Update: SL/TP angepasst (SL: 3.46, TP2: 4.26).\n   📝 KI-Rationale: Erdgas (NYMEX:NG1!) befindet sich bei 3,91 in einem intakten Bullenmarkt, ist taktisch jedoch mit einem 4h-RSI von 74,39 im 1D Sel...\n   Setup: Beobachten / Lauerstellung am Support (Buy the Dip)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
+  },
+  {
     "id": "evt_20261210_140721",
     "timestamp": "2026-12-10T14:07:21.188197+00:00",
     "timestamp_display": "10.12.2026 14:07 UTC",
@@ -15105,59 +15243,5 @@
     "notification_sent": false,
     "provider": "telegram",
     "raw_message": "🔄 Folgende 1 Einstufungen haben sich geändert:\n\n⚪ GMX (GMXUSDT):\n   Score-Sprung: 54% ➔ 52% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1W SHORT): 1W degencoder Sell-Signal, 1W Reg. Bärische Divergenz.\n   📝 KI-Rationale: GMX befindet sich über alle Zeitebenen hinweg in einem intakten Aufwärtstrend, läuft jedoch kurzfristig mit einem 4h-RSI von 67.16...\n   Setup: Beobachten / Lauerstellung am Support (Buy the Dip)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
-  },
-  {
-    "id": "evt_20261129_013211",
-    "timestamp": "2026-11-29T01:32:11.013550+00:00",
-    "timestamp_display": "29.11.2026 01:32 UTC",
-    "title": "🔔 TV-Signaländerung: 1 Asset aktualisiert",
-    "type": "SIGNAL_UPDATE",
-    "change_count": 1,
-    "changes": [
-      {
-        "symbol": "KUCOIN:LYXEUSDT",
-        "name": "LYXEUSDT",
-        "category": "Crypto",
-        "change_type": "HTF_REVERSAL_WATCH",
-        "old_signal": "NEUTRAL",
-        "new_signal": "NEUTRAL",
-        "old_score": 68,
-        "new_score": 52,
-        "price": 0.3312,
-        "setup_name": "Beobachten / Lauerstellung am Support (Buy the Dip)",
-        "setup_family": "WAITING_OBSERVATION",
-        "entry_range": [
-          0.0,
-          0.0
-        ],
-        "stop_loss": 0.0,
-        "take_profit_2": 0.0,
-        "reasons": [
-          "HTF-Struktur intakt bullisch (1W, 3D, 1D, 4h & 1h alle BULLISH; 1D-Kanal 'Neutral (Im Kanal)'); ein Short ohne bestätigten 1D-Strukturbruch (CHoCH/BOS) und ohne Erfüllung von AX-03 (Score >= 95%, MSS/BOS) ist strikt unzulässig.",
-          "Fehlende institutionelle Zonen & Chasing-Schutz: Weder aktiver Order Block noch FVG vorhanden (active_order_block: null, active_fvg: null, 1D/4h in_gp: false). Für Long liegt der 4h-RSI bei 63.39 (über Governor-Limit 62.0) und der Kurs im 1D Sell Pocket.",
-          "VSA- & Konfluenz-Defizit für Reversal: Trotz 1D Sell Pocket, 4h 'Good Sell Signal (Kreis)', 1h 'Sell Area (Rotes Kreuz)' und regulärer bärischer Divergenz auf 1D/4h melden 4h und 1h lediglich 'Very Low Volume' (verfehlt Min VSA 1.5x bzw. 2.5x laut AX-03) bei math_score 68 (Krypto-Minimum 92% laut AX-01)."
-        ],
-        "primary_timeframe": "4h",
-        "timeframe_label": "4h Lauerstellung",
-        "holding_period": "Warten auf Trigger",
-        "change_reason": "Risiko-Update: SL/TP angepasst (SL: 0.00, TP2: 0.00).",
-        "note": "LYXEUSDT (0.3312) notiert über alle Zeiteinheiten (1W bis 1h) im intakten Aufwärtstrend, zeigt jedoch mit dem 1D Sell Pocket, dem 4h Good Sell Signal (Kreis), der 1h Sell Area (Rotes Kreuz) sowie regulären bärischen Divergenzen auf 1D/4h erste Erschöpfungstendenzen bei gleichzeitig erhöhtem 4h-RSI (63.39 > 62.0) und 1h-RSI (72.42). Ein Long-Einstieg wäre hier unzulässiges Chasing ohne Pullback und ohne aktiven Order Block/FVG; ein Gegentrend-Short scheitert an der fehlenden 1D-Trendwende (kein MSS/BOS), dem zu schwachen Volumen ('Very Low Volume' statt >= 2.5x VSA gemäß AX-03) sowie dem Krypto-Mindestscore (68 vs. >= 92% bzw. 95%). Gemäß Kapitalerhalt und Hysterese bleibt die Einstufung strikt NEUTRAL, bis entweder ein volumenstarker 1D-Strukturbruch einen Short validiert oder ein gesunder Rücksetzer an frischen Support bzw. in ein Golden Pocket mit Trigger entsteht.",
-        "evaluated_by": "gemini-4-hydrogen [high]",
-        "htf_reversal_watch": {
-          "direction": "SHORT",
-          "timeframe": "3D",
-          "label": "🔭 3D Reversal Watch (SHORT)",
-          "factors": [
-            "3D degencoder Sell-Signal",
-            "3D Reg. Bärische Divergenz"
-          ],
-          "ema233_distance_pct": 44.0,
-          "invalidation_level": 0.55
-        }
-      }
-    ],
-    "notification_sent": false,
-    "provider": "telegram",
-    "raw_message": "🔄 Folgende 1 Einstufungen haben sich geändert:\n\n⚪ LYXEUSDT (LYXEUSDT):\n   Score-Sprung: 68% ➔ 52% (NEUTRAL)\n   💡 Grund: Risiko-Update: SL/TP angepasst (SL: 0.00, TP2: 0.00).\n   📝 KI-Rationale: LYXEUSDT (0.3312) notiert über alle Zeiteinheiten (1W bis 1h) im intakten Aufwärtstrend, zeigt jedoch mit dem 1D Sell Pocket, dem ...\n   Setup: Beobachten / Lauerstellung am Support (Buy the Dip)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
   }
 ]
