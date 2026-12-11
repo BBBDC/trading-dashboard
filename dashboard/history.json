@@ -1,5 +1,59 @@
 [
   {
+    "id": "evt_20261211_053201",
+    "timestamp": "2026-12-11T05:32:01.330593+00:00",
+    "timestamp_display": "11.12.2026 05:32 UTC",
+    "title": "🔔 TV-Signaländerung: 1 Asset aktualisiert",
+    "type": "SIGNAL_UPDATE",
+    "change_count": 1,
+    "changes": [
+      {
+        "symbol": "KRAKEN:DAIEUR",
+        "name": "DAIEUR",
+        "category": "Crypto",
+        "change_type": "HTF_REVERSAL_WATCH",
+        "old_signal": "NEUTRAL",
+        "new_signal": "NEUTRAL",
+        "old_score": 48,
+        "new_score": 44,
+        "price": 0.9282,
+        "setup_name": "Beobachten / Lauerstellung am Support (Buy the Dip)",
+        "setup_family": "WAITING_OBSERVATION",
+        "entry_range": [
+          0.918,
+          0.921
+        ],
+        "stop_loss": 0.9135,
+        "take_profit_2": 0.952,
+        "reasons": [
+          "HTF Struktur: Alle Zeitebenen (1W, 3D, 1D, 4h, 1h) sind BULLISH, jedoch signalisieren der 1W RSI (76.83), der 3D RSI (78.57) sowie das aktive 1D degencoder Sell Pocket eine deutliche übergeordnete Überdehnung ohne 1D-Strukturbruch für einen Short.",
+          "SMC / FVG / GP Level: Zwar liegt der Kurs im 4h Golden Pocket, es fehlen jedoch sowohl aktive Order Blocks als auch FVGs sowie jegliches degencoder-Einstiegssignal auf 4h und 1h (Trigger-Pflicht nicht erfüllt).",
+          "VSA / Divergenz: Auf 4h und 1h zeigt sich lediglich 'Very Low Volume' ohne VSA-Bestätigung (>= 1.3x); zudem kollidiert die reguläre bärische 1D-Divergenz mit einer regulären bullischen Divergenz auf 4h sowie gemischten versteckten Divergenzen auf 1h."
+        ],
+        "primary_timeframe": "4h",
+        "timeframe_label": "4h Lauerstellung",
+        "holding_period": "Warten auf Trigger",
+        "change_reason": "HTF Trendwende-Alarm (1D SHORT): 1D degencoder Sell-Signal, 1D Reg. Bärische Divergenz.",
+        "note": "Bei DAIEUR stehen sich ein stark überkaufter Makro-Zustand im 1D Sell Pocket (1W/3D RSI > 76, 1D regulär bärische Divergenz) und ein lokaler 4h Golden-Pocket-Rücksetzer unaufgelöst gegenüber. Da weder ein Order Block noch ein FVG noch ein degencoder-Trigger auf 4h/1h vorliegt und das Volumen auf 4h/1h extrem schwach bleibt, fehlt jedes institutionelle Edge oberhalb der Krypto-Hürde von 92% Score. Kapitalerhalt hat Priorität: Abwarten auf eine Abkühlung der HTF-Überdehnung und einen bestätigten Reversal-Trigger samt MSS/CHoCH im Bereich 0.9180–0.9210.",
+        "evaluated_by": "gemini-4-hydrogen [high]",
+        "htf_reversal_watch": {
+          "direction": "SHORT",
+          "timeframe": "1D",
+          "label": "🔭 1D Reversal Watch (SHORT)",
+          "factors": [
+            "1D degencoder Sell-Signal",
+            "1D Reg. Bärische Divergenz"
+          ],
+          "ema233_distance_pct": 2.0,
+          "invalidation_level": 0.96
+        }
+      }
+    ],
+    "notification_sent": false,
+    "provider": "telegram",
+    "raw_message": "🔄 Folgende 1 Einstufungen haben sich geändert:\n\n⚪ DAIEUR (DAIEUR):\n   Score-Sprung: 48% ➔ 44% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1D SHORT): 1D degencoder Sell-Signal, 1D Reg. Bärische Divergenz.\n   📝 KI-Rationale: Bei DAIEUR stehen sich ein stark überkaufter Makro-Zustand im 1D Sell Pocket (1W/3D RSI > 76, 1D regulär bärische Divergenz) und e...\n   Setup: Beobachten / Lauerstellung am Support (Buy the Dip)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
+  },
+  {
     "id": "evt_20261211_030258",
     "timestamp": "2026-12-11T03:02:58.348080+00:00",
     "timestamp_display": "11.12.2026 03:02 UTC",
@@ -14810,61 +14864,5 @@
     "notification_sent": false,
     "provider": "telegram",
     "raw_message": "🔄 Folgende 4 Einstufungen haben sich geändert:\n\n⚪ SAP SE (SAP):\n   Score-Sprung: 68% ➔ 68% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1D LONG): 1D EMA-Fast zurückerobert, 1D degencoder Buy-Signal.\n   📝 KI-Rationale: 🔭 HTF REVERSAL WATCH (1D LONG): 1D EMA-Fast zurückerobert, 1D degencoder Buy-Signal · Abstand zur EMA233: -2.2% (Stufe-1-Alarm, Au...\n   Setup: 🔭 HTF Reversal Watch (1D LONG)\n   ⏱️ Handlungs-Chart: 1D Chart · 1D Lauerstellung (Warten auf Trigger)\n\n⚪ 6NE (Tradegate) (6NE):\n   Score-Sprung: 60% ➔ 68% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1D LONG): 1D EMA-Fast zurückerobert, 1D degencoder Buy-Signal, 1D Reg. Bullische Divergenz.\n   📝 KI-Rationale: 🔭 HTF REVERSAL WATCH (1D LONG): 1D EMA-Fast zurückerobert, 1D degencoder Buy-Signal, 1D Reg. Bullische Divergenz · Abstand zur EMA...\n   Setup: 🔭 HTF Reversal Watch (1D LONG)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Beobachtung (Konsolidierung)\n\n⚪ A1TNDG (Tradegate) (A1TNDG):\n   Score-Sprung: 58% ➔ 55% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1D LONG): 1D degencoder Buy-Signal, 1D Reg. Bullische Divergenz.\n   📝 KI-Rationale: Kapitalerhalt hat oberste Priorität: Trotz 1D Buy Pocket und vorläufiger Buy-Area-Signale fehlt bei 'Very Low Volume' jegliche ins...\n   Setup: Beobachten / Lauerstellung am Support (HTF Reversal Watch)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n⚪ Siemens (SIE):\n   Score-Sprung: 52% ➔ 48% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1D LONG): 1D degencoder Buy-Signal, 1D Reg. Bullische Divergenz.\n   📝 KI-Rationale: Unklare Übergangsphase ohne Edge: Das 1D Buy Pocket trifft auf einen intakten 1W/1D/4h-Abwärtstrend und vollständige Abwesenheit v...\n   Setup: Beobachten / Warten auf Struktur-Bestätigung (1D Buy Pocket vs. Bear-Trend)\n   ⏱️ Handlungs-Chart: 1D Chart · 1D Lauerstellung (Warten auf Trigger)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
-  },
-  {
-    "id": "evt_20261130_080110",
-    "timestamp": "2026-11-30T08:01:10.673548+00:00",
-    "timestamp_display": "30.11.2026 08:01 UTC",
-    "title": "🔔 TV-Signaländerung: 1 Asset aktualisiert",
-    "type": "SIGNAL_UPDATE",
-    "change_count": 1,
-    "changes": [
-      {
-        "symbol": "XETR:BAYN",
-        "name": "Bayer",
-        "category": "Pharma / DAX",
-        "change_type": "HTF_REVERSAL_WATCH",
-        "old_signal": "NEUTRAL",
-        "new_signal": "NEUTRAL",
-        "old_score": 62,
-        "new_score": 62,
-        "price": 52.86,
-        "setup_name": "🔭 HTF Reversal Watch (1W SHORT)",
-        "setup_family": "GENERIC_CONFLUENCE",
-        "entry_range": [
-          52.86,
-          52.86
-        ],
-        "stop_loss": 51.27,
-        "take_profit_2": 56.03,
-        "reasons": [
-          "1D Trend über EMA 233 bullisch",
-          "1W Makro-Trend bullisch bestätigt",
-          "Aktiv: 4h Versteckte Bärische Divergenz (Trendfolge)",
-          "Aktiv: 4h Versteckte Bullische Divergenz (Trendfolge)"
-        ],
-        "primary_timeframe": "4h",
-        "timeframe_label": "4h Beobachtung",
-        "holding_period": "Konsolidierung",
-        "change_reason": "HTF Trendwende-Alarm (1W SHORT): 1W degencoder Sell-Signal, 1W Reg. Bärische Divergenz, 1W VSA Volumen-Spike (1.3x).",
-        "note": "🔭 HTF REVERSAL WATCH (1W SHORT): 1W degencoder Sell-Signal, 1W Reg. Bärische Divergenz, 1W VSA Volumen-Spike (1.3x) · Abstand zur EMA233: +14.6% (Stufe-1-Alarm, Auto-Trade wartet auf EMA233/4h-Bestätigung).",
-        "evaluated_by": "quantitative_engine",
-        "htf_reversal_watch": {
-          "direction": "SHORT",
-          "timeframe": "1W",
-          "label": "🔭 1W Reversal Watch (SHORT)",
-          "factors": [
-            "1W degencoder Sell-Signal",
-            "1W Reg. Bärische Divergenz",
-            "1W VSA Volumen-Spike (1.3x)"
-          ],
-          "ema233_distance_pct": 14.56,
-          "invalidation_level": 64.71
-        }
-      }
-    ],
-    "notification_sent": false,
-    "provider": "telegram",
-    "raw_message": "🔄 Folgende 1 Einstufungen haben sich geändert:\n\n⚪ Bayer (BAYN):\n   Score-Sprung: 62% ➔ 62% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1W SHORT): 1W degencoder Sell-Signal, 1W Reg. Bärische Divergenz, 1W VSA Volumen-Spike (1.3x).\n   📝 KI-Rationale: 🔭 HTF REVERSAL WATCH (1W SHORT): 1W degencoder Sell-Signal, 1W Reg. Bärische Divergenz, 1W VSA Volumen-Spike (1.3x) · Abstand zur ...\n   Setup: 🔭 HTF Reversal Watch (1W SHORT)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Beobachtung (Konsolidierung)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
   }
 ]
