@@ -1,5 +1,102 @@
 [
   {
+    "id": "evt_20261211_193402",
+    "timestamp": "2026-12-11T19:34:02.545975+00:00",
+    "timestamp_display": "11.12.2026 19:34 UTC",
+    "title": "🔔 TV-Signaländerung: 2 Assets aktualisiert",
+    "type": "SIGNAL_UPDATE",
+    "change_count": 2,
+    "changes": [
+      {
+        "symbol": "TRADEGATE:RY6",
+        "name": "Realty Income (Tradegate)",
+        "category": "Tradegate / EU",
+        "change_type": "HTF_REVERSAL_WATCH",
+        "old_signal": "NEUTRAL",
+        "new_signal": "NEUTRAL",
+        "old_score": 61,
+        "new_score": 68,
+        "price": 55.1,
+        "setup_name": "🔭 HTF Reversal Watch (1D SHORT)",
+        "setup_family": "GENERIC_CONFLUENCE",
+        "entry_range": [
+          55.1,
+          55.1
+        ],
+        "stop_loss": 53.45,
+        "take_profit_2": 58.41,
+        "reasons": [
+          "1D Trend über EMA 233 bullisch",
+          "1W Makro-Trend bullisch bestätigt",
+          "SMC FVG: 4h Bearish Imbalance (54.75 - 55.55)",
+          "SMC FVG: 1D Bearish Imbalance (54.75 - 55.55)"
+        ],
+        "primary_timeframe": "4h",
+        "timeframe_label": "4h Beobachtung",
+        "holding_period": "Konsolidierung",
+        "change_reason": "HTF Trendwende-Alarm (1D SHORT): 1D degencoder Sell-Signal, 1D Reg. Bärische Divergenz.",
+        "note": "🔭 HTF REVERSAL WATCH (1D SHORT): 1D degencoder Sell-Signal, 1D Reg. Bärische Divergenz · Abstand zur EMA233: +4.1% (Stufe-1-Alarm, Auto-Trade wartet auf EMA233/4h-Bestätigung).",
+        "evaluated_by": "quantitative_engine",
+        "htf_reversal_watch": {
+          "direction": "SHORT",
+          "timeframe": "1D",
+          "label": "🔭 1D Reversal Watch (SHORT)",
+          "factors": [
+            "1D degencoder Sell-Signal",
+            "1D Reg. Bärische Divergenz"
+          ],
+          "ema233_distance_pct": 4.08,
+          "invalidation_level": 57.19
+        }
+      },
+      {
+        "symbol": "TRADEGATE:1YD",
+        "name": "Broadcom (Tradegate)",
+        "category": "Tradegate / EU",
+        "change_type": "HTF_REVERSAL_WATCH",
+        "old_signal": "NEUTRAL",
+        "new_signal": "NEUTRAL",
+        "old_score": 68,
+        "new_score": 50,
+        "price": 325.5,
+        "setup_name": "Beobachten / No Trade Zone – Warten auf CHoCH oder Pullback",
+        "setup_family": "WAITING_OBSERVATION",
+        "entry_range": [
+          325.5,
+          331.0
+        ],
+        "stop_loss": 338.5,
+        "take_profit_2": 300.0,
+        "reasons": [
+          "HTF-Regime vs. Tactical: Während 1W noch BEARISH (RSI 49.46) notiert, sind 1D (RSI 62.65), 4h (RSI 74.27) und 1h (RSI 82.64) vollständig BULLISH; ein Short gegen die intakte 1D-Bullenstruktur ohne bestätigten CHoCH/MSS (AX-04) ist unzulässig.",
+          "degencoder & SMC-Konfluenz: Sowohl 4h als auch 1h melden explizit eine 'No Trade Zone' neben 'Sell Area (Rotes Kreuz)' im 1D_sell_pocket; zudem fehlen ein bestätigtes Good Sell Signal (Kreis) sowie jeglicher Order Block oder ein FVG zur strukturellen Absicherung.",
+          "Overbought-Erschöpfung & Sektor-Filter: Ein Long-Einstieg scheidet bei 4h RSI 74.27 (>64.0 Limit) und 1h RSI 82.64 plus regulären bärischen Divergenzen auf 1D und 4h strikt aus; der Sektor Tradegate / EU erfordert ohnehin mindestens 92% Score."
+        ],
+        "primary_timeframe": "4h",
+        "timeframe_label": "4h Lauerstellung",
+        "holding_period": "Warten auf Trigger",
+        "change_reason": "Risiko-Update: SL/TP angepasst (SL: 338.50, TP2: 300.00).",
+        "note": "Broadcom befindet sich in einer extrem überkauften Situation im 1D Sell Pocket, jedoch bei intaktem Aufwärtstrend auf 1D, 4h und 1h sowie aktiver No Trade Zone auf beiden Einstiegs-Zeitebenen. Weder das Chasing eines Longs bei 4h-RSI 74.27 noch ein blinder Short gegen den 1D-Trend ohne strukturellen Bruch (MSS/CHoCH) sind mit Kapitalerhalt vereinbar. Erst ein bestätigter bärischer Strukturbruch auf 4h/1h mit Good Sell Signal oberhalb von 325.5 oder ein gesunder Rücksetzer an validen Support liefert ein handelbares Setup.",
+        "evaluated_by": "gemini-4-hydrogen [high]",
+        "htf_reversal_watch": {
+          "direction": "SHORT",
+          "timeframe": "1D",
+          "label": "🔭 1D Reversal Watch (SHORT)",
+          "factors": [
+            "1D degencoder Sell-Signal",
+            "1D Reg. Bärische Divergenz",
+            "1D VSA Volumen-Spike (1.5x)"
+          ],
+          "ema233_distance_pct": 9.31,
+          "invalidation_level": 370.33
+        }
+      }
+    ],
+    "notification_sent": false,
+    "provider": "telegram",
+    "raw_message": "🔄 Folgende 2 Einstufungen haben sich geändert:\n\n⚪ Realty Income (Tradegate) (RY6):\n   Score-Sprung: 61% ➔ 68% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1D SHORT): 1D degencoder Sell-Signal, 1D Reg. Bärische Divergenz.\n   📝 KI-Rationale: 🔭 HTF REVERSAL WATCH (1D SHORT): 1D degencoder Sell-Signal, 1D Reg. Bärische Divergenz · Abstand zur EMA233: +4.1% (Stufe-1-Alarm,...\n   Setup: 🔭 HTF Reversal Watch (1D SHORT)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Beobachtung (Konsolidierung)\n\n⚪ Broadcom (Tradegate) (1YD):\n   Score-Sprung: 68% ➔ 50% (NEUTRAL)\n   💡 Grund: Risiko-Update: SL/TP angepasst (SL: 338.50, TP2: 300.00).\n   📝 KI-Rationale: Broadcom befindet sich in einer extrem überkauften Situation im 1D Sell Pocket, jedoch bei intaktem Aufwärtstrend auf 1D, 4h und 1...\n   Setup: Beobachten / No Trade Zone – Warten auf CHoCH oder Pullback\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
+  },
+  {
     "id": "evt_20261211_183542",
     "timestamp": "2026-12-11T18:35:42.348603+00:00",
     "timestamp_display": "11.12.2026 18:35 UTC",
@@ -14897,60 +14994,5 @@
     "notification_sent": false,
     "provider": "telegram",
     "raw_message": "🔄 Folgende 3 Einstufungen haben sich geändert:\n\n⚪ Realty Income (Tradegate) (RY6):\n   Score-Sprung: 68% ➔ 68% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1D SHORT): 1D degencoder Sell-Signal, 1D Reg. Bärische Divergenz.\n   📝 KI-Rationale: 🔭 HTF REVERSAL WATCH (1D SHORT): 1D degencoder Sell-Signal, 1D Reg. Bärische Divergenz · Abstand zur EMA233: +6.1% (Stufe-1-Alarm,...\n   Setup: 🔭 HTF Reversal Watch (1D SHORT)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n⚪ PayPal (Tradegate) (2PP):\n   Score-Sprung: 62% ➔ 62% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1W SHORT): 1W degencoder Sell-Signal, 1W Reg. Bärische Divergenz.\n   📝 KI-Rationale: 🔭 HTF REVERSAL WATCH (1W SHORT): 1W degencoder Sell-Signal, 1W Reg. Bärische Divergenz · Abstand zur EMA233: +15.9% (Stufe-1-Alarm...\n   Setup: 🔭 HTF Reversal Watch (1W SHORT)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Beobachtung (Konsolidierung)\n\n⚪ Tesla (Tradegate) (TL0):\n   Score-Sprung: 52% ➔ 52% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1W SHORT): 1W degencoder Sell-Signal, 1W Reg. Bärische Divergenz.\n   📝 KI-Rationale: Tesla (TRADEGATE:TL0) befindet sich auf 1W und 1D in einem intakten Aufwärtstrend, ist taktisch auf 4h (RSI 80.73) innerhalb des 1...\n   Setup: Beobachten / Lauerstellung am Support (Buy the Dip)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
-  },
-  {
-    "id": "evt_20261201_053305",
-    "timestamp": "2026-12-01T05:33:05.363679+00:00",
-    "timestamp_display": "01.12.2026 05:33 UTC",
-    "title": "🔔 TV-Signaländerung: 1 Asset aktualisiert",
-    "type": "SIGNAL_UPDATE",
-    "change_count": 1,
-    "changes": [
-      {
-        "symbol": "BINANCE:GMXUSDT",
-        "name": "GMX",
-        "category": "Crypto",
-        "change_type": "HTF_REVERSAL_WATCH",
-        "old_signal": "NEUTRAL",
-        "new_signal": "NEUTRAL",
-        "old_score": 50,
-        "new_score": 68,
-        "price": 8.69,
-        "setup_name": "🔭 HTF Reversal Watch (1W SHORT)",
-        "setup_family": "GENERIC_CONFLUENCE",
-        "entry_range": [
-          8.7,
-          8.7
-        ],
-        "stop_loss": 8.44,
-        "take_profit_2": 9.22,
-        "reasons": [
-          "1D Trend über EMA 233 bullisch",
-          "1W Makro-Trend bullisch bestätigt",
-          "degencoder: 4h Institutional SELL Pocket (Upper Chaos > RFE 233)",
-          "🟢 degencoder: 4h Sell Area (Rotes Kreuz am Band-Top)"
-        ],
-        "primary_timeframe": "4h",
-        "timeframe_label": "4h Lauerstellung",
-        "holding_period": "Warten auf Trigger",
-        "change_reason": "HTF Trendwende-Alarm (1W SHORT): 1W degencoder Sell-Signal, 1W Reg. Bärische Divergenz.",
-        "note": "🔭 HTF REVERSAL WATCH (1W SHORT): 1W degencoder Sell-Signal, 1W Reg. Bärische Divergenz · Abstand zur EMA233: +18.9% (Stufe-1-Alarm, Auto-Trade wartet auf EMA233/4h-Bestätigung).",
-        "evaluated_by": "quantitative_engine",
-        "htf_reversal_watch": {
-          "direction": "SHORT",
-          "timeframe": "1W",
-          "label": "🔭 1W Reversal Watch (SHORT)",
-          "factors": [
-            "1W degencoder Sell-Signal",
-            "1W Reg. Bärische Divergenz"
-          ],
-          "ema233_distance_pct": 18.9,
-          "invalidation_level": 8.84
-        }
-      }
-    ],
-    "notification_sent": false,
-    "provider": "telegram",
-    "raw_message": "🔄 Folgende 1 Einstufungen haben sich geändert:\n\n⚪ GMX (GMXUSDT):\n   Score-Sprung: 50% ➔ 68% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1W SHORT): 1W degencoder Sell-Signal, 1W Reg. Bärische Divergenz.\n   📝 KI-Rationale: 🔭 HTF REVERSAL WATCH (1W SHORT): 1W degencoder Sell-Signal, 1W Reg. Bärische Divergenz · Abstand zur EMA233: +18.9% (Stufe-1-Alarm...\n   Setup: 🔭 HTF Reversal Watch (1W SHORT)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
   }
 ]
