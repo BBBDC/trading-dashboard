@@ -1,5 +1,144 @@
 [
   {
+    "id": "evt_20261211_090334",
+    "timestamp": "2026-12-11T09:03:34.802975+00:00",
+    "timestamp_display": "11.12.2026 09:03 UTC",
+    "title": "🔔 TV-Signaländerung: 3 Assets aktualisiert",
+    "type": "SIGNAL_UPDATE",
+    "change_count": 3,
+    "changes": [
+      {
+        "symbol": "TRADEGATE:AMD",
+        "name": "AMD (Tradegate)",
+        "category": "Tradegate / EU",
+        "change_type": "HTF_REVERSAL_WATCH",
+        "old_signal": "NEUTRAL",
+        "new_signal": "NEUTRAL",
+        "old_score": 68,
+        "new_score": 68,
+        "price": 369.95,
+        "setup_name": "🔭 HTF Reversal Watch (1D LONG)",
+        "setup_family": "GENERIC_CONFLUENCE",
+        "entry_range": [
+          369.05,
+          369.05
+        ],
+        "stop_loss": 357.98,
+        "take_profit_2": 391.19,
+        "reasons": [
+          "1D Trend unter EMA 233 bärisch",
+          "1W Makro-Trend bärisch bestätigt",
+          "SMC OB: 1D Bullish Order Block [R22] Retest",
+          "🌟 degencoder: 1h Good Buy Signal (Blaues Dreieck Umkehrkerze)"
+        ],
+        "primary_timeframe": "1D",
+        "timeframe_label": "1D Lauerstellung",
+        "holding_period": "Warten auf Trigger",
+        "change_reason": "HTF Trendwende-Alarm (1D LONG): 1D degencoder Buy-Signal, 1D Reg. Bullische Divergenz.",
+        "note": "🔭 HTF REVERSAL WATCH (1D LONG): 1D degencoder Buy-Signal, 1D Reg. Bullische Divergenz · Abstand zur EMA233: -15.8% (Stufe-1-Alarm, Auto-Trade wartet auf EMA233/4h-Bestätigung).",
+        "evaluated_by": "quantitative_engine",
+        "htf_reversal_watch": {
+          "direction": "LONG",
+          "timeframe": "1D",
+          "label": "🔭 1D Reversal Watch (LONG)",
+          "factors": [
+            "1D degencoder Buy-Signal",
+            "1D Reg. Bullische Divergenz"
+          ],
+          "ema233_distance_pct": -15.79,
+          "invalidation_level": 359.75
+        }
+      },
+      {
+        "symbol": "TRADEGATE:9MW",
+        "name": "Marvell Technology (Tradegate)",
+        "category": "Tradegate / EU",
+        "change_type": "HTF_REVERSAL_WATCH",
+        "old_signal": "NEUTRAL",
+        "new_signal": "NEUTRAL",
+        "old_score": 62,
+        "new_score": 62,
+        "price": 131.62,
+        "setup_name": "🔭 HTF Reversal Watch (1W LONG)",
+        "setup_family": "GENERIC_CONFLUENCE",
+        "entry_range": [
+          131.26,
+          131.26
+        ],
+        "stop_loss": 127.32,
+        "take_profit_2": 139.14,
+        "reasons": [
+          "1D Trend unter EMA 233 bärisch",
+          "1W Makro-Trend bärisch bestätigt",
+          "degencoder: 1h Potential Buy Signal",
+          "🟢 degencoder: 1h Buy Area (Grünes Kreuz am Band-Boden)"
+        ],
+        "primary_timeframe": "4h",
+        "timeframe_label": "4h Beobachtung",
+        "holding_period": "Konsolidierung",
+        "change_reason": "HTF Trendwende-Alarm (1W LONG): 1W degencoder Buy-Signal, 1W Reg. Bullische Divergenz.",
+        "note": "🔭 HTF REVERSAL WATCH (1W LONG): 1W degencoder Buy-Signal, 1W Reg. Bullische Divergenz · Abstand zur EMA233: -20.6% (Stufe-1-Alarm, Auto-Trade wartet auf EMA233/4h-Bestätigung).",
+        "evaluated_by": "quantitative_engine",
+        "htf_reversal_watch": {
+          "direction": "LONG",
+          "timeframe": "1W",
+          "label": "🔭 1W Reversal Watch (LONG)",
+          "factors": [
+            "1W degencoder Buy-Signal",
+            "1W Reg. Bullische Divergenz"
+          ],
+          "ema233_distance_pct": -20.56,
+          "invalidation_level": 55.25
+        }
+      },
+      {
+        "symbol": "TRADEGATE:NTH",
+        "name": "Northrop Grumman (Tradegate)",
+        "category": "Tradegate / EU",
+        "change_type": "HTF_REVERSAL_WATCH",
+        "old_signal": "NEUTRAL",
+        "new_signal": "NEUTRAL",
+        "old_score": 61,
+        "new_score": 61,
+        "price": 527.2,
+        "setup_name": "🔭 HTF Reversal Watch (1D SHORT)",
+        "setup_family": "GENERIC_CONFLUENCE",
+        "entry_range": [
+          527.2,
+          527.2
+        ],
+        "stop_loss": 511.38,
+        "take_profit_2": 558.83,
+        "reasons": [
+          "1D Trend über EMA 233 bullisch",
+          "1W Makro-Trend bullisch bestätigt",
+          "SMC FVG: 1D Bearish Imbalance (524.4 - 558.2)",
+          "Aktiv: 1h Reguläre Bärische Divergenz (Reversal)"
+        ],
+        "primary_timeframe": "4h",
+        "timeframe_label": "4h Beobachtung",
+        "holding_period": "Konsolidierung",
+        "change_reason": "HTF Trendwende-Alarm (1D SHORT): 1D degencoder Sell-Signal, 1D Reg. Bärische Divergenz.",
+        "note": "🔭 HTF REVERSAL WATCH (1D SHORT): 1D degencoder Sell-Signal, 1D Reg. Bärische Divergenz · Abstand zur EMA233: +4.2% (Stufe-1-Alarm, Auto-Trade wartet auf EMA233/4h-Bestätigung).",
+        "evaluated_by": "quantitative_engine",
+        "htf_reversal_watch": {
+          "direction": "SHORT",
+          "timeframe": "1D",
+          "label": "🔭 1D Reversal Watch (SHORT)",
+          "factors": [
+            "1D degencoder Sell-Signal",
+            "1D Reg. Bärische Divergenz"
+          ],
+          "ema233_distance_pct": 4.15,
+          "invalidation_level": 571.81
+        }
+      }
+    ],
+    "notification_sent": false,
+    "provider": "telegram",
+    "raw_message": "🔄 Folgende 3 Einstufungen haben sich geändert:\n\n⚪ AMD (Tradegate) (AMD):\n   Score-Sprung: 68% ➔ 68% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1D LONG): 1D degencoder Buy-Signal, 1D Reg. Bullische Divergenz.\n   📝 KI-Rationale: 🔭 HTF REVERSAL WATCH (1D LONG): 1D degencoder Buy-Signal, 1D Reg. Bullische Divergenz · Abstand zur EMA233: -15.8% (Stufe-1-Alarm,...\n   Setup: 🔭 HTF Reversal Watch (1D LONG)\n   ⏱️ Handlungs-Chart: 1D Chart · 1D Lauerstellung (Warten auf Trigger)\n\n⚪ Marvell Technology (Tradegate) (9MW):\n   Score-Sprung: 62% ➔ 62% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1W LONG): 1W degencoder Buy-Signal, 1W Reg. Bullische Divergenz.\n   📝 KI-Rationale: 🔭 HTF REVERSAL WATCH (1W LONG): 1W degencoder Buy-Signal, 1W Reg. Bullische Divergenz · Abstand zur EMA233: -20.6% (Stufe-1-Alarm,...\n   Setup: 🔭 HTF Reversal Watch (1W LONG)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Beobachtung (Konsolidierung)\n\n⚪ Northrop Grumman (Tradegate) (NTH):\n   Score-Sprung: 61% ➔ 61% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1D SHORT): 1D degencoder Sell-Signal, 1D Reg. Bärische Divergenz.\n   📝 KI-Rationale: 🔭 HTF REVERSAL WATCH (1D SHORT): 1D degencoder Sell-Signal, 1D Reg. Bärische Divergenz · Abstand zur EMA233: +4.2% (Stufe-1-Alarm,...\n   Setup: 🔭 HTF Reversal Watch (1D SHORT)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Beobachtung (Konsolidierung)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
+  },
+  {
     "id": "evt_20261211_073315",
     "timestamp": "2026-12-11T07:33:15.962476+00:00",
     "timestamp_display": "11.12.2026 07:33 UTC",
@@ -14602,142 +14741,5 @@
     "notification_sent": false,
     "provider": "telegram",
     "raw_message": "🔄 Folgende 3 Einstufungen haben sich geändert:\n\n⚪ Uber (UBER):\n   Score-Sprung: 52% ➔ 62% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1W LONG): 1W degencoder Buy-Signal, 1W Reg. Bullische Divergenz.\n   📝 KI-Rationale: 🔭 HTF REVERSAL WATCH (1W LONG): 1W degencoder Buy-Signal, 1W Reg. Bullische Divergenz · Abstand zur EMA233: -7.0% (Stufe-1-Alarm, ...\n   Setup: 🔭 HTF Reversal Watch (1W LONG)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n⚪ Broadcom (AVGO):\n   Score-Sprung: 52% ➔ 62% (NEUTRAL)\n   💡 Grund: Risiko-Update: SL/TP angepasst (SL: 302.97, TP2: 331.08).\n   📝 KI-Rationale: 🔭 HTF REVERSAL WATCH (1W LONG): 1W degencoder Buy-Signal, 1W Reg. Bullische Divergenz · Abstand zur EMA233: -13.4% (Stufe-1-Alarm,...\n   Setup: 🔭 HTF Reversal Watch (1W LONG)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Beobachtung (Konsolidierung)\n\n⚪ GLD (GLD):\n   Score-Sprung: 48% ➔ 62% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1W LONG): 1W degencoder Buy-Signal, 1W Reg. Bullische Divergenz.\n   📝 KI-Rationale: 🔭 HTF REVERSAL WATCH (1W LONG): 1W degencoder Buy-Signal, 1W Reg. Bullische Divergenz · Abstand zur EMA233: -14.7% (Stufe-1-Alarm,...\n   Setup: 🔭 HTF Reversal Watch (1W LONG)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Beobachtung (Konsolidierung)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
-  },
-  {
-    "id": "evt_20261130_133326",
-    "timestamp": "2026-11-30T13:33:26.866928+00:00",
-    "timestamp_display": "30.11.2026 13:33 UTC",
-    "title": "🔔 TV-Signaländerung: 3 Assets aktualisiert",
-    "type": "SIGNAL_UPDATE",
-    "change_count": 3,
-    "changes": [
-      {
-        "symbol": "BINANCE:GMXUSDT",
-        "name": "GMX",
-        "category": "Crypto",
-        "change_type": "HTF_REVERSAL_WATCH",
-        "old_signal": "NEUTRAL",
-        "new_signal": "NEUTRAL",
-        "old_score": 52,
-        "new_score": 68,
-        "price": 8.57,
-        "setup_name": "🔭 HTF Reversal Watch (1W SHORT)",
-        "setup_family": "GENERIC_CONFLUENCE",
-        "entry_range": [
-          8.58,
-          8.58
-        ],
-        "stop_loss": 8.32,
-        "take_profit_2": 9.09,
-        "reasons": [
-          "1D Trend über EMA 233 bullisch",
-          "1W Makro-Trend bullisch bestätigt",
-          "degencoder: 4h Institutional SELL Pocket (Upper Chaos > RFE 233)",
-          "🟢 degencoder: 4h Sell Area (Rotes Kreuz am Band-Top)"
-        ],
-        "primary_timeframe": "4h",
-        "timeframe_label": "4h Lauerstellung",
-        "holding_period": "Warten auf Trigger",
-        "change_reason": "Risiko-Update: SL/TP angepasst (SL: 8.32, TP2: 9.09).",
-        "note": "🔭 HTF REVERSAL WATCH (1W SHORT): 1W degencoder Sell-Signal, 1W Reg. Bärische Divergenz · Abstand zur EMA233: +18.2% (Stufe-1-Alarm, Auto-Trade wartet auf EMA233/4h-Bestätigung).",
-        "evaluated_by": "quantitative_engine",
-        "htf_reversal_watch": {
-          "direction": "SHORT",
-          "timeframe": "1W",
-          "label": "🔭 1W Reversal Watch (SHORT)",
-          "factors": [
-            "1W degencoder Sell-Signal",
-            "1W Reg. Bärische Divergenz"
-          ],
-          "ema233_distance_pct": 18.22,
-          "invalidation_level": 8.84
-        }
-      },
-      {
-        "symbol": "TRADEGATE:A1TNDG",
-        "name": "A1TNDG (Tradegate)",
-        "category": "Tradegate / EU",
-        "change_type": "HTF_REVERSAL_WATCH",
-        "old_signal": "NEUTRAL",
-        "new_signal": "NEUTRAL",
-        "old_score": 58,
-        "new_score": 58,
-        "price": 95.5,
-        "setup_name": "Beobachten / Lauerstellung am Support (1D Buy Pocket ohne Struktur- & Volumen-Bestätigung)",
-        "setup_family": "WAITING_OBSERVATION",
-        "entry_range": [
-          95.0,
-          95.5
-        ],
-        "stop_loss": 93.5,
-        "take_profit_2": 103.5,
-        "reasons": [
-          "HTF-Struktur: 1W (RSI 31,86), 1D (RSI 41,58), 4h und 1h befinden sich geschlossen im BEARISH-Trend; gemäß AX-01 und dem Sektor-Limit für Tradegate / EU (Min-Score 92 %, Gegentrend 95 %) ist ein direkter Counter-Trend-Long ohne bestätigten MSS/CHoCH strikt untersagt.",
-          "SMC / FVG / GP-Level: Zwar liegt ein 1D Buy Pocket vor, jedoch fehlen sowohl ein Golden Pocket (in_gp: false) als auch ein aktiver Order Block (null). Unmittelbar über dem aktuellen Kurs (95,50) blockiert ein Bearish FVG (95,50–95,70) die Aufwärtsbewegung.",
-          "VSA / Divergenz: Auf 1D, 4h und 1h liegen zwar reguläre und versteckte bullische Divergenzen sowie auf 1h/4h ein 'Potential Buy Signal (Dreieck)' und 'Buy Area' vor, doch das Volumen ist auf 4h und 1h mit 'Very Low Volume' extrem schwach und verfehlt die AX-02-Mindestanforderung (Min-VSA 1,5x mit Displacement) deutlich."
-        ],
-        "primary_timeframe": "4h",
-        "timeframe_label": "4h Lauerstellung",
-        "holding_period": "Warten auf Trigger",
-        "change_reason": "HTF Trendwende-Alarm (1D LONG): 1D degencoder Buy-Signal, 1D Reg. Bullische Divergenz.",
-        "note": "A1TNDG notiert im 1D Buy Pocket, steckt jedoch in einem übergeordnet intakten Bärenmarkt über alle Zeiteinheiten hinweg und prallt aktuell genau an der Unterkante eines Bearish FVG (95,50–95,70) ab. Da auf 1h und 4h lediglich 'Potential Buy'-Signale bei 'Very Low Volume' erscheinen und weder ein bestätigtes 'Good Buy Signal', noch ein Liquidity Sweep mit Reclaim und impulsivem Strukturbruch (AX-01/AX-02) vorliegt, besteht akutes Fakeout- und Absorptionsrisiko. Einstiegssperre bleibt aktiv, bis das Bearish FVG über 95,70 mit mindestens 1,5x VSA-Volumenimpuls zurückerobert und ein 4h-CHoCH bestätigt wird.",
-        "evaluated_by": "gemini-4-hydrogen [high]",
-        "htf_reversal_watch": {
-          "direction": "LONG",
-          "timeframe": "1D",
-          "label": "🔭 1D Reversal Watch (LONG)",
-          "factors": [
-            "1D degencoder Buy-Signal",
-            "1D Reg. Bullische Divergenz"
-          ],
-          "ema233_distance_pct": -1.92,
-          "invalidation_level": 93.74
-        }
-      },
-      {
-        "symbol": "TRADEGATE:SIE",
-        "name": "Siemens",
-        "category": "Tradegate / EU",
-        "change_type": "HTF_REVERSAL_WATCH",
-        "old_signal": "NEUTRAL",
-        "new_signal": "NEUTRAL",
-        "old_score": 52,
-        "new_score": 48,
-        "price": 254.65,
-        "setup_name": "Beobachten / Warten auf Struktur-Bestätigung (1h No Trade Zone vs. 1D Buy Pocket)",
-        "setup_family": "WAITING_OBSERVATION",
-        "entry_range": [
-          251.0,
-          254.0
-        ],
-        "stop_loss": 246.0,
-        "take_profit_2": 285.0,
-        "reasons": [
-          "HTF-Struktur: 1W (RSI 44,30), 1D (RSI 43,70) und 4h (RSI 52,44) sind durchgängig BEARISH; nur der 1h-Trend ist BULLISH (RSI 54,48), was innerhalb eines übergeordneten Abwärtstrends als bloße Bärenmarkterholung einzustufen ist.",
-          "SMC / FVG / GP-Level: Trotz 1D Buy Pocket fehlen Golden Pocket (in_gp: false), aktiver Order Block (null) und FVG (null). Zudem signalisiert der 1h-Chart explizit eine 'No Trade Zone' und auf 4h existieren keinerlei degencoder-Signale.",
-          "VSA / Divergenz: Beide unteren Zeiteinheiten weisen nur 'Low Volume' auf (Verstoß gegen AX-02 / Min-VSA 1,5x), während widersprüchliche Signale — 1D bullische Divergenzen gegenüber versteckter bärischer Divergenz auf 4h und regulärer bärischer Divergenz auf 1h — auf richtungsloses Rauschen hindeuten."
-        ],
-        "primary_timeframe": "1D",
-        "timeframe_label": "1D Lauerstellung",
-        "holding_period": "Warten auf Trigger",
-        "change_reason": "HTF Trendwende-Alarm (1D LONG): 1D degencoder Buy-Signal, 1D Reg. Bullische Divergenz.",
-        "note": "Bei Siemens treffen ein übergeordneter 1W/1D/4h-Abwärtstrend und ein 1D Buy Pocket auf eine explizite 1h 'No Trade Zone' ohne jegliche SMC-Strukturstützen (kein Order Block, kein Golden Pocket, kein FVG). Die bärischen Divergenzen auf 1h und 4h bei geringem Volumen warnen vor einer Erschöpfung der kurzfristigen Erholung, während für einen Short das 1D Buy Pocket sowie die bullischen 1D-Divergenzen entgegenstehen. Kapitalerhalt erfordert hier strikte Seitenlinie, bis der Kurs die No Trade Zone verlässt und auf 4h einen klaren Strukturbruch samt Volumen-Bestätigung (≥ 1,5x VSA) liefert.",
-        "evaluated_by": "gemini-4-hydrogen [high]",
-        "htf_reversal_watch": {
-          "direction": "LONG",
-          "timeframe": "1D",
-          "label": "🔭 1D Reversal Watch (LONG)",
-          "factors": [
-            "1D degencoder Buy-Signal",
-            "1D Reg. Bullische Divergenz"
-          ],
-          "ema233_distance_pct": -3.89,
-          "invalidation_level": 227.07
-        }
-      }
-    ],
-    "notification_sent": false,
-    "provider": "telegram",
-    "raw_message": "🔄 Folgende 3 Einstufungen haben sich geändert:\n\n⚪ GMX (GMXUSDT):\n   Score-Sprung: 52% ➔ 68% (NEUTRAL)\n   💡 Grund: Risiko-Update: SL/TP angepasst (SL: 8.32, TP2: 9.09).\n   📝 KI-Rationale: 🔭 HTF REVERSAL WATCH (1W SHORT): 1W degencoder Sell-Signal, 1W Reg. Bärische Divergenz · Abstand zur EMA233: +18.2% (Stufe-1-Alarm...\n   Setup: 🔭 HTF Reversal Watch (1W SHORT)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n⚪ A1TNDG (Tradegate) (A1TNDG):\n   Score-Sprung: 58% ➔ 58% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1D LONG): 1D degencoder Buy-Signal, 1D Reg. Bullische Divergenz.\n   📝 KI-Rationale: A1TNDG notiert im 1D Buy Pocket, steckt jedoch in einem übergeordnet intakten Bärenmarkt über alle Zeiteinheiten hinweg und prallt...\n   Setup: Beobachten / Lauerstellung am Support (1D Buy Pocket ohne Struktur- & Volumen-Bestätigung)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n⚪ Siemens (SIE):\n   Score-Sprung: 52% ➔ 48% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1D LONG): 1D degencoder Buy-Signal, 1D Reg. Bullische Divergenz.\n   📝 KI-Rationale: Bei Siemens treffen ein übergeordneter 1W/1D/4h-Abwärtstrend und ein 1D Buy Pocket auf eine explizite 1h 'No Trade Zone' ohne jegl...\n   Setup: Beobachten / Warten auf Struktur-Bestätigung (1h No Trade Zone vs. 1D Buy Pocket)\n   ⏱️ Handlungs-Chart: 1D Chart · 1D Lauerstellung (Warten auf Trigger)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
   }
 ]
