@@ -1,5 +1,60 @@
 [
   {
+    "id": "evt_20261211_093236",
+    "timestamp": "2026-12-11T09:32:36.453555+00:00",
+    "timestamp_display": "11.12.2026 09:32 UTC",
+    "title": "🔔 TV-Signaländerung: 1 Asset aktualisiert",
+    "type": "SIGNAL_UPDATE",
+    "change_count": 1,
+    "changes": [
+      {
+        "symbol": "KUCOIN:LYXEUSDT",
+        "name": "LYXEUSDT",
+        "category": "Crypto",
+        "change_type": "HTF_REVERSAL_WATCH",
+        "old_signal": "NEUTRAL",
+        "new_signal": "NEUTRAL",
+        "old_score": 62,
+        "new_score": 61,
+        "price": 0.2364,
+        "setup_name": "🔭 HTF Reversal Watch (3D SHORT)",
+        "setup_family": "GENERIC_CONFLUENCE",
+        "entry_range": [
+          0.2364,
+          0.2364
+        ],
+        "stop_loss": 0.23,
+        "take_profit_2": 0.25,
+        "reasons": [
+          "1D Trend über EMA 233 bullisch",
+          "1W Makro-Trend bullisch bestätigt",
+          "SMC FVG: 1D Bearish Imbalance (0.235 - 0.274)",
+          "Aktiv: 1h Reguläre Bärische Divergenz (Reversal)"
+        ],
+        "primary_timeframe": "4h",
+        "timeframe_label": "4h Beobachtung",
+        "holding_period": "Konsolidierung",
+        "change_reason": "HTF Trendwende-Alarm (3D SHORT): 3D unter EMA-Fast gekippt, 3D Reg. Bärische Divergenz.",
+        "note": "🔭 HTF REVERSAL WATCH (3D SHORT): 3D unter EMA-Fast gekippt, 3D Reg. Bärische Divergenz · Abstand zur EMA233: +2.8% (Stufe-1-Alarm, Auto-Trade wartet auf EMA233/4h-Bestätigung).",
+        "evaluated_by": "quantitative_engine",
+        "htf_reversal_watch": {
+          "direction": "SHORT",
+          "timeframe": "3D",
+          "label": "🔭 3D Reversal Watch (SHORT)",
+          "factors": [
+            "3D unter EMA-Fast gekippt",
+            "3D Reg. Bärische Divergenz"
+          ],
+          "ema233_distance_pct": 2.78,
+          "invalidation_level": 0.46
+        }
+      }
+    ],
+    "notification_sent": false,
+    "provider": "telegram",
+    "raw_message": "🔄 Folgende 1 Einstufungen haben sich geändert:\n\n⚪ LYXEUSDT (LYXEUSDT):\n   Score-Sprung: 62% ➔ 61% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (3D SHORT): 3D unter EMA-Fast gekippt, 3D Reg. Bärische Divergenz.\n   📝 KI-Rationale: 🔭 HTF REVERSAL WATCH (3D SHORT): 3D unter EMA-Fast gekippt, 3D Reg. Bärische Divergenz · Abstand zur EMA233: +2.8% (Stufe-1-Alarm,...\n   Setup: 🔭 HTF Reversal Watch (3D SHORT)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Beobachtung (Konsolidierung)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
+  },
+  {
     "id": "evt_20261211_090334",
     "timestamp": "2026-12-11T09:03:34.802975+00:00",
     "timestamp_display": "11.12.2026 09:03 UTC",
@@ -14602,144 +14657,5 @@
     "notification_sent": false,
     "provider": "telegram",
     "raw_message": "🔄 Folgende 1 Einstufungen haben sich geändert:\n\n⚪ A1TNDG (Tradegate) (A1TNDG):\n   Score-Sprung: 58% ➔ 52% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1W LONG): 1W degencoder Buy-Signal, 1W Reg. Bullische Divergenz.\n   📝 KI-Rationale: A1TNDG zeigt zwar auf 1D, 4h und 1h bullische Divergenzen innerhalb einer 1D Buy Pocket, bleibt jedoch über alle Zeiteinheiten (1W...\n   Setup: Beobachten / Warten auf Struktur-Bruch & VSA-Bestätigung am Support\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
-  },
-  {
-    "id": "evt_20261130_140411",
-    "timestamp": "2026-11-30T14:04:11.566049+00:00",
-    "timestamp_display": "30.11.2026 14:04 UTC",
-    "title": "🔔 TV-Signaländerung: 3 Assets aktualisiert",
-    "type": "SIGNAL_UPDATE",
-    "change_count": 3,
-    "changes": [
-      {
-        "symbol": "NYSE:UBER",
-        "name": "Uber",
-        "category": "Mobility / Tech",
-        "change_type": "HTF_REVERSAL_WATCH",
-        "old_signal": "NEUTRAL",
-        "new_signal": "NEUTRAL",
-        "old_score": 52,
-        "new_score": 62,
-        "price": 66.63,
-        "setup_name": "🔭 HTF Reversal Watch (1W LONG)",
-        "setup_family": "GENERIC_CONFLUENCE",
-        "entry_range": [
-          66.63,
-          66.63
-        ],
-        "stop_loss": 64.63,
-        "take_profit_2": 70.63,
-        "reasons": [
-          "1D Trend unter EMA 233 bärisch",
-          "1W Makro-Trend bärisch bestätigt",
-          "SMC: Kurs im 4h Golden Pocket (66.43 - 66.59)",
-          "Aktiv: 4h Versteckte Bullische Divergenz (Trendfolge)"
-        ],
-        "primary_timeframe": "4h",
-        "timeframe_label": "4h Lauerstellung",
-        "holding_period": "Warten auf Trigger",
-        "change_reason": "HTF Trendwende-Alarm (1W LONG): 1W degencoder Buy-Signal, 1W Reg. Bullische Divergenz.",
-        "note": "🔭 HTF REVERSAL WATCH (1W LONG): 1W degencoder Buy-Signal, 1W Reg. Bullische Divergenz · Abstand zur EMA233: -7.0% (Stufe-1-Alarm, Auto-Trade wartet auf EMA233/4h-Bestätigung).",
-        "evaluated_by": "quantitative_engine",
-        "htf_reversal_watch": {
-          "direction": "LONG",
-          "timeframe": "1W",
-          "label": "🔭 1W Reversal Watch (LONG)",
-          "factors": [
-            "1W degencoder Buy-Signal",
-            "1W Reg. Bullische Divergenz"
-          ],
-          "ema233_distance_pct": -6.97,
-          "invalidation_level": 54.35
-        }
-      },
-      {
-        "symbol": "NASDAQ:AVGO",
-        "name": "Broadcom",
-        "category": "Halbleiter",
-        "change_type": "HTF_REVERSAL_WATCH",
-        "old_signal": "NEUTRAL",
-        "new_signal": "NEUTRAL",
-        "old_score": 52,
-        "new_score": 62,
-        "price": 312.34,
-        "setup_name": "🔭 HTF Reversal Watch (1W LONG)",
-        "setup_family": "GENERIC_CONFLUENCE",
-        "entry_range": [
-          312.34,
-          312.34
-        ],
-        "stop_loss": 302.97,
-        "take_profit_2": 331.08,
-        "reasons": [
-          "1D Trend unter EMA 233 bärisch",
-          "1W Makro-Trend bärisch bestätigt",
-          "Aktiv: 1D Versteckte Bärische Divergenz (Trendfolge)",
-          "Aktiv: 1D Reguläre Bullische Divergenz (Reversal)"
-        ],
-        "primary_timeframe": "4h",
-        "timeframe_label": "4h Beobachtung",
-        "holding_period": "Konsolidierung",
-        "change_reason": "Risiko-Update: SL/TP angepasst (SL: 302.97, TP2: 331.08).",
-        "note": "🔭 HTF REVERSAL WATCH (1W LONG): 1W degencoder Buy-Signal, 1W Reg. Bullische Divergenz · Abstand zur EMA233: -13.4% (Stufe-1-Alarm, Auto-Trade wartet auf EMA233/4h-Bestätigung).",
-        "evaluated_by": "quantitative_engine",
-        "htf_reversal_watch": {
-          "direction": "LONG",
-          "timeframe": "1W",
-          "label": "🔭 1W Reversal Watch (LONG)",
-          "factors": [
-            "1W degencoder Buy-Signal",
-            "1W Reg. Bullische Divergenz"
-          ],
-          "ema233_distance_pct": -13.37,
-          "invalidation_level": 208.03
-        }
-      },
-      {
-        "symbol": "AMEX:GLD",
-        "name": "GLD",
-        "category": "Aktien",
-        "change_type": "HTF_REVERSAL_WATCH",
-        "old_signal": "NEUTRAL",
-        "new_signal": "NEUTRAL",
-        "old_score": 48,
-        "new_score": 62,
-        "price": 334.4,
-        "setup_name": "🔭 HTF Reversal Watch (1W LONG)",
-        "setup_family": "GENERIC_CONFLUENCE",
-        "entry_range": [
-          334.4,
-          334.4
-        ],
-        "stop_loss": 324.37,
-        "take_profit_2": 354.46,
-        "reasons": [
-          "1D Trend unter EMA 233 bärisch",
-          "1W Makro-Trend bärisch bestätigt",
-          "Aktiv: 1D Reguläre Bullische Divergenz (Reversal)",
-          "Aktiv: 1D Versteckte Bärische Divergenz (Trendfolge)"
-        ],
-        "primary_timeframe": "4h",
-        "timeframe_label": "4h Beobachtung",
-        "holding_period": "Konsolidierung",
-        "change_reason": "HTF Trendwende-Alarm (1W LONG): 1W degencoder Buy-Signal, 1W Reg. Bullische Divergenz.",
-        "note": "🔭 HTF REVERSAL WATCH (1W LONG): 1W degencoder Buy-Signal, 1W Reg. Bullische Divergenz · Abstand zur EMA233: -14.7% (Stufe-1-Alarm, Auto-Trade wartet auf EMA233/4h-Bestätigung).",
-        "evaluated_by": "quantitative_engine",
-        "htf_reversal_watch": {
-          "direction": "LONG",
-          "timeframe": "1W",
-          "label": "🔭 1W Reversal Watch (LONG)",
-          "factors": [
-            "1W degencoder Buy-Signal",
-            "1W Reg. Bullische Divergenz"
-          ],
-          "ema233_distance_pct": -14.65,
-          "invalidation_level": 277.57
-        }
-      }
-    ],
-    "notification_sent": false,
-    "provider": "telegram",
-    "raw_message": "🔄 Folgende 3 Einstufungen haben sich geändert:\n\n⚪ Uber (UBER):\n   Score-Sprung: 52% ➔ 62% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1W LONG): 1W degencoder Buy-Signal, 1W Reg. Bullische Divergenz.\n   📝 KI-Rationale: 🔭 HTF REVERSAL WATCH (1W LONG): 1W degencoder Buy-Signal, 1W Reg. Bullische Divergenz · Abstand zur EMA233: -7.0% (Stufe-1-Alarm, ...\n   Setup: 🔭 HTF Reversal Watch (1W LONG)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n⚪ Broadcom (AVGO):\n   Score-Sprung: 52% ➔ 62% (NEUTRAL)\n   💡 Grund: Risiko-Update: SL/TP angepasst (SL: 302.97, TP2: 331.08).\n   📝 KI-Rationale: 🔭 HTF REVERSAL WATCH (1W LONG): 1W degencoder Buy-Signal, 1W Reg. Bullische Divergenz · Abstand zur EMA233: -13.4% (Stufe-1-Alarm,...\n   Setup: 🔭 HTF Reversal Watch (1W LONG)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Beobachtung (Konsolidierung)\n\n⚪ GLD (GLD):\n   Score-Sprung: 48% ➔ 62% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1W LONG): 1W degencoder Buy-Signal, 1W Reg. Bullische Divergenz.\n   📝 KI-Rationale: 🔭 HTF REVERSAL WATCH (1W LONG): 1W degencoder Buy-Signal, 1W Reg. Bullische Divergenz · Abstand zur EMA233: -14.7% (Stufe-1-Alarm,...\n   Setup: 🔭 HTF Reversal Watch (1W LONG)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Beobachtung (Konsolidierung)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
   }
 ]
