@@ -1,5 +1,60 @@
 [
   {
+    "id": "evt_20261211_183542",
+    "timestamp": "2026-12-11T18:35:42.348603+00:00",
+    "timestamp_display": "11.12.2026 18:35 UTC",
+    "title": "🔔 TV-Signaländerung: 1 Asset aktualisiert",
+    "type": "SIGNAL_UPDATE",
+    "change_count": 1,
+    "changes": [
+      {
+        "symbol": "FX_IDC:EURCRC",
+        "name": "EURCRC",
+        "category": "Indizes / Devisen",
+        "change_type": "HTF_REVERSAL_WATCH",
+        "old_signal": "NEUTRAL",
+        "new_signal": "NEUTRAL",
+        "old_score": 60,
+        "new_score": 60,
+        "price": 480.16,
+        "setup_name": "🔭 HTF Reversal Watch (1D LONG)",
+        "setup_family": "GENERIC_CONFLUENCE",
+        "entry_range": [
+          480.16,
+          480.16
+        ],
+        "stop_loss": 465.76,
+        "take_profit_2": 508.97,
+        "reasons": [
+          "1D Trend unter EMA 233 bärisch",
+          "1W Makro-Trend bärisch bestätigt",
+          "SMC FVG: 1D Bullish Imbalance (476.2 - 489.59)",
+          "degencoder: 1h Potential Buy Signal"
+        ],
+        "primary_timeframe": "4h",
+        "timeframe_label": "4h Beobachtung",
+        "holding_period": "Konsolidierung",
+        "change_reason": "HTF Trendwende-Alarm (1D LONG): 1D degencoder Buy-Signal, 1D Reg. Bullische Divergenz.",
+        "note": "🔭 HTF REVERSAL WATCH (1D LONG): 1D degencoder Buy-Signal, 1D Reg. Bullische Divergenz · Abstand zur EMA233: -1.5% (Stufe-1-Alarm, Auto-Trade wartet auf EMA233/4h-Bestätigung).",
+        "evaluated_by": "quantitative_engine",
+        "htf_reversal_watch": {
+          "direction": "LONG",
+          "timeframe": "1D",
+          "label": "🔭 1D Reversal Watch (LONG)",
+          "factors": [
+            "1D degencoder Buy-Signal",
+            "1D Reg. Bullische Divergenz"
+          ],
+          "ema233_distance_pct": -1.53,
+          "invalidation_level": 474.06
+        }
+      }
+    ],
+    "notification_sent": false,
+    "provider": "telegram",
+    "raw_message": "🔄 Folgende 1 Einstufungen haben sich geändert:\n\n⚪ EURCRC (EURCRC):\n   Score-Sprung: 60% ➔ 60% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1D LONG): 1D degencoder Buy-Signal, 1D Reg. Bullische Divergenz.\n   📝 KI-Rationale: 🔭 HTF REVERSAL WATCH (1D LONG): 1D degencoder Buy-Signal, 1D Reg. Bullische Divergenz · Abstand zur EMA233: -1.5% (Stufe-1-Alarm, ...\n   Setup: 🔭 HTF Reversal Watch (1D LONG)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Beobachtung (Konsolidierung)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
+  },
+  {
     "id": "evt_20261211_180330",
     "timestamp": "2026-12-11T18:03:30.013396+00:00",
     "timestamp_display": "11.12.2026 18:03 UTC",
@@ -14897,60 +14952,5 @@
     "notification_sent": false,
     "provider": "telegram",
     "raw_message": "🔄 Folgende 1 Einstufungen haben sich geändert:\n\n⚪ GMX (GMXUSDT):\n   Score-Sprung: 50% ➔ 68% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1W SHORT): 1W degencoder Sell-Signal, 1W Reg. Bärische Divergenz.\n   📝 KI-Rationale: 🔭 HTF REVERSAL WATCH (1W SHORT): 1W degencoder Sell-Signal, 1W Reg. Bärische Divergenz · Abstand zur EMA233: +18.9% (Stufe-1-Alarm...\n   Setup: 🔭 HTF Reversal Watch (1W SHORT)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
-  },
-  {
-    "id": "evt_20261201_013208",
-    "timestamp": "2026-12-01T01:32:08.065028+00:00",
-    "timestamp_display": "01.12.2026 01:32 UTC",
-    "title": "🔔 TV-Signaländerung: 1 Asset aktualisiert",
-    "type": "SIGNAL_UPDATE",
-    "change_count": 1,
-    "changes": [
-      {
-        "symbol": "KUCOIN:LYXEUSDT",
-        "name": "LYXEUSDT",
-        "category": "Crypto",
-        "change_type": "HTF_REVERSAL_WATCH",
-        "old_signal": "NEUTRAL",
-        "new_signal": "NEUTRAL",
-        "old_score": 62,
-        "new_score": 62,
-        "price": 0.274,
-        "setup_name": "🔭 HTF Reversal Watch (3D SHORT)",
-        "setup_family": "GENERIC_CONFLUENCE",
-        "entry_range": [
-          0.274,
-          0.274
-        ],
-        "stop_loss": 0.27,
-        "take_profit_2": 0.29,
-        "reasons": [
-          "1D Trend über EMA 233 bullisch",
-          "1W Makro-Trend bullisch bestätigt",
-          "SMC FVG: 4h Bullish Imbalance (0.27 - 0.284)",
-          "Aktiv: 1h Reguläre Bullische Divergenz (Reversal)"
-        ],
-        "primary_timeframe": "4h",
-        "timeframe_label": "4h Beobachtung",
-        "holding_period": "Konsolidierung",
-        "change_reason": "HTF Trendwende-Alarm (3D SHORT): 3D degencoder Sell-Signal, 3D Reg. Bärische Divergenz.",
-        "note": "🔭 HTF REVERSAL WATCH (3D SHORT): 3D degencoder Sell-Signal, 3D Reg. Bärische Divergenz · Abstand zur EMA233: +21.5% (Stufe-1-Alarm, Auto-Trade wartet auf EMA233/4h-Bestätigung).",
-        "evaluated_by": "quantitative_engine",
-        "htf_reversal_watch": {
-          "direction": "SHORT",
-          "timeframe": "3D",
-          "label": "🔭 3D Reversal Watch (SHORT)",
-          "factors": [
-            "3D degencoder Sell-Signal",
-            "3D Reg. Bärische Divergenz"
-          ],
-          "ema233_distance_pct": 21.48,
-          "invalidation_level": 0.52
-        }
-      }
-    ],
-    "notification_sent": false,
-    "provider": "telegram",
-    "raw_message": "🔄 Folgende 1 Einstufungen haben sich geändert:\n\n⚪ LYXEUSDT (LYXEUSDT):\n   Score-Sprung: 62% ➔ 62% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (3D SHORT): 3D degencoder Sell-Signal, 3D Reg. Bärische Divergenz.\n   📝 KI-Rationale: 🔭 HTF REVERSAL WATCH (3D SHORT): 3D degencoder Sell-Signal, 3D Reg. Bärische Divergenz · Abstand zur EMA233: +21.5% (Stufe-1-Alarm...\n   Setup: 🔭 HTF Reversal Watch (3D SHORT)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Beobachtung (Konsolidierung)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
   }
 ]
