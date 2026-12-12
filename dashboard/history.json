@@ -1,5 +1,60 @@
 [
   {
+    "id": "evt_20261212_053149",
+    "timestamp": "2026-12-12T05:31:49.445295+00:00",
+    "timestamp_display": "12.12.2026 05:31 UTC",
+    "title": "🔔 TV-Signaländerung: 1 Asset aktualisiert",
+    "type": "SIGNAL_UPDATE",
+    "change_count": 1,
+    "changes": [
+      {
+        "symbol": "INDEX:BTCUSD",
+        "name": "BTCUSD",
+        "category": "Crypto",
+        "change_type": "HTF_REVERSAL_WATCH",
+        "old_signal": "NEUTRAL",
+        "new_signal": "NEUTRAL",
+        "old_score": 62,
+        "new_score": 62,
+        "price": 47559.38,
+        "setup_name": "🔭 HTF Reversal Watch (1W LONG)",
+        "setup_family": "GENERIC_CONFLUENCE",
+        "entry_range": [
+          47572.11,
+          47572.11
+        ],
+        "stop_loss": 46144.95,
+        "take_profit_2": 50426.44,
+        "reasons": [
+          "1D Trend unter EMA 233 bärisch",
+          "1W Makro-Trend bärisch bestätigt",
+          "Aktiv: 4h Versteckte Bullische Divergenz (Trendfolge)",
+          "Aktiv: 4h Reguläre Bärische Divergenz (Reversal)"
+        ],
+        "primary_timeframe": "4h",
+        "timeframe_label": "4h Beobachtung",
+        "holding_period": "Konsolidierung",
+        "change_reason": "HTF Trendwende-Alarm (1W LONG): 1W degencoder Buy-Signal, 1W VSA Volumen-Spike (1.3x).",
+        "note": "🔭 HTF REVERSAL WATCH (1W LONG): 1W degencoder Buy-Signal, 1W VSA Volumen-Spike (1.3x) · Abstand zur EMA233: -32.6% (Stufe-1-Alarm, Auto-Trade wartet auf EMA233/4h-Bestätigung).",
+        "evaluated_by": "quantitative_engine",
+        "htf_reversal_watch": {
+          "direction": "LONG",
+          "timeframe": "1W",
+          "label": "🔭 1W Reversal Watch (LONG)",
+          "factors": [
+            "1W degencoder Buy-Signal",
+            "1W VSA Volumen-Spike (1.3x)"
+          ],
+          "ema233_distance_pct": -32.56,
+          "invalidation_level": 26767.34
+        }
+      }
+    ],
+    "notification_sent": false,
+    "provider": "telegram",
+    "raw_message": "🔄 Folgende 1 Einstufungen haben sich geändert:\n\n⚪ BTCUSD (BTCUSD):\n   Score-Sprung: 62% ➔ 62% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1W LONG): 1W degencoder Buy-Signal, 1W VSA Volumen-Spike (1.3x).\n   📝 KI-Rationale: 🔭 HTF REVERSAL WATCH (1W LONG): 1W degencoder Buy-Signal, 1W VSA Volumen-Spike (1.3x) · Abstand zur EMA233: -32.6% (Stufe-1-Alarm,...\n   Setup: 🔭 HTF Reversal Watch (1W LONG)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Beobachtung (Konsolidierung)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
+  },
+  {
     "id": "evt_20261211_210405",
     "timestamp": "2026-12-11T21:04:05.078396+00:00",
     "timestamp_display": "11.12.2026 21:04 UTC",
@@ -14814,102 +14869,5 @@
     "notification_sent": false,
     "provider": "telegram",
     "raw_message": "🔄 Folgende 1 Einstufungen haben sich geändert:\n\n⚪ BTC Dominanz (BTC.D):\n   Score-Sprung: 52% ➔ 52% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1D LONG): 1D degencoder Buy-Signal, 1D Reg. Bullische Divergenz.\n   📝 KI-Rationale: Bei einem Kurs von 59.15% befindet sich BTC.D in einer unklaren Konfliktzone: Einerseits liegt ein 1D_buy_pocket vor und der 1W-Tr...\n   Setup: Beobachten / Lauerstellung am Widerstand (Krypto-Makro-Quarantäne)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
-  },
-  {
-    "id": "evt_20261201_073223",
-    "timestamp": "2026-12-01T07:32:23.638080+00:00",
-    "timestamp_display": "01.12.2026 07:32 UTC",
-    "title": "🔔 TV-Signaländerung: 2 Assets aktualisiert",
-    "type": "SIGNAL_UPDATE",
-    "change_count": 2,
-    "changes": [
-      {
-        "symbol": "TRADEGATE:LOM",
-        "name": "Lockheed Martin (Tradegate)",
-        "category": "Tradegate / EU",
-        "change_type": "HTF_REVERSAL_WATCH",
-        "old_signal": "NEUTRAL",
-        "new_signal": "NEUTRAL",
-        "old_score": 68,
-        "new_score": 68,
-        "price": 555.0,
-        "setup_name": "🔭 HTF Reversal Watch (1D SHORT)",
-        "setup_family": "GENERIC_CONFLUENCE",
-        "entry_range": [
-          555.0,
-          555.0
-        ],
-        "stop_loss": 538.35,
-        "take_profit_2": 588.3,
-        "reasons": [
-          "1D Trend über EMA 233 bullisch",
-          "1W Makro-Trend bullisch bestätigt",
-          "SMC FVG: 4h Bearish Imbalance (549.2 - 566.4)",
-          "SMC FVG: 1D Bearish Imbalance (537.8 - 566.4)"
-        ],
-        "primary_timeframe": "4h",
-        "timeframe_label": "4h Beobachtung",
-        "holding_period": "Konsolidierung",
-        "change_reason": "HTF Trendwende-Alarm (1D SHORT): 1D degencoder Sell-Signal, 1D Reg. Bärische Divergenz.",
-        "note": "🔭 HTF REVERSAL WATCH (1D SHORT): 1D degencoder Sell-Signal, 1D Reg. Bärische Divergenz · Abstand zur EMA233: +6.3% (Stufe-1-Alarm, Auto-Trade wartet auf EMA233/4h-Bestätigung).",
-        "evaluated_by": "quantitative_engine",
-        "htf_reversal_watch": {
-          "direction": "SHORT",
-          "timeframe": "1D",
-          "label": "🔭 1D Reversal Watch (SHORT)",
-          "factors": [
-            "1D degencoder Sell-Signal",
-            "1D Reg. Bärische Divergenz"
-          ],
-          "ema233_distance_pct": 6.31,
-          "invalidation_level": 586.97
-        }
-      },
-      {
-        "symbol": "TRADEGATE:IBM",
-        "name": "IBM (Tradegate)",
-        "category": "Tradegate / EU",
-        "change_type": "HTF_REVERSAL_WATCH",
-        "old_signal": "NEUTRAL",
-        "new_signal": "NEUTRAL",
-        "old_score": 61,
-        "new_score": 61,
-        "price": 224.0,
-        "setup_name": "🔭 HTF Reversal Watch (1D SHORT)",
-        "setup_family": "GENERIC_CONFLUENCE",
-        "entry_range": [
-          224.3,
-          224.3
-        ],
-        "stop_loss": 217.57,
-        "take_profit_2": 237.76,
-        "reasons": [
-          "1D Trend über EMA 233 bullisch",
-          "1W Makro-Trend bullisch bestätigt",
-          "SMC FVG: 1D Bearish Imbalance (195.8 - 251.05)",
-          "Aktiv: 1h Reguläre Bärische Divergenz (Reversal)"
-        ],
-        "primary_timeframe": "4h",
-        "timeframe_label": "4h Beobachtung",
-        "holding_period": "Konsolidierung",
-        "change_reason": "HTF Trendwende-Alarm (1D SHORT): 1D degencoder Sell-Signal, 1D Reg. Bärische Divergenz.",
-        "note": "🔭 HTF REVERSAL WATCH (1D SHORT): 1D degencoder Sell-Signal, 1D Reg. Bärische Divergenz · Abstand zur EMA233: +3.9% (Stufe-1-Alarm, Auto-Trade wartet auf EMA233/4h-Bestätigung).",
-        "evaluated_by": "quantitative_engine",
-        "htf_reversal_watch": {
-          "direction": "SHORT",
-          "timeframe": "1D",
-          "label": "🔭 1D Reversal Watch (SHORT)",
-          "factors": [
-            "1D degencoder Sell-Signal",
-            "1D Reg. Bärische Divergenz"
-          ],
-          "ema233_distance_pct": 3.93,
-          "invalidation_level": 242.26
-        }
-      }
-    ],
-    "notification_sent": false,
-    "provider": "telegram",
-    "raw_message": "🔄 Folgende 2 Einstufungen haben sich geändert:\n\n⚪ Lockheed Martin (Tradegate) (LOM):\n   Score-Sprung: 68% ➔ 68% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1D SHORT): 1D degencoder Sell-Signal, 1D Reg. Bärische Divergenz.\n   📝 KI-Rationale: 🔭 HTF REVERSAL WATCH (1D SHORT): 1D degencoder Sell-Signal, 1D Reg. Bärische Divergenz · Abstand zur EMA233: +6.3% (Stufe-1-Alarm,...\n   Setup: 🔭 HTF Reversal Watch (1D SHORT)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Beobachtung (Konsolidierung)\n\n⚪ IBM (Tradegate) (IBM):\n   Score-Sprung: 61% ➔ 61% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1D SHORT): 1D degencoder Sell-Signal, 1D Reg. Bärische Divergenz.\n   📝 KI-Rationale: 🔭 HTF REVERSAL WATCH (1D SHORT): 1D degencoder Sell-Signal, 1D Reg. Bärische Divergenz · Abstand zur EMA233: +3.9% (Stufe-1-Alarm,...\n   Setup: 🔭 HTF Reversal Watch (1D SHORT)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Beobachtung (Konsolidierung)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
   }
 ]
