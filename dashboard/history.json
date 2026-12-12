@@ -1,5 +1,101 @@
 [
   {
+    "id": "evt_20261212_093202",
+    "timestamp": "2026-12-12T09:32:02.988564+00:00",
+    "timestamp_display": "12.12.2026 09:32 UTC",
+    "title": "🔔 TV-Signaländerung: 2 Assets aktualisiert",
+    "type": "SIGNAL_UPDATE",
+    "change_count": 2,
+    "changes": [
+      {
+        "symbol": "KRAKEN:DAIEUR",
+        "name": "DAIEUR",
+        "category": "Crypto",
+        "change_type": "HTF_REVERSAL_WATCH",
+        "old_signal": "NEUTRAL",
+        "new_signal": "NEUTRAL",
+        "old_score": 68,
+        "new_score": 68,
+        "price": 0.92801,
+        "setup_name": "🔭 HTF Reversal Watch (3D SHORT)",
+        "setup_family": "GENERIC_CONFLUENCE",
+        "entry_range": [
+          0.928,
+          0.928
+        ],
+        "stop_loss": 0.9,
+        "take_profit_2": 0.98,
+        "reasons": [
+          "1D Trend über EMA 233 bullisch",
+          "1W Makro-Trend bullisch bestätigt",
+          "degencoder: 1D Institutional SELL Pocket (Upper Chaos > RFE 233)",
+          "SMC: Kurs im 4h Golden Pocket (0.93 - 0.93)"
+        ],
+        "primary_timeframe": "4h",
+        "timeframe_label": "4h Lauerstellung",
+        "holding_period": "Warten auf Trigger",
+        "change_reason": "HTF Trendwende-Alarm (3D SHORT): 3D degencoder Sell-Signal, 3D Reg. Bärische Divergenz.",
+        "note": "🔭 HTF REVERSAL WATCH (3D SHORT): 3D degencoder Sell-Signal, 3D Reg. Bärische Divergenz · Abstand zur EMA233: +4.2% (Stufe-1-Alarm, Auto-Trade wartet auf EMA233/4h-Bestätigung).",
+        "evaluated_by": "quantitative_engine",
+        "htf_reversal_watch": {
+          "direction": "SHORT",
+          "timeframe": "3D",
+          "label": "🔭 3D Reversal Watch (SHORT)",
+          "factors": [
+            "3D degencoder Sell-Signal",
+            "3D Reg. Bärische Divergenz"
+          ],
+          "ema233_distance_pct": 4.17,
+          "invalidation_level": 0.94
+        }
+      },
+      {
+        "symbol": "CRYPTOCAP:BTC.D",
+        "name": "BTC Dominanz",
+        "category": "Krypto-Makro",
+        "change_type": "HTF_REVERSAL_WATCH",
+        "old_signal": "NEUTRAL",
+        "new_signal": "NEUTRAL",
+        "old_score": 52,
+        "new_score": 48,
+        "price": 55.97206238416459,
+        "setup_name": "Beobachten / Warten auf strukturellen Reversal-Trigger (HTF Watch)",
+        "setup_family": "WAITING_OBSERVATION",
+        "entry_range": [
+          55.562,
+          55.773
+        ],
+        "stop_loss": 55.25,
+        "take_profit_2": 57.4,
+        "reasons": [
+          "HTF Struktur: 1D (RSI 37.04) und 3D (RSI 29.21) sind BEARISH gegen einen bullischen 1W-Trend (RSI 33.63); der 1h-Anstieg (RSI 61.47) stellt bislang nur eine Erholung im 1D-Abwärtstrend dar.",
+          "SMC / degencoder Level: Zwar ist 1D_buy_pocket aktiv, jedoch ist der Bullish OB (55.562–55.983) nur Grad B, bereits 14-fach getestet (R14), vollständig mitigiert (mitigated: true) und ohne Liquiditäts-Sweep (is_sweep: false); auf 1h liegt explizit 'No Trade Zone' vor.",
+          "VSA / Divergenz: Normal Volume auf 4h/1h ohne Reversal-Trigger (4h_signals leer) und widersprüchliche Divergenzen auf 1D/4h; Gegen-Trend-Einstieg ohne MSS/CHoCH und Kerzenschluss über einem gesweepten Level verstößt gegen AX-04."
+        ],
+        "primary_timeframe": "4h",
+        "timeframe_label": "4h Lauerstellung",
+        "holding_period": "Warten auf Trigger",
+        "change_reason": "HTF Trendwende-Alarm (1D LONG): 1D degencoder Buy-Signal, 1D Reg. Bullische Divergenz.",
+        "note": "Die Dominanz notiert im Bereich des stark verbrauchten Grad-B-Order-Blocks (R14, mitigiert) innerhalb des 1D_buy_pocket, während die 1h-Zeiteinheit explizit eine 'No Trade Zone' meldet und der 1h-RSI bereits bei 61.47 steht. Im Sektor Krypto-Makro (0% Win-Rate, Min-Score 90% bzw. 95% Counter-Trend) ist Kapitalerhalt oberstes Gebot, weshalb das Signal strikt auf NEUTRAL verbleibt. Validiert wäre ein Long-Watch erst nach einem eindeutigen Liquiditäts-Sweep unter 55.562 mit Rückeroberung, bestätigtem 1h/4h-Strukturbruch (CHoCH) und echtem degencoder-Trigger; andernfalls bleibt bei Ablehnung der bärische 1D-Trend führend.",
+        "evaluated_by": "gemini-4-hydrogen [high]",
+        "htf_reversal_watch": {
+          "direction": "LONG",
+          "timeframe": "1D",
+          "label": "🔭 1D Reversal Watch (LONG)",
+          "factors": [
+            "1D degencoder Buy-Signal",
+            "1D Reg. Bullische Divergenz"
+          ],
+          "ema233_distance_pct": -4.83,
+          "invalidation_level": 53.22
+        }
+      }
+    ],
+    "notification_sent": false,
+    "provider": "telegram",
+    "raw_message": "🔄 Folgende 2 Einstufungen haben sich geändert:\n\n⚪ DAIEUR (DAIEUR):\n   Score-Sprung: 68% ➔ 68% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (3D SHORT): 3D degencoder Sell-Signal, 3D Reg. Bärische Divergenz.\n   📝 KI-Rationale: 🔭 HTF REVERSAL WATCH (3D SHORT): 3D degencoder Sell-Signal, 3D Reg. Bärische Divergenz · Abstand zur EMA233: +4.2% (Stufe-1-Alarm,...\n   Setup: 🔭 HTF Reversal Watch (3D SHORT)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n⚪ BTC Dominanz (BTC.D):\n   Score-Sprung: 52% ➔ 48% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1D LONG): 1D degencoder Buy-Signal, 1D Reg. Bullische Divergenz.\n   📝 KI-Rationale: Die Dominanz notiert im Bereich des stark verbrauchten Grad-B-Order-Blocks (R14, mitigiert) innerhalb des 1D_buy_pocket, während d...\n   Setup: Beobachten / Warten auf strukturellen Reversal-Trigger (HTF Watch)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
+  },
+  {
     "id": "evt_20261212_053149",
     "timestamp": "2026-12-12T05:31:49.445295+00:00",
     "timestamp_display": "12.12.2026 05:31 UTC",
@@ -14815,59 +14911,5 @@
     "notification_sent": false,
     "provider": "telegram",
     "raw_message": "🔄 Folgende 1 Einstufungen haben sich geändert:\n\n⚪ IBM (Tradegate) (IBM):\n   Score-Sprung: 61% ➔ 61% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1D SHORT): 1D degencoder Sell-Signal, 1D Reg. Bärische Divergenz.\n   📝 KI-Rationale: 🔭 HTF REVERSAL WATCH (1D SHORT): 1D degencoder Sell-Signal, 1D Reg. Bärische Divergenz · Abstand zur EMA233: +3.8% (Stufe-1-Alarm,...\n   Setup: 🔭 HTF Reversal Watch (1D SHORT)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Beobachtung (Konsolidierung)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
-  },
-  {
-    "id": "evt_20261201_093247",
-    "timestamp": "2026-12-01T09:32:47.934888+00:00",
-    "timestamp_display": "01.12.2026 09:32 UTC",
-    "title": "🔔 TV-Signaländerung: 1 Asset aktualisiert",
-    "type": "SIGNAL_UPDATE",
-    "change_count": 1,
-    "changes": [
-      {
-        "symbol": "CRYPTOCAP:BTC.D",
-        "name": "BTC Dominanz",
-        "category": "Krypto-Makro",
-        "change_type": "HTF_REVERSAL_WATCH",
-        "old_signal": "NEUTRAL",
-        "new_signal": "NEUTRAL",
-        "old_score": 52,
-        "new_score": 52,
-        "price": 59.18302794348735,
-        "setup_name": "Beobachten / Lauerstellung am Widerstand (Krypto-Makro-Quarantäne)",
-        "setup_family": "WAITING_OBSERVATION",
-        "entry_range": [
-          0.0,
-          0.0
-        ],
-        "stop_loss": 0.0,
-        "take_profit_2": 0.0,
-        "reasons": [
-          "HTF-Struktur gemischt/bärisch: 1D (RSI 40.77) und 3D (RSI 37.23) sowie 4h (RSI 54.58) sind BEARISH, während nur 1W (RSI 44.72) und 1h (RSI 61.62) BULLISH tendieren; gemäß AX-06 (Krypto-Quarantäne) sind Gegentrend-Longs im Sektor Krypto-Makro (0.0% Win-Rate, CAUTION) strikt verboten.",
-          "Keine verwertbare SMC-Zone & Trigger-Sperre: active_order_block und active_fvg sind null, 4h_signals ist leer und auf 1h liegt explizit 'No Trade Zone' vor; trotz 1D_buy_pocket=true und 4h in_gp=true fehlt jeder bestätigte Reversal- oder Short-Trigger (max. Neutral-Cap).",
-          "Widersprüchliche Divergenz- & Volumenlage: Auf 4h treffen High Volume und in_gp=true auf gleichzeitig auftretende reguläre bullische und bärische Divergenzen, auf 1D/1h konkurrieren versteckte bärische Trendfolge- mit regulären bullischen Reversal-Divergenzen ohne klares Displacement (AX-01/AX-02)."
-        ],
-        "primary_timeframe": "4h",
-        "timeframe_label": "4h Lauerstellung",
-        "holding_period": "Warten auf Trigger",
-        "change_reason": "HTF Trendwende-Alarm (1D LONG): 1D degencoder Buy-Signal, 1D Reg. Bullische Divergenz.",
-        "note": "Bei einem Kurs von 59.15% befindet sich BTC.D in einer unklaren Konfliktzone: Einerseits liegt ein 1D_buy_pocket vor und der 1W-Trend ist bullisch, andererseits dominieren auf 3D, 1D und 4h bärische Trendstrukturen, während auf 1h ausdrücklich 'No Trade Zone' aktiv ist und kein aktiver Order Block oder FVG vorliegt. Ein Long gegen den 1D-Abwärtstrend verstößt gegen die Krypto-Makro-Quarantäne (AX-06, Mindestscore 92% und strikte 1D-Trendkonformität) sowie AX-01; für einen Short im 4h Golden Pocket fehlen hingegen ein bestätigter degencoder-Sell-Trigger, ein klarer Sweep mit Reclaim/Displacement sowie eine Auflösung der 1D/4h-bullischen Divergenz. Position bleibt strikt NEUTRAL (Hysterese zu previous_signal), Kapitalerhalt hat unter Sektor-Status CAUTION höchste Priorität.",
-        "evaluated_by": "gemini-4-hydrogen [high]",
-        "htf_reversal_watch": {
-          "direction": "LONG",
-          "timeframe": "1D",
-          "label": "🔭 1D Reversal Watch (LONG)",
-          "factors": [
-            "1D degencoder Buy-Signal",
-            "1D Reg. Bullische Divergenz"
-          ],
-          "ema233_distance_pct": -1.27,
-          "invalidation_level": 57.72
-        }
-      }
-    ],
-    "notification_sent": false,
-    "provider": "telegram",
-    "raw_message": "🔄 Folgende 1 Einstufungen haben sich geändert:\n\n⚪ BTC Dominanz (BTC.D):\n   Score-Sprung: 52% ➔ 52% (NEUTRAL)\n   💡 Grund: HTF Trendwende-Alarm (1D LONG): 1D degencoder Buy-Signal, 1D Reg. Bullische Divergenz.\n   📝 KI-Rationale: Bei einem Kurs von 59.15% befindet sich BTC.D in einer unklaren Konfliktzone: Einerseits liegt ein 1D_buy_pocket vor und der 1W-Tr...\n   Setup: Beobachten / Lauerstellung am Widerstand (Krypto-Makro-Quarantäne)\n   ⏱️ Handlungs-Chart: 4h Chart · 4h Lauerstellung (Warten auf Trigger)\n\n📜 Historie & Charts: https://bbbdc.github.io/trading-dashboard/history.html"
   }
 ]
