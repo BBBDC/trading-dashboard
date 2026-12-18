@@ -1,0 +1,184 @@
+{
+  "candidates": [
+    {
+      "id": "STRAT_09",
+      "name": "ETF RSI(2) Pullback im Aufwärtstrend",
+      "family": "MeanRevRegime",
+      "universe": "ETF_1d",
+      "direction": "LONG",
+      "hypothesis": "Kurzfristige Überverkauftheit in einem intakten langfristigen Aufwärtstrend wird häufig rasch zurückgekauft. Grund sind Liquiditätsnachfrage und Rebalancing-Flows. Die Strategie ergänzt den Crypto-Breakout, weil sie ein anderes Asset und eine Gegenbewegung handelt.",
+      "indicator_params": {
+        "type": "rsi2_sma200_mr",
+        "p1": 2,
+        "p2": 200
+      },
+      "entry_rule": "RSI2(t) = Wilder-RSI über 2 Bars auf Close. SMA200(t) = arithmetisches Mittel Close(t-199..t). Signal, wenn Close(t) > SMA200(t) AND RSI2(t) < 10 AND keine offene Position im Symbol. Entry zum Open(t+1).",
+      "exit_rule": "SL = Entry - 3.0*ATR14(t_signal) (Wilder-ATR), intrabar auf Low geprüft; bei Gap unter den SL Fill zum Open. Signal-Exit: Close(t) > SMA5(t) -> Exit zum Open(t+1). Kein TP. Time-Stop: Exit zum Open nach 7 Bars Haltedauer."
+    },
+    {
+      "id": "STRAT_10",
+      "name": "Crypto Bollinger-Lower-Band Reversion bei steigender SMA200",
+      "family": "MeanRevRegime",
+      "universe": "CRYPTO_8h",
+      "direction": "LONG",
+      "hypothesis": "In Crypto-Bullenphasen überschießen Liquidationskaskaden nach unten und werden innerhalb weniger Tage wieder aufgeholt. Der Steigungsfilter verhindert Käufe in Bärenmärkten.",
+      "indicator_params": {
+        "type": "bb_lower_sma200_slope",
+        "p1": 20,
+        "p2": 200
+      },
+      "entry_rule": "BB_mid(t) = SMA20(Close). BB_low(t) = BB_mid(t) - 2.0*StdDev20(Close, Population). Signal, wenn Close(t) > SMA200(t) AND SMA200(t) > SMA200(t-10) AND Close(t) < BB_low(t) AND Close(t-1) >= BB_low(t-1) (erster Close unter dem Band). Entry zum Open(t+1).",
+      "exit_rule": "SL = Entry - 2.5*ATR14(t_signal), intrabar auf Low geprüft; bei Gap Fill zum Open. Signal-Exit: Close(t) >= BB_mid(t) -> Exit zum Open(t+1). Time-Stop: 9 Bars (3 Tage)."
+    },
+    {
+      "id": "STRAT_11",
+      "name": "Crypto Donchian-20 Breakdown Short unter fallender SMA200",
+      "family": "ShortTrend",
+      "universe": "CRYPTO_4h",
+      "direction": "SHORT",
+      "hypothesis": "In Crypto-Bärenmärkten (2018, 2022) beschleunigen Kapitulation und Zwangsliquidationen die Abwärtstrends. Ein Short-Breakdown verdient genau in den Phasen, in denen STRAT_01 flat ist oder verliert. Das bringt Krisen-Diversifikation.",
+      "indicator_params": {
+        "type": "donchian_short_sma200_falling",
+        "p1": 20,
+        "p2": 200
+      },
+      "entry_rule": "DC_low20(t) = min(Low(t-20..t-1)). Signal, wenn Close(t) < DC_low20(t) AND Close(t) < SMA200(t) AND SMA200(t) < SMA200(t-20). Entry Short zum Open(t+1).",
+      "exit_rule": "SL = Entry + 2.5*ATR14(t_signal), intrabar auf High geprüft; bei Gap über den SL Fill zum Open. Trailing-Exit: Close(t) > max(High(t-10..t-1)) -> Cover zum Open(t+1). Zusätzlicher Regime-Exit: Close(t) > SMA200(t) -> Cover zum Open(t+1). Time-Stop: 60 Bars."
+    },
+    {
+      "id": "STRAT_12",
+      "name": "Crypto Bear-Rally-Fade (RSI14-Kreuz unter 50 im Abwärtstrend)",
+      "family": "ShortTrend",
+      "universe": "CRYPTO_8h",
+      "direction": "SHORT",
+      "hypothesis": "Gegenbewegungen in etablierten Abwärtstrends scheitern oft an Overhead-Supply durch Bagholder, die zum Einstand verkaufen. Der Short-Einstieg nach dem Scheitern der Rally bietet ein besseres Chance-Risiko-Verhältnis als Breakdown-Shorts und ist mit ihnen nur gering korreliert.",
+      "indicator_params": {
+        "type": "rsi_cross50_downtrend_short",
+        "p1": 14,
+        "p2": 50
+      },
+      "entry_rule": "Signal, wenn EMA50(t) < EMA200(t) AND EMA200(t) < EMA200(t-30) AND max(RSI14(t-6..t-1)) >= 55 AND RSI14(t-1) >= 50 AND RSI14(t) < 50 AND Close(t) < EMA20(t). RSI14 ist der Wilder-RSI. Entry Short zum Open(t+1).",
+      "exit_rule": "SL = max(max(High(t-6..t)), Entry + 1.5*ATR14(t)), intrabar auf High geprüft; bei Gap Fill zum Open. TP = Entry - 3.0*ATR14(t_signal), intrabar auf Low geprüft. Signal-Exit: Close(t) > EMA50(t) -> Cover zum Open(t+1). Time-Stop: 30 Bars."
+    },
+    {
+      "id": "STRAT_13",
+      "name": "Crypto Supertrend(10,3) Flip mit ADX-Filter",
+      "family": "Trend",
+      "universe": "CRYPTO_8h",
+      "direction": "LONG",
+      "hypothesis": "Ein ATR-adaptiver Trailing-Trend auf einem langsameren Timeframe fängt mehrwöchige Trends mit anderem Timing als ein Donchian-Breakout auf 4h. Der ADX-Filter reduziert Whipsaws in Seitwärtsphasen.",
+      "indicator_params": {
+        "type": "supertrend_adx",
+        "p1": 10,
+        "p2": 3
+      },
+      "entry_rule": "ATR10 = Wilder-ATR(10). HL2 = (High+Low)/2. BasicUp = HL2 - 3*ATR10. BasicDn = HL2 + 3*ATR10. FinalUp(t) = max(BasicUp(t), FinalUp(t-1)), falls Close(t-1) > FinalUp(t-1), sonst BasicUp(t). FinalDn(t) = min(BasicDn(t), FinalDn(t-1)), falls Close(t-1) < FinalDn(t-1), sonst BasicDn(t). Trend(t) = +1, falls Close(t) > FinalDn(t-1); -1, falls Close(t) < FinalUp(t-1); sonst Trend(t-1). Signal, wenn Trend(t-1) = -1 AND Trend(t) = +1 AND ADX14(t) > 20. Entry zum Open(t+1).",
+      "exit_rule": "Initialer SL = Entry - 3.0*ATR10(t_signal), intrabar auf Low geprüft. Trailing-Exit: Trend(t) = -1 (Close(t) < FinalUp(t-1)) -> Exit zum Open(t+1). Time-Stop: 90 Bars (30 Tage)."
+    },
+    {
+      "id": "STRAT_14",
+      "name": "Crypto Keltner-Breakout mit ADX/DI-Bestätigung (1h)",
+      "family": "Trend",
+      "universe": "CRYPTO_1h",
+      "direction": "LONG",
+      "hypothesis": "Intraday-Momentum-Bursts mit bestätigter Richtungsstärke (DI+ > DI-, ADX > 25) setzen sich über Stunden fort, weil Ordern verzögert und Short-Squeezes einsetzen. Der weite Stop (mindestens 2.0 %) verhindert, dass 1h-Rauschen bei 20 bp RT-Kosten die Edge auffrisst.",
+      "indicator_params": {
+        "type": "keltner_adx_di",
+        "p1": 20,
+        "p2": 25
+      },
+      "entry_rule": "KC_mid(t) = EMA20(Close). KC_up(t) = KC_mid(t) + 2.0*ATR20(t) (Wilder). Signal, wenn Close(t) > KC_up(t) AND Close(t-1) <= KC_up(t-1) AND ADX14(t) > 25 AND DIplus14(t) > DIminus14(t) AND Close(t) > EMA200(t). Entry zum Open(t+1).",
+      "exit_rule": "SL = Entry - max(0.020*Entry, 3.0*ATR14(t_signal)), also immer mindestens 2.0 %; intrabar auf Low geprüft, bei Gap Fill zum Open. Signal-Exit: Close(t) < KC_mid(t) -> Exit zum Open(t+1). Time-Stop: 72 Bars."
+    },
+    {
+      "id": "STRAT_15",
+      "name": "Crypto OBV-Führungs-Breakout (Akkumulation vor Preis-Breakout)",
+      "family": "Volume",
+      "universe": "CRYPTO_4h",
+      "direction": "LONG",
+      "hypothesis": "Neue Volumenhochs ohne gleichzeitiges Preishoch zeigen stille Akkumulation, auf die der Preis häufig folgt. Weil der Einstieg ausdrücklich VOR dem Donchian-Breakout liegt, ist die Strategie zeitlich gegen STRAT_01 versetzt.",
+      "indicator_params": {
+        "type": "obv_lead_breakout",
+        "p1": 50,
+        "p2": 20
+      },
+      "entry_rule": "OBV(t) = OBV(t-1) + Volume(t)*sign(Close(t) - Close(t-1)), mit sign(0) = 0. Signal, wenn OBV(t) > max(OBV(t-50..t-1)) AND Close(t) <= max(High(t-20..t-1)) (Preis noch unter dem Donchian-20-Hoch) AND Close(t) > EMA50(t) AND EMA50(t) > EMA50(t-10). Entry zum Open(t+1).",
+      "exit_rule": "SL = Entry - 2.5*ATR14(t_signal), intrabar auf Low geprüft. TP = Entry + 4.0*ATR14(t_signal), intrabar auf High geprüft. Signal-Exit: OBV(t) < EMA20(OBV)(t) AND Close(t) < EMA20(t) -> Exit zum Open(t+1). Time-Stop: 30 Bars."
+    },
+    {
+      "id": "STRAT_16",
+      "name": "Crypto Chaikin-Money-Flow Trend-Kreuz",
+      "family": "Volume",
+      "universe": "CRYPTO_8h",
+      "direction": "LONG",
+      "hypothesis": "Anhaltend positiver Money Flow (Schlusskurse nahe den Bar-Hochs bei hohem Volumen) zeigt institutionellen Kaufdruck. Das Kreuz über eine Schwelle bei steigender mittelfristiger Trendstruktur erfasst die Trendfortsetzung über die Kaufdruck-Dimension.",
+      "indicator_params": {
+        "type": "cmf_cross_trend",
+        "p1": 20,
+        "p2": 10
+      },
+      "entry_rule": "MFM(t) = ((Close-Low) - (High-Close)) / (High-Low); falls High = Low, dann MFM = 0. MFV(t) = MFM(t)*Volume(t). CMF20(t) = sum(MFV(t-19..t)) / sum(Volume(t-19..t)). Signal, wenn CMF20(t-1) <= 0.10 AND CMF20(t) > 0.10 AND EMA20(t) > EMA50(t) AND Close(t) > EMA20(t). p2 = 10 bedeutet die Schwelle 0.10. Entry zum Open(t+1).",
+      "exit_rule": "SL = Entry - 2.5*ATR14(t_signal), intrabar auf Low geprüft. Signal-Exit: CMF20(t) < 0 OR Close(t) < EMA50(t) -> Exit zum Open(t+1). Time-Stop: 45 Bars (15 Tage)."
+    },
+    {
+      "id": "STRAT_17",
+      "name": "Crypto Inside-Bar Breakout im Trend",
+      "family": "Pattern",
+      "universe": "CRYPTO_8h",
+      "direction": "LONG",
+      "hypothesis": "Eine Inside-Bar zeigt Volatilitätskompression und Unentschlossenheit. Der Ausbruch in Trendrichtung löst gestaute Orders aus. Das enge, strukturbasierte Risiko (Inside-Bar-Low) erlaubt ein festes R-Multiple als Ziel.",
+      "indicator_params": {
+        "type": "inside_bar_breakout",
+        "p1": 50,
+        "p2": 200
+      },
+      "entry_rule": "Inside-Bar bei t-1: High(t-1) < High(t-2) AND Low(t-1) > Low(t-2). Signal, wenn Inside-Bar(t-1) AND Close(t) > High(t-2) (Close über dem Hoch der Mother-Bar) AND EMA50(t) > EMA200(t) AND Close(t) > EMA50(t). Entry zum Open(t+1).",
+      "exit_rule": "SL = min(Low(t-1), Entry - 1.0*ATR14(t_signal)), intrabar auf Low geprüft; bei Gap Fill zum Open. TP = Entry + 2.0*(Entry - SL), intrabar auf High geprüft. Treffen SL und TP in derselben Bar, zählt der SL. Time-Stop: 15 Bars."
+    },
+    {
+      "id": "STRAT_18",
+      "name": "ETF NR7 Range-Expansion Breakout im Trend",
+      "family": "Pattern",
+      "universe": "ETF_1d",
+      "direction": "LONG",
+      "hypothesis": "Auf die engste Tagesrange von 7 Tagen (NR7) folgt statistisch eine Range-Expansion. Im etablierten Aufwärtstrend wird die Expansion bevorzugt nach oben aufgelöst. Die Strategie liefert eine kurzfristige Trend-Prämie über Assetklassen hinweg (Equity, Bonds, FX, Commodities).",
+      "indicator_params": {
+        "type": "nr7_breakout_trend",
+        "p1": 7,
+        "p2": 200
+      },
+      "entry_rule": "Range(i) = High(i) - Low(i). NR7 bei t-1: Range(t-1) = min(Range(t-7..t-1)). Signal, wenn NR7(t-1) AND Close(t) > High(t-1) AND Close(t) > SMA50(t) AND SMA50(t) > SMA200(t). Entry zum Open(t+1).",
+      "exit_rule": "SL = min(Low(t-1), Entry - 1.0*ATR14(t_signal)), intrabar auf Low geprüft; bei Gap Fill zum Open. TP = Entry + 2.0*ATR14(t_signal), intrabar auf High geprüft. Treffen SL und TP in derselben Bar, zählt der SL. Time-Stop: 10 Bars."
+    },
+    {
+      "id": "STRAT_19",
+      "name": "ETF 2-Bar ATR-Spike-Reversal im Aufwärtstrend",
+      "family": "Volatility",
+      "universe": "ETF_1d",
+      "direction": "LONG",
+      "hypothesis": "Ein abrupter 2-Tages-Einbruch von mindestens 2 ATR bei erhöhter True Range ist ein Volatilitätsschock. Im langfristigen Aufwärtstrend kehrt er über die Volatilitäts-Risikoprämie oft zurück. Da die ETF-Daten keinen VIX enthalten, dient die True Range als kausaler Proxy.",
+      "indicator_params": {
+        "type": "atr_spike_2bar_reversal",
+        "p1": 20,
+        "p2": 200
+      },
+      "entry_rule": "TR(t) = max(High(t) - Low(t), |High(t) - Close(t-1)|, |Low(t) - Close(t-1)|). ATR20 = Wilder-ATR(20). Signal, wenn Close(t) < Close(t-2) - 2.0*ATR20(t-2) AND max(TR(t), TR(t-1)) > 1.5*ATR20(t-2) AND Close(t-2) > SMA200(t-2) AND SMA200(t) > SMA200(t-20). Entry zum Open(t+1).",
+      "exit_rule": "SL = Entry - 2.5*ATR20(t_signal), intrabar auf Low geprüft; bei Gap Fill zum Open. Signal-Exit: Close(t) > SMA5(t) -> Exit zum Open(t+1). Time-Stop: 8 Bars."
+    },
+    {
+      "id": "STRAT_20",
+      "name": "ETF Donchian-55 Breakdown Short im Abwärtsregime",
+      "family": "ShortTrend",
+      "universe": "ETF_1d",
+      "direction": "SHORT",
+      "hypothesis": "Makro-Abwärtstrends (z.B. Bonds 2022, Yen 2021-2024, Aktien 2008) halten über Monate an, weil Zentralbank- und Allokations-Flows langsam angepasst werden. Ein langsamer Short-Breakout liefert Krisen-Diversifikation, die mit den Crypto-Long-Strategien nicht korreliert ist.",
+      "indicator_params": {
+        "type": "donchian55_short_regime",
+        "p1": 55,
+        "p2": 200
+      },
+      "entry_rule": "Signal, wenn Close(t) < min(Low(t-55..t-1)) AND SMA50(t) < SMA200(t) AND SMA200(t) < SMA200(t-20). Entry Short zum Open(t+1).",
+      "exit_rule": "SL = Entry + 3.0*ATR20(t_signal), intrabar auf High geprüft; bei Gap Fill zum Open. Trailing-Exit: Close(t) > max(High(t-20..t-1)) -> Cover zum Open(t+1). Regime-Exit: SMA50(t) > SMA200(t) -> Cover zum Open(t+1). Time-Stop: 120 Bars."
+    }
+  ]
+}

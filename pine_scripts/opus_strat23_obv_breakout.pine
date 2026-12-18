@@ -1,0 +1,69 @@
+//@version=6
+// STRAT_23: OBV-Breakout (Opus Portfolio Incubator 1:1)
+// Target Timeframe: 8h (Crypto Spot BINANCE:*USDT)
+// Hinweis: Spot-Charts nutzen (keine Perps).
+indicator("Opus STRAT_23: OBV-Breakout [8h]", shorttitle="OPUS_S23", overlay=true, max_labels_count=500)
+
+maxHold = input.int(45, "Max Hold (Bars)", minval=5)
+showTable = input.bool(true, "Status-Tabelle anzeigen")
+
+sma100  = ta.sma(close, 100)
+ema20   = ta.ema(close, 20)
+atr14   = ta.atr(14)
+obvVal  = ta.obv
+smaObv  = ta.sma(obvVal, 20)
+obvHi30 = ta.highest(obvVal[1], 30)
+hi20    = ta.highest(high[1], 20)
+trailFl = ta.highest(high, 15) - 3.0 * atr14
+
+bool trendOk  = not na(sma100) and close > sma100
+bool entrySig = barstate.isconfirmed and trendOk and obvVal > obvHi30 and close > hi20 * 0.98
+bool exitSig  = barstate.isconfirmed and not na(smaObv) and not na(ema20) and obvVal < smaObv and close < ema20
+
+var bool  inPos       = false
+var float activeSL    = na
+var int   barsHeld    = 0
+var bool  pendingExit = false
+bool plotEntry = false
+bool plotExit  = false
+
+if inPos
+    barsHeld += 1
+    if pendingExit or low <= activeSL
+        inPos := false
+        pendingExit := false
+        activeSL := na
+        plotExit := true
+    else
+        if not na(trailFl)
+            activeSL := math.max(activeSL, trailFl)
+        if barsHeld >= maxHold or exitSig
+            pendingExit := true
+
+if not inPos and entrySig[1] and not na(atr14[1]) and atr14[1] > 0
+    float slCand = open - math.min(2.5 * atr14[1], 0.10 * open)
+    if slCand > 0 and (open - slCand) / open >= 0.005
+        inPos := true
+        activeSL := slCand
+        barsHeld := 0
+        pendingExit := false
+        plotEntry := true
+
+plot(sma100, "SMA 100", color=color.new(color.orange, 20), linewidth=2)
+plot(ema20, "EMA 20", color=color.new(color.aqua, 30), linewidth=1)
+plot(inPos ? activeSL : na, "Trailing Stop", color=color.red, style=plot.style_linebr, linewidth=2)
+
+plotshape(plotEntry, title="Long Entry", style=shape.triangleup, location=location.belowbar, color=color.green, size=size.small, text="S23")
+plotshape(plotExit, title="Exit", style=shape.triangledown, location=location.abovebar, color=color.red, size=size.small, text="X")
+
+bool tfOk = timeframe.period == "480"
+if showTable and barstate.islast
+    var table tbl = table.new(position.top_right, 2, 4, bgcolor=color.new(color.gray, 80), border_width=1)
+    table.cell(tbl, 0, 0, "STRAT_23", text_color=color.white, text_size=size.small)
+    table.cell(tbl, 1, 0, tfOk ? "8h (OK)" : "WARN: 8h!", text_color=tfOk ? color.lime : color.red, text_size=size.small)
+    table.cell(tbl, 0, 1, "Trend SMA100", text_color=color.silver, text_size=size.tiny)
+    table.cell(tbl, 1, 1, trendOk ? "BULL" : "WAIT", text_color=trendOk ? color.lime : color.orange, text_size=size.tiny)
+    table.cell(tbl, 0, 2, "Status", text_color=color.silver, text_size=size.tiny)
+    table.cell(tbl, 1, 2, inPos ? "OPEN (" + str.tostring(barsHeld) + "b)" : "FLAT", text_color=inPos ? color.aqua : color.gray, text_size=size.tiny)
+    table.cell(tbl, 0, 3, "Stop Loss", text_color=color.silver, text_size=size.tiny)
+    table.cell(tbl, 1, 3, inPos ? str.tostring(activeSL, format.mintick) : "–", text_color=color.red, text_size=size.tiny)

@@ -13,6 +13,8 @@ import time
 from pathlib import Path
 from datetime import datetime, timezone
 
+from db_store import file_lock, load_json_strict, update_json
+
 BASE_DIR = Path(__file__).resolve().parent
 DB_FILE = BASE_DIR / "dashboard" / "market_analysis_db.json"
 CHARTS_DIR = BASE_DIR / "dashboard" / "charts"
@@ -26,24 +28,73 @@ TRADEGATE_NAMES = {
     "AMD": "AMD (Tradegate)",
     "AMZ": "Amazon (Tradegate)",
     "SIE": "Siemens",
-    "YDX": "BYD Company",
-    "SPX": "S&P 500 (Tradegate)",
+    "YDX": "Nebius Group",
+    "SPX": "SpaceX / SPCX (Tradegate)",
     "MSF": "Microsoft (Tradegate)",
     "ABEA": "Alphabet A (Tradegate)",
     "PTX": "Palantir (Tradegate)",
     "2PP": "PayPal (Tradegate)",
     "FB2A": "Meta Platforms (Tradegate)",
     "APC": "Apple (Tradegate)",
-    "1YD": "Eli Lilly (Tradegate)",
+    "1YD": "Broadcom (Tradegate)",
     "INL": "Intel (Tradegate)",
     "NFC": "Netflix (Tradegate)",
-    "9MW": "Super Micro Computer",
-    "CSA": "Cisco Systems (Tradegate)",
-    "45C": "Broadcom (Tradegate)",
+    "9MW": "Marvell Technology (Tradegate)",
+    "CSA": "Accenture (Tradegate)",
+    "45C": "CrowdStrike (Tradegate)",
     "IBM": "IBM (Tradegate)",
     "IFX": "Infineon Technologies",
     "34Q0": "Coinbase (Tradegate)",
-    "SAP": "SAP SE"
+    "SAP": "SAP SE",
+    "BW9": "SanDisk (Tradegate)",
+    "FMV": "First Majestic Silver (Tradegate)",
+    "PRG": "Procter & Gamble (Tradegate)",
+    "JNJ": "Johnson & Johnson (Tradegate)",
+    "MDO": "McDonald's (Tradegate)",
+    "CTO": "Costco Wholesale (Tradegate)",
+    "RY6": "Realty Income (Tradegate)",
+    "LOM": "Lockheed Martin (Tradegate)",
+    "NTH": "Northrop Grumman (Tradegate)",
+    "DTE": "Deutsche Telekom",
+    "MUV2": "Munich Re",
+    "D2MN": "Duke Energy (Tradegate)",
+    "DUK": "Duke Energy (Tradegate)",
+    "FP3": "NextEra Energy (Tradegate)",
+    "NXE": "NextEra Energy (Tradegate)",
+    "7DZ": "Exxon Mobil (Tradegate)",
+    "XONA": "Exxon Mobil (Tradegate)",
+    "A1T": "American Tower (Tradegate)",
+}
+
+SYMBOL_DISPLAY_NAMES = {
+    "ICEUS:KC1!": "Kaffee Future",
+    "ICEUS:SB1!": "Zucker Future",
+    "ICEUS:CC1!": "Kakao Future",
+    "CBOT:ZW1!": "Weizen Future",
+    "FX:USDJPY": "USD/JPY",
+    "FX:USDCHF": "USD/CHF",
+    "TVC:US10Y": "US 10Y Rendite",
+    "BINANCE:TRXUSDT": "TRON (TRX)",
+    "NYSE:PG": "Procter & Gamble",
+    "NYSE:JNJ": "Johnson & Johnson",
+    "NYSE:MCD": "McDonald's",
+    "NASDAQ:COST": "Costco Wholesale",
+    "NYSE:DUK": "Duke Energy",
+    "NYSE:NEE": "NextEra Energy",
+    "NYSE:O": "Realty Income",
+    "NYSE:AMT": "American Tower",
+    "NYSE:LMT": "Lockheed Martin",
+    "NYSE:NOC": "Northrop Grumman",
+    "NYSE:XOM": "Exxon Mobil",
+    "NASDAQ:ANT": "Anthropic",
+    "XETR:DTE": "Deutsche Telekom",
+    "XETR:MUV2": "Munich Re",
+    "NASDAQ:TLT": "US 20+Y Treasury (TLT)",
+    "NASDAQ:IEF": "US 7-10Y Treasury (IEF)",
+    "AMEX:TIP": "US TIPS Bond (TIP)",
+    "AMEX:XLU": "US Utilities ETF (XLU)",
+    "AMEX:KMLM": "Managed Futures (KMLM)",
+    "AMEX:BTAL": "Anti-Beta Hedge (BTAL)",
 }
 
 
@@ -59,22 +110,23 @@ def infer_meta(sym, wl_name="Watchlist"):
     s = sym.upper()
     prefix = s.split(":")[0] if ":" in s else ""
     ticker = s.split(":")[1] if ":" in s else s
+    display = SYMBOL_DISPLAY_NAMES.get(s, ticker)
 
     if prefix == "TRADEGATE":
         name = TRADEGATE_NAMES.get(ticker, f"{ticker} (Tradegate)")
         return name, "Tradegate / EU", "Stock"
+    elif any(idx in s for idx in ["SP:SPX", "TVC:NDX", "TVC:DJI", "XETR:DAX", "TVC:DXY", "TVC:US10Y", "FX_IDC:", "FX:"]):
+        return display, "Indizes / Devisen", "Macro"
+    elif any(ex in s for ex in ["COMEX:", "NYMEX:", "ICEEUR:", "ICEUS:", "CBOT:", "LME:", "CAPITALCOM:", "TVC:GOLD", "TVC:SILVER", "TVC:PLATINUM", "TVC:PALLADIUM", "RUS:BR"]):
+        return display, "Rohstoffe & Metalle", "Commodity"
     elif any(ex in s for ex in ["BINANCE:", "COINBASE:", "KRAKEN:", "BITSTAMP:", "UNISWAP", "AERODROME"]) or any(s.endswith(q) for q in ["USD", "USDT", "USDC", "BTC", "ETH", "USDT.P"]):
         if "BTC.D" in s or "TOTAL" in s:
-            return ticker, "Krypto-Makro", "Macro"
-        return ticker, "Crypto", "Crypto"
-    elif any(ex in s for ex in ["COMEX:", "NYMEX:", "ICEEUR:", "CBOT:", "LME:", "CAPITALCOM:", "TVC:GOLD", "TVC:SILVER", "TVC:PLATINUM", "TVC:PALLADIUM", "RUS:BR"]):
-        return ticker, "Rohstoffe & Metalle", "Commodity"
-    elif any(idx in s for idx in ["SP:SPX", "TVC:NDX", "TVC:DJI", "XETR:DAX", "TVC:DXY", "FX_IDC:"]):
-        return ticker, "Indizes / Devisen", "Macro"
+            return display, "Krypto-Makro", "Macro"
+        return display, "Crypto", "Crypto"
     elif prefix in ("XETR", "FWB"):
-        return ticker, "Deutsche Aktien", "Stock"
+        return display, "Deutsche Aktien", "Stock"
     else:
-        return ticker, "Aktien", "Stock"
+        return display, "Aktien", "Stock"
 
 
 def is_tv_sync_due(force=False):
@@ -138,27 +190,44 @@ def load_live_watchlists(refresh_from_mcp=True, force=False):
             if tok:
                 remote_wls = fetch_live_watchlists(tok)
                 if remote_wls and isinstance(remote_wls, list) and len(remote_wls) > 0:
-                    cache_payload = {
-                        "updated_at": datetime.now(timezone.utc).isoformat(),
-                        "source": "TradingView Official MCP Server (mcp-watchlist-list-watchlists)",
-                        "watchlists": remote_wls
-                    }
-                    WL_CACHE.parent.mkdir(parents=True, exist_ok=True)
-                    with open(WL_CACHE, "w", encoding="utf-8") as f:
-                        json.dump(cache_payload, f, indent=2, ensure_ascii=False)
-                    print(f"✅ Live-Watchlists von TradingView MCP synchronisiert: {len(remote_wls)} Listen geladen.")
-                    return remote_wls
+                    def _merge_remote_and_local_wls(cur_cache):
+                        local_custom_wls = [
+                            wl for wl in (cur_cache.get("watchlists") or [])
+                            if isinstance(wl, dict)
+                            and (wl.get("type") == "custom" or wl.get("name") in ("Eigene Trades", "User Trades"))
+                            and wl.get("symbols")
+                        ]
+                        remote_names = {str(w.get("name")) for w in remote_wls if isinstance(w, dict)}
+                        merged_wls = list(remote_wls)
+                        for lwl in local_custom_wls:
+                            if lwl.get("name") not in remote_names:
+                                merged_wls.append(lwl)
+                        return {
+                            "updated_at": datetime.now(timezone.utc).isoformat(),
+                            "source": "TradingView Official MCP Server (mcp-watchlist-list-watchlists)",
+                            "watchlists": merged_wls,
+                        }
+
+                    merged_cache = update_json(
+                        WL_CACHE,
+                        _merge_remote_and_local_wls,
+                        default_factory=lambda: {"watchlists": []},
+                        expected_type=dict,
+                    )
+                    final_wls = merged_cache.get("watchlists", remote_wls)
+                    print(f"✅ Live-Watchlists von TradingView MCP synchronisiert: {len(final_wls)} Listen geladen.")
+                    return final_wls
         except Exception as e:
             print(f"⚠️ Hinweis: Live-Watchlist-Abfrage über MCP ({e}) -> Nutze lokalen Snapshot.", file=sys.stderr)
 
     if WL_CACHE.exists():
         try:
-            with open(WL_CACHE, "r", encoding="utf-8") as f:
-                data = json.load(f)
-                if isinstance(data, dict) and "watchlists" in data:
-                    return data["watchlists"]
-                elif isinstance(data, list):
-                    return data
+            with file_lock(WL_CACHE):
+                data = load_json_strict(WL_CACHE, dict, expected_type=None)
+            if isinstance(data, dict) and "watchlists" in data:
+                return data["watchlists"]
+            elif isinstance(data, list):
+                return data
         except Exception as e:
             print(f"Fehler beim Laden von {WL_CACHE}: {e}", file=sys.stderr)
     return []
@@ -198,8 +267,8 @@ def sync_watchlists(live_wls=None, rebuild=False):
         print(f"Datenbank {DB_FILE} nicht gefunden!")
         return
 
-    with open(DB_FILE, "r", encoding="utf-8") as f:
-        db = json.load(f)
+    with file_lock(DB_FILE):
+        db = load_json_strict(DB_FILE, dict, expected_type=dict)
 
     existing_assets = db.get("assets", [])
     existing_by_sym = {a["symbol"]: a for a in existing_assets}
@@ -243,6 +312,21 @@ def sync_watchlists(live_wls=None, rebuild=False):
             a["watchlists"] = wls
             a["source_watchlist"] = wls[0]
             a["currency"] = infer_currency(sym, a.get("category", ""))
+
+            # Klarnamen für neue/korrigierte Symbole anreichern
+            sym_u = sym.upper()
+            ticker = sym_u.split(":")[-1]
+            if sym_u in SYMBOL_DISPLAY_NAMES and a.get("name", "") == ticker:
+                a["name"] = SYMBOL_DISPLAY_NAMES[sym_u]
+            elif sym_u.startswith("TRADEGATE:") and ticker in TRADEGATE_NAMES:
+                stale_tg = {
+                    f"{ticker} (Tradegate)", "BYD Company", "S&P 500 (Tradegate)",
+                    "Eli Lilly (Tradegate)", "Super Micro Computer",
+                    "Cisco Systems (Tradegate)", "Broadcom (Tradegate)",
+                }
+                if a.get("name", "") in stale_tg:
+                    a["name"] = TRADEGATE_NAMES[ticker]
+
             pruned_assets.append(a)
 
     if deleted_charts_count > 0:
@@ -268,6 +352,7 @@ def sync_watchlists(live_wls=None, rebuild=False):
             "source_watchlist": wls[0],
             "watchlists": wls,
             "price": 100.0,
+            "price_is_placeholder": True,
             "signal": "NEUTRAL",
             "setup_name": "Neu synchronisiert - Bereit für HTF-Analyse",
             "score": 50,
@@ -369,8 +454,49 @@ def sync_watchlists(live_wls=None, rebuild=False):
             })
     db["watchlists"] = available_watchlists
 
-    with open(DB_FILE, "w", encoding="utf-8") as f:
-        json.dump(db, f, indent=2, ensure_ascii=False)
+    sync_updates = {
+        "total_analyzed": db["total_analyzed"],
+        "long_count": db["long_count"],
+        "short_count": db["short_count"],
+        "neutral_count": db["neutral_count"],
+        "timestamp": db["timestamp"],
+        "watchlists": available_watchlists,
+    }
+    synced_by_sym = {a["symbol"]: a for a in pruned_assets}
+    removed_sym_set = set(removed_syms)
+
+    added_sym_set = set(added_syms)
+
+    def _apply_watchlist_sync(cur_db):
+        cur_assets = cur_db.get("assets", [])
+        cur_by_sym = {a.get("symbol"): a for a in cur_assets if isinstance(a, dict) and "symbol" in a}
+        merged_assets = []
+        for sym, synced_a in synced_by_sym.items():
+            cur_a = cur_by_sym.get(sym)
+            if cur_a and (sym not in added_sym_set or cur_a.get("last_analyzed") is not None):
+                # N2: Fuer bestehende (oder inzwischen gescannte) Assets von cur_db ausgehen, nur Watchlist-Metadaten setzen
+                entry = dict(cur_a)
+                for wf in ("watchlists", "source_watchlist", "currency"):
+                    if wf in synced_a:
+                        entry[wf] = synced_a[wf]
+                if synced_a.get("name"):
+                    entry["name"] = synced_a["name"]
+            else:
+                entry = dict(synced_a)
+            merged_assets.append(entry)
+        for cur_a in cur_assets:
+            csym = cur_a.get("symbol") if isinstance(cur_a, dict) else None
+            if csym and csym not in synced_by_sym and csym not in existing_by_sym and csym not in removed_sym_set:
+                merged_assets.append(cur_a)
+        merged_assets.sort(key=lambda x: x.get("score", 0), reverse=True)
+        cur_db["assets"] = merged_assets
+        cur_db.update(sync_updates)
+        cur_db["total_analyzed"] = len(merged_assets)
+        cur_db["long_count"] = sum(1 for a in merged_assets if a.get("signal") == "LONG")
+        cur_db["short_count"] = sum(1 for a in merged_assets if a.get("signal") == "SHORT")
+        cur_db["neutral_count"] = sum(1 for a in merged_assets if a.get("signal") == "NEUTRAL")
+
+    db = update_json(DB_FILE, _apply_watchlist_sync, default_factory=dict, expected_type=dict)
 
     print("=" * 55)
     print(f"Synchronisation erfolgreich abgeschlossen! Gesamt-Assets: {len(pruned_assets)}")

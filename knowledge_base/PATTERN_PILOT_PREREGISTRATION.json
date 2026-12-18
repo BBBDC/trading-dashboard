@@ -1,0 +1,73 @@
+{
+  "study": "chart_pattern_pilot_v1",
+  "frozen_at": "2026-11-30T22:06:00+01:00",
+  "detector_file": "pattern_detector.py",
+  "detector_params": {
+    "pivot_left": 3,
+    "pivot_right": 3,
+    "atr_period": 14
+  },
+  "hypotheses": [
+    {"id": "H1_SWEEP", "modes": ["DIRECT", "VOL_CONFIRM"]},
+    {"id": "H2_REVERSAL", "modes": ["DIRECT", "RETEST"]},
+    {"id": "H3_FLAG", "modes": ["DIRECT", "HTF_TREND"]}
+  ],
+  "baskets": [
+    {
+      "id": "CRYPTO_1H",
+      "tf": "1h",
+      "is_start": "2018-01-01",
+      "is_end": "2020-12-31",
+      "val_start": "2021-01-01",
+      "val_end": "2022-12-31",
+      "holdout_locked_from": "2023-01-01",
+      "cost_rt_bps": 20,
+      "stress_cost_rt_bps": 40,
+      "sl_extra_slip_atr": 0.10,
+      "time_stop_bars": 48,
+      "use_1m_intrabar": true
+    },
+    {
+      "id": "CRYPTO_4H",
+      "tf": "4h",
+      "is_start": "2018-01-01",
+      "is_end": "2020-12-31",
+      "val_start": "2021-01-01",
+      "val_end": "2022-12-31",
+      "holdout_locked_from": "2023-01-01",
+      "cost_rt_bps": 20,
+      "stress_cost_rt_bps": 40,
+      "sl_extra_slip_atr": 0.10,
+      "time_stop_bars": 48,
+      "use_1m_intrabar": true
+    },
+    {
+      "id": "EQUITY_ETF_1D",
+      "tf": "1d",
+      "is_start": "2008-03-01",
+      "is_end": "2017-12-31",
+      "val_start": "2018-01-01",
+      "val_end": "2021-12-31",
+      "holdout_locked_from": "2022-01-01",
+      "cost_rt_bps": 10,
+      "stress_cost_rt_bps": 20,
+      "sl_extra_slip_atr": 0.0,
+      "time_stop_bars": 20,
+      "use_1m_intrabar": false
+    }
+  ],
+  "exit_rule": {
+    "tp_r": 2.0,
+    "min_risk_atr": 0.25
+  },
+  "gates": {
+    "min_trades": 300,
+    "min_exp_r": 0.12,
+    "min_pf": 1.25,
+    "require_positive_2x_cost": true,
+    "max_q_fdr": 0.05,
+    "min_t_clustered": 2.0,
+    "require_same_sign_is_val": true,
+    "max_single_year_share": 0.40
+  }
+}

@@ -21,6 +21,14 @@ import json
 import math
 from pathlib import Path
 from datetime import datetime, timezone
+from db_store import (
+    atomic_write_json,
+    file_lock,
+    load_json_strict,
+    merge_evaluated_positions,
+    position_key,
+    update_json,
+)
 from risk_engine import calculate_position_size
 from circuit_breaker import (
     check_drawdown_circuit_breaker,
@@ -74,19 +82,17 @@ def load_opus_governor_params():
 def load_json_file(file_path, default_val=None):
     if default_val is None:
         default_val = {}
-    if file_path.exists():
-        try:
-            with open(file_path, "r", encoding="utf-8") as f:
-                return json.load(f)
-        except Exception:
-            return default_val
-    return default_val
+    file_path = Path(file_path)
+    if not file_path.exists():
+        return default_val
+    with file_lock(file_path):
+        return load_json_strict(file_path, lambda: default_val, expected_type=None)
 
 
 def save_json_file(file_path, data):
-    file_path.parent.mkdir(parents=True, exist_ok=True)
-    with open(file_path, "w", encoding="utf-8") as f:
-        json.dump(data, f, indent=2, ensure_ascii=False)
+    file_path = Path(file_path)
+    with file_lock(file_path):
+        atomic_write_json(file_path, data, indent=2, ensure_ascii=False)
 
 
 # ==============================================================================
@@ -523,6 +529,11 @@ def update_autonomous_portfolio(db_assets):
     - Führt Exits durch (TP1 Teilverkauf/Break-Even, TP2 Vollziel, SL, Trendbruch)
     - Übergibt geschlossene Trades an das Gedächtnis (trade_memory.json)
     """
+    with file_lock(PORTFOLIO_FILE.with_name(".autonomous_portfolio_cycle.lock")):
+        return _update_autonomous_portfolio_locked(db_assets)
+
+
+def _update_autonomous_portfolio_locked(db_assets):
     portfolio = load_json_file(PORTFOLIO_FILE, {
         "created_at": datetime.now(timezone.utc).isoformat(),
         "base_capital_per_trade": 1000.0,  # 1.000 € Einheitsbetrag für relative Auswertung
@@ -545,6 +556,11 @@ def update_autonomous_portfolio(db_assets):
         "learnings": [],
         "setup_statistics": {}
     })
+    initial_learning_sigs = {
+        f"{l.get('trade_id', '')}|{l.get('timestamp', '')}|{l.get('symbol', '')}"
+        for l in memory.get("learnings", [])
+        if isinstance(l, dict)
+    }
 
     active_trades = portfolio.get("active_trades", [])
     closed_trades = portfolio.get("closed_trades", [])
@@ -1313,8 +1329,52 @@ def update_autonomous_portfolio(db_assets):
     # Closed-Loop Scorecard rekalibrieren (Performance-Matrix für Setups und Kategorien)
     update_setup_scorecard(memory, closed_trades)
 
+    new_portfolio_learnings = [
+        l for l in memory.get("learnings", [])
+        if isinstance(l, dict)
+        and f"{l.get('trade_id', '')}|{l.get('timestamp', '')}|{l.get('symbol', '')}" not in initial_learning_sigs
+    ]
+    setup_perf_snapshot = memory.get("setup_performance")
+    cat_perf_snapshot = memory.get("category_performance")
+    mem_updated_at = memory.get("updated_at") or datetime.now(timezone.utc).isoformat()
+
     save_json_file(PORTFOLIO_FILE, portfolio)
-    save_json_file(TRADE_MEMORY_FILE, memory)
+
+    def _merge_trade_memory(cur_mem):
+        cur_list = list(cur_mem.get("learnings") or [])
+        cur_sigs = {
+            f"{it.get('trade_id', '')}|{it.get('timestamp', '')}|{it.get('symbol', '')}"
+            for it in cur_list
+            if isinstance(it, dict)
+        }
+        fresh_to_prepend = [
+            it for it in new_portfolio_learnings
+            if f"{it.get('trade_id', '')}|{it.get('timestamp', '')}|{it.get('symbol', '')}" not in cur_sigs
+        ]
+        merged_learnings = (fresh_to_prepend + cur_list)[:60] if fresh_to_prepend else cur_list
+        if fresh_to_prepend:
+            cur_mem["learnings"] = merged_learnings
+        if setup_perf_snapshot is not None:
+            cur_mem["setup_performance"] = setup_perf_snapshot
+        if cat_perf_snapshot is not None:
+            cur_mem["category_performance"] = cat_perf_snapshot
+        cur_mem["total_experience_records"] = max(
+            int(cur_mem.get("total_experience_records") or 0) + len(fresh_to_prepend),
+            len(cur_mem.get("learnings") or []),
+        )
+        cur_mem["updated_at"] = mem_updated_at
+
+    memory = update_json(
+        TRADE_MEMORY_FILE,
+        _merge_trade_memory,
+        default_factory=lambda: {
+            "updated_at": "",
+            "total_experience_records": 0,
+            "learnings": [],
+            "setup_statistics": {},
+        },
+        expected_type=dict,
+    )
 
     return portfolio, memory
 
@@ -1464,13 +1524,52 @@ def get_memory_summary_for_ai_prompt(assets_batch=None):
 # ==============================================================================
 # 3. EIGENE NUTZER-POSITIONEN (USER POSITIONS TRACKING & ADVICE)
 # ==============================================================================
+def _infer_position_currency_family(symbol):
+    s = str(symbol or "").strip().upper()
+    pref, _, ticker = s.partition(":")
+    if not ticker:
+        pref, ticker = "", s
+    if pref in ("BINANCE", "COINBASE", "KRAKEN", "BITSTAMP", "BYBIT", "OKX") or ticker.endswith(("USDT", "USDC", "BTC", "ETH")):
+        if ticker.endswith("EUR"):
+            return "CRYPTO_EUR"
+        return "CRYPTO_USD"
+    if pref in ("TRADEGATE", "XETR", "FWB", "GETTEX", "LSX", "EURONEXT") or ticker.endswith((".DE", ".F", ".SG", ".PA", ".AS", ".MI")):
+        return "EUR_STOCK"
+    if pref == "TVC" and ticker == "UKX" or ticker.endswith(".L"):
+        return "GBP_STOCK"
+    if pref in ("NASDAQ", "NYSE", "AMEX", "OTC"):
+        return "USD_STOCK"
+    return f"OTHER:{pref}"
+
+
+def _is_placeholder_asset_price(asset_dict):
+    if not isinstance(asset_dict, dict):
+        return True
+    if asset_dict.get("price_is_placeholder"):
+        return True
+    if (
+        asset_dict.get("last_analyzed") is None
+        and not asset_dict.get("last_price_update")
+        and float(asset_dict.get("price") or 0.0) == 100.0
+    ):
+        return True
+    return False
+
+
 def evaluate_user_positions(db_assets):
     """
     Bewertet alle vom Nutzer eingetragenen Positionen gegen die aktuellen Live-Marktdaten
     und generiert relevante Handlungsempfehlungen.
     """
     data = load_json_file(USER_POSITIONS_FILE, {"positions": []})
-    positions = data.get("positions", [])
+    if isinstance(data, list):
+        positions = data
+        data = {"positions": positions}
+    elif isinstance(data, dict):
+        positions = data.get("positions", [])
+    else:
+        positions = []
+        data = {"positions": []}
 
     if not positions:
         return data
@@ -1478,6 +1577,8 @@ def evaluate_user_positions(db_assets):
     db_map = {a["symbol"]: a for a in db_assets}
     now_iso = datetime.now(timezone.utc).isoformat()
 
+    initial_updated_map = {position_key(p): p.get("updated_at") for p in positions}
+    closed_keys = set()
     evaluated_positions = []
 
     for pos in positions:
@@ -1486,46 +1587,53 @@ def evaluate_user_positions(db_assets):
         entry_p = float(pos.get("entry_price", 100.0))
         lev = float(pos.get("leverage", 1.0))
 
-        # Passendes Asset in der Marktdatenbank suchen
+        # Passendes Asset in der Marktdatenbank suchen (strikt innerhalb derselben Waehrungsfamilie!)
+        pos_family = _infer_position_currency_family(sym)
         a = db_map.get(sym)
-        if not a:
-            # 1. Alias-Normalisierung (z. B. BTCUSDT -> BTCUSD, ETHUSDT -> ETHUSD)
-            if "USDT" in sym:
-                a = db_map.get(sym.replace("USDT", "USD"))
-            elif "USD" in sym:
-                a = db_map.get(sym.replace("USD", "USDT"))
+        if not a and pos_family.startswith("CRYPTO_"):
+            # 1. Alias-Normalisierung nur fuer Krypto gleicher Quote-Familie (z. B. BTCUSDT <-> BTCUSD)
+            cand_sym = sym.replace("USDT", "USD") if "USDT" in sym else (sym.replace("USD", "USDT") if "USD" in sym else "")
+            if cand_sym and _infer_position_currency_family(cand_sym) == pos_family:
+                a = db_map.get(cand_sym)
 
         if not a:
-            # 2. Suche nach Ticker ohne Exchange-Prefix (z. B. BTCUSDT -> BTCUSD)
+            # 2. Ticker-Fallback ausschliesslich innerhalb derselben Waehrungs-/Boersenfamilie (nie EUR <-> USD)
             ticker_only = sym.split(":")[-1] if ":" in sym else sym
-            ticker_base = ticker_only.replace("USDT", "").replace("USD", "")
+            ticker_base = ticker_only.replace("USDT", "").replace("USD", "") if pos_family.startswith("CRYPTO_") else ticker_only
             for k, v in db_map.items():
+                if _infer_position_currency_family(k) != pos_family:
+                    continue
                 k_ticker = k.split(":")[-1] if ":" in k else k
-                k_base = k_ticker.replace("USDT", "").replace("USD", "")
-                if k_ticker == ticker_only or (ticker_base and k_base == ticker_base and k_base != ""):
+                k_base = k_ticker.replace("USDT", "").replace("USD", "") if pos_family.startswith("CRYPTO_") else k_ticker
+                if k_ticker == ticker_only or (pos_family.startswith("CRYPTO_") and ticker_base and k_base == ticker_base and k_base != ""):
                     a = v
                     break
 
-        curr_p = entry_p
-        asset_name = sym
-        price_update = now_iso
-        price_update_str = ""
+        curr_p = float(pos.get("current_price") or entry_p)
+        if curr_p <= 0:
+            curr_p = entry_p
+        asset_name = pos.get("name") or sym
+        price_update = pos.get("last_price_update") or now_iso
+        price_update_str = pos.get("last_price_update_str") or ""
+        price_valid = False
 
-        if a and "price" in a:
+        if a and "price" in a and not _is_placeholder_asset_price(a) and float(a["price"] or 0) > 0:
             curr_p = float(a["price"])
             asset_name = a.get("name", sym)
             price_update = a.get("last_price_update", now_iso)
             price_update_str = a.get("last_price_update_str", "")
+            price_valid = True
         else:
             # 3. Fallback: Live-Kurs direkt von TradingView Scanner abfragen
             try:
                 from tv_live_quotes import fetch_tradingview_live_quotes
                 q_single = fetch_tradingview_live_quotes([sym])
-                if q_single and sym in q_single:
+                if q_single and sym in q_single and float(q_single[sym].get("price") or 0) > 0:
                     curr_p = float(q_single[sym]["price"])
                     asset_name = q_single[sym].get("description", sym)
                     price_update = q_single[sym].get("updated_at", now_iso)
                     price_update_str = q_single[sym].get("updated_at_str", "")
+                    price_valid = True
                     a = {
                         "symbol": sym,
                         "name": asset_name,
@@ -1559,17 +1667,17 @@ def evaluate_user_positions(db_assets):
         except (ValueError, TypeError):
             tp_val = None
 
-        # Auto-Close Prüfung: Wurde Stop-Loss oder Take-Profit erreicht?
+        # Auto-Close Prüfung: Wurde Stop-Loss oder Take-Profit erreicht? (N1: nur bei verifiziertem Kurs!)
         is_sl_triggered = False
         is_tp_triggered = False
 
-        if sl_val is not None and curr_p > 0:
+        if price_valid and sl_val is not None and curr_p > 0:
             if direction == "LONG" and curr_p <= sl_val:
                 is_sl_triggered = True
             elif direction == "SHORT" and curr_p >= sl_val:
                 is_sl_triggered = True
 
-        if tp_val is not None and curr_p > 0:
+        if price_valid and tp_val is not None and curr_p > 0:
             if direction == "LONG" and curr_p >= tp_val:
                 is_tp_triggered = True
             elif direction == "SHORT" and curr_p <= tp_val:
@@ -1587,25 +1695,31 @@ def evaluate_user_positions(db_assets):
                 reason_disp = f"🎯 Take-Profit erreicht ({curr_p:,.2f} {cmp_sym} {tp_val:,.2f} $)"
 
             try:
-                from manage_positions import archive_closed_position
+                from manage_positions import try_auto_close_position
                 from notifications import send_user_position_closed_notification
 
                 pos_to_close = dict(pos)
                 pos_to_close["current_price"] = curr_p
                 pos_to_close["name"] = asset_name
 
-                closed_rec = archive_closed_position(
+                closed_rec = try_auto_close_position(
                     pos_to_close,
+                    expected_updated_at=initial_updated_map.get(position_key(pos)),
                     exit_price=exit_p,
                     exit_reason=exit_reason,
                     exit_reason_display=reason_disp
                 )
-                send_user_position_closed_notification(closed_rec)
-                print(f"⚡ [AUTO-CLOSE] Position {sym} ({direction}) automatisch geschlossen: {reason_disp} | PnL: {closed_rec.get('realized_pnl_leveraged_pct'):+.2f}%")
+                if closed_rec is not None:
+                    closed_keys.add(position_key(pos))
+                    send_user_position_closed_notification(closed_rec)
+                    print(f"⚡ [AUTO-CLOSE] Position {sym} ({direction}) automatisch geschlossen: {reason_disp} | PnL: {closed_rec.get('realized_pnl_leveraged_pct'):+.2f}%")
+                    continue
+                print(f"ℹ️ [AUTO-CLOSE UEBERSPRUNGEN] {sym}: Position wurde waehrend Bewertung per Telegram geaendert/geschlossen.")
             except Exception as ace:
                 print(f"Fehler bei Auto-Close für {sym}: {ace}")
 
-            # Position scheidet aus den aktiven Positionen aus
+            # Bei Fehler oder konkurrierender Aenderung Position vorlaeufig behalten
+            evaluated_positions.append(dict(pos))
             continue
 
         sl_dist_pct = None
@@ -1631,9 +1745,20 @@ def evaluate_user_positions(db_assets):
 
         pos_copy = dict(pos)
         pos_copy["name"] = asset_name
-        pos_copy["current_price"] = curr_p
-        pos_copy["pnl_pct"] = round(raw_pnl, 2)
-        pos_copy["pnl_leveraged_pct"] = round(lev_pnl, 2)
+        if price_valid:
+            pos_copy["current_price"] = curr_p
+            pos_copy["pnl_pct"] = round(raw_pnl, 2)
+            pos_copy["pnl_leveraged_pct"] = round(lev_pnl, 2)
+            pos_copy["sl_distance_pct"] = sl_dist_pct
+            pos_copy["tp_distance_pct"] = tp_dist_pct
+            pos_copy["last_price_update"] = price_update
+            pos_copy["last_price_update_str"] = price_update_str
+        else:
+            pos_copy.setdefault("current_price", curr_p)
+            pos_copy.setdefault("pnl_pct", round(raw_pnl, 2))
+            pos_copy.setdefault("pnl_leveraged_pct", round(lev_pnl, 2))
+            pos_copy.setdefault("sl_distance_pct", sl_dist_pct)
+            pos_copy.setdefault("tp_distance_pct", tp_dist_pct)
         pos_copy["stop_loss"] = sl_val
         pos_copy["take_profit"] = tp_val
         pos_copy["take_profit_1"] = pos.get("take_profit_1")
@@ -1641,15 +1766,11 @@ def evaluate_user_positions(db_assets):
         pos_copy["remaining_size_pct"] = pos.get("remaining_size_pct", 100.0)
         pos_copy["partial_closes"] = pos.get("partial_closes", [])
         pos_copy["tp1_hit"] = pos.get("tp1_hit", False)
-        pos_copy["sl_distance_pct"] = sl_dist_pct
-        pos_copy["tp_distance_pct"] = tp_dist_pct
         pos_copy["crv"] = crv
 
         # Handlungsempfehlung ableiten
         rec = generate_actionable_recommendation(pos_copy, a, curr_p, raw_pnl, lev_pnl)
         pos_copy["recommendation"] = rec
-        pos_copy["last_price_update"] = price_update
-        pos_copy["last_price_update_str"] = price_update_str
         pos_copy["updated_at"] = datetime.now(timezone.utc).isoformat()
 
         evaluated_positions.append(pos_copy)
@@ -1675,7 +1796,26 @@ def evaluate_user_positions(db_assets):
         except Exception:
             pass
 
-    save_json_file(USER_POSITIONS_FILE, data)
+    def _merge_positions(cur_data):
+        base = dict(cur_data) if isinstance(cur_data, dict) else {}
+        fresh_positions = cur_data.get("positions", []) if isinstance(cur_data, dict) else (cur_data if isinstance(cur_data, list) else [])
+        merged = merge_evaluated_positions(
+            fresh_positions,
+            evaluated_positions,
+            initial_updated_map=initial_updated_map,
+            closed_keys=closed_keys,
+        )
+        base["positions"] = merged
+        base["updated_at"] = datetime.now(timezone.utc).isoformat()
+        return base
+
+    data = update_json(
+        USER_POSITIONS_FILE,
+        _merge_positions,
+        default_factory=lambda: {"positions": []},
+        expected_type=None,
+    )
+    evaluated_positions = data.get("positions", [])
 
     # Bei kritischen Statuswechseln (SL-Gefahr, Take-Profit, Reversal) Nutzer auf Telegram warnen
     try:

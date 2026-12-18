@@ -10,18 +10,107 @@ Intelligentes Management und Monitoring mehrerer Google AI Studio API-Keys:
   die echten API-Keys verbleiben sicher in der lokalen gemini_config.json (.gitignore).
 """
 
+import os
 import json
 import time
+import argparse
 import urllib.request
 import urllib.parse
+import urllib.error
 from pathlib import Path
 from datetime import datetime, timezone, timedelta
+
+try:
+    from zoneinfo import ZoneInfo
+    TZ_BERLIN = ZoneInfo("Europe/Berlin")
+except Exception:
+    TZ_BERLIN = timezone(timedelta(hours=1))
 
 BASE_DIR = Path(__file__).resolve().parent
 QUOTA_FILE = BASE_DIR / "knowledge_base" / "gemini_quota.json"
 EXECUTION_LOG_FILE = BASE_DIR / "knowledge_base" / "gemini_execution_log.json"
 DASH_EXECUTION_LOG_FILE = BASE_DIR / "dashboard" / "gemini_execution_log.json"
 CONFIG_FILE = BASE_DIR / "gemini_config.json"
+
+INITIAL_CALIBRATED_CYCLE_START = "2026-11-23T20:00:00+00:00"
+INITIAL_CALIBRATED_CYCLE_RESET = "2026-11-30T20:00:00+00:00"
+INITIAL_CALIBRATED_ANCHOR_TS = "2026-11-25T16:56:00+00:00"
+INITIAL_CALIBRATED_USED_PCT = 45.0
+INITIAL_CALIBRATED_5H_RESET = "2026-11-25T18:00:20Z"
+INITIAL_CALIBRATED_5H_USED_PCT = 22.7
+
+
+def _parse_iso_utc(ts_str):
+    """Parst einen ISO-Zeitstempel robust als UTC-aware datetime."""
+    if not ts_str or not isinstance(ts_str, str):
+        return None
+    try:
+        dt = datetime.fromisoformat(ts_str.strip().replace("Z", "+00:00"))
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        return dt.astimezone(timezone.utc)
+    except Exception:
+        return None
+
+
+def _entry_ts(entry):
+    """Extrahiert den ISO-Zeitstempel sowohl aus Alt-Strings als auch aus Dict-Einträgen."""
+    if isinstance(entry, dict):
+        return str(entry.get("ts") or "")
+    return str(entry or "")
+
+
+def _format_countdown_de(target_dt, now_dt=None):
+    """Formatiert eine Zielzeit als kompakten deutschen Countdown inkl. lokaler Zeit."""
+    if target_dt is None:
+        return "in wenigen Std."
+    now_ref = now_dt or datetime.now(timezone.utc)
+    diff_sec = (target_dt - now_ref).total_seconds()
+    if diff_sec <= 0:
+        return "sofort bereit"
+    local_dt = target_dt.astimezone(TZ_BERLIN)
+    tz_label = local_dt.tzname() or "CET"
+    if diff_sec >= 86400:
+        d = int(diff_sec // 86400)
+        h = int((diff_sec % 86400) // 3600)
+        return f"in {d}d {h}h ({local_dt.strftime('%d.%m. %H:%M')} {tz_label})"
+    h = int(diff_sec // 3600)
+    m = int((diff_sec % 3600) // 60)
+    return f"in {h}h {m}m ({local_dt.strftime('%H:%M')} {tz_label})"
+
+
+def _get_gemini_routing_meta():
+    """Liest aktive Gemini-Routing-, Effort- und Wochen-Governance-Metadaten aus gemini_config.json."""
+    meta = {
+        "primary_model": "gemini-4-hydrogen",
+        "primary_effort": "high",
+        "fallback_model": "gemini-4-hydrogen",
+        "fallback_effort": "low",
+        "deep_dive_model": "gemini-4-neon",
+        "deep_dive_effort": "medium",
+        "timeout_seconds": 90,
+        "max_high_candidates": 20,
+        "max_ai_candidates": 36,
+        "weekly_budget_5h_pct": 400.0,
+        "weekly_throttle_p1_medium_pct": 55.0,
+        "weekly_throttle_p1_low_pct": 75.0,
+        "weekly_throttle_high_prio_medium_pct": 75.0,
+        "weekly_throttle_high_prio_low_pct": 90.0,
+        "weekly_hard_stop_pct": 96.0,
+        "weekly_pacing_ratio_threshold": 1.35,
+        "weekly_pacing_min_used_pct": 30.0,
+        "weekly_pacing_min_lead_pct": 12.0,
+    }
+    if CONFIG_FILE.exists():
+        try:
+            with open(CONFIG_FILE, "r", encoding="utf-8") as f:
+                cfg = json.load(f)
+            for k in list(meta.keys()):
+                if k in cfg and cfg[k] is not None:
+                    meta[k] = cfg[k]
+        except Exception:
+            pass
+    return meta
 
 
 def mask_key(k):
@@ -65,43 +154,159 @@ def get_configured_keys():
     return keys
 
 
-def load_quota_state():
-    today_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    midnight_utc = (datetime.now(timezone.utc).replace(hour=0, minute=0, second=0, microsecond=0) + timedelta(days=1)).isoformat()
+def _ensure_weekly_cycle(pro, now_dt=None):
+    """
+    Initialisiert oder rollt den kalibrierten 7-Tage-Wochenzyklus weiter.
+    Gibt (weekly_cycle_dict, changed_bool) zurück.
+    """
+    now_ref = now_dt or datetime.now(timezone.utc)
+    seed_reset = _parse_iso_utc(INITIAL_CALIBRATED_CYCLE_RESET)
+    wc = pro.get("weekly_cycle")
+    changed = False
+
+    if not isinstance(wc, dict) or not wc.get("cycle_reset_utc") or not wc.get("cycle_start_utc"):
+        changed = True
+        if seed_reset and now_ref < seed_reset:
+            wc = {
+                "cycle_start_utc": INITIAL_CALIBRATED_CYCLE_START,
+                "cycle_reset_utc": INITIAL_CALIBRATED_CYCLE_RESET,
+                "anchor_ts_utc": INITIAL_CALIBRATED_ANCHOR_TS,
+                "anchor_used_pct": INITIAL_CALIBRATED_USED_PCT,
+                "anchor_five_h_reset_utc": INITIAL_CALIBRATED_5H_RESET,
+                "anchor_five_h_used_pct": INITIAL_CALIBRATED_5H_USED_PCT,
+                "source": "Antigravity Usage (25.11. 17:56 CET)",
+            }
+        else:
+            r_dt = seed_reset or (now_ref + timedelta(days=7))
+            while r_dt <= now_ref:
+                r_dt += timedelta(days=7)
+            s_dt = r_dt - timedelta(days=7)
+            wc = {
+                "cycle_start_utc": s_dt.isoformat(),
+                "cycle_reset_utc": r_dt.isoformat(),
+                "anchor_ts_utc": s_dt.isoformat(),
+                "anchor_used_pct": 0.0,
+                "anchor_five_h_reset_utc": None,
+                "anchor_five_h_used_pct": 0.0,
+                "source": "Auto 7-Tage-Zyklus",
+            }
+    else:
+        reset_dt = _parse_iso_utc(wc.get("cycle_reset_utc"))
+        if reset_dt is None:
+            reset_dt = now_ref + timedelta(days=7)
+            start_dt = reset_dt - timedelta(days=7)
+            wc["cycle_start_utc"] = start_dt.isoformat()
+            wc["cycle_reset_utc"] = reset_dt.isoformat()
+            changed = True
+        elif now_ref >= reset_dt:
+            while reset_dt <= now_ref:
+                reset_dt += timedelta(days=7)
+            start_dt = reset_dt - timedelta(days=7)
+            wc["cycle_start_utc"] = start_dt.isoformat()
+            wc["cycle_reset_utc"] = reset_dt.isoformat()
+            wc["anchor_ts_utc"] = start_dt.isoformat()
+            wc["anchor_used_pct"] = 0.0
+            wc["anchor_five_h_reset_utc"] = None
+            wc["anchor_five_h_used_pct"] = 0.0
+            wc["source"] = "Auto 7-Tage-Zyklus"
+            # Alte 5h-Fenster bis einschließlich Zyklus-Start bereinigen
+            raw_wh = pro.get("window_history", [])
+            if isinstance(raw_wh, list):
+                pro["window_history"] = [
+                    w for w in raw_wh
+                    if isinstance(w, dict)
+                    and _parse_iso_utc(w.get("reset_time")) is not None
+                    and _parse_iso_utc(w.get("reset_time")) > start_dt
+                ]
+            changed = True
+
+    pro["weekly_cycle"] = wc
+    return wc, changed
+
+
+def load_quota_state(now_dt=None):
+    now_ref = now_dt or datetime.now(timezone.utc)
+    today_str = now_ref.strftime("%Y-%m-%d")
+    midnight_utc = (now_ref.replace(hour=0, minute=0, second=0, microsecond=0) + timedelta(days=1)).isoformat()
     configured_keys = get_configured_keys()
 
     state = {
         "date": today_str,
-        "model": "gemini-3.8-flash",
+        "model": "gemini-4-hydrogen",
         "keys": {},
         "pro_subscription": {
             "daily_budget": 50,
             "requests_used_today": 0,
             "requests_remaining": 50,
             "status": "ACTIVE",
-            "last_used": None
-        }
+            "last_used": None,
+            "requests_history": [],
+            "window_history": [],
+            "requests_used_this_week": 0,
+            "tokens_used_today": 0,
+        },
     }
+    dirty = False
 
     if QUOTA_FILE.exists():
         try:
             with open(QUOTA_FILE, "r", encoding="utf-8") as f:
                 saved = json.load(f)
-                if saved.get("date") == today_str and isinstance(saved.get("keys"), dict):
-                    valid_masks = {mask_key(k) for k in configured_keys}
-                    state["keys"] = {k: v for k, v in saved.get("keys", {}).items() if k in valid_masks}
-                    state["model"] = "gemini-4-hydrogen"
-                    if isinstance(saved.get("pro_subscription"), dict):
-                        state["pro_subscription"] = saved["pro_subscription"]
-                    if isinstance(saved.get("health_check"), dict):
-                        state["health_check"] = saved["health_check"]
+            same_day = (saved.get("date") == today_str)
+            if same_day and isinstance(saved.get("keys"), dict):
+                valid_masks = {mask_key(k) for k in configured_keys}
+                state["keys"] = {k: v for k, v in saved.get("keys", {}).items() if k in valid_masks}
+            elif not same_day:
+                dirty = True
+
+            if saved.get("model") != "gemini-4-hydrogen":
+                dirty = True
+
+            # WICHTIG: pro_subscription (inkl. 7-Tage requests_history, window_history & weekly_cycle)
+            # und health_check bleiben über 00:00 UTC Tageswechsel vollständig erhalten!
+            if isinstance(saved.get("pro_subscription"), dict):
+                saved_pro = dict(saved["pro_subscription"])
+                if not same_day:
+                    saved_pro["tokens_used_today"] = 0
+                state["pro_subscription"].update(saved_pro)
+            if isinstance(saved.get("health_check"), dict):
+                state["health_check"] = saved["health_check"]
         except Exception:
-            pass
+            dirty = True
+    else:
+        dirty = True
+
+    pro = state["pro_subscription"]
+    if not isinstance(pro.get("requests_history"), list):
+        pro["requests_history"] = []
+        dirty = True
+    if not isinstance(pro.get("window_history"), list):
+        pro["window_history"] = []
+        dirty = True
+
+    cutoff_7d = (now_ref - timedelta(days=7)).isoformat()
+    today_start = now_ref.replace(hour=0, minute=0, second=0, microsecond=0).isoformat()
+    orig_len = len(pro["requests_history"])
+    pro["requests_history"] = [e for e in pro["requests_history"] if _entry_ts(e) >= cutoff_7d]
+    if len(pro["requests_history"]) != orig_len:
+        dirty = True
+
+    req_today = sum(1 for e in pro["requests_history"] if _entry_ts(e) >= today_start)
+    req_week = len(pro["requests_history"])
+    if pro.get("requests_used_today") != req_today or pro.get("requests_used_this_week") != req_week:
+        pro["requests_used_today"] = req_today
+        pro["requests_used_this_week"] = req_week
+        dirty = True
+
+    _, wc_changed = _ensure_weekly_cycle(pro, now_dt=now_ref)
+    if wc_changed:
+        dirty = True
 
     # Sicherstellen, dass alle konfigurierten Keys maskiert im State existieren
     for idx, k in enumerate(configured_keys, 1):
         k_mask = mask_key(k)
         if k_mask not in state["keys"]:
+            dirty = True
             state["keys"][k_mask] = {
                 "id": f"key_{idx}",
                 "name": f"API-Key #{idx}",
@@ -117,14 +322,17 @@ def load_quota_state():
                 "last_error": None
             }
 
-    save_quota_state(state)
+    if dirty:
+        save_quota_state(state)
     return state
 
 
 def save_quota_state(state):
     QUOTA_FILE.parent.mkdir(parents=True, exist_ok=True)
-    with open(QUOTA_FILE, "w", encoding="utf-8") as f:
+    tmp_file = QUOTA_FILE.with_suffix(".json.tmp")
+    with open(tmp_file, "w", encoding="utf-8") as f:
         json.dump(state, f, indent=2, ensure_ascii=False)
+    os.replace(tmp_file, QUOTA_FILE)
 
 
 def get_active_api_key():
@@ -232,8 +440,15 @@ def record_quota_exhausted(key, err_message, retry_seconds=None):
     return state
 
 
-def record_health_check(is_healthy: bool, message: str, tested_key_masked: str, active_tier: str = "Google AI Pro CLI (mayer.max.1994@gmail.com · gemini-4-hydrogen)"):
+def record_health_check(is_healthy: bool, message: str, tested_key_masked: str, active_tier: str = None):
     """Speichert das Ergebnis des vorangehenden Health-Checks im Quota-State."""
+    meta = _get_gemini_routing_meta()
+    p_mod = meta["primary_model"]
+    p_eff = str(meta["primary_effort"]).capitalize()
+    f_mod = meta["fallback_model"]
+    f_eff = str(meta["fallback_effort"]).capitalize()
+    if active_tier is None:
+        active_tier = f"Google AI Pro CLI (mayer.max.1994@gmail.com · {p_mod} {p_eff})"
     state = load_quota_state()
     state["health_check"] = {
         "is_healthy": is_healthy,
@@ -242,7 +457,7 @@ def record_health_check(is_healthy: bool, message: str, tested_key_masked: str, 
         "tested_key_masked": tested_key_masked,
         "active_tier": active_tier,
         "timestamp": datetime.now(timezone.utc).isoformat(),
-        "routing_priority": "1. Google AI Pro (gemini-4-hydrogen Medium) -> 2. Failover (Hydrogen Low) -> 3. Math-Core"
+        "routing_priority": f"1. Google AI Pro ({p_mod} {p_eff}) -> 2. Failover ({f_mod} {f_eff}) -> 3. Math-Core"
     }
     save_quota_state(state)
 
@@ -251,14 +466,79 @@ _live_quota_cache = {
     "timestamp": 0,
     "data": None
 }
+_last_window_sample = {}
+
+
+def _record_five_hour_window_sample(reset_time_str, used_pct, is_multi_day_limit=False, now_dt=None):
+    """
+    Persistiert den Spitzenverbrauch jedes beobachteten 5h-Fensters im 7-Tage-Ledger (window_history).
+    Vermeidet unnötige Schreibvorgänge via In-Memory-Filter.
+    """
+    if not reset_time_str:
+        return
+    now_ref = now_dt or datetime.now(timezone.utc)
+    cache_key = (str(QUOTA_FILE), str(reset_time_str))
+    prev_mem = _last_window_sample.get(cache_key)
+    used_val = round(float(used_pct), 1)
+    if prev_mem:
+        if used_val < prev_mem["peak"] + 0.2 and bool(is_multi_day_limit) == prev_mem["multi"]:
+            return
+
+    state = load_quota_state(now_dt=now_ref)
+    pro = state.setdefault("pro_subscription", {})
+    wh = pro.setdefault("window_history", [])
+    wc, _ = _ensure_weekly_cycle(pro, now_dt=now_ref)
+    cycle_start_dt = _parse_iso_utc(wc.get("cycle_start_utc")) or (now_ref - timedelta(days=7))
+    cutoff_dt = max(now_ref - timedelta(days=8), cycle_start_dt)
+
+    found = None
+    for entry in wh:
+        if isinstance(entry, dict) and entry.get("reset_time") == reset_time_str:
+            found = entry
+            break
+
+    changed = False
+    if found is None:
+        wh.append({
+            "reset_time": reset_time_str,
+            "peak_used_pct": used_val,
+            "last_seen_utc": now_ref.isoformat(),
+            "is_multi_day_limit": bool(is_multi_day_limit),
+        })
+        changed = True
+    else:
+        old_peak = float(found.get("peak_used_pct", 0.0))
+        new_peak = round(max(old_peak, used_val), 1)
+        if new_peak >= old_peak + 0.2 or bool(found.get("is_multi_day_limit", False)) != bool(is_multi_day_limit):
+            found["peak_used_pct"] = new_peak
+            found["last_seen_utc"] = now_ref.isoformat()
+            found["is_multi_day_limit"] = bool(is_multi_day_limit)
+            changed = True
+        used_val = new_peak
+
+    # Bereinigen alter Fenster außerhalb des Horizonts
+    cleaned = []
+    for entry in wh:
+        if not isinstance(entry, dict):
+            continue
+        r_dt = _parse_iso_utc(entry.get("reset_time"))
+        if r_dt is None or r_dt > cutoff_dt:
+            cleaned.append(entry)
+    if len(cleaned) != len(wh):
+        pro["window_history"] = cleaned
+        changed = True
+
+    _last_window_sample[cache_key] = {"peak": used_val, "multi": bool(is_multi_day_limit)}
+    if changed:
+        save_quota_state(state)
 
 
 def get_google_pro_live_quota(timeout=6):
     """
     Fragt die echten Google Cloud Pro-Limits direkt über die offizielle CodeAssist API ab:
     - 5-Stunden Rolling Limit (Verbleibender Prozentsatz + genaue Reset-Zeit von Google)
-    - Wöchentliches und tägliches Anfragevolumen
-    - Automatische Token-Aktualisierung (OAuth Refresh)
+    - Automatische Erkennung falls Google in ein Multi-Day-/Wochen-Cooldown wechselt (> 6h)
+    - Persistiert Fenster-Peaks für die kalibrierte 7-Tage-Wochenberechnung
     """
     now = time.time()
     if _live_quota_cache["data"] and (now - _live_quota_cache["timestamp"] < 30):
@@ -326,7 +606,13 @@ def get_google_pro_live_quota(timeout=6):
         return _live_quota_cache["data"]
 
     models = res.get("models", {})
-    target_m = models.get("gemini-3.8-flash-tiered") or models.get("gemini-2.5-flash") or models.get("gemini-3-flash") or {}
+    target_m = (
+        models.get("gemini-4-hydrogen-sonar")
+        or models.get("gemini-3.8-flash-tiered")
+        or models.get("gemini-2.5-flash")
+        or models.get("gemini-3-flash")
+        or {}
+    )
     qi = target_m.get("quotaInfo", {})
 
     rem_frac = qi.get("remainingFraction")
@@ -337,25 +623,32 @@ def get_google_pro_live_quota(timeout=6):
     used_pct = round(max(0.0, 100.0 - rem_pct), 1)
     reset_time_str = qi.get("resetTime")
 
+    now_dt = datetime.now(timezone.utc)
     countdown_str = "in wenigen Std."
+    is_multi_day_limit = False
+    reset_hours_rem = 0.0
     if reset_time_str:
-        try:
-            r_dt = datetime.fromisoformat(reset_time_str.replace("Z", "+00:00"))
-            diff = r_dt - datetime.now(timezone.utc)
-            if diff.total_seconds() > 0:
-                h = int(diff.total_seconds() // 3600)
-                m = int((diff.total_seconds() % 3600) // 60)
-                countdown_str = f"in {h}h {m}m ({r_dt.strftime('%H:%M')} UTC)"
-            else:
-                countdown_str = "sofort bereit"
-        except Exception:
+        r_dt = _parse_iso_utc(reset_time_str)
+        if r_dt is not None:
+            diff_sec = (r_dt - now_dt).total_seconds()
+            reset_hours_rem = round(max(0.0, diff_sec / 3600.0), 2)
+            is_multi_day_limit = bool(diff_sec > 6 * 3600)
+            countdown_str = _format_countdown_de(r_dt, now_dt=now_dt)
+        else:
             countdown_str = str(reset_time_str)
+
+    try:
+        _record_five_hour_window_sample(reset_time_str, used_pct, is_multi_day_limit=is_multi_day_limit, now_dt=now_dt)
+    except Exception:
+        pass
 
     data_out = {
         "five_hour_remaining_pct": rem_pct,
         "five_hour_used_pct": used_pct,
         "five_hour_reset_time": reset_time_str,
         "five_hour_countdown": countdown_str,
+        "is_multi_day_limit": is_multi_day_limit,
+        "reset_hours_remaining": reset_hours_rem,
         "raw_quota_info": qi
     }
     _live_quota_cache["timestamp"] = now
@@ -363,28 +656,234 @@ def get_google_pro_live_quota(timeout=6):
     return data_out
 
 
-def record_pro_cli_request(tokens=0):
+def calibrate_gemini_weekly_anchor(
+    remaining_pct=None,
+    used_pct=None,
+    resets_in_hours=None,
+    reset_utc=None,
+    source="Manuelle Kalibrierung",
+    now_dt=None,
+):
     """
-    Zeichnet eine erfolgreiche Anfrage über das Google Pro-Abo (CLI) auf.
-    Speichert eine 7-Tage-Historie zur wöchentlichen und täglichen Auswertung.
-    Künstliches 50er-Tageslimit ist vollständig aufgehoben!
+    Kalibriert den lokalen 7-Tage-Wochenanker exakt auf einen abgelesenen Stand
+    (z. B. aus Antigravity Usage UI) ohne Doppelzählung des laufenden 5h-Fensters.
+    """
+    now_ref = now_dt or datetime.now(timezone.utc)
+    if used_pct is not None:
+        used_val = round(max(0.0, min(100.0, float(used_pct))), 1)
+    elif remaining_pct is not None:
+        used_val = round(max(0.0, min(100.0, 100.0 - float(remaining_pct))), 1)
+    else:
+        raise ValueError("remaining_pct oder used_pct muss angegeben werden.")
+
+    live_q = get_google_pro_live_quota()
+    anchor_5h_reset = None
+    anchor_5h_used = 0.0
+    if isinstance(live_q, dict) and live_q.get("five_hour_reset_time"):
+        anchor_5h_reset = live_q.get("five_hour_reset_time")
+        anchor_5h_used = round(float(live_q.get("five_hour_used_pct", 0.0)), 1)
+
+    state = load_quota_state(now_dt=now_ref)
+    pro = state.setdefault("pro_subscription", {})
+    existing_wc = pro.get("weekly_cycle", {})
+
+    if anchor_5h_reset is None:
+        active_windows = [
+            w for w in pro.get("window_history", [])
+            if isinstance(w, dict)
+            and _parse_iso_utc(w.get("reset_time")) is not None
+            and _parse_iso_utc(w.get("reset_time")) > now_ref
+        ]
+        if active_windows:
+            active_windows.sort(key=lambda w: _parse_iso_utc(w.get("reset_time")))
+            latest_w = active_windows[-1]
+            anchor_5h_reset = latest_w.get("reset_time")
+            anchor_5h_used = round(float(latest_w.get("peak_used_pct", 0.0)), 1)
+        else:
+            anchor_5h_reset = now_ref.isoformat()
+            anchor_5h_used = 0.0
+
+    if reset_utc:
+        reset_dt = _parse_iso_utc(reset_utc)
+    elif resets_in_hours is not None:
+        reset_dt = now_ref + timedelta(hours=float(resets_in_hours))
+    else:
+        reset_dt = _parse_iso_utc(existing_wc.get("cycle_reset_utc")) or (now_ref + timedelta(days=7))
+
+    start_dt = reset_dt - timedelta(days=7)
+
+    pro["weekly_cycle"] = {
+        "cycle_start_utc": start_dt.isoformat(),
+        "cycle_reset_utc": reset_dt.isoformat(),
+        "anchor_ts_utc": now_ref.isoformat(),
+        "anchor_used_pct": used_val,
+        "anchor_five_h_reset_utc": anchor_5h_reset,
+        "anchor_five_h_used_pct": anchor_5h_used,
+        "source": source,
+    }
+    save_quota_state(state)
+    return get_gemini_weekly_status(live_quota=live_q, state=state, now_dt=now_ref)
+
+
+def get_gemini_weekly_status(live_quota=None, state=None, conf=None, now_dt=None):
+    """
+    Berechnet den kalibrierten 7-Tage-Wochenverbrauch für Google AI Pro:
+    - Basiswert vom kalibrierten Ankerpunkt (`anchor_used_pct`)
+    - Zuzüglich gemessener Delta-Last aus dem 5h-Fenster-Ledger (`window_history`) ohne Doppelzählung
+    - Automatisches Umschalten falls Google API einen Multi-Day-Cooldown (> 6h) meldet
+    - Pacing/Burn-Rate gegen den Fortschritt im 7-Tage-Zyklus
+    """
+    now_ref = now_dt or datetime.now(timezone.utc)
+    meta = dict(_get_gemini_routing_meta())
+    if isinstance(conf, dict):
+        meta.update({k: v for k, v in conf.items() if v is not None})
+
+    st = state if isinstance(state, dict) else load_quota_state(now_dt=now_ref)
+    pro = st.setdefault("pro_subscription", {})
+    wc, wc_changed = _ensure_weekly_cycle(pro, now_dt=now_ref)
+    if wc_changed and state is None:
+        save_quota_state(st)
+
+    cycle_start_dt = _parse_iso_utc(wc.get("cycle_start_utc")) or (now_ref - timedelta(days=7))
+    cycle_reset_dt = _parse_iso_utc(wc.get("cycle_reset_utc")) or (cycle_start_dt + timedelta(days=7))
+    anchor_used_pct = float(wc.get("anchor_used_pct", 0.0))
+    anchor_5h_reset_dt = _parse_iso_utc(wc.get("anchor_five_h_reset_utc"))
+    anchor_5h_used_pct = float(wc.get("anchor_five_h_used_pct", 0.0))
+
+    # Aktives window_history + ggf. Live-Wert abgleichen (ohne Duplikate)
+    wh_map = {}
+    for w in pro.get("window_history", []):
+        if isinstance(w, dict) and w.get("reset_time"):
+            wh_map[w["reset_time"]] = float(w.get("peak_used_pct", 0.0))
+
+    if isinstance(live_quota, dict) and live_quota.get("five_hour_reset_time"):
+        l_rst = live_quota["five_hour_reset_time"]
+        l_used = float(live_quota.get("five_hour_used_pct", 0.0))
+        wh_map[l_rst] = max(wh_map.get(l_rst, 0.0), l_used)
+
+    delta_5h_pct = 0.0
+    for rst_str, peak_used in wh_map.items():
+        w_dt = _parse_iso_utc(rst_str)
+        if w_dt is None or w_dt <= cycle_start_dt:
+            continue
+        if anchor_5h_reset_dt is not None:
+            diff_sec = (w_dt - anchor_5h_reset_dt).total_seconds()
+            if diff_sec < -120:
+                continue
+            if abs(diff_sec) <= 120:
+                delta_5h_pct += max(0.0, peak_used - anchor_5h_used_pct)
+            else:
+                delta_5h_pct += max(0.0, peak_used)
+        else:
+            delta_5h_pct += max(0.0, peak_used)
+
+    delta_5h_pct = round(delta_5h_pct, 1)
+    budget_5h_pct = max(100.0, float(meta.get("weekly_budget_5h_pct", 750.0)))
+    used_pct = min(100.0, round(anchor_used_pct + (delta_5h_pct / budget_5h_pct) * 100.0, 1))
+    src = wc.get("source", "Rolling 7-Tage")
+
+    is_multi_day = bool(isinstance(live_quota, dict) and live_quota.get("is_multi_day_limit"))
+    display_reset_dt = cycle_reset_dt
+    if is_multi_day:
+        api_used = float(live_quota.get("five_hour_used_pct", 0.0))
+        used_pct = max(used_pct, min(100.0, round(api_used, 1)))
+        src = "Google Multi-Day Limit (Live API)"
+        api_rst = _parse_iso_utc(live_quota.get("five_hour_reset_time"))
+        if api_rst is not None:
+            display_reset_dt = api_rst
+
+    remaining_pct = round(max(0.0, 100.0 - used_pct), 1)
+    elapsed_hours = max(0.5, (now_ref - cycle_start_dt).total_seconds() / 3600.0)
+    total_cycle_hours = max(24.0, (cycle_reset_dt - cycle_start_dt).total_seconds() / 3600.0)
+    elapsed_pct = min(100.0, round((elapsed_hours / total_cycle_hours) * 100.0, 1))
+    pace_ratio = round(used_pct / max(elapsed_pct, 5.0), 2)
+
+    pacing_ratio_th = float(meta.get("weekly_pacing_ratio_threshold", 1.35))
+    pacing_min_used = float(meta.get("weekly_pacing_min_used_pct", 30.0))
+    pacing_min_lead = float(meta.get("weekly_pacing_min_lead_pct", 12.0))
+    is_pacing_ahead = (
+        (used_pct >= pacing_min_used)
+        and (pace_ratio >= pacing_ratio_th)
+        and ((used_pct - elapsed_pct) >= pacing_min_lead)
+    )
+
+    by_effort = {"high": 0, "medium": 0, "low": 0, "neon": 0, "legacy": 0}
+    weighted_units = 0.0
+    history = pro.get("requests_history", [])
+    for entry in history:
+        if isinstance(entry, dict):
+            m = str(entry.get("model", "")).lower()
+            e = str(entry.get("effort", "")).lower()
+            w = float(entry.get("weight", 1.0))
+            weighted_units += w
+            if "neon" in m:
+                by_effort["neon"] += 1
+            elif e in ("high", "medium", "low"):
+                by_effort[e] += 1
+            else:
+                by_effort["legacy"] += 1
+        else:
+            by_effort["legacy"] += 1
+            weighted_units += 1.0
+
+    return {
+        "used_pct": used_pct,
+        "remaining_pct": remaining_pct,
+        "elapsed_pct": elapsed_pct,
+        "pace_ratio": pace_ratio,
+        "is_pacing_ahead": is_pacing_ahead,
+        "reset_countdown": _format_countdown_de(display_reset_dt, now_dt=now_ref),
+        "cycle_start_utc": wc.get("cycle_start_utc"),
+        "cycle_reset_utc": wc.get("cycle_reset_utc"),
+        "budget_5h_pct": budget_5h_pct,
+        "delta_5h_pct": delta_5h_pct,
+        "anchor_used_pct": anchor_used_pct,
+        "is_multi_day_limit": is_multi_day,
+        "source": src,
+        "cycle": "Rolling 7 Tage",
+        "requests_count": len(history),
+        "weighted_units": round(weighted_units, 1),
+        "by_effort": by_effort,
+    }
+
+
+def record_pro_cli_request(tokens=0, model=None, effort=None, source="market_scan"):
+    """
+    Zeichnet eine erfolgreiche Anfrage über das Google Pro-Abo (CLI) mit Modell-, Effort- und
+    Aufwandsgewicht-Metadaten auf (überlebt Tageswechsel über 00:00 UTC).
     """
     state = load_quota_state()
     pro = state.setdefault("pro_subscription", {})
-    now_iso = datetime.now(timezone.utc).isoformat()
     now_dt = datetime.now(timezone.utc)
+    now_iso = now_dt.isoformat()
+    meta = _get_gemini_routing_meta()
 
-    # 7-Tage Rolling History pflegen
+    mod_name = str(model or meta.get("primary_model", "gemini-4-hydrogen"))
+    eff_name = str(effort or meta.get("primary_effort", "high")).lower().strip()
+    if "neon" in mod_name.lower():
+        weight_map = {"low": 2.0, "medium": 6.0, "high": 10.0}
+        weight = weight_map.get(eff_name, 6.0)
+    else:
+        weight_map = {"low": 1.0, "medium": 3.5, "high": 8.0}
+        weight = weight_map.get(eff_name, 3.5)
+
+    # 7-Tage Rolling History mit Effort-Gewichtung pflegen
     history = pro.setdefault("requests_history", [])
-    history.append(now_iso)
+    history.append({
+        "ts": now_iso,
+        "model": mod_name,
+        "effort": eff_name,
+        "weight": weight,
+        "source": str(source or "market_scan"),
+    })
 
     # Veraltete Einträge (> 7 Tage) bereinigen
     cutoff_7d = (now_dt - timedelta(days=7)).isoformat()
-    history = [ts for ts in history if ts >= cutoff_7d]
+    history = [e for e in history if _entry_ts(e) >= cutoff_7d]
     pro["requests_history"] = history
 
     today_start = now_dt.replace(hour=0, minute=0, second=0, microsecond=0).isoformat()
-    requests_today = sum(1 for ts in history if ts >= today_start)
+    requests_today = sum(1 for e in history if _entry_ts(e) >= today_start)
     requests_week = len(history)
 
     pro["requests_used_today"] = requests_today
@@ -511,14 +1010,22 @@ def get_gemini_performance_metrics(hours=24):
 
 def is_pro_quota_available():
     """
-    Prüft, ob das Pro-Abo verfügbar ist.
-    Das künstliche 50-Anfragen-Tageslimit ist vollständig aufgehoben!
-    Prüft stattdessen das echte Google 5-Stunden-Limit (< 1% Restvolumen sperrt vorübergehend).
+    Prüft, ob das Pro-Abo verfügbar ist (sowohl 5h-Rolling-Limit als auch 7-Tage-Hard-Stop).
     """
     live_q = get_google_pro_live_quota()
+    meta = _get_gemini_routing_meta()
+    stop_5h = float(meta.get("quota_hard_stop_pct", 98.0))
+    stop_wk = float(meta.get("weekly_hard_stop_pct", 96.0))
     if live_q:
         rem_pct = live_q.get("five_hour_remaining_pct", 100.0)
-        return rem_pct > 0.5
+        if rem_pct <= max(0.5, 100.0 - stop_5h):
+            return False
+    try:
+        wk = get_gemini_weekly_status(live_quota=live_q)
+        if wk.get("used_pct", 0.0) >= stop_wk:
+            return False
+    except Exception:
+        pass
     return True
 
 
@@ -619,15 +1126,49 @@ def get_quota_summary_for_dashboard():
     five_h_used = live_q.get("five_hour_used_pct", 1.1)
     five_h_reset = live_q.get("five_hour_countdown", "in 4h 30m")
 
-    # Wöchentliche und tägliche Anfragen aus History ermitteln
+    # Wöchentliche und tägliche Anfragen + kalibrierter 7-Tage-Wochenstatus
     req_history = pro_data.get("requests_history", [])
     now_dt = datetime.now(timezone.utc)
     today_start = now_dt.replace(hour=0, minute=0, second=0, microsecond=0).isoformat()
-    pro_used_today = sum(1 for ts in req_history if ts >= today_start) if req_history else pro_data.get("requests_used_today", 28)
+    pro_used_today = sum(1 for e in req_history if _entry_ts(e) >= today_start) if req_history else pro_data.get("requests_used_today", 0)
     pro_used_week = len(req_history) if req_history else pro_used_today
 
+    meta = _get_gemini_routing_meta()
+    p_mod = meta["primary_model"]
+    p_eff = str(meta["primary_effort"]).lower()
+    p_eff_title = p_eff.capitalize()
+    f_mod = meta["fallback_model"]
+    f_eff = str(meta["fallback_effort"]).lower()
+    f_eff_title = f_eff.capitalize()
+    d_mod = meta["deep_dive_model"]
+    d_eff = str(meta["deep_dive_effort"]).lower()
+
+    weekly_st = get_gemini_weekly_status(live_quota=live_q, state=state, conf=meta, now_dt=now_dt)
+    eff_core = p_eff
+    eff_scan = p_eff
+    note_core = None
+    note_scan = None
+    try:
+        from gemini_evaluator import resolve_dynamic_hydrogen_effort
+        c_eff, _, note_core = resolve_dynamic_hydrogen_effort(
+            p_eff, conf=meta, live_quota=live_q, priority_tier=2, weekly_status=weekly_st
+        )
+        s_eff, _, note_scan = resolve_dynamic_hydrogen_effort(
+            p_eff, conf=meta, live_quota=live_q, priority_tier=1, weekly_status=weekly_st
+        )
+        eff_core = c_eff or "math_only"
+        eff_scan = s_eff or "math_only"
+    except Exception:
+        pass
+
+    weekly_window_out = dict(weekly_st)
+    weekly_window_out["effective_effort_core"] = eff_core
+    weekly_window_out["effective_effort_scan"] = eff_scan
+    weekly_window_out["throttle_note_core"] = note_core
+    weekly_window_out["throttle_note_scan"] = note_scan
+
     return {
-        "model": "gemini-4-hydrogen",
+        "model": p_mod,
         "pool_mode": "GOOGLE_AI_PRO_UNLIMITED",
         "total_keys_count": len(keys_detail),
         "active_keys_count": active_count,
@@ -643,7 +1184,16 @@ def get_quota_summary_for_dashboard():
         "keys_detail": keys_detail,
         "pro_subscription": {
             "enabled": True,
-            "model": "gemini-4-hydrogen (Google AI Pro Low)",
+            "model": f"{p_mod} (Google AI Pro {p_eff_title})",
+            "primary_model": p_mod,
+            "primary_effort": p_eff,
+            "fallback_model": f_mod,
+            "fallback_effort": f_eff,
+            "deep_dive_model": d_mod,
+            "deep_dive_effort": d_eff,
+            "timeout_seconds": int(meta["timeout_seconds"]),
+            "max_high_candidates": int(meta["max_high_candidates"]),
+            "max_ai_candidates": int(meta["max_ai_candidates"]),
             "account_info": acc_info,
             "monitoring_mode": True,
             "daily_limit_type": "UNLIMITED_MONITORING",
@@ -653,12 +1203,10 @@ def get_quota_summary_for_dashboard():
                 "remaining_pct": five_h_rem,
                 "used_pct": five_h_used,
                 "reset_countdown": five_h_reset,
-                "reset_time": live_q.get("five_hour_reset_time")
+                "reset_time": live_q.get("five_hour_reset_time"),
+                "is_multi_day_limit": bool(live_q.get("is_multi_day_limit", False)),
             },
-            "weekly_window": {
-                "requests_count": pro_used_week,
-                "cycle": "Rolling 7 Tage"
-            },
+            "weekly_window": weekly_window_out,
             "percent_remaining": five_h_rem,
             "percent_used": five_h_used,
             "status": "ACTIVE",
@@ -667,28 +1215,43 @@ def get_quota_summary_for_dashboard():
         "health_check": state.get("health_check", {
             "is_healthy": True,
             "status": "PRO_PRIMARY_ACTIVE",
-            "message": "Google AI Pro aktiv · gemini-4-hydrogen (mayer.max.1994@gmail.com)",
+            "message": f"Google AI Pro aktiv · {p_mod} ({p_eff_title}) · {acc_info.get('email', 'mayer.max.1994@gmail.com')}",
             "tested_key_masked": "Google Pro CLI",
-            "active_tier": "Google AI Pro CLI (gemini-4-hydrogen Medium)",
+            "active_tier": f"Google AI Pro CLI ({p_mod} {p_eff_title})",
             "timestamp": datetime.now(timezone.utc).isoformat(),
-            "routing_priority": "1. Google AI Pro (Hydrogen Medium) -> 2. Failover (Hydrogen Low) -> 3. Math-Core"
+            "routing_priority": f"1. Google AI Pro ({p_mod} {p_eff_title}) -> 2. Failover ({f_mod} {f_eff_title}) -> 3. Math-Core"
         }),
         "performance_metrics": get_gemini_performance_metrics(hours=24)
     }
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="Gemini Quota Tracker & Weekly Calibrator")
+    parser.add_argument("--calibrate-weekly-left", type=float, default=None, help="Verbleibende Wochen-Quota in %% (z.B. 55.0)")
+    parser.add_argument("--calibrate-weekly-used", type=float, default=None, help="Verbrauchte Wochen-Quota in %% (z.B. 45.0)")
+    parser.add_argument("--resets-in-hours", type=float, default=None, help="Wochen-Reset in Stunden ab jetzt (z.B. 123.0 für 5d 3h)")
+    parser.add_argument("--reset-utc", type=str, default=None, help="Exakte Wochen-Reset-Zeit als ISO UTC")
+    args = parser.parse_args()
+
+    if args.calibrate_weekly_left is not None or args.calibrate_weekly_used is not None:
+        wk = calibrate_gemini_weekly_anchor(
+            remaining_pct=args.calibrate_weekly_left,
+            used_pct=args.calibrate_weekly_used,
+            resets_in_hours=args.resets_in_hours,
+            reset_utc=args.reset_utc,
+            source="CLI-Kalibrierung",
+        )
+        print("Wochen-Anker kalibriert:", json.dumps(wk, indent=2, ensure_ascii=False))
+
     summary = get_quota_summary_for_dashboard()
+    pro = summary["pro_subscription"]
+    wk = pro["weekly_window"]
     print("=" * 65)
-    print(f"  GEMINI MULTI-KEY POOL STATUS ({summary['total_keys_count']}x API-KEYS INTEGRIERT)")
+    print(f"  GOOGLE AI PRO QUOTA STATUS ({pro['primary_model']} [{pro['primary_effort']}])")
     print("=" * 65)
-    print(f"Modell              : {summary['model']}")
-    print(f"Aktiver Key         : {summary['active_key_masked']}")
-    print(f"Keys im Pool        : {summary['active_keys_count']} / {summary['total_keys_count']} aktiv")
-    print(f"Gesamt-Kontingent   : {summary['requests_used_today']} / {summary['daily_limit']} Anfragen ({summary['percent_used']}%)")
-    print(f"Verbleibend         : {summary['requests_remaining']} Anfragen")
-    print(f"Pool-Status         : {summary['status']}")
-    print("-" * 65)
-    for kd in summary["keys_detail"]:
-        print(f"• {kd['name']} ({kd['masked']}): {kd['requests_used']}/{kd['daily_limit']} Req ({kd['percent_used']}%) | Status: {kd['status']} | Reset: {kd['reset_countdown']}")
+    print(f"5h-Fenster          : {pro['five_hour_window']['remaining_pct']}% frei ({pro['five_hour_window']['used_pct']}% genutzt) | Reset {pro['five_hour_window']['reset_countdown']}")
+    print(f"7-Tage Wochen-Limit : {wk['remaining_pct']}% frei ({wk['used_pct']}% genutzt) | Reset {wk['reset_countdown']}")
+    print(f"Wochen-Pace         : {wk['pace_ratio']}x (Zyklus {wk['elapsed_pct']}% verstrichen) | Pacing-Bremse: {wk['is_pacing_ahead']}")
+    print(f"Aktive Efforts      : Core/Pilot={wk['effective_effort_core']} | Trend-Scan={wk['effective_effort_scan']}")
+    print(f"Batches (Heute/7d)  : {pro['requests_used_today']} / {pro['requests_used_this_week']} ({wk['by_effort']})")
     print("=" * 65)

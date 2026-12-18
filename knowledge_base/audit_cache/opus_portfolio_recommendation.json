@@ -1,0 +1,62 @@
+{
+  "recommended_core": [
+    {
+      "id": "STRAT_01",
+      "role": "Kern-Trend (4h, Anker des Breakout-Clusters)",
+      "suggested_weight_pct": 25,
+      "why": "Höchste Holdout-Erwartung im Set (E[R] +0.573, PF 1.95) bei solidem t_cl 2.46 und vertretbarer Konzentration (BTC 32.7%). STRAT_01 ist der robusteste Vertreter des eng korrelierten 4h-Breakout-Clusters (01/61/69/42/74). Er ersetzt 61 und 69, die im Holdout schwächer waren und zu 0.66 bzw. 0.63 mit ihm korrelieren."
+    },
+    {
+      "id": "STRAT_23",
+      "role": "Volumen-Flow (8h, statistisch stärkster Edge)",
+      "suggested_weight_pct": 22,
+      "why": "Höchstes t_cl im Set (2.81) und nahezu kein Leistungsabfall von IS zu Holdout (PF 2.01 → 1.97). Das ist das beste Anzeichen, dass die Strategie nicht überangepasst ist. Mit BTC 27.7% ist die Konzentration moderat, die Korrelationen zu den anderen Kernstrategien liegen bei 0.31 bis 0.45."
+    },
+    {
+      "id": "STRAT_43",
+      "role": "Diversifizierender Trend (8h, Keltner)",
+      "suggested_weight_pct": 22,
+      "why": "Als einzige Strategie im Holdout besser als im IS (PF 2.13 → 2.38, E[R] +0.512). Sie hat die niedrigste Einzelasset-Konzentration im Set (BTC 25.6%) und nur 0.11 bis 0.18 Korrelation zu STRAT_01 und STRAT_42. t_cl 2.04 ist eher knapp, deshalb kein höheres Gewicht als STRAT_23."
+    },
+    {
+      "id": "STRAT_42",
+      "role": "Vola-Expansion (4h, BB-Squeeze-Breakout)",
+      "suggested_weight_pct": 16,
+      "why": "Einzige Squeeze-/Vola-Expansions-Logik im Kern. Sie bringt den 4h-Anteil auf rund 41% und diversifiziert stark gegen STRAT_16 (0.07) und STRAT_43 (0.11). Gegenüber dem 8h-Pendant STRAT_74 ist ihr IS-zu-Holdout-Abfall plausibler, sie hat weniger SOL-Konzentration (26.7% statt 37.1%) und korreliert im Schnitt weniger mit dem übrigen Kern. Das Gewicht bleibt reduziert, weil die Korrelation zu STRAT_01 bei 0.49 liegt."
+    },
+    {
+      "id": "STRAT_16",
+      "role": "Volumen-Flow / Dekorrelator (8h, CMF)",
+      "suggested_weight_pct": 15,
+      "why": "Niedrigste durchschnittliche Korrelation im Set (0.241) und nur 0.07 bis 0.15 zu STRAT_42 und STRAT_01. Damit ist STRAT_16 der wertvollste Diversifikator. Wegen der hohen SOL-Konzentration (44.3%) und des deutlichen IS-zu-Holdout-Abfalls (E[R] 0.66 → 0.31) bleibt das Gewicht auf 15% begrenzt."
+    }
+  ],
+  "reserve_or_redundant": [
+    {
+      "id": "STRAT_74",
+      "status": "RESERVE",
+      "why": "Starker Holdout (E[R] +0.513), aber konzeptionell dieselbe Logik wie STRAT_42. Der Einbruch von IS PF 4.06 auf Holdout PF 2.05 deutet auf IS-Überanpassung hin. Dazu kommen SOL 37.1% und hohe Korrelation zu STRAT_69 (0.62) und STRAT_61 (0.54). Erste Wahl, falls STRAT_42 im Live-Betrieb ausfällt."
+    },
+    {
+      "id": "STRAT_23_ALT_STRAT_60",
+      "status": "RESERVE",
+      "why": "Gemeint ist STRAT_60. Sie hat das schwächste t_cl im Set (1.91, also unter 2) und überlappt deutlich mit STRAT_23 (0.42), STRAT_01 (0.41) und STRAT_74 (0.45). Ohne eigenständigen Diversifikationsbeitrag ist sie nur als Reserve für das 8h-Trendbein sinnvoll."
+    },
+    {
+      "id": "STRAT_32",
+      "status": "CAUTION",
+      "why": "Der hohe t_cl (2.74) beruht auf vielen Trades mit dünner Marge (Holdout PF 1.35, E[R] +0.124). Damit reagiert die Strategie am empfindlichsten auf reale Slippage. SOL macht 54.4% aus, die höchste Einzelasset-Konzentration im Set. Sie sollte deshalb ein reines SOL-Beta-Vehikel bleiben und erst nach einer Live-Kostenmessung im Incubator wieder in Betracht kommen."
+    },
+    {
+      "id": "STRAT_61",
+      "status": "REDUNDANT",
+      "why": "Sehr hoch korreliert mit STRAT_69 (0.754) und STRAT_01 (0.663), und die durchschnittliche Korrelation von 0.469 ist die höchste im Set. Holdout-E[R] +0.248 und BTC 37.9% sind schlechter als beim Cluster-Anker STRAT_01. Sie würde nur dasselbe Risiko verdoppeln."
+    },
+    {
+      "id": "STRAT_69",
+      "status": "REDUNDANT",
+      "why": "Korreliert 0.754 mit STRAT_61, 0.633 mit STRAT_01, 0.621 mit STRAT_74 und 0.597 mit STRAT_42, ist also faktisch ein weiterer 4h-Breakout-Klon. Holdout-E[R] +0.291 liegt deutlich unter STRAT_01 und bringt keinen zusätzlichen Nutzen."
+    }
+  ],
+  "portfolio_summary": "Empfohlen ist ein Kern aus 5 Strategien (01/23/43/42/16, Gewichte 25/22/22/16/15) mit rund 41% 4h- und 59% 8h-Anteil. Er vereint drei verschiedene Signal-Familien (Preis-Trend, Volumen-Flow, Vola-Expansion), und die Korrelationen untereinander liegen größtenteils unter 0.5. Die übrigen 5 Strategien sind entweder Klone des 4h-Breakout-Clusters (61, 69, 74) oder statistisch bzw. kostenseitig zu dünn (60, 32). Ehrlicher Hinweis: Diese Auswahl stützt sich selbst auf Holdout-Kennzahlen. Der Holdout ist damit verbraucht, und rund 10 Überlebende aus 74 Tests mit t_cl um 2 sind nur ein schwaches Signal. Deshalb sollte das Portfolio zunächst mit halber Zielgröße im Incubator laufen, mit vorab festgelegten Abbruchkriterien. Kritisch ist auch das Risiko: Alle 10 Strategien sind Long-only-Crypto mit BTC-/SOL-Schwerpunkt, und Holdout-Korrelationen nähern sich im Crash 1. Nötig sind daher ein hartes Portfolio-Beta-Cap (z. B. maximal 1.0x Netto-Krypto-Exposure, maximal 35% Risikobudget pro Einzelasset, SOL über alle Strategien aggregiert), ein Portfolio-Drawdown-Kill-Switch und mittelfristig eine echte Short- oder marktneutrale Komponente."
+}

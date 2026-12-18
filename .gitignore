@@ -17,23 +17,46 @@ mcp_oauth_tokens.json
 gemini_config.json
 telegram_config.json
 notification_config.json
+cloudflare_config.json
+knowledge_base/.positions_api_token
+knowledge_base/.r2_sync_manifest.json
 knowledge_base/gemini_quota.json
+knowledge_base/user_alert_preferences.json
 knowledge_base/user_pos_alert_state.json
+knowledge_base/ai_quota_alert_state.json
+knowledge_base/ai_quota_state.json
+knowledge_base/gemini_execution_log.json
+knowledge_base/tv_client_registration.json
+knowledge_base/user_positions.json
+knowledge_base/user_positions_history.json
+knowledge_base/autonomous_portfolio.json
+knowledge_base/trade_memory.json
+knowledge_base/live_watchlists.json
 knowledge_base/signal_state.json
 knowledge_base/tv_mcp_state.json
+dashboard/*.json
+dashboard/charts/
+dashboard/test_auth.html
+_pages/
+!dashboard/manifest.json
 *.pem
 *.key
 
 # Temporary Cache & Logs
 *.log
+*.lock
+.*.lock
+*.corrupt.*
+.*.tmp
+*.tmp
 .DS_Store
 .AppleDouble
 .LSOverride
 knowledge_base/ohlcv_cache/*.json
 knowledge_base/backtest_cache/*
+knowledge_base/backtest_cache_quarantine_tr11/
 knowledge_base/parquet_lake/*
 knowledge_base/audit_cache/sp500_1d/
-!knowledge_base/live_watchlists.json
 
 # Browser & Test Profiles
 tradingview_profile/

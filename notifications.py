@@ -38,7 +38,7 @@ DEFAULT_CONFIG = {
         "suppress_cascade_pingpong": True
     },
     "ntfy": {
-        "topic": "bbbdc-trading-alerts",
+        "topic": "",
         "server": "https://ntfy.sh",
         "priority": "high",
         "tags": ["chart_with_upwards_trend", "bell"],
@@ -288,7 +288,7 @@ def detect_signal_changes(current_assets):
     for a in current_assets:
         sym = a["symbol"]
         curr_sig = a.get("signal", "NEUTRAL")
-        curr_score = a.get("score", 50)
+        curr_score = a.get("score") if a.get("score") is not None else 50
         curr_setup = a.get("setup_name", "")
         curr_family = normalize_setup_family(curr_setup)
         curr_price = a.get("price", 0.0)
@@ -296,19 +296,23 @@ def detect_signal_changes(current_assets):
         curr_tp2 = float(a.get("take_profit_2", 0.0))
         primary_tf = a.get("primary_timeframe", "4h")
         eval_by = str(a.get("evaluated_by", "Confluence"))
+        curr_watch = a.get("htf_reversal_watch")
+        curr_watch_key = f"{curr_watch.get('direction')}:{curr_watch.get('timeframe')}" if isinstance(curr_watch, dict) else ""
 
         p_entry = prev_state.get(sym, {})
         old_sig = p_entry.get("signal", "NEUTRAL")
-        old_score = p_entry.get("score", 50)
+        old_score = p_entry.get("score") if p_entry.get("score") is not None else 50
         old_setup = p_entry.get("setup_name", "")
         old_family = p_entry.get("setup_family") or normalize_setup_family(old_setup)
         old_sl = float(p_entry.get("stop_loss", 0.0))
         old_tp2 = float(p_entry.get("take_profit_2", 0.0))
         prev_eval = str(p_entry.get("evaluated_by", ""))
+        old_watch_key = p_entry.get("htf_watch_key", "")
 
         last_notified_at_str = p_entry.get("last_notified_at")
         last_notified_sig = p_entry.get("last_notified_signal", old_sig)
-        last_notified_score = p_entry.get("last_notified_score", old_score)
+        raw_last_notified_score = p_entry.get("last_notified_score")
+        last_notified_score_cmp = raw_last_notified_score if raw_last_notified_score is not None else old_score
         last_notified_family = p_entry.get("last_notified_family", old_family)
 
         hours_since_alert = 999.0
@@ -431,7 +435,7 @@ def detect_signal_changes(current_assets):
         signal_changed = (curr_sig != old_sig) and not is_cascade_bounce
 
         # Setup- und Score-Kriterien prüfen
-        score_diff = abs(curr_score - last_notified_score)
+        score_diff = abs(curr_score - last_notified_score_cmp)
         score_jump = score_diff >= min_score_jump
         family_changed = (curr_family != old_family) and curr_family not in ("UNKNOWN", "WAITING_OBSERVATION")
         text_changed = (curr_setup != old_setup)
@@ -441,7 +445,7 @@ def detect_signal_changes(current_assets):
         tp_shifted = (old_tp2 > 0 and abs(curr_tp2 - old_tp2) / old_tp2 >= 0.06)
 
         # 85% A+ Schwellenwert-Übertritt
-        threshold_crossed = (last_notified_score < 85 and curr_score >= 85)
+        threshold_crossed = (last_notified_score_cmp < 85 and curr_score >= 85)
 
         notify_this_asset = False
         change_type = None
@@ -477,6 +481,10 @@ def detect_signal_changes(current_assets):
         if is_cascade_bounce:
             notify_this_asset = False
 
+        if not notify_this_asset and curr_watch_key and curr_watch_key != old_watch_key:
+            notify_this_asset = True
+            change_type = "HTF_REVERSAL_WATCH"
+
         new_state[sym] = {
             "symbol": sym,
             "name": a["name"],
@@ -492,10 +500,11 @@ def detect_signal_changes(current_assets):
             "timeframe_label": a.get("timeframe_label", "4h Core Swing"),
             "holding_period": a.get("holding_period", "2–5 Tage"),
             "evaluated_by": eval_by,
+            "htf_watch_key": curr_watch_key,
             "updated_at": now_iso,
             "last_notified_at": now_iso if notify_this_asset else last_notified_at_str,
             "last_notified_signal": curr_sig if notify_this_asset else last_notified_sig,
-            "last_notified_score": curr_score if notify_this_asset else last_notified_score,
+            "last_notified_score": curr_score if notify_this_asset else raw_last_notified_score,
             "last_notified_family": curr_family if notify_this_asset else last_notified_family
         }
 
@@ -513,7 +522,9 @@ def detect_signal_changes(current_assets):
             elif sl_shifted or tp_shifted:
                 change_reason = f"Risiko-Update: SL/TP angepasst (SL: {curr_sl:.2f}, TP2: {curr_tp2:.2f})."
             elif change_type == "SCORE_JUMP":
-                change_reason = f"Konfluenz-Veränderung: Score springt von {last_notified_score}% auf {curr_score}% ({primary_reason})."
+                change_reason = f"Konfluenz-Veränderung: Score springt von {last_notified_score_cmp}% auf {curr_score}% ({primary_reason})."
+            elif change_type == "HTF_REVERSAL_WATCH" and isinstance(curr_watch, dict):
+                change_reason = f"HTF Trendwende-Alarm ({curr_watch.get('timeframe')} {curr_watch.get('direction')}): {', '.join(curr_watch.get('factors', []))}."
             else:
                 change_reason = f"Setup-Update: Wechsel auf '{curr_setup}' ({primary_reason})."
 
@@ -538,7 +549,8 @@ def detect_signal_changes(current_assets):
                 "holding_period": a.get("holding_period", "2–5 Tage"),
                 "change_reason": change_reason,
                 "note": a.get("analyst_note", ""),
-                "evaluated_by": eval_by
+                "evaluated_by": eval_by,
+                "htf_reversal_watch": curr_watch
             })
 
     return changes, new_state, is_initial_run
@@ -590,9 +602,19 @@ def format_telegram_change_notification(changes, click_url):
             ev_badge = c.get("evaluator_badge")
             if not ev_badge:
                 ev_raw = str(c.get("evaluated_by", ""))
-                if "gemini-3.8" in ev_raw or "pro" in ev_raw.lower():
+                ev_raw_l = ev_raw.lower()
+                if "gemini-4-hydrogen" in ev_raw_l:
+                    if "[high]" in ev_raw_l or "(high)" in ev_raw_l:
+                        ev_badge = "🤖 Gemini 4 Hydrogen (High)"
+                    elif "[medium]" in ev_raw_l or "(medium)" in ev_raw_l:
+                        ev_badge = "🤖 Gemini 4 Hydrogen (Med)"
+                    elif "[low]" in ev_raw_l or "(low)" in ev_raw_l:
+                        ev_badge = "⚡ Gemini 4 Hydrogen (Low)"
+                    else:
+                        ev_badge = "🤖 Gemini 4 Hydrogen"
+                elif "gemini-3.8" in ev_raw_l or "pro" in ev_raw_l:
                     ev_badge = "🤖 Gemini 3.8 Pro"
-                elif "gemini" in ev_raw:
+                elif "gemini" in ev_raw_l:
                     ev_badge = "⚡ Gemini Flash"
                 else:
                     ev_badge = "📐 Quantitative Engine"
@@ -658,6 +680,21 @@ def format_telegram_change_notification(changes, click_url):
             action_buttons.append([
                 {"text": f"➕ {ticker} Trade mit 1 Klick anlegen", "callback_data": f"wiz_adopt:{sym}"}
             ])
+
+        elif c.get("change_type") == "HTF_REVERSAL_WATCH" and isinstance(c.get("htf_reversal_watch"), dict):
+            hw = c["htf_reversal_watch"]
+            w_dir = hw.get("direction", "LONG")
+            w_tf = hw.get("timeframe", "1D")
+            w_fac = ", ".join(hw.get("factors") or [])
+            w_dist = hw.get("ema233_distance_pct", 0.0)
+            w_inv = hw.get("invalidation_level", 0.0)
+            lines.append("━━━━━━━━━━━━━━━━━━━━━━━━━━━━")
+            lines.append(f"🔭 <b>HTF REVERSAL WATCH (Stufe 1): {w_tf} {w_dir}</b>")
+            lines.append(f"📈 <b>{name}</b> (<code>{ticker}</code>) · <i>{c.get('category', 'Asset')}</i>")
+            lines.append(f"🧩 <b>Faktoren:</b> {w_fac}")
+            lines.append(f"📏 <b>EMA233-Abstand:</b> <code>{w_dist:+.1f}%</code> · <b>Invalidierung:</b> <code>{w_inv} {curr}</code>")
+            lines.append("<i>Hinweis: Frühwarnung auf großer Zeitskala (Auto-Trade wartet auf EMA233/4h-Bestätigung).</i>")
+            lines.append("")
 
         else:
             # Neutralisierung

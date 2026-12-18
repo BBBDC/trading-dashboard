@@ -1,0 +1,83 @@
+{
+  "is_val_2006_2019": {
+    "metrics_1x": {
+      "trades": 799,
+      "wr": 48.6,
+      "pf": 1.354,
+      "exp_r": 0.1907,
+      "total_r": 152.35,
+      "max_dd_r": 61.59,
+      "t_clustered": 2.64,
+      "boot_p": 0.0175,
+      "boot_ci95": [
+        0.0215,
+        0.3633
+      ],
+      "long_trades": 799,
+      "long_total_r": 152.35,
+      "short_trades": 0,
+      "short_total_r": 0
+    },
+    "metrics_2x_exp_r": 0.171,
+    "monte_carlo": {
+      "n_trades": 799,
+      "n_sim": 5000,
+      "observed_mdd_r": 61.59,
+      "mc_mdd_p50_r": 16.03,
+      "mc_mdd_p95_r": 24.65,
+      "mc_mdd_p99_r": 30.48,
+      "risk_of_dd_pct": {
+        "10R": 99.14,
+        "15R": 61.22,
+        "20R": 18.66
+      }
+    },
+    "outlier_stress": {
+      "removed_top_trades": 40,
+      "trimmed_exp_r": 0.0799,
+      "trimmed_total_r": 60.65
+    },
+    "matched_random_long_exp_r": 0.1843,
+    "gate_pass": true
+  },
+  "exploratory_2020_2023": {
+    "trades": 315,
+    "wr": 45.4,
+    "pf": 1.186,
+    "exp_r": 0.1118,
+    "total_r": 35.23,
+    "max_dd_r": 55.27,
+    "t_clustered": 0.88,
+    "boot_p": 0.207,
+    "boot_ci95": [
+      -0.1959,
+      0.3994
+    ],
+    "long_trades": 315,
+    "long_total_r": 35.23,
+    "short_trades": 0,
+    "short_total_r": 0
+  },
+  "holdout_2024_2026": {
+    "status": "OPENED",
+    "holdout_1x": {
+      "trades": 204,
+      "wr": 52.5,
+      "pf": 1.516,
+      "exp_r": 0.2777,
+      "total_r": 56.65,
+      "max_dd_r": 15.22,
+      "t_clustered": 2.1,
+      "boot_p": 0.0235,
+      "boot_ci95": [
+        0.0059,
+        0.5884
+      ],
+      "long_trades": 204,
+      "long_total_r": 56.65,
+      "short_trades": 0,
+      "short_total_r": 0
+    },
+    "holdout_2x_exp_r": 0.2593
+  }
+}

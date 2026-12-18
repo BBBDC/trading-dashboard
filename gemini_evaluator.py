@@ -26,17 +26,33 @@ AGY_BIN = Path("/home/admin/.local/bin/agy")
 DEFAULT_CONFIG = {
     "enabled": True,
     "primary_model": "gemini-4-hydrogen",
-    "primary_effort": "medium",
+    "primary_effort": "high",
     "deep_dive_model": "gemini-4-neon",
-    "deep_dive_effort": "high",
+    "deep_dive_effort": "medium",
     "fallback_model": "gemini-4-hydrogen",
     "fallback_effort": "low",
     "use_pro_subscription": True,
     "api_key": "",
     "temperature": 0.2,
     "batch_size": 2,
-    "timeout_seconds": 45,
-    "comment": "Google AI Pro: 1. gemini-4-hydrogen (Medium via agy CLI) -> 2. gemini-4-hydrogen (Low via agy CLI) -> 3. Math-Core"
+    "max_high_candidates": 20,
+    "max_ai_candidates": 36,
+    "timeout_seconds": 90,
+    "fallback_timeout_seconds": 35,
+    "quota_throttle_medium_pct": 60.0,
+    "quota_throttle_low_pct": 80.0,
+    "quota_hard_stop_pct": 98.0,
+    "weekly_budget_5h_pct": 400.0,
+    "weekly_throttle_p1_medium_pct": 55.0,
+    "weekly_throttle_p1_low_pct": 75.0,
+    "weekly_throttle_high_prio_medium_pct": 75.0,
+    "weekly_throttle_high_prio_low_pct": 90.0,
+    "weekly_hard_stop_pct": 96.0,
+    "weekly_pacing_ratio_threshold": 1.35,
+    "weekly_pacing_min_used_pct": 30.0,
+    "weekly_pacing_min_lead_pct": 12.0,
+    "cascade_fallback_to_math": True,
+    "comment": "Google AI Pro (Smart Funnel + 2D-Governance): 1. gemini-4-hydrogen (High via agy CLI, dynamische 5h + Wochen/Pacing 2D-Governance) -> 2. gemini-4-hydrogen (Low Failover) -> 3. Math-Core"
 }
 
 
@@ -128,8 +144,8 @@ def call_gemini_via_pro_cli(prompt, model=None, effort=None, timeout=None):
 
     conf = load_config()
     cli_model = model or conf.get("primary_model", "gemini-4-hydrogen")
-    cli_effort = effort or conf.get("primary_effort", "medium")
-    timeout = timeout or conf.get("timeout_seconds", 45)
+    cli_effort = effort or conf.get("primary_effort", "high")
+    timeout = timeout or conf.get("timeout_seconds", 90)
 
     cmd = [
         str(AGY_BIN),
@@ -317,16 +333,23 @@ Antworte AUSSCHLIESSLICH im folgenden JSON-Format:
   "summary_text": "Prägnanter Lernsatz für das Gedächtnis (1-2 Sätze)"
 }}
 """
-    # 1. Google AI Pro CLI mit Deep-Dive Modell (gemini-4-neon high)
+    # 1. Google AI Pro CLI mit Deep-Dive Modell (gemini-4-neon + 2D-Quota-Schutz)
     conf = load_config()
     deep_model = conf.get("deep_dive_model", "gemini-4-neon")
-    deep_effort = conf.get("deep_dive_effort", "high")
-    try:
-        res, err = call_gemini_via_pro_cli(prompt, model=deep_model, effort=deep_effort, timeout=45)
-        if res and isinstance(res, dict) and "driver" in res:
-            return res
-    except Exception:
-        pass
+    deep_effort = conf.get("deep_dive_effort", "medium")
+    eff_used = resolve_dynamic_neon_effort(deep_effort, conf=conf)
+    if eff_used:
+        try:
+            res, err = call_gemini_via_pro_cli(prompt, model=deep_model, effort=eff_used, timeout=45)
+            if res and isinstance(res, dict) and "driver" in res:
+                try:
+                    from gemini_quota_tracker import record_pro_cli_request
+                    record_pro_cli_request(model=deep_model, effort=eff_used, source="post_mortem")
+                except Exception:
+                    pass
+                return res
+        except Exception:
+            pass
 
     # 3. Deterministischer Fallback
     if verdict == "WIN":
@@ -412,16 +435,23 @@ Antworte AUSSCHLIESSLICH im folgenden JSON-Format:
   ]
 }}
 """
-    # 1. Google AI Pro CLI mit Deep-Dive Modell (gemini-4-neon high)
+    # 1. Google AI Pro CLI mit Deep-Dive Modell (gemini-4-neon + 2D-Quota-Schutz)
     conf = load_config()
     deep_model = conf.get("deep_dive_model", "gemini-4-neon")
-    deep_effort = conf.get("deep_dive_effort", "high")
-    try:
-        res, err = call_gemini_via_pro_cli(prompt, model=deep_model, effort=deep_effort, timeout=45)
-        if res and isinstance(res, dict) and "trade_evaluations" in res:
-            return res
-    except Exception:
-        pass
+    deep_effort = conf.get("deep_dive_effort", "medium")
+    eff_used = resolve_dynamic_neon_effort(deep_effort, conf=conf)
+    if eff_used:
+        try:
+            res, err = call_gemini_via_pro_cli(prompt, model=deep_model, effort=eff_used, timeout=45)
+            if res and isinstance(res, dict) and "trade_evaluations" in res:
+                try:
+                    from gemini_quota_tracker import record_pro_cli_request
+                    record_pro_cli_request(model=deep_model, effort=eff_used, source="post_mortem_batch")
+                except Exception:
+                    pass
+                return res
+        except Exception:
+            pass
 
     # 3. Deterministischer Fallback
     evals = []
@@ -612,6 +642,259 @@ Antworte AUSSCHLIESSLICH im folgenden JSON-Format:
         return None
 
 
+def audit_portfolio_trade_post_mortem_with_opus(trade_data, gemini_eval=None):
+    """
+    Vorschlag D: Tiefgehendes Claude Opus 5.5 Kausalitäts-Post-Mortem für jeden
+    abgeschlossenen Trade des Haupt-KI-Portfolios (autonomous_portfolio.json).
+    """
+    if not CLAUDE_BIN.exists() or not isinstance(trade_data, dict):
+        return None
+
+    sym = trade_data.get("symbol", "")
+    name = trade_data.get("name", sym)
+    direction = trade_data.get("direction", "LONG")
+    category = trade_data.get("category", "Asset")
+    setup = trade_data.get("setup_name", "High-Conviction Confluence")
+    entry_p = float(trade_data.get("entry_price", 0.0) or 0.0)
+    exit_p = float(trade_data.get("exit_price", entry_p) or entry_p)
+    sl = float(trade_data.get("initial_stop_loss", trade_data.get("stop_loss", 0.0)) or 0.0)
+    tp1 = float(trade_data.get("take_profit_1", 0.0) or 0.0)
+    tp2 = float(trade_data.get("take_profit_2", 0.0) or 0.0)
+    days = float(trade_data.get("holding_days", 0.0) or 0.0)
+    lev = int(trade_data.get("leverage", 1) or 1)
+    raw_pnl = float(trade_data.get("realized_pnl_pct", 0.0) or 0.0)
+    lev_pnl = float(trade_data.get("realized_pnl_leveraged_pct", 0.0) or 0.0)
+    r_pnl = float(trade_data.get("realized_r", 0.0) or 0.0)
+    exit_reason = str(trade_data.get("exit_reason", ""))
+    entry_reason = str(trade_data.get("entry_reason", ""))
+    highest = float(trade_data.get("highest_price", entry_p) or entry_p)
+    lowest = float(trade_data.get("lowest_price", entry_p) or entry_p)
+
+    gem_driver = gemini_eval.get("driver", "") if isinstance(gemini_eval, dict) else ""
+    gem_rule = gemini_eval.get("actionable_rule", "") if isinstance(gemini_eval, dict) else ""
+    verdict = trade_data.get("result") or ("WIN" if r_pnl > 0 else ("LOSS" if r_pnl < 0 else "BREAKEVEN"))
+
+    prompt = f"""Du bist Claude Opus 5.5, quantitativer Chef-Auditor des autonomen High-Conviction KI-Portfolios.
+Führe ein schonungsloses institutionelles Kausalitäts-Post-Mortem für diesen soeben geschlossenen Portfolio-Trade durch:
+
+- Asset: {name} ({sym}) | Sektor: {category} | Richtung: {direction} | Hebel: {lev}x
+- Setup: {setup} | Score: {trade_data.get('score', 0)}%
+- Einstieg: {entry_p:,.4f} am {trade_data.get('entry_time', '')}
+  Begründung: {entry_reason}
+- Initial-SL: {sl:,.4f} | TP1: {tp1:,.4f} | TP2: {tp2:,.4f}
+- Ausstieg: {exit_p:,.4f} am {trade_data.get('exit_time', '')} nach {days:.1f} Tagen
+- Tiefst-/Höchstkurs während Trade: {lowest:,.4f} / {highest:,.4f}
+- Realisiertes Ergebnis: {verdict} ({r_pnl:+.2f}R | {raw_pnl:+.2f}% Basis | {lev_pnl:+.2f}% gehebelt)
+- Ausstiegsgrund: {exit_reason}
+- Gemini-Erstanalyse: Driver='{gem_driver}' | Regel='{gem_rule}'
+
+AUFTRAG:
+1. Analysiere die echte Kausalität (war das Setup strukturell valide, war SL/TP-Geometrie realistisch für diesen Asset-Typ, oder gab es Makro-/Regime-Fehler?).
+2. Formuliere eine präzise, quantitativ umsetzbare Verbesserungsregel für das Portfolio-Gedächtnis.
+
+Antworte AUSSCHLIESSLICH mit einem validen JSON-Objekt:
+{{
+  "model": "Claude Opus 5.5",
+  "verdict": "{verdict}",
+  "anomaly_type": "PORTFOLIO_POST_MORTEM",
+  "causal_driver": "Prägnante 1-Satz Kausalitäts-Ursache",
+  "structural_breakdown": "Detaillierte Bewertung von HTF-Kontext, Timing und Verlauf (1-2 Sätze)",
+  "sl_tp_geometry_review": "Waren SL/TP1/TP2 und Haltedauer für die Asset-Klasse optimal kalibriert? (1 Satz)",
+  "opus_actionable_rule": "Konkrete, direkt prüfbare Systemregel für künftige Portfolio-Trades"
+}}
+"""
+    try:
+        cmd = [str(CLAUDE_BIN), "-p", "--model", "opus", "--effort", "high", prompt]
+        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
+        out = (proc.stdout or "").strip()
+        if "5-hour limit" in out or "rate limit" in out.lower() or "5-hour limit" in (proc.stderr or ""):
+            return None
+        import re
+        m_json = re.search(r"\{.*\}", out, re.DOTALL)
+        if m_json:
+            res = json.loads(m_json.group(0))
+            if isinstance(res, dict) and res.get("causal_driver"):
+                res.setdefault("model", "Claude Opus 5.5")
+                res.setdefault("verdict", verdict)
+                res.setdefault("anomaly_type", "PORTFOLIO_POST_MORTEM")
+                return res
+        return None
+    except Exception:
+        return None
+
+
+def _extract_compact_mtf_snapshot(live_asset):
+    """Extrahiert kompakte Multi-Timeframe-Kennzahlen (1h/4h/1D/1W) aus einem db_assets-Eintrag."""
+    if not isinstance(live_asset, dict):
+        return {}
+    tfs = live_asset.get("timeframes") or {}
+    snap = {
+        "price": live_asset.get("price"),
+        "signal": live_asset.get("signal"),
+        "score": live_asset.get("score"),
+        "macro_headwind": live_asset.get("macro_headwind", False),
+    }
+    for tf_name in ("1h", "4h", "1D", "1W"):
+        tf_data = tfs.get(tf_name) or live_asset.get(tf_name)
+        if isinstance(tf_data, dict) and tf_data:
+            snap[tf_name] = {
+                "trend": tf_data.get("trend"),
+                "rsi": tf_data.get("rsi"),
+                "channel_position": tf_data.get("channel_position"),
+                "in_buy_pocket": tf_data.get("in_buy_pocket", False),
+                "in_sell_pocket": tf_data.get("in_sell_pocket", False),
+                "vsa_ratio": tf_data.get("vsa_ratio"),
+                "divergences": tf_data.get("divergences") or tf_data.get("divs") or [],
+                "active_signals": tf_data.get("active_signals") or [],
+                "rfe_basis": tf_data.get("rfe_basis"),
+            }
+    return snap
+
+
+def audit_open_positions_with_opus(active_trades, db_map, portfolio_context="KI_PORTFOLIO"):
+    """
+    Vorschlag C: Täglicher Claude Opus 5.5 'In-Flight Exit-Doctor'.
+    Prüft laufende Positionen gegen aktuelle Multi-Timeframe-Struktur, SL/TP1-Realismus
+    und Time-Decay / Opportunitätskosten (gedrosselt auf max. 1 Audit je Position alle 12h/24h).
+    """
+    from datetime import datetime, timezone
+
+    if not active_trades or not CLAUDE_BIN.exists():
+        return {}
+
+    now_dt = datetime.now(timezone.utc)
+    now_iso = now_dt.isoformat()
+    cooldown_hours = 24.0 if portfolio_context == "USER_POSITIONS" else 12.0
+
+    due_trades = []
+    for t in active_trades:
+        if not isinstance(t, dict):
+            continue
+        prev = t.get("opus_inflight_audit")
+        if isinstance(prev, dict) and prev.get("audited_at"):
+            try:
+                prev_dt = datetime.fromisoformat(str(prev["audited_at"]).replace("Z", "+00:00"))
+                if prev_dt.tzinfo is None:
+                    prev_dt = prev_dt.replace(tzinfo=timezone.utc)
+                hrs_since = (now_dt - prev_dt).total_seconds() / 3600.0
+                h_days = float(t.get("holding_days", 0.0) or 0.0)
+                health = t.get("health_status", "HEALTHY")
+                if hrs_since < cooldown_hours and not (health == "CAUTION" and hrs_since >= 4.0) and not (h_days >= 10.0 and hrs_since >= 12.0):
+                    continue
+            except Exception:
+                pass
+        due_trades.append(t)
+
+    if not due_trades:
+        return {}
+
+    positions_payload = []
+    for t in due_trades:
+        sym = t.get("symbol", "")
+        live_asset = db_map.get(sym)
+        if not live_asset and ":" in sym:
+            tick = sym.split(":")[-1]
+            for k, v in db_map.items():
+                if k.endswith(f":{tick}") or k == tick:
+                    live_asset = v
+                    break
+        positions_payload.append({
+            "trade_id": t.get("trade_id") or t.get("id") or sym,
+            "symbol": sym,
+            "name": t.get("name", sym),
+            "category": t.get("category", ""),
+            "direction": t.get("direction", "LONG"),
+            "horizon": t.get("horizon", "CORE_SWING"),
+            "entry_price": t.get("entry_price"),
+            "current_price": t.get("current_price"),
+            "stop_loss": t.get("stop_loss"),
+            "take_profit_1": t.get("take_profit_1") or t.get("take_profit"),
+            "take_profit_2": t.get("take_profit_2") or t.get("take_profit"),
+            "holding_days": t.get("holding_days", 0.0),
+            "unrealized_pnl_pct": t.get("unrealized_pnl_pct", t.get("pnl_pct", 0.0)),
+            "unrealized_pnl_leveraged_pct": t.get("unrealized_pnl_leveraged_pct", t.get("pnl_leveraged_pct", 0.0)),
+            "tp1_partial_closed": bool(t.get("tp1_partial_closed") or t.get("tp1_hit")),
+            "health_status": t.get("health_status", "HEALTHY"),
+            "mtf_snapshot": _extract_compact_mtf_snapshot(live_asset),
+        })
+
+    prompt = f"""Du bist Claude Opus 5.5, der institutionelle In-Flight Risikomanager ("Exit-Doctor") des Trading-Systems.
+Kontext: {portfolio_context}
+Analysiere diese offenen Positionen anhand der aktuellen Multi-Timeframe-Struktur (1h/4h/1D/1W), Realitätsnähe von TP1/SL und möglicher Time-Decay-Stagnation:
+
+OFFENE POSITIONEN:
+{json.dumps(positions_payload, ensure_ascii=False, indent=2)}
+
+ENTSCHEIDUNGSREGELN FÜR `verdict`:
+- "HOLD": Setup und Struktur vollständig intakt, SL/TP1 sinnvoll kalibriert.
+- "TIGHTEN_SL": Position im Gewinn oder kritische Gegen-Divergenz -> Stop-Loss enger nachziehen (nur in risiko-reduzierender Richtung!). Gib `recommended_sl` als Zahl an.
+- "ADJUST_TP1": Ursprüngliches TP1 ist unrealistisch weit oder liegt hinter einem massiven HTF-Widerstand/Orderblock -> gib ein realistischeres `recommended_tp1` als Zahl an.
+- "CLOSE_TIME_DECAY": Position stagniert zu lange (> 10–14 Tage ohne TP1-Fortschritt) oder Momentum ist eingeschlafen -> Gewinne mitnehmen und Kapital/Cluster-Slot freigeben.
+- "CLOSE_STRUCTURE_BREAK": Übergeordnete Struktur (4h/1D) kippt deutlich gegen die Position -> sofortiger Ausstieg vor SL-Treffer.
+
+Antworte AUSSCHLIESSLICH mit einem validen JSON-Objekt:
+{{
+  "model": "Claude Opus 5.5",
+  "audits": [
+    {{
+      "trade_id": "exakte trade_id aus Input",
+      "symbol": "exaktes symbol aus Input",
+      "verdict": "HOLD" | "TIGHTEN_SL" | "ADJUST_TP1" | "CLOSE_TIME_DECAY" | "CLOSE_STRUCTURE_BREAK",
+      "recommended_sl": null,
+      "recommended_tp1": null,
+      "diagnosis": "Prägnante deutsche Diagnose (1-2 Sätze)"
+    }}
+  ]
+}}
+"""
+    valid_verdicts = {"HOLD", "TIGHTEN_SL", "ADJUST_TP1", "CLOSE_TIME_DECAY", "CLOSE_STRUCTURE_BREAK"}
+    try:
+        cmd = [str(CLAUDE_BIN), "-p", "--model", "opus", "--effort", "high", prompt]
+        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=65)
+        out = (proc.stdout or "").strip()
+        if "5-hour limit" in out or "rate limit" in out.lower() or "5-hour limit" in (proc.stderr or ""):
+            return {}
+        import re
+        m_json = re.search(r"\{.*\}", out, re.DOTALL)
+        if not m_json:
+            return {}
+        parsed = json.loads(m_json.group(0))
+        results = {}
+        for row in (parsed.get("audits") or []):
+            if not isinstance(row, dict):
+                continue
+            verdict = str(row.get("verdict", "HOLD")).upper().strip()
+            if verdict not in valid_verdicts:
+                verdict = "HOLD"
+            rec_sl = row.get("recommended_sl")
+            rec_tp1 = row.get("recommended_tp1")
+            try:
+                rec_sl = float(rec_sl) if rec_sl is not None else None
+            except (TypeError, ValueError):
+                rec_sl = None
+            try:
+                rec_tp1 = float(rec_tp1) if rec_tp1 is not None else None
+            except (TypeError, ValueError):
+                rec_tp1 = None
+            audit_obj = {
+                "model": "Claude Opus 5.5",
+                "audited_at": now_iso,
+                "verdict": verdict,
+                "recommended_sl": rec_sl,
+                "recommended_tp1": rec_tp1,
+                "diagnosis": str(row.get("diagnosis", "")).strip() or f"Opus In-Flight Check: {verdict}",
+            }
+            tid = row.get("trade_id")
+            rsym = row.get("symbol")
+            if tid:
+                results[str(tid)] = audit_obj
+            if rsym:
+                results[str(rsym)] = audit_obj
+        return results
+    except Exception:
+        return {}
+
+
 def build_analysis_prompt(assets_batch):
     try:
         from portfolio_engine import get_memory_summary_for_ai_prompt
@@ -700,16 +983,20 @@ _health_cache = {
 def probe_key_pool_model_38_health(timeout=3.5):
     """
     Health-Check für die KI-Engine.
-    Bestätigt den aktiven Google AI Pro CLI Status für gemini-4-hydrogen (Medium).
+    Bestätigt den aktiven Google AI Pro CLI Status dynamisch anhand der Konfiguration.
     """
     now = time.time()
     if now - _health_cache["last_checked"] < 120:
         return _health_cache["model_38_healthy"], _health_cache["message"]
 
+    conf = load_config()
+    primary_model = conf.get("primary_model", "gemini-4-hydrogen")
+    primary_effort = str(conf.get("primary_effort", "high")).capitalize()
+
     _health_cache["last_checked"] = now
     _health_cache["model_38_healthy"] = True
-    _health_cache["message"] = "Google AI Pro CLI aktiv & einsatzbereit (gemini-4-hydrogen Medium)"
-    active_tier = "Google AI Pro CLI (mayer.max.1994@gmail.com · gemini-4-hydrogen Medium)"
+    _health_cache["message"] = f"Google AI Pro CLI aktiv & einsatzbereit ({primary_model} {primary_effort})"
+    active_tier = f"Google AI Pro CLI (mayer.max.1994@gmail.com · {primary_model} {primary_effort})"
 
     try:
         from gemini_quota_tracker import record_health_check
@@ -725,11 +1012,175 @@ def probe_key_pool_model_38_health(timeout=3.5):
     return _health_cache["model_38_healthy"], _health_cache["message"]
 
 
-def evaluate_batch_with_cascade(assets_batch):
+_EFFORT_RANK = {"high": 3, "medium": 2, "low": 1, None: 0}
+_RANK_EFFORT = {3: "high", 2: "medium", 1: "low", 0: None}
+
+
+def resolve_dynamic_neon_effort(requested_effort=None, conf=None, live_quota=None, weekly_status=None):
     """
-    Schlanke, hochperformante Google AI Pro Kaskade:
-    - STUFE 1 (PRIMÄR): Google Pro-Abo via CLI (gemini-4-hydrogen mit Effort 'medium').
-    - STUFE 2 (FAILOVER): Google Pro-Abo via CLI (gemini-4-hydrogen mit Effort 'low').
+    2D-Quota-Schutz für gemini-4-neon Deep-Dive / Post-Mortems:
+    - >= 95% 5h ODER >= 92% Woche -> None (skip CLI, deterministischer Fallback)
+    - >= 75% 5h ODER >= 75% Woche -> maximal 'low'
+    """
+    conf = conf or load_config()
+    req_eff = str(requested_effort or conf.get("deep_dive_effort", "medium")).lower().strip()
+    req_rank = _EFFORT_RANK.get(req_eff, 2)
+
+    live_q = live_quota
+    if live_q is None:
+        try:
+            from gemini_quota_tracker import get_google_pro_live_quota
+            live_q = get_google_pro_live_quota()
+        except Exception:
+            live_q = None
+
+    wk_st = weekly_status
+    if wk_st is None:
+        try:
+            from gemini_quota_tracker import get_gemini_weekly_status
+            wk_st = get_gemini_weekly_status(live_quota=live_q, conf=conf)
+        except Exception:
+            wk_st = None
+
+    five_h_used = float(live_q.get("five_hour_used_pct", 0.0)) if isinstance(live_q, dict) else 0.0
+    w_used = float(wk_st.get("used_pct", 0.0)) if isinstance(wk_st, dict) else 0.0
+
+    if five_h_used >= 95.0 or w_used >= 92.0:
+        return None
+    if five_h_used >= 75.0 or w_used >= 75.0:
+        return _RANK_EFFORT.get(min(req_rank, 1))
+    return _RANK_EFFORT.get(req_rank)
+
+
+def resolve_dynamic_hydrogen_effort(
+    requested_effort=None,
+    conf=None,
+    live_quota=None,
+    priority_tier=1,
+    weekly_status=None,
+):
+    """
+    2D-Governor für gemini-4-hydrogen (kombiniert 5h-Rolling-Limit × 7-Tage-Wochenlimit/Pacing × Funnel-Priorität):
+    - Das strengere Limit (min(5h-Cap, Wochen-Cap)) gewinnt immer!
+    - 5h-Rolling-Schwellen: <60% angefordert, 60-80% medium, 80-98% low, >=98% None (Math-Core)
+    - Wochen-Schwellen (Option C + Pacing):
+      • Pacing-Bremse (>=30% genutzt & Pace >=1.35x & Vorsprung >=12%): Prio 1 auf medium, Prio >=2 bleibt high
+      • 55-75% Woche: Prio 1 auf medium, Prio >=2 (Core/Active/Pilot) bleibt high
+      • 75-90% Woche: Prio >=3 (Open Pos / Active Setup) auf medium, Prio <=2 auf low
+      • 90-96% Woche: Prio >=3 auf low, Prio <=2 -> None (Math-Core Notreserve)
+      • >=96% Woche: Hard-Stopp für alle -> None (Math-Core)
+    """
+    conf = conf or load_config()
+    eff = str(requested_effort or conf.get("primary_effort", "high")).lower().strip()
+    req_rank = _EFFORT_RANK.get(eff, 3)
+    prio = int(priority_tier) if priority_tier is not None else 1
+
+    th_med = float(conf.get("quota_throttle_medium_pct", 60.0))
+    th_low = float(conf.get("quota_throttle_low_pct", 80.0))
+    th_stop = float(conf.get("quota_hard_stop_pct", 98.0))
+
+    live_q = live_quota
+    if live_q is None:
+        try:
+            from gemini_quota_tracker import get_google_pro_live_quota
+            live_q = get_google_pro_live_quota()
+        except Exception:
+            live_q = None
+
+    five_h_used = None
+    rank_5h = req_rank
+    note_5h = None
+    if isinstance(live_q, dict):
+        five_h_used = float(live_q.get("five_hour_used_pct", 0.0))
+        rem_pct = float(live_q.get("five_hour_remaining_pct", max(0.0, 100.0 - five_h_used)))
+        is_multi = bool(live_q.get("is_multi_day_limit", False))
+        if five_h_used >= th_stop or rem_pct <= max(0.5, 100.0 - th_stop):
+            rank_5h = 0
+            note_5h = f"{'Multi-Day' if is_multi else '5h'}-Limit Schutz ({five_h_used:.1f}% >= {th_stop:.0f}%)"
+        elif not is_multi:
+            if five_h_used >= th_low and req_rank > 1:
+                rank_5h = 1
+                note_5h = f"5h-Drosselung {eff}->low ({five_h_used:.1f}%)"
+            elif five_h_used >= th_med and req_rank > 2:
+                rank_5h = 2
+                note_5h = f"5h-Drosselung {eff}->medium ({five_h_used:.1f}%)"
+
+    wk_st = weekly_status
+    if wk_st is None:
+        try:
+            from gemini_quota_tracker import get_gemini_weekly_status
+            wk_st = get_gemini_weekly_status(live_quota=live_q, conf=conf)
+        except Exception:
+            wk_st = None
+
+    rank_week = req_rank
+    note_week = None
+    if isinstance(wk_st, dict):
+        w_used = float(wk_st.get("used_pct", 0.0))
+        w_stop = float(conf.get("weekly_hard_stop_pct", 96.0))
+        w_hp_low = float(conf.get("weekly_throttle_high_prio_low_pct", 90.0))
+        w_hp_med = float(conf.get("weekly_throttle_high_prio_medium_pct", 75.0))
+        w_p1_low = float(conf.get("weekly_throttle_p1_low_pct", 75.0))
+        w_p1_med = float(conf.get("weekly_throttle_p1_medium_pct", 55.0))
+        is_pacing = bool(wk_st.get("is_pacing_ahead", False))
+        pace_ratio = float(wk_st.get("pace_ratio", 1.0))
+
+        if w_used >= w_stop:
+            rank_week = 0
+            note_week = f"Wochen-Hard-Stopp ({w_used:.1f}% >= {w_stop:.0f}%)"
+        elif w_used >= w_hp_low:
+            if prio >= 3:
+                if req_rank > 1:
+                    rank_week = 1
+                    note_week = f"Wochen-Notreserve (Prio>=3 auf low, {w_used:.1f}%)"
+            else:
+                rank_week = 0
+                note_week = f"Wochen-Notreserve (Prio<=2 -> Math-Core, {w_used:.1f}%)"
+        elif w_used >= w_hp_med:
+            if prio >= 3:
+                if req_rank > 2:
+                    rank_week = 2
+                    note_week = f"Wochen-Schonung (Prio>=3 auf medium, {w_used:.1f}%)"
+            else:
+                if req_rank > 1:
+                    rank_week = 1
+                    note_week = f"Wochen-Schonung (Prio<=2 auf low, {w_used:.1f}%)"
+        elif w_used >= w_p1_low and prio <= 2:
+            if req_rank > 1:
+                rank_week = 1
+                note_week = f"Wochen-Schonung (Prio<=2 auf low, {w_used:.1f}%)"
+        elif w_used >= w_p1_med:
+            if prio <= 1 and req_rank > 2:
+                rank_week = 2
+                note_week = f"Wochen-Budget ({w_used:.1f}% -> Prio 1 auf medium)"
+        elif is_pacing and prio <= 1 and req_rank > 2:
+            rank_week = 2
+            note_week = f"Wochen-Pacing {w_used:.1f}% ({pace_ratio:.2f}x Soll -> Prio 1 auf medium)"
+
+    final_rank = min(rank_5h, rank_week)
+    final_eff = _RANK_EFFORT.get(final_rank)
+
+    if final_rank >= req_rank and final_rank > 0:
+        return final_eff, five_h_used, None
+
+    if rank_5h < rank_week:
+        final_note = note_5h
+    elif rank_week < rank_5h:
+        final_note = note_week
+    else:
+        if note_5h and note_week:
+            final_note = f"{note_5h} & {note_week}"
+        else:
+            final_note = note_5h or note_week
+
+    return final_eff, five_h_used, final_note
+
+
+def evaluate_batch_with_cascade(assets_batch, effort_override=None, priority_tier=None):
+    """
+    Google AI Pro Kaskade mit 2D Smart-Quota-Drosselung (5h + Woche/Pacing):
+    - STUFE 1 (PRIMÄR): Google Pro-Abo via CLI (gemini-4-hydrogen mit Effort 'high' bzw. dynamischer Drosselung).
+    - STUFE 2 (FAILOVER): Google Pro-Abo via CLI (gemini-4-hydrogen mit Effort 'low') bei Nicht-Quota-Fehlern.
     - STUFE 3 (SAFETY NET): Quantitative Confluence Math-Engine (SMC, Wyckoff VSA, Golden Pocket).
     """
     conf = load_config()
@@ -737,99 +1188,164 @@ def evaluate_batch_with_cascade(assets_batch):
         return None, "KI-Auswertung in gemini_config.json deaktiviert", "disabled"
 
     primary_model = conf.get("primary_model", "gemini-4-hydrogen")
-    primary_effort = conf.get("primary_effort", "medium")
+    primary_effort = conf.get("primary_effort", "high")
     fallback_model = conf.get("fallback_model", "gemini-4-hydrogen")
     fallback_effort = conf.get("fallback_effort", "low")
-    timeout = conf.get("timeout_seconds", 45)
+    timeout = int(conf.get("timeout_seconds", 90))
+    fallback_timeout = int(conf.get("fallback_timeout_seconds", 35))
     use_pro_sub = conf.get("use_pro_subscription", True)
 
-    prompt = build_analysis_prompt(assets_batch)
-    assets_symbols = [a.get("symbol", "") for a in assets_batch if isinstance(a, dict)]
+    if priority_tier is None:
+        priority_tier = max(
+            (int(a.get("_priority_tier", 1)) for a in (assets_batch or []) if isinstance(a, dict)),
+            default=1,
+        )
+
+    clean_batch = [
+        {k: v for k, v in item.items() if not str(k).startswith("_")}
+        if isinstance(item, dict) else item
+        for item in (assets_batch or [])
+    ]
+    prompt = build_analysis_prompt(clean_batch)
+    assets_symbols = [a.get("symbol", "") for a in clean_batch if isinstance(a, dict)]
+    requested_effort = str(effort_override or primary_effort).lower().strip()
+    eff1 = requested_effort
     outcome1 = "ERROR"
     dur1 = 0.0
     err1 = None
 
+    try:
+        from gemini_quota_tracker import record_pro_cli_request, record_gemini_execution_event
+    except Exception:
+        record_pro_cli_request = None
+        record_gemini_execution_event = None
+
     # =========================================================================
-    # STUFE 1: Google AI Pro CLI mit gemini-4-hydrogen (Effort: medium)
+    # STUFE 1: Google AI Pro CLI mit gemini-4-hydrogen (Effort: high / dynamisch)
     # =========================================================================
     if use_pro_sub:
-        try:
-            from gemini_quota_tracker import is_pro_quota_available, record_pro_cli_request, record_gemini_execution_event
-            pro_allowed = is_pro_quota_available()
-        except Exception:
-            pro_allowed = True
-            record_gemini_execution_event = None
-
-        if pro_allowed:
-            print(f" (Stufe 1: Google AI Pro CLI {primary_model} [{primary_effort}])...", end="", flush=True)
-            t0 = time.time()
-            res, err = call_gemini_via_pro_cli(prompt, model=primary_model, effort=primary_effort, timeout=timeout)
-            dur1 = time.time() - t0
-            if res and isinstance(res, list) and len(res) > 0:
+        eff1, _, throttle_note = resolve_dynamic_hydrogen_effort(
+            requested_effort, conf=conf, priority_tier=priority_tier
+        )
+        if eff1 is None:
+            err1 = throttle_note or "Google 5h/Wochen-Limit erreicht"
+            if record_gemini_execution_event:
                 try:
-                    record_pro_cli_request()
+                    record_gemini_execution_event(
+                        tier="Stufe 1 (Pro CLI)",
+                        model=f"{primary_model} ({requested_effort})",
+                        outcome="5H_LIMIT_HIT",
+                        duration_seconds=0.0,
+                        assets=assets_symbols,
+                        fallback_used="Stufe 3 (Quantitative Math-Core)",
+                        error_message=err1
+                    )
                 except Exception:
                     pass
-                if record_gemini_execution_event:
-                    try:
-                        record_gemini_execution_event(
-                            tier="Stufe 1 (Pro CLI)",
-                            model=f"{primary_model} ({primary_effort})",
-                            outcome="SUCCESS",
-                            duration_seconds=dur1,
-                            assets=assets_symbols
-                        )
-                    except Exception:
-                        pass
-                return res, None, f"{primary_model} [{primary_effort}]"
+            print(f" [🛡️ {err1} -> direkt Stufe 3 Math-Core]...", end="", flush=True)
+            return None, err1, "quantitative_confluence [Math Core]"
 
-            err1 = err
-            outcome1 = "TIMEOUT" if "Timeout" in str(err) else ("HTTP_503_OVERLOAD" if "503" in str(err) else "ERROR")
-            print(f" [Stufe 1 ({err}) -> Failover auf Stufe 2 Low Effort]...", end="", flush=True)
+        if throttle_note:
+            print(f" [🛡️ {throttle_note}]", end="", flush=True)
+
+        if eff1 == "high":
+            eff1_timeout = timeout
+        elif eff1 == "medium":
+            eff1_timeout = min(timeout, 60)
         else:
-            outcome1 = "5H_LIMIT_HIT"
-            err1 = "Google 5h-Limit erreicht"
-            print(f" [Stufe 1 Google 5h-Limit erreicht -> Failover auf Stufe 2 Low Effort]...", end="", flush=True)
+            eff1_timeout = min(timeout, 35)
+
+        print(f" (Stufe 1: Google AI Pro CLI {primary_model} [{eff1}])...", end="", flush=True)
+        t0 = time.time()
+        res, err = call_gemini_via_pro_cli(prompt, model=primary_model, effort=eff1, timeout=eff1_timeout)
+        dur1 = time.time() - t0
+        if res and isinstance(res, list) and len(res) > 0:
+            if record_pro_cli_request:
+                try:
+                    record_pro_cli_request(model=primary_model, effort=eff1, source="market_scan")
+                except Exception:
+                    pass
+            if record_gemini_execution_event:
+                try:
+                    record_gemini_execution_event(
+                        tier="Stufe 1 (Pro CLI)",
+                        model=f"{primary_model} ({eff1})",
+                        outcome="SUCCESS",
+                        duration_seconds=dur1,
+                        assets=assets_symbols
+                    )
+                except Exception:
+                    pass
+            return res, None, f"{primary_model} [{eff1}]"
+
+        err1 = err
+        err1_lower = str(err1 or "").lower()
+        is_quota_err = any(
+            k in err1_lower
+            for k in ("5-hour", "5h", "weekly", "7-day", "limit reached", "quota", "rate limit", "exhausted")
+        )
+        if is_quota_err:
+            if record_gemini_execution_event:
+                try:
+                    record_gemini_execution_event(
+                        tier="Stufe 1 (Pro CLI)",
+                        model=f"{primary_model} ({eff1})",
+                        outcome="5H_LIMIT_HIT",
+                        duration_seconds=dur1,
+                        assets=assets_symbols,
+                        fallback_used="Stufe 3 (Quantitative Math-Core)",
+                        error_message=err1
+                    )
+                except Exception:
+                    pass
+            print(f"\n      ⚠️ Pro Quota/Limit erreicht ({err1}) -> Aktiviere direkt Stufe 3 (Mathematische Confluence-Engine)...", end="", flush=True)
+            return None, err1, "quantitative_confluence [Math Core]"
+
+        outcome1 = "TIMEOUT" if "Timeout" in str(err1) else ("HTTP_503_OVERLOAD" if "503" in str(err1) else "ERROR")
+        print(f" [Stufe 1 ({err1}) -> Failover auf Stufe 2 {fallback_effort}]...", end="", flush=True)
 
     # =========================================================================
     # STUFE 2: Google AI Pro CLI Fallback mit gemini-4-hydrogen (Effort: low)
     # =========================================================================
     print(f" (Stufe 2: Pro CLI Fallback {fallback_model} [{fallback_effort}])...", end="", flush=True)
-    t0 = time.time()
-    res, err = call_gemini_via_pro_cli(prompt, model=fallback_model, effort=fallback_effort, timeout=max(20, timeout - 15))
-    dur2 = time.time() - t0
+    res, err = call_gemini_via_pro_cli(prompt, model=fallback_model, effort=fallback_effort, timeout=fallback_timeout)
     if res and isinstance(res, list) and len(res) > 0:
-        try:
-            from gemini_quota_tracker import record_gemini_execution_event
-            record_gemini_execution_event(
-                tier="Stufe 1 (Pro CLI)",
-                model=f"{primary_model} ({primary_effort})",
-                outcome=outcome1,
-                duration_seconds=dur1,
-                assets=assets_symbols,
-                fallback_used=f"Stufe 2 ({fallback_model} [{fallback_effort}])",
-                error_message=err1
-            )
-        except Exception:
-            pass
+        if record_pro_cli_request:
+            try:
+                record_pro_cli_request(model=fallback_model, effort=fallback_effort, source="market_scan_fallback")
+            except Exception:
+                pass
+        if record_gemini_execution_event:
+            try:
+                record_gemini_execution_event(
+                    tier="Stufe 1 (Pro CLI)",
+                    model=f"{primary_model} ({eff1})",
+                    outcome=outcome1,
+                    duration_seconds=dur1,
+                    assets=assets_symbols,
+                    fallback_used=f"Stufe 2 ({fallback_model} [{fallback_effort}])",
+                    error_message=err1
+                )
+            except Exception:
+                pass
         return res, None, f"{fallback_model} [{fallback_effort}]"
 
     # =========================================================================
     # STUFE 3: Fallback auf quantitative Confluence-Engine
     # =========================================================================
-    try:
-        from gemini_quota_tracker import record_gemini_execution_event
-        record_gemini_execution_event(
-            tier="Stufe 1 (Pro CLI)",
-            model=primary_model,
-            outcome=outcome1,
-            duration_seconds=dur1,
-            assets=assets_symbols,
-            fallback_used="Stufe 3 (Quantitative Math-Core)",
-            error_message=err1 or err
-        )
-    except Exception:
-        pass
+    if record_gemini_execution_event:
+        try:
+            record_gemini_execution_event(
+                tier="Stufe 1 (Pro CLI)",
+                model=f"{primary_model} ({eff1})",
+                outcome=outcome1,
+                duration_seconds=dur1,
+                assets=assets_symbols,
+                fallback_used="Stufe 3 (Quantitative Math-Core)",
+                error_message=err1 or err
+            )
+        except Exception:
+            pass
     print(f"\n      ⚠️ KI-Auswertung nicht verfügbar ({err}) -> Aktiviere Stufe 3 (Mathematische Confluence-Engine)...", end="", flush=True)
     return None, err, "quantitative_confluence [Math Core]"
 

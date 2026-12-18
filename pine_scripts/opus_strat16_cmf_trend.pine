@@ -1,0 +1,66 @@
+//@version=6
+// STRAT_16: CMF > 0.10 Trend (Opus Portfolio Incubator 1:1)
+// Target Timeframe: 8h (Crypto Spot BINANCE:*USDT)
+// Hinweis: Spot-Charts nutzen (keine Perps).
+indicator("Opus STRAT_16: CMF > 0.10 Trend [8h]", shorttitle="OPUS_S16", overlay=true, max_labels_count=500)
+
+maxHold = input.int(45, "Max Hold (Bars)", minval=5)
+showTable = input.bool(true, "Status-Tabelle anzeigen")
+
+ema20 = ta.ema(close, 20)
+ema50 = ta.ema(close, 50)
+atr14 = ta.atr(14)
+
+float mfm = high > low ? ((close - low) - (high - close)) / (high - low) : 0.0
+float mfv = mfm * volume
+float sv  = math.sum(volume, 20)
+float cmf = sv > 0 ? math.sum(mfv, 20) / sv : 0.0
+
+bool trendOk  = not na(ema20) and not na(ema50) and ema20 > ema50 and close > ema20
+bool entrySig = barstate.isconfirmed and trendOk and cmf[1] <= 0.10 and cmf > 0.10
+bool exitSig  = barstate.isconfirmed and (cmf < 0.0 or close < ema50)
+
+var bool  inPos       = false
+var float activeSL    = na
+var int   barsHeld    = 0
+var bool  pendingExit = false
+bool plotEntry = false
+bool plotExit  = false
+
+if inPos
+    barsHeld += 1
+    if pendingExit or low <= activeSL
+        inPos := false
+        pendingExit := false
+        activeSL := na
+        plotExit := true
+    else if barsHeld >= maxHold or exitSig
+        pendingExit := true
+
+if not inPos and entrySig[1] and not na(atr14[1]) and atr14[1] > 0
+    float slCand = open - 2.5 * atr14[1]
+    if slCand > 0 and (open - slCand) / open >= 0.005
+        inPos := true
+        activeSL := slCand
+        barsHeld := 0
+        pendingExit := false
+        plotEntry := true
+
+plot(ema20, "EMA 20", color=color.new(color.aqua, 20), linewidth=1)
+plot(ema50, "EMA 50", color=color.new(color.orange, 20), linewidth=2)
+plot(inPos ? activeSL : na, "Stop Loss", color=color.red, style=plot.style_linebr, linewidth=2)
+
+plotshape(plotEntry, title="Long Entry", style=shape.triangleup, location=location.belowbar, color=color.green, size=size.small, text="S16")
+plotshape(plotExit, title="Exit", style=shape.triangledown, location=location.abovebar, color=color.red, size=size.small, text="X")
+
+bool tfOk = timeframe.period == "480"
+if showTable and barstate.islast
+    var table tbl = table.new(position.top_right, 2, 4, bgcolor=color.new(color.gray, 80), border_width=1)
+    table.cell(tbl, 0, 0, "STRAT_16", text_color=color.white, text_size=size.small)
+    table.cell(tbl, 1, 0, tfOk ? "8h (OK)" : "WARN: 8h!", text_color=tfOk ? color.lime : color.red, text_size=size.small)
+    table.cell(tbl, 0, 1, "CMF(20)", text_color=color.silver, text_size=size.tiny)
+    table.cell(tbl, 1, 1, str.tostring(cmf, "#.###"), text_color=cmf > 0.10 ? color.lime : color.orange, text_size=size.tiny)
+    table.cell(tbl, 0, 2, "EMA20>50", text_color=color.silver, text_size=size.tiny)
+    table.cell(tbl, 1, 2, trendOk ? "BULL" : "WAIT", text_color=trendOk ? color.lime : color.orange, text_size=size.tiny)
+    table.cell(tbl, 0, 3, "Status", text_color=color.silver, text_size=size.tiny)
+    table.cell(tbl, 1, 3, inPos ? "OPEN (" + str.tostring(barsHeld) + "b)" : "FLAT", text_color=inPos ? color.aqua : color.gray, text_size=size.tiny)

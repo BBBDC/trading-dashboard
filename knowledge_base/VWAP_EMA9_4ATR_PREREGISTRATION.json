@@ -1,0 +1,50 @@
+{
+  "study": "vwap_ema9_4atr_lock_falsification_v1",
+  "frozen_at": "2026-12-01T10:15:00+01:00",
+  "source_script": {
+    "platform": "TradingView",
+    "pub_id": "PUB;d6980d99052c4789b374581e67955375",
+    "title": "VWAP & 9 EMA A+ Trend Strategy [4 ATR Lock] - ECFx_FuloMath",
+    "author": "ECFx_Legacy"
+  },
+  "universe": ["BTCUSDT", "ETHUSDT", "BNBUSDT", "XRPUSDT", "SOLUSDT"],
+  "timeframes": ["5m", "15m", "1h"],
+  "splits": {
+    "is_start": "2018-01-01",
+    "is_end": "2021-12-31",
+    "val_start": "2022-01-01",
+    "val_end": "2023-12-31",
+    "holdout_locked_from": "2024-01-01"
+  },
+  "author_defaults": {
+    "ema_len": 9,
+    "macro_len": 200,
+    "adx_len": 14,
+    "adx_threshold": 20.0,
+    "session_utc": "07:00-16:00",
+    "weekdays_only_mon_fri": true,
+    "atr_len": 14,
+    "sl_mult": 2.0,
+    "tp_mult": 8.0,
+    "lock_trigger": 4.0,
+    "lock_trail": 4.0
+  },
+  "costs": {
+    "base_cost_rt_bps": 20.0,
+    "stress_cost_rt_bps": 30.0
+  },
+  "variants": ["V0_ORIGINAL", "V1_CLEANED", "V2_ABLATION", "V3_NULL_RANDOM"],
+  "null_benchmark": {
+    "n_seeds": 500,
+    "rng_seed": 42
+  },
+  "kill_gates": {
+    "min_trades_is": 200,
+    "min_net_pf_v1": 1.10,
+    "min_assets_passing_pf": 3,
+    "max_null_p_value": 0.05,
+    "min_val_to_is_sharpe_ratio": 0.50,
+    "require_positive_is_and_val": true,
+    "min_stress_pf_1_5x": 1.00
+  }
+}

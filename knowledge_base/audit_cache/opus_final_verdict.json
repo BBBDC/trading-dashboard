@@ -1,0 +1,14 @@
+{
+  "final_champion": "STRAT_01_CRYPTO_4h",
+  "final_status": "SHADOW_PAPER_READY",
+  "executive_summary": "STRAT_01 ist die einzige Strategie, die den Holdout ab 2023 besteht: 339 Trades, Expectancy 0,573R, PF 1,95, geclustertes t von 2,46. Sie schlägt das Placebo (0,195R) deutlich, bleibt bei doppelten Kosten robust (0,506R) und ist in allen 5 Assets und allen 4 Jahren positiv. Der Edge hängt jedoch komplett an Fat-Tails: Ohne die besten 5 % der Trades fällt die Expectancy auf −0,029R. Dazu kommen ein starker Long-Drift im Krypto-Universum (schon das Placebo hatte im IS 0,709R), nur 5 überlebende Large-Caps und eine abflachende Performance 2026 (+8R). Freigegeben ist deshalb nur Shadow-/Paper-Trading, nicht Live-Kapital. STRAT_05 scheitert statistisch und regimeabhängig, STRAT_03 bleibt risikobereinigt klar hinter einfachen Benchmarks zurück.",
+  "strat01_caveats": [
+    "Fat-Tail-Abhängigkeit: Ohne die besten 5 % der Trades liegt die Holdout-Expectancy bei −0,029R. Ein verpasster oder schlecht ausgeführter Ausreißer-Trade (Slippage, Ausfall, Gap) kann den gesamten Edge kosten. Im Paper-Betrieb muss daher die Ausführungsqualität genau dieser Tail-Trades überwacht werden.",
+    "Survivorship- und Beta-Bias: Das Universum besteht aus 5 nachträglich gewählten Krypto-Gewinnern. Ein zufälliges Placebo verdient im IS 0,709R und im Holdout 0,195R. Ein Teil des Edges ist also Markt-Drift und kein Signal-Alpha. Vor dem Live-Gang sollte die Strategie auf einem breiteren, point-in-time Universum inklusive delisteter Coins validiert werden.",
+    "Edge-Verfall und dünne Placebo-Statistik: 2026 bringt nur +8R gegenüber 53–80R pro Jahr zuvor, und der Placebo-Vergleich stützt sich auf nur 10 Seeds. Für die Live-Freigabe sollten vorab Kill-Kriterien festgelegt werden, zum Beispiel eine rollierende 100-Trade-Expectancy unter 0,15R oder ein Drawdown über dem 95. IS-Perzentil. Außerdem sollten mindestens 1.000 Placebo-Seeds gerechnet werden."
+  ],
+  "rejected_final": {
+    "STRAT_05_CRYPTO_4h": "Im Holdout nicht signifikant (geclustertes t 0,57, p 0,28), ohne die Top-5-%-Trades negativ (−0,097R), 2026 mit −23,35R klar im Minus, und 59 % des Ertrags stammen aus dem einzigen Jahr 2024.",
+    "STRAT_03_ETF_1d_monthly": "Dual Momentum erreicht nur 5,74 % CAGR bei Sharpe 0,59 und ist damit risikobereinigt deutlich schlechter als SPY (17,3 % CAGR, Sharpe 1,22) und als 60/40 (Sharpe 1,52, max. Drawdown −9,35 %)."
+  }
+}

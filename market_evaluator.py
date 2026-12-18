@@ -13,8 +13,10 @@ import json
 import time
 from pathlib import Path
 from datetime import datetime, timezone
+from typing import Any, Dict, List
 
 from fetch_real_ohlcv_cache import get_real_bars
+from db_store import file_lock, load_json_strict, update_json
 from gemini_evaluator import evaluate_batch_with_cascade, load_config as load_gemini_config
 from market_schedule import get_market_state
 from degencoder_engine import (
@@ -1105,10 +1107,11 @@ def analyze_all_markets(due_symbols=None, use_gemini=True, force_all=False):
         print(f"Fehler: {DB_FILE} nicht gefunden!")
         return None
 
-    with open(DB_FILE, "r", encoding="utf-8") as f:
-        db = json.load(f)
+    with file_lock(DB_FILE):
+        db = load_json_strict(DB_FILE, dict, expected_type=dict)
 
     assets = db.get("assets", [])
+    initial_asset_syms = {a.get("symbol") for a in assets if isinstance(a, dict) and "symbol" in a}
     due_set = set(due_symbols) if due_symbols is not None else None
 
     if due_set is not None:
@@ -1471,8 +1474,45 @@ def analyze_all_markets(due_symbols=None, use_gemini=True, force_all=False):
     except Exception:
         pass
 
-    with open(DB_FILE, "w", encoding="utf-8") as f:
-        json.dump(db, f, indent=2, ensure_ascii=False)
+    eval_update_keys = (
+        "block_reasons_summary",
+        "single_blocker_summary",
+        "timestamp",
+        "evaluation_engine",
+        "portfolio",
+        "trade_memory",
+        "user_positions",
+        "nearmiss_shadow_summary",
+        "gemini_quota",
+    )
+    eval_updates = {k: db[k] for k in eval_update_keys if k in db}
+    analyzed_by_sym = {a.get("symbol"): a for a in analyzed_assets if isinstance(a, dict) and "symbol" in a}
+
+    def _apply_eval_updates(cur_db: Dict[str, Any]) -> None:
+        cur_assets = cur_db.get("assets", [])
+        cur_by_sym = {a.get("symbol"): a for a in cur_assets if isinstance(a, dict) and "symbol" in a}
+        merged_assets = []
+        for sym, eval_a in analyzed_by_sym.items():
+            entry = dict(eval_a)
+            cur_a = cur_by_sym.get(sym)
+            if cur_a and (cur_a.get("last_price_update") or "") > (entry.get("last_price_update") or ""):
+                for pf in ("price", "change_pct", "last_price_update", "last_price_update_str"):
+                    if pf in cur_a:
+                        entry[pf] = cur_a[pf]
+            merged_assets.append(entry)
+        for cur_a in cur_assets:
+            csym = cur_a.get("symbol") if isinstance(cur_a, dict) else None
+            if csym and csym not in analyzed_by_sym and csym not in initial_asset_syms:
+                merged_assets.append(cur_a)
+        merged_assets.sort(key=lambda x: x.get("score", 0), reverse=True)
+        cur_db["assets"] = merged_assets
+        cur_db["total_analyzed"] = len(merged_assets)
+        cur_db["long_count"] = sum(1 for a in merged_assets if a.get("signal") == "LONG")
+        cur_db["short_count"] = sum(1 for a in merged_assets if a.get("signal") == "SHORT")
+        cur_db["neutral_count"] = sum(1 for a in merged_assets if a.get("signal") == "NEUTRAL")
+        cur_db.update(eval_updates)
+
+    db = update_json(DB_FILE, _apply_eval_updates, default_factory=dict, expected_type=dict)
 
     print(f"\n✅ Marktanalyse erfolgreich aktualisiert ({len(analyzed_assets)} Werte in {DB_FILE}):")
     print(f"   🟢 Longs: {long_c}  |  🔴 Shorts: {short_c}  |  ⚪ Neutral: {neutral_c}")

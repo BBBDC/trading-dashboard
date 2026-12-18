@@ -1,0 +1,498 @@
+{
+  "updated_at": "2026-12-13T19:04:58.900334+00:00",
+  "auditor": "Claude Opus 5.5 (High Effort) + Python Math-Guardrails (Bidirektional)",
+  "disabled_keys": [
+    "AMZN_1D",
+    "AMZN_4H",
+    "AVAX_1H",
+    "AVAX_30M",
+    "NEAR_1H"
+  ],
+  "entries": {
+    "DYN_NASDAQ_INTC_1H": {
+      "symbols": [
+        "INTC",
+        "NASDAQ:INTC"
+      ],
+      "timeframe": "1h",
+      "allowed_directions": [
+        "LONG",
+        "SHORT"
+      ],
+      "tier": "PILOT_LIVE",
+      "risk_pct": 0.15,
+      "max_risk_cash": 15.0,
+      "cluster": "US_EQUITIES",
+      "notes": "Opus 5.5 Audit (PILOT_LIVE): TR=93, OOS=28 (+31.4R), PF=1.9, p=0.0025, t=2.5. Weiterhin pilot-fähig (93 Trades, PF 1.90, p 0.0025, t 2.50, OOS +31.4R auf 28 Trades), beide Legs sind positiv. Risiko: E[R] IS 0.20 gegenüber OOS 1.12, der Edge hängt also vom Regime ab; Pilot-Größe nicht erhöhen."
+    },
+    "DYN_TRADEGATE_45C_1H": {
+      "symbols": [
+        "45C",
+        "CRWD",
+        "TRADEGATE:45C"
+      ],
+      "timeframe": "1h",
+      "allowed_directions": [
+        "SHORT"
+      ],
+      "tier": "PILOT_LIVE",
+      "risk_pct": 0.15,
+      "max_risk_cash": 15.0,
+      "cluster": "US_EQUITIES",
+      "notes": "Opus 5.5 Audit (PILOT_LIVE): TR=62, OOS=23 (+15.3R), PF=2.0, p=0.0075, t=2.36. Short weiterhin pilot-fähig (62 Trades, PF 2.00, p 0.0075, t 2.36, E[R] IS 0.38 / OOS 0.67), Long etwa 0 (PF 1.04). Live −2.62R auf 5 Trades liegt rund 1.5 Standardabweichungen unter Erwartung, das ist noch kein Widerspruch."
+    },
+    "DYN_NYSE_AMT_1D": {
+      "symbols": [
+        "AMT",
+        "NYSE:AMT"
+      ],
+      "timeframe": "1d",
+      "allowed_directions": [
+        "LONG",
+        "SHORT"
+      ],
+      "tier": "PILOT_LIVE",
+      "risk_pct": 0.15,
+      "max_risk_cash": 15.0,
+      "cluster": "US_EQUITIES",
+      "notes": "Opus 5.5 Audit (PILOT_LIVE): TR=73, OOS=20 (+17.0R), PF=1.76, p=0.016, t=2.09. Pilot-fähig (73 Trades, PF 1.76, p 0.016, t 2.09, DD 8.2%), beide Legs OOS positiv. Kausal plausibel als zinsgetriebener REIT-Trend. E[R] IS 0.25 gegenüber OOS 0.85, die Abhängigkeit vom Zinsregime ist zu beobachten."
+    },
+    "DYN_NASDAQ_TSLA_30M": {
+      "symbols": [
+        "NASDAQ:TSLA",
+        "TSLA"
+      ],
+      "timeframe": "30m",
+      "allowed_directions": [
+        "LONG",
+        "SHORT"
+      ],
+      "tier": "SHADOW_PAPER",
+      "risk_pct": 0.0,
+      "max_risk_cash": 0.0,
+      "cluster": "US_EQUITIES",
+      "notes": "Opus 5.5 Audit (SHADOW_PAPER): TR=76, OOS=23 (+39.6R), PF=2.99, p=0.0, t=3.65. Pilot-fähig (76 Trades, PF 2.99, p ≈ 0, t 3.65), aber E[R] IS 0.52 gegenüber OOS 1.72 zeigt die Regime-Abhängigkeit, und es gibt 0 Shadow-Trades. L&S bleibt, weil das Long-Leg positiv ist (PF 1.78). Diese Zelle bleibt die einzige TSLA-Zelle."
+    },
+    "DYN_TRADEGATE_2PP_1H_LONG": {
+      "symbols": [
+        "2PP",
+        "PYPL",
+        "TRADEGATE:2PP"
+      ],
+      "timeframe": "1h",
+      "allowed_directions": [
+        "LONG",
+        "SHORT"
+      ],
+      "tier": "SHADOW_PAPER",
+      "risk_pct": 0.0,
+      "max_risk_cash": 0.0,
+      "cluster": "US_EQUITIES",
+      "notes": "Opus 5.5 Audit (SHADOW_PAPER): TR=70, OOS=18 (+32.8R), PF=2.85, p=0.0, t=3.36. Pilot-fähig (70 Trades, PF 2.85, p ≈ 0, t 3.36), aber 16 der 18 OOS-Trades sind Shorts im PYPL-Abwärtstrend (E[R] IS 0.42 / OOS 1.82), und es gibt 0 Shadow-Trades. Diese Zelle bleibt die einzige PYPL-Zelle."
+    },
+    "DYN_TRADEGATE_FMV_1H_LONG": {
+      "symbols": [
+        "AG",
+        "FMV",
+        "TRADEGATE:FMV"
+      ],
+      "timeframe": "1h",
+      "allowed_directions": [
+        "LONG",
+        "SHORT"
+      ],
+      "tier": "SHADOW_PAPER",
+      "risk_pct": 0.0,
+      "max_risk_cash": 0.0,
+      "cluster": "EU_EQUITIES",
+      "notes": "Opus 5.5 Audit (SHADOW_PAPER): TR=92, OOS=21 (+26.9R), PF=2.88, p=0.0, t=4.27. Rechnerisch stark (92 Trades, PF 2.88, t 4.27, beide Legs p < 0.005), aber 0 Shadow-Trades und Silber-Beta (E[R] IS 0.75 / OOS 1.28). Der cell_key-Suffix _LONG widerspricht dem L&S-Modus, und das Label EU ist für den US-Titel AG falsch."
+    },
+    "DYN_TRADEGATE_CSA_1H_SHORT": {
+      "symbols": [
+        "ACN",
+        "CSA",
+        "TRADEGATE:CSA"
+      ],
+      "timeframe": "1h",
+      "allowed_directions": [
+        "SHORT"
+      ],
+      "tier": "SHADOW_PAPER",
+      "risk_pct": 0.0,
+      "max_risk_cash": 0.0,
+      "cluster": "EU_EQUITIES",
+      "notes": "Opus 5.5 Audit (SHADOW_PAPER): TR=49, OOS=23 (+31.8R), PF=3.42, p=0.001, t=3.69. Rechnerisch pilot-fähig (49 Trades, PF 3.42, p 0.001, t 3.69), aber E[R] IS 0.57 gegenüber OOS 1.38 folgt dem ACN-Abwärtstrend, ist also Regime-Beta, und es gibt 0 Shadow-Trades. Das Cluster-Label EU_EQUITIES ist für den US-Titel ACN weite"
+    },
+    "DYN_NYSE_XYZ_15M": {
+      "symbols": [
+        "NYSE:XYZ",
+        "XYZ"
+      ],
+      "timeframe": "15m",
+      "allowed_directions": [
+        "LONG",
+        "SHORT"
+      ],
+      "tier": "SHADOW_PAPER",
+      "risk_pct": 0.0,
+      "max_risk_cash": 0.0,
+      "cluster": "US_EQUITIES",
+      "notes": "Opus 5.5 Audit (SHADOW_PAPER): TR=47, OOS=18 (+17.1R), PF=2.92, p=0.001, t=3.1. Pilot-fähig (47 Trades, PF 2.92, p 0.001) mit konsistenter E[R] (IS 0.97, OOS 0.95), aber 5355 15m-Bars decken nur etwa 10 Monate bzw. ein Regime ab, und es gibt 0 Shadow-Trades."
+    },
+    "DYN_NASDAQ_INTC_15M": {
+      "symbols": [
+        "INTC",
+        "NASDAQ:INTC"
+      ],
+      "timeframe": "15m",
+      "allowed_directions": [
+        "LONG",
+        "SHORT"
+      ],
+      "tier": "SHADOW_PAPER",
+      "risk_pct": 0.0,
+      "max_risk_cash": 0.0,
+      "cluster": "US_EQUITIES",
+      "notes": "Opus 5.5 Audit (SHADOW_PAPER): TR=59, OOS=13 (+18.5R), PF=2.71, p=0.0025, t=2.51. p 0.0025, aber die OOS ist fragil: +19.6R stammen aus 3 Long-Trades, die Short-OOS liegt bei −1.1R auf 10 Trades. Die Zelle ist stark mit dem INTC-1H-Piloten korreliert und bleibt die zweite und letzte INTC-Zelle."
+    },
+    "DYN_NYSE_PG_1H_SHORT": {
+      "symbols": [
+        "NYSE:PG",
+        "PG"
+      ],
+      "timeframe": "1h",
+      "allowed_directions": [
+        "SHORT"
+      ],
+      "tier": "SHADOW_PAPER",
+      "risk_pct": 0.0,
+      "max_risk_cash": 0.0,
+      "cluster": "US_EQUITIES",
+      "notes": "Opus 5.5 Audit (SHADOW_PAPER): TR=29, OOS=8 (+14.9R), PF=2.94, p=0.0055, t=2.42. PF 2.94, p 0.0055, t 2.42, aber 29 Trades liegen unter dem Pilot-Minimum von 30, und 8 von 8 OOS-Gewinnern fallen in ein einziges Staples-Derating-Regime."
+    },
+    "DYN_TRADEGATE_NTH_1H": {
+      "symbols": [
+        "NOC",
+        "NTH",
+        "TRADEGATE:NTH"
+      ],
+      "timeframe": "1h",
+      "allowed_directions": [
+        "LONG",
+        "SHORT"
+      ],
+      "tier": "SHADOW_PAPER",
+      "risk_pct": 0.0,
+      "max_risk_cash": 0.0,
+      "cluster": "EU_EQUITIES",
+      "notes": "Opus 5.5 Audit (SHADOW_PAPER): TR=58, OOS=8 (+5.0R), PF=2.24, p=0.0065, t=2.45. 58 Trades, PF 2.24, p 0.0065, aber 8 OOS-Trades liegen unter dem Pilot-Minimum von 10, und der DD beträgt 13.4%. Das Label EU ist für den US-Titel NOC falsch."
+    },
+    "DYN_XETR_ADS_30M": {
+      "symbols": [
+        "ADS",
+        "ADS.DE",
+        "XETR:ADS"
+      ],
+      "timeframe": "30m",
+      "allowed_directions": [
+        "LONG",
+        "SHORT"
+      ],
+      "tier": "SHADOW_PAPER",
+      "risk_pct": 0.0,
+      "max_risk_cash": 0.0,
+      "cluster": "EU_EQUITIES",
+      "notes": "Opus 5.5 Audit (SHADOW_PAPER): TR=63, OOS=18 (+6.3R), PF=1.7, p=0.016, t=1.96. Pilot-fähig (63 Trades, PF 1.70, p 0.016), aber die E[R] fällt von 0.57 (IS) auf 0.35 (OOS), die Historie umfasst nur etwa 1,2 Jahre, und die Short-OOS ist flach (+0.6R)."
+    },
+    "DYN_NYSE_LMT_1D_LONG": {
+      "symbols": [
+        "LMT",
+        "NYSE:LMT"
+      ],
+      "timeframe": "1d",
+      "allowed_directions": [
+        "LONG"
+      ],
+      "tier": "SHADOW_PAPER",
+      "risk_pct": 0.0,
+      "max_risk_cash": 0.0,
+      "cluster": "US_EQUITIES",
+      "notes": "Opus 5.5 Audit (SHADOW_PAPER): TR=15, OOS=6 (+9.2R), PF=3.26, p=0.0215, t=2.1. PF 3.26 und p 0.0215, aber nur 15 Trades bei 6 OOS-Trades. Der Long-Lock bleibt, weil Short negativ ist (PF 0.80, OOS −2.0R)."
+    },
+    "DYN_NYSE_DUK_1D_LONG": {
+      "symbols": [
+        "DUK",
+        "NYSE:DUK"
+      ],
+      "timeframe": "1d",
+      "allowed_directions": [
+        "LONG"
+      ],
+      "tier": "SHADOW_PAPER",
+      "risk_pct": 0.0,
+      "max_risk_cash": 0.0,
+      "cluster": "US_EQUITIES",
+      "notes": "Opus 5.5 Audit (SHADOW_PAPER): TR=19, OOS=6 (+1.9R), PF=2.38, p=0.031, t=1.81. 19 Trades, p 0.031, aber die E[R] fällt von 0.77 (IS) auf 0.33 (OOS). Der Long-Lock bleibt (Short PF 0.87). Im Utilities-Sektor mit XLU redundant, kein Kandidat für einen Pilot."
+    },
+    "ETH_30M_SHORT": {
+      "symbols": [
+        "BINANCE:ETHUSDT",
+        "COINBASE:ETHUSD",
+        "BITSTAMP:ETHUSD",
+        "ETHUSD",
+        "ETHUSDT"
+      ],
+      "timeframe": "30m",
+      "allowed_directions": [
+        "SHORT"
+      ],
+      "tier": "SHADOW_PAPER",
+      "risk_pct": 0.0,
+      "max_risk_cash": 0.0,
+      "cluster": "CRYPTO",
+      "notes": "Opus 5.5 Audit (SHADOW_PAPER): TR=139, OOS=43 (+16.3R), PF=1.44, p=0.039, t=1.82. Jetzt rechnerisch pilot-fähig (139 Trades, PF 1.44, p 0.039, t 1.82, E[R] IS 0.22 / OOS 0.38), aber 0 Shadow-Trades blockieren die Stufenleiter. Live −3.56R auf 3 Trades (−1.19R pro Trade) ist ein Hinweis auf Stop-Slippage. Der Short-Lock"
+    },
+    "DYN_TVC_PLATINUM_1D": {
+      "symbols": [
+        "PL=F",
+        "PLATINUM",
+        "TVC:PLATINUM"
+      ],
+      "timeframe": "1d",
+      "allowed_directions": [
+        "LONG",
+        "SHORT"
+      ],
+      "tier": "SHADOW_PAPER",
+      "risk_pct": 0.0,
+      "max_risk_cash": 0.0,
+      "cluster": "COMMODITIES",
+      "notes": "Opus 5.5 Audit (SHADOW_PAPER): TR=23, OOS=7 (+15.8R), PF=2.26, p=0.0395, t=1.71. p 0.0395 auf 23 Trades, aber das IS liegt bei etwa 0R (16 Trades), der gesamte Edge stammt aus 7 von 7 OOS-Gewinnern in einer Rally. Die Zelle bleibt nur als Rohstoff-Diversifikator; Roll-Lücken in PL=F sind ungeprüft."
+    },
+    "DYN_AMEX_KMLM_15M": {
+      "symbols": [
+        "AMEX:KMLM",
+        "KMLM"
+      ],
+      "timeframe": "15m",
+      "allowed_directions": [
+        "LONG",
+        "SHORT"
+      ],
+      "tier": "SHADOW_PAPER",
+      "risk_pct": 0.0,
+      "max_risk_cash": 0.0,
+      "cluster": "US_EQUITIES",
+      "notes": "Opus 5.5 Audit (SHADOW_PAPER): TR=30, OOS=16 (+9.5R), PF=1.97, p=0.0445, t=1.67. Pilot-fähig genau an der Mindestgrenze (30 Trades, p 0.0445, t 1.67), aber nur etwa 8 Monate 15m-Daten und Intraday-Spreads auf einem kleinen ETF. Als Managed-Futures-Diversifikator wertvoll; das Cluster-Label US_EQUITIES ist falsch."
+    },
+    "DYN_TVC_UKX_1H_LONG": {
+      "symbols": [
+        "TVC:UKX",
+        "UKX",
+        "^FTSE"
+      ],
+      "timeframe": "1h",
+      "allowed_directions": [
+        "LONG"
+      ],
+      "tier": "SHADOW_PAPER",
+      "risk_pct": 0.0,
+      "max_risk_cash": 0.0,
+      "cluster": "EU_EQUITIES",
+      "notes": "Opus 5.5 Audit (SHADOW_PAPER): TR=22, OOS=10 (+4.3R), PF=2.11, p=0.0485, t=1.65. 22 Trades, p 0.0485, E[R] IS 0.68 / OOS 0.43, DD 3.3%. Ein Index-Long ist teilweise Beta, erweitert aber die Marktabdeckung; Short ist negativ (PF 0.78)."
+    },
+    "DYN_XETR_BAYN_4H": {
+      "symbols": [
+        "BAYN",
+        "BAYN.DE",
+        "XETR:BAYN"
+      ],
+      "timeframe": "4h",
+      "allowed_directions": [
+        "LONG",
+        "SHORT"
+      ],
+      "tier": "SHADOW_PAPER",
+      "risk_pct": 0.0,
+      "max_risk_cash": 0.0,
+      "cluster": "EU_EQUITIES",
+      "notes": "Opus 5.5 Audit (SHADOW_PAPER): TR=25, OOS=8 (+6.4R), PF=2.01, p=0.0515, t=1.57. 25 Trades, PF 2.01, p 0.0515. Das Long-Leg hat nur 9 Trades und ist zu dünn für einen Lock. Der Live-Trade mit −1.44R liegt erneut über 1R Verlust."
+    },
+    "DYN_CBOT_ZW1_1D": {
+      "symbols": [
+        "CBOT:ZW1!",
+        "ZW1!",
+        "ZW=F"
+      ],
+      "timeframe": "1d",
+      "allowed_directions": [
+        "LONG",
+        "SHORT"
+      ],
+      "tier": "SHADOW_PAPER",
+      "risk_pct": 0.0,
+      "max_risk_cash": 0.0,
+      "cluster": "COMMODITIES",
+      "notes": "Opus 5.5 Audit (SHADOW_PAPER): TR=48, OOS=16 (+10.9R), PF=1.6, p=0.0575, t=1.45. 48 Trades, PF 1.60, OOS +10.9R, aber p 0.0575 und t 1.45 liegen unter der Pilot-Schwelle. Beide Legs sind positiv, und Trendfolge auf Angebotsschocks ist kausal plausibel."
+    },
+    "DYN_TVC_PLATINUM_4H_SHORT": {
+      "symbols": [
+        "PL=F",
+        "PLATINUM",
+        "TVC:PLATINUM"
+      ],
+      "timeframe": "4h",
+      "allowed_directions": [
+        "SHORT"
+      ],
+      "tier": "SHADOW_PAPER",
+      "risk_pct": 0.0,
+      "max_risk_cash": 0.0,
+      "cluster": "COMMODITIES",
+      "notes": "Opus 5.5 Audit (SHADOW_PAPER): TR=34, OOS=7 (+3.5R), PF=1.77, p=0.0575, t=1.51. Konsistente E[R] (IS etwa 0.44, OOS 0.50), DD 4.0%, aber p 0.0575 und 7 OOS-Trades. Der Short-Lock ist gestützt, weil Long negativ ist (PF 0.63, OOS −7.1R)."
+    },
+    "DYN_XETR_DAX_1H_SHORT": {
+      "symbols": [
+        "DAX",
+        "XETR:DAX",
+        "^GDAXI"
+      ],
+      "timeframe": "1h",
+      "allowed_directions": [
+        "SHORT"
+      ],
+      "tier": "SHADOW_PAPER",
+      "risk_pct": 0.0,
+      "max_risk_cash": 0.0,
+      "cluster": "EU_EQUITIES",
+      "notes": "Opus 5.5 Audit (SHADOW_PAPER): TR=22, OOS=6 (+10.3R), PF=2.17, p=0.062, t=1.54. 22 Trades, p 0.062. Der Datenfehler ist weiterhin nicht behoben: data_symbol 'DAX' ist der USD-ETF an der NASDAQ, nicht ^GDAXI, der Backtest misst also nicht das gehandelte Instrument. Vor jeder Beförderung ist ein neuer Backtest auf ^GDAXI"
+    },
+    "DYN_BITSTAMP_XRPUSD_8H_SHORT": {
+      "symbols": [
+        "BITSTAMP:XRPUSD",
+        "XRPUSD",
+        "XRPUSDT"
+      ],
+      "timeframe": "8h",
+      "allowed_directions": [
+        "SHORT"
+      ],
+      "tier": "SHADOW_PAPER",
+      "risk_pct": 0.0,
+      "max_risk_cash": 0.0,
+      "cluster": "CRYPTO",
+      "notes": "Opus 5.5 Audit (SHADOW_PAPER): TR=40, OOS=12 (+4.8R), PF=1.72, p=0.0635, t=1.56. 40 Trades, konsistente E[R] (IS 0.46, OOS 0.40), Long negativ (PF 0.65, OOS −12.1R), aber p 0.0635. Der Live-Trade mit −2.31R verletzt die 1R-Annahme, die Stop-Ausführung ist ungeklärt."
+    },
+    "DYN_NYSE_CAG_30M": {
+      "symbols": [
+        "CAG",
+        "NYSE:CAG"
+      ],
+      "timeframe": "30m",
+      "allowed_directions": [
+        "LONG",
+        "SHORT"
+      ],
+      "tier": "SHADOW_PAPER",
+      "risk_pct": 0.0,
+      "max_risk_cash": 0.0,
+      "cluster": "US_EQUITIES",
+      "notes": "Opus 5.5 Audit (SHADOW_PAPER): TR=64, OOS=19 (+7.3R), PF=1.46, p=0.0665, t=1.47. Die Bewährungsgrenze (p > 0.10) ist nicht erreicht: p 0.0665 nach zuvor 0.071, PF 1.46 auf 64 Trades. Ein Short-Lock (p 0.0685) bringt keinen Vorteil; die Legs bleiben instabil (Long-OOS −4.2R)."
+    },
+    "DYN_NYSE_JNJ_1D_LONG": {
+      "symbols": [
+        "JNJ",
+        "NYSE:JNJ"
+      ],
+      "timeframe": "1d",
+      "allowed_directions": [
+        "LONG"
+      ],
+      "tier": "SHADOW_PAPER",
+      "risk_pct": 0.0,
+      "max_risk_cash": 0.0,
+      "cluster": "US_EQUITIES",
+      "notes": "Opus 5.5 Audit (SHADOW_PAPER): TR=23, OOS=7 (+9.7R), PF=1.98, p=0.0755, t=1.45. PF 1.98, OOS +9.7R, aber p 0.0755 auf 23 Trades. Der Long-Lock bleibt (Short PF 1.10, OOS etwa 0), die Zelle dient als Healthcare-Diversifikator."
+    },
+    "DYN_AMEX_XLU_1D_LONG": {
+      "symbols": [
+        "AMEX:XLU",
+        "XLU"
+      ],
+      "timeframe": "1d",
+      "allowed_directions": [
+        "LONG"
+      ],
+      "tier": "SHADOW_PAPER",
+      "risk_pct": 0.0,
+      "max_risk_cash": 0.0,
+      "cluster": "US_EQUITIES",
+      "notes": "Opus 5.5 Audit (SHADOW_PAPER): TR=20, OOS=8 (+3.0R), PF=1.89, p=0.0805, t=1.35. Konsistente E[R] (IS 0.45, OOS 0.38), DD 2.1%, aber p 0.0805 auf 20 Trades. Die Zelle bleibt der Utilities-Anker."
+    },
+    "SIEMENS_4H": {
+      "symbols": [
+        "TRADEGATE:SIE",
+        "XETR:SIE",
+        "SIE",
+        "FWB:SIE"
+      ],
+      "timeframe": "4h",
+      "allowed_directions": [
+        "SHORT"
+      ],
+      "tier": "SHADOW_PAPER",
+      "risk_pct": 0.0,
+      "max_risk_cash": 0.0,
+      "cluster": "EU_EQUITIES",
+      "notes": "Opus 5.5 Audit (SHADOW_PAPER): TR=30, OOS=8 (+4.6R), PF=1.59, p=0.116, t=1.14. p 0.116 liegt unverändert knapp unter der vorab festgelegten Absetz-Schwelle von 0.12, deshalb formal letzte Verlängerung; ab p ≥ 0.12 wird die Zelle verworfen. Sie ist mit SIEMENS_1H redundant, und Long ist negativ (PF 0.79)."
+    },
+    "DYN_BINANCE_ZECUSDT_4H_LONG": {
+      "symbols": [
+        "BINANCE:ZECUSDT",
+        "ZECUSDT"
+      ],
+      "timeframe": "4h",
+      "allowed_directions": [
+        "LONG"
+      ],
+      "tier": "SHADOW_PAPER",
+      "risk_pct": 0.0,
+      "max_risk_cash": 0.0,
+      "cluster": "CRYPTO",
+      "notes": "Opus 5.5 Audit (SHADOW_PAPER): TR=40, OOS=8 (+3.0R), PF=1.48, p=0.117, t=1.15. p 0.117 bleibt formal knapp unter der vorab festgelegten Absetz-Schwelle von 0.12. Seit dem letzten Audit gab es kein neues Signal (40 Trades und −3.59R live unverändert). Die Verlängerung ist endgültig die letzte: bei p ≥ 0.12 oder jedem we"
+    },
+    "DYN_TRADEGATE_1YD_1H_LONG": {
+      "symbols": [
+        "1YD",
+        "AVGO",
+        "TRADEGATE:1YD"
+      ],
+      "timeframe": "1h",
+      "allowed_directions": [
+        "LONG"
+      ],
+      "tier": "SHADOW_PAPER",
+      "risk_pct": 0.0,
+      "max_risk_cash": 0.0,
+      "cluster": "US_EQUITIES",
+      "notes": "Opus 5.5 Audit (SHADOW_PAPER): TR=23, OOS=7 (+10.2R), PF=3.72, p=0.0005, t=2.81. p 0.0005, t 2.81, PF 3.72 auf 23 Trades, OOS 7 von 7 Gewinnern. Über alle Kombinationen liegt das Asset bei −111R, es ist also wahrscheinlich KI-Rally-Beta. Die Zelle ist die einzige Tech-Long-Zelle im Schattenbuch (statt NVDA und AAPL)."
+    },
+    "DYN_CRYPTO_XMRUSD_1H": {
+      "symbols": [
+        "CRYPTO:XMRUSD",
+        "XMR-USD",
+        "XMRUSD"
+      ],
+      "timeframe": "1h",
+      "allowed_directions": [
+        "LONG",
+        "SHORT"
+      ],
+      "tier": "SHADOW_PAPER",
+      "risk_pct": 0.0,
+      "max_risk_cash": 0.0,
+      "cluster": "CRYPTO",
+      "notes": "Opus 5.5 Audit (SHADOW_PAPER): TR=232, OOS=82 (+16.1R), PF=1.29, p=0.033, t=1.86. Die bisher konsistenteste Krypto-Zelle: 232 Trades, E[R] IS 0.205 / OOS 0.197, p 0.033, beide Legs positiv. Kein Pilot wegen PF 1.29 < 1.35 und kontaminiertem Krypto-Holdout. Risiko: XMR-USD ist ein Aggregat-Feed, und durch Delistings ist"
+    }
+  }
+}

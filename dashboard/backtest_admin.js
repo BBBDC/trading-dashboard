@@ -227,8 +227,12 @@
 
   function init() {
     if (!$('bt-tbody')) return;
+    if (window.location.protocol.startsWith('http') && (!window.currentAuthUser || window.currentAuthUser.role !== 'admin')) {
+      return;
+    }
     bindControls();
-    fetch('backtest_results.json?nocache=' + Date.now())
+    var url = (window.location.protocol.startsWith('http') ? '/api/data/backtest_results.json?nocache=' : 'backtest_results.json?nocache=') + Date.now();
+    fetch(url, { cache: 'no-store', credentials: 'same-origin' })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function (d) {
         if (!d || !Array.isArray(d.assets)) throw new Error('Ungültiges Datenformat');
@@ -241,6 +245,7 @@
       .catch(function (e) { showError('Backtest-Daten konnten nicht geladen werden: ' + e.message); });
   }
 
+  window.addEventListener('tv-admin-authenticated', init);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();

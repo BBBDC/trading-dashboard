@@ -145,35 +145,20 @@ def update_user_preference(user_id, key, val):
 
 
 def check_auth(user_id, username):
-    """Prüft, ob ein Nutzer Admin oder autorisierter Trader ist."""
+    """Prüft, ob ein Nutzer Admin oder autorisierter Trader ist (streng per numerischer Telegram-ID)."""
     cfg = load_config()
-    user_id_str = str(user_id)
-    username_clean = (username or "").lstrip("@").lower()
+    user_id_str = str(user_id).strip()
+    if not user_id_str:
+        return None
 
-    admin_unames = [u.lower() for u in cfg.get("admin_usernames", [])]
-    admin_cids = [str(cid) for cid in cfg.get("admin_chat_ids", [])]
-
-    is_admin = (username_clean in admin_unames) or (user_id_str in admin_cids)
-
-    # Wenn der Nutzer Admin ist, seine Chat-ID ggf. dauerhaft speichern
-    if is_admin and user_id_str not in admin_cids:
-        cfg.setdefault("admin_chat_ids", []).append(user_id_str)
-        cfg.setdefault("authorized_users", {})[username or user_id_str] = {
-            "name": username or f"User_{user_id}",
-            "chat_id": user_id_str,
-            "role": "admin",
-            "added_at": datetime.now(timezone.utc).isoformat()
-        }
-        save_config(cfg)
+    admin_cids = [str(cid).strip() for cid in cfg.get("admin_chat_ids", [])]
+    if user_id_str in admin_cids:
         return "admin"
 
-    if is_admin:
-        return "admin"
-
-    # Autorisierte reguläre Trader prüfen
+    # Autorisierte reguläre Trader ausschließlich über Chat-ID prüfen
     auth_users = cfg.get("authorized_users", {})
-    for uname, udata in auth_users.items():
-        if uname.lower() == username_clean or str(udata.get("chat_id")) == user_id_str:
+    for udata in auth_users.values():
+        if isinstance(udata, dict) and str(udata.get("chat_id", "")).strip() == user_id_str:
             return udata.get("role", "trader")
 
     return None
@@ -1168,9 +1153,26 @@ def get_admin_hub_text_and_markup():
         pass
 
     pro = quota.get("pro_subscription", {})
+    p_mod = pro.get("primary_model")
+    p_eff = pro.get("primary_effort")
+    if not p_mod or not p_eff:
+        try:
+            from gemini_evaluator import load_config as _load_gem_cfg
+            _gcfg = _load_gem_cfg()
+            p_mod = p_mod or _gcfg.get("primary_model", "gemini-4-hydrogen")
+            p_eff = p_eff or _gcfg.get("primary_effort", "high")
+        except Exception:
+            p_mod = p_mod or "gemini-4-hydrogen"
+            p_eff = p_eff or "high"
+    p_eff_title = str(p_eff).capitalize()
     five_h = pro.get("five_hour_window", {})
     five_h_rem = float(five_h.get("remaining_pct", pro.get("percent_remaining", 100.0)))
     five_h_reset = five_h.get("reset_countdown", "Rolling 5h")
+    wk = pro.get("weekly_window", {})
+    wk_rem = float(wk.get("remaining_pct", 100.0))
+    wk_reset = wk.get("reset_countdown", "Rolling 7d")
+    eff_core = wk.get("effective_effort_core", p_eff)
+    eff_scan = wk.get("effective_effort_scan", p_eff)
     req_today = pro.get("requests_used_today", 0)
     acc_info = pro.get("account_info", {})
     acc_mail = acc_info.get("email", "mayer.max.1994@gmail.com")
@@ -1182,9 +1184,10 @@ def get_admin_hub_text_and_markup():
         f"⚡ <b>Hintergrund-Dienst:</b> Systemd 24/7 aktiv\n\n"
         f"⚡ <b>Google AI Pro (Jahresabo):</b>\n"
         f"• Account: <code>{acc_mail}</code> (Aktiv)\n"
-        f"• Scan-Modell: <code>gemini-4-hydrogen</code> (Low Effort)\n"
+        f"• Scan-Modell: <code>{p_mod}</code> (Core: <code>{eff_core}</code> · Scan: <code>{eff_scan}</code>)\n"
         f"• 5h-Limit: <b>{five_h_rem:.1f}% frei</b> | Reset: <code>{five_h_reset}</code>\n"
-        f"• Heute verarbeitet: <b>{req_today} Batches</b> (Unbegrenzt)\n\n"
+        f"• Wochen-Limit: <b>{wk_rem:.1f}% frei</b> | Reset: <code>{wk_reset}</code>\n"
+        f"• Heute verarbeitet: <b>{req_today} Batches</b> (2D-Governance)\n\n"
         f"🏛️ <b>Autonomes KI-Portfolio:</b>\n"
         f"• Win-Rate: <b>{win_rate}%</b> | Offene Trades: <b>{port_active}</b>\n"
         f"• Gehebelter Gesamt-PnL: <b>{lev_pnl:+.1f}%</b>\n\n"
@@ -1280,12 +1283,13 @@ def get_admin_quota_details_text_and_markup():
         c_icon = "🟢" if c.get("status") == "ONLINE" else ("🟡" if c.get("status") == "THROTTLED" else "🔴")
         g_icon = "🟢" if g.get("status") == "ONLINE" else ("🟡" if g.get("status") == "THROTTLED" else "🔴")
 
+        c_reason_txt = f" ({c.get('throttle_reason')})" if c.get("throttle_reason") else ""
         lines.extend([
             "🤖 <b>Triade-Council Quota &amp; Limit-Monitor</b>",
             f"🏛️ <b>Claude Opus 5.5 (Kausalitäts-Audit):</b>",
-            f"• Status: {c_icon} <b>{c.get('status')}</b> | Effort: <code>{c.get('active_effort')}</code>",
-            f"• 5h-Session: <code>[{c_bar}]</code> <b>{c.get('session_used_pct')}%</b>",
-            f"• Reset um: <b>{c.get('reset_str')}</b>\n",
+            f"• Status: {c_icon} <b>{c.get('status')}</b> | Effort: <code>{c.get('active_effort')}</code>{c_reason_txt}",
+            f"• 5h-Session: <code>[{c_bar}]</code> <b>{c.get('session_used_pct')}%</b> (Reset: {c.get('reset_str')})",
+            f"• Wochen-Quota: <b>{c.get('week_used_pct', 0)}%</b> genutzt | Reset: <code>{c.get('week_reset_str', 'Unbekannt')}</code>\n",
             f"⚡ <b>Grok Build 4.7 (News- &amp; Sentiment-Radar):</b>",
             f"• Status: {g_icon} <b>{g.get('status')}</b> | Effort: <code>{g.get('active_effort')}</code>",
             f"• Session-Last: <code>[{g_bar}]</code> <b>{g.get('estimated_pct')}%</b>",
@@ -1295,10 +1299,50 @@ def get_admin_quota_details_text_and_markup():
         ])
 
     pro = quota.get("pro_subscription", {})
+    p_mod = pro.get("primary_model")
+    p_eff = pro.get("primary_effort")
+    f_mod = pro.get("fallback_model")
+    f_eff = pro.get("fallback_effort")
+    d_mod = pro.get("deep_dive_model")
+    d_eff = pro.get("deep_dive_effort")
+    if not all([p_mod, p_eff, f_mod, f_eff, d_mod, d_eff]):
+        try:
+            from gemini_evaluator import load_config as _load_gem_cfg
+            _gcfg = _load_gem_cfg()
+            p_mod = p_mod or _gcfg.get("primary_model", "gemini-4-hydrogen")
+            p_eff = p_eff or _gcfg.get("primary_effort", "high")
+            f_mod = f_mod or _gcfg.get("fallback_model", "gemini-4-hydrogen")
+            f_eff = f_eff or _gcfg.get("fallback_effort", "low")
+            d_mod = d_mod or _gcfg.get("deep_dive_model", "gemini-4-neon")
+            d_eff = d_eff or _gcfg.get("deep_dive_effort", "medium")
+        except Exception:
+            p_mod = p_mod or "gemini-4-hydrogen"
+            p_eff = p_eff or "high"
+            f_mod = f_mod or "gemini-4-hydrogen"
+            f_eff = f_eff or "low"
+            d_mod = d_mod or "gemini-4-neon"
+            d_eff = d_eff or "medium"
+    p_eff_l = str(p_eff).lower()
+    p_eff_t = p_eff_l.capitalize()
+    f_eff_l = str(f_eff).lower()
+    d_eff_t = str(d_eff).lower().capitalize()
+
     five_h = pro.get("five_hour_window", {})
     five_h_rem = float(five_h.get("remaining_pct", pro.get("percent_remaining", 100.0)))
     five_h_used = float(five_h.get("used_pct", 0.0))
     five_h_reset = five_h.get("reset_countdown", "in wenigen Stunden")
+
+    wk = pro.get("weekly_window", {})
+    wk_rem = float(wk.get("remaining_pct", 100.0))
+    wk_used = float(wk.get("used_pct", 0.0))
+    wk_reset = wk.get("reset_countdown", "Rolling 7 Tage")
+    wk_pace = float(wk.get("pace_ratio", 1.0))
+    eff_core = wk.get("effective_effort_core", p_eff_l)
+    eff_scan = wk.get("effective_effort_scan", p_eff_l)
+    by_eff = wk.get("by_effort", {})
+    eff_mix = f"{by_eff.get('high', 0)}H / {by_eff.get('medium', 0)}M / {by_eff.get('low', 0)}L"
+    if by_eff.get("neon", 0):
+        eff_mix += f" / {by_eff.get('neon', 0)}N"
 
     req_today = pro.get("requests_used_today", 0)
     req_week = pro.get("requests_used_this_week", req_today)
@@ -1306,9 +1350,11 @@ def get_admin_quota_details_text_and_markup():
     acc_name = acc_info.get("account_name", "Google AI Pro (Hauptaccount)")
     acc_email = acc_info.get("email", "mayer.max.1994@gmail.com")
 
-    # Fortschrittsbalken für Google 5h Rolling Limit (10 Blöcke)
+    # Fortschrittsbalken für Google 5h & Wochen Limit (10 Blöcke)
     filled_blocks = int(round(five_h_rem / 10.0))
     bar = "█" * filled_blocks + "░" * (10 - filled_blocks)
+    wk_filled = int(round(wk_rem / 10.0))
+    wk_bar = "█" * wk_filled + "░" * (10 - wk_filled)
 
     perf = quota.get("performance_metrics", {})
     p_status = perf.get("status", "STABIL")
@@ -1338,24 +1384,27 @@ def get_admin_quota_details_text_and_markup():
         f"⚡ <b>Google AI Pro Abo · View Usage (Gemini 4)</b>",
         f"👤 <b>Account:</b> {acc_name}",
         f"📧 <b>E-Mail:</b> <code>{acc_email}</code> (Aktiv)",
-        f"🧠 <b>Scan-Modell:</b> <code>gemini-4-hydrogen</code> (Low Effort)",
-        f"🔬 <b>Deep-Dive:</b> <code>gemini-4-neon</code> (Medium Effort)\n",
+        f"🧠 <b>Scan-Modell:</b> <code>{p_mod}</code> (Smart Funnel · Core: <code>{eff_core}</code> · Scan: <code>{eff_scan}</code>)",
+        f"🔬 <b>Deep-Dive:</b> <code>{d_mod}</code> ({d_eff_t} Effort)\n",
         f"⏳ <b>Echtes Google 5-Stunden-Limit (Compute Pool):</b>",
         f"• Restvolumen: <b>{five_h_rem:.1f}% frei</b> ({five_h_used:.1f}% verbraucht)",
         f"• Reset-Zeitfenster: <code>{five_h_reset}</code>",
         f"• <code>[{bar}]</code> {five_h_rem:.1f}% verfügbar\n",
-        f"📈 <b>Nutzungs-Monitoring (Unbegrenztes Pro-Abo):</b>",
-        f"• Anfragen heute: <b>{req_today} Requests</b>",
-        f"• Anfragen 7-Tage (Woche): <b>{req_week} Requests</b>",
-        f"• Status: 🟢 <b>Unbegrenzter Monitoring-Modus aktiv</b>\n",
+        f"📅 <b>Wochen-Limit (7-Tage-Zyklus):</b>",
+        f"• Restvolumen: <b>{wk_rem:.1f}% frei</b> ({wk_used:.1f}% verbraucht · Pace {wk_pace:.2f}x)",
+        f"• Wochen-Reset: <code>{wk_reset}</code>",
+        f"• <code>[{wk_bar}]</code> {wk_rem:.1f}% verfügbar\n",
+        f"📈 <b>Nutzungs-Monitoring (7-Tage Ledger):</b>",
+        f"• Batches Heute / 7d: <b>{req_today}</b> / <b>{req_week}</b> (<code>{eff_mix}</code>)",
+        f"• Status: 🟢 <b>2D Quota-Governance aktiv (5h + Woche/Pacing)</b>\n",
         f"📊 <b>Zuverlässigkeit &amp; Latenz (24h-Fenster):</b>",
         f"• Stabilität: {p_icon} <b>{p_status}</b> ({p_rate:.1f}% Erfolgsquote)",
         f"• Batches: <b>{p_total - p_timeouts}/{p_total} OK</b> ({p_timeouts} Timeouts / Lastspitzen)",
-        f"• Ø Antwortzeit: <b>{p_avg_lat:.1f}s</b> (Batch-Scan ca. 9-13s)",
+        f"• Ø Antwortzeit: <b>{p_avg_lat:.1f}s</b> (Smart Funnel)",
         f"• Letzte Batches: {recent_str}\n",
         f"🛡️ <b>Aktive 3-Stufen Ausführungs-Kaskade:</b>",
-        f"1. <b>Primär:</b> <code>gemini-4-hydrogen (low)</code> via Google AI Pro",
-        f"2. <b>Failover:</b> <code>gemini-4-hydrogen (low)</code> Sofort-Retry (Pro CLI)",
+        f"1. <b>Primär:</b> <code>{p_mod} ({p_eff_l})</code> via Google AI Pro (Auto-Drosselung)",
+        f"2. <b>Failover:</b> <code>{f_mod} ({f_eff_l})</code> Sofort-Retry (Pro CLI)",
         f"3. <b>Safety Net:</b> SMC / Orderblock Math-Core (100% lokal, latenzfrei)\n",
         f"💡 <i>Alte API-Key Pools (AQ.***) wurden vollständig durch das zentrale Google AI Pro Jahresabo abgelöst.</i>"
     ])

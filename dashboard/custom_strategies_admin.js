@@ -202,8 +202,12 @@
   }
 
   function init() {
+    if (window.location.protocol.startsWith('http') && (!window.currentAuthUser || window.currentAuthUser.role !== 'admin')) {
+      return;
+    }
     wireControls();
-    fetch('custom_strategies_report.json?t=' + Date.now())
+    var url = (window.location.protocol.startsWith('http') ? '/api/data/custom_strategies_report.json?t=' : 'custom_strategies_report.json?t=') + Date.now();
+    fetch(url, { cache: 'no-store', credentials: 'same-origin' })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function (d) {
         state.data = d;
@@ -217,6 +221,7 @@
       });
   }
 
+  window.addEventListener('tv-admin-authenticated', init);
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);
   } else {

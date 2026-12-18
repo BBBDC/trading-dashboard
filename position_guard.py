@@ -17,7 +17,18 @@ import time
 import logging
 from pathlib import Path
 from datetime import datetime, timezone
-from typing import List, Dict, Any, Optional
+from typing import List, Dict, Any, Optional, Set
+
+from db_store import (
+    CorruptStateError,
+    atomic_write_json,
+    file_lock,
+    load_json_strict,
+    merge_evaluated_positions,
+    position_key,
+    try_file_lock,
+    update_json,
+)
 
 BASE_DIR = Path(__file__).resolve().parent
 POSITIONS_FILE = BASE_DIR / "knowledge_base" / "user_positions.json"
@@ -27,19 +38,21 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(me
 logger = logging.getLogger("position_guard")
 
 
+def _extract_positions(data: Any) -> List[Dict[str, Any]]:
+    if isinstance(data, dict):
+        positions = data.get("positions", [])
+        return positions if isinstance(positions, list) else []
+    if isinstance(data, list):
+        return data
+    return []
+
+
 def load_user_positions() -> List[Dict[str, Any]]:
     if not POSITIONS_FILE.exists():
         return []
-    try:
-        with open(POSITIONS_FILE, "r", encoding="utf-8") as f:
-            data = json.load(f)
-            if isinstance(data, dict):
-                return data.get("positions", [])
-            elif isinstance(data, list):
-                return data
-    except Exception as e:
-        logger.error(f"Fehler beim Laden von user_positions.json: {e}")
-    return []
+    with file_lock(POSITIONS_FILE):
+        data = load_json_strict(POSITIONS_FILE, lambda: {"positions": []}, expected_type=None)
+    return _extract_positions(data)
 
 
 def save_user_positions(positions: List[Dict[str, Any]]) -> None:
@@ -48,27 +61,54 @@ def save_user_positions(positions: List[Dict[str, Any]]) -> None:
             "updated_at": datetime.now(timezone.utc).isoformat(),
             "positions": positions
         }
-        tmp_file = POSITIONS_FILE.with_suffix(".tmp")
-        with open(tmp_file, "w", encoding="utf-8") as f:
-            json.dump(payload, f, indent=2, ensure_ascii=False)
-        tmp_file.replace(POSITIONS_FILE)
+        with file_lock(POSITIONS_FILE):
+            atomic_write_json(POSITIONS_FILE, payload, indent=2, ensure_ascii=False)
     except Exception as e:
         logger.error(f"Fehler beim Speichern von user_positions.json: {e}")
 
 
+def merge_user_positions(
+    evaluated_positions: List[Dict[str, Any]],
+    initial_updated_map: Dict[str, Any],
+    closed_keys: Optional[Set[str]] = None,
+) -> List[Dict[str, Any]]:
+    """Merged Guard-Bewertungen lock-geschuetzt gegen konkurrierende Telegram-Mutationen."""
+    merged_holder: List[Dict[str, Any]] = []
+
+    def _mutate(data: Any) -> Dict[str, Any]:
+        base = dict(data) if isinstance(data, dict) else {}
+        fresh_positions = _extract_positions(data)
+        merged = merge_evaluated_positions(
+            fresh_positions,
+            evaluated_positions,
+            initial_updated_map=initial_updated_map,
+            closed_keys=closed_keys,
+        )
+        merged_holder.clear()
+        merged_holder.extend(merged)
+        base["updated_at"] = datetime.now(timezone.utc).isoformat()
+        base["positions"] = merged
+        return base
+
+    update_json(
+        POSITIONS_FILE,
+        _mutate,
+        default_factory=lambda: {"positions": []},
+        expected_type=None,
+    )
+    return merged_holder
+
+
 def update_db_user_positions(positions: List[Dict[str, Any]]) -> None:
-    """Synchronisiert die bewerteten Nutzer-Positionen atomar in market_analysis_db.json."""
+    """Synchronisiert die bewerteten Nutzer-Positionen gelockt und atomar in market_analysis_db.json."""
     if not DB_FILE.exists():
         return
     try:
-        with open(DB_FILE, "r", encoding="utf-8") as f:
-            db = json.load(f)
-        db["user_positions"] = positions
-        db["last_user_positions_guard_time"] = datetime.now(timezone.utc).isoformat()
-        tmp_file = DB_FILE.with_suffix(".tmp")
-        with open(tmp_file, "w", encoding="utf-8") as f:
-            json.dump(db, f, indent=2, ensure_ascii=False)
-        tmp_file.replace(DB_FILE)
+        def _apply(db: Dict[str, Any]) -> None:
+            db["user_positions"] = positions
+            db["last_user_positions_guard_time"] = datetime.now(timezone.utc).isoformat()
+
+        update_json(DB_FILE, _apply, default_factory=dict, expected_type=dict)
     except Exception as e:
         logger.warning(f"Konnte market_analysis_db.json nicht synchronisieren: {e}")
 
@@ -138,6 +178,11 @@ Gib die Antwort AUSSCHLIESSLICH als gültiges JSON-Objekt ohne Markdown-Codeblö
         parsed, err = call_gemini_via_pro_cli(prompt, model="gemini-4-hydrogen", effort="low", timeout=12)
         if isinstance(parsed, dict) and "action" in parsed and "message" in parsed:
             parsed["source"] = "gemini-4-hydrogen (AI Pro)"
+            try:
+                from gemini_quota_tracker import record_pro_cli_request
+                record_pro_cli_request(model="gemini-4-hydrogen", effort="low", source="position_guard")
+            except Exception:
+                pass
             return parsed
     except Exception as e:
         logger.debug(f"Gemini Position Guard Anfrage übersprungen ({e}), nutze mathematische Fallback-Regel.")
@@ -149,8 +194,20 @@ Gib die Antwort AUSSCHLIESSLICH als gültiges JSON-Objekt ohne Markdown-Codeblö
 
 def run_position_guard_cycle() -> int:
     """Führt einen kompletten 5-Minuten-Überwachungszyklus für alle Nutzerpositionen aus."""
+    with try_file_lock(BASE_DIR / ".position_guard.lock") as got_guard_lock:
+        if not got_guard_lock:
+            logger.info("⏭️ Position Guard läuft bereits parallel – überspringe doppelten Start.")
+            return 0
+        return _run_position_guard_cycle_locked()
+
+
+def _run_position_guard_cycle_locked() -> int:
     t0 = time.time()
-    positions = load_user_positions()
+    try:
+        positions = load_user_positions()
+    except CorruptStateError as ce:
+        logger.critical(f"❌ Abbruch im Position Guard wegen korrupter Positionsdatei (kein Überschreiben): {ce}")
+        return 0
     if not positions:
         logger.info("ℹ️ Keine aktiven Nutzer-Positionen vorhanden. Position Guard beendet.")
         return 0
@@ -161,6 +218,11 @@ def run_position_guard_cycle() -> int:
     from degencoder_engine import analyze_degencoder_full
     from portfolio_engine import generate_actionable_recommendation
 
+    initial_updated_map: Dict[str, Any] = {
+        position_key(p): p.get("updated_at")
+        for p in positions
+    }
+    closed_keys: Set[str] = set()
     evaluated_positions = []
     now_iso = datetime.now(timezone.utc).isoformat()
     now_str = datetime.now(timezone.utc).strftime("%d.%m. %H:%M UTC")
@@ -200,13 +262,16 @@ def run_position_guard_cycle() -> int:
         bars_5m = fetch_bars_direct(sym, interval="5m", count=80)
         bars_15m = fetch_bars_direct(sym, interval="15m", count=60)
 
-        curr_p = entry_p
-        if bars_5m and len(bars_5m) > 0:
+        curr_p = float(pos.get("current_price") or entry_p)
+        if curr_p <= 0:
+            curr_p = entry_p
+        price_valid = False
+        if bars_5m and len(bars_5m) > 0 and float(bars_5m[-1].get("c") or 0) > 0:
             curr_p = float(bars_5m[-1]["c"])
-        elif bars_15m and len(bars_15m) > 0:
+            price_valid = True
+        elif bars_15m and len(bars_15m) > 0 and float(bars_15m[-1].get("c") or 0) > 0:
             curr_p = float(bars_15m[-1]["c"])
-        else:
-            curr_p = float(pos.get("current_price", entry_p))
+            price_valid = True
 
         # 2. PnL berechnen
         if direction == "LONG":
@@ -216,18 +281,18 @@ def run_position_guard_cycle() -> int:
 
         lev_pnl = raw_pnl * lev
 
-        # 3. Auto-Trigger Prüfung: Stop-Loss oder TP1 (Teilgewinn) oder TP2/TP (Vollabschluss)
+        # 3. Auto-Trigger Prüfung: Stop-Loss oder TP1 (Teilgewinn) oder TP2/TP (Vollabschluss) – nur bei verifiziertem Kurs!
         is_sl_triggered = False
         is_tp2_triggered = False
 
-        if sl_val is not None and curr_p > 0:
+        if price_valid and sl_val is not None and curr_p > 0:
             if direction == "LONG" and curr_p <= sl_val:
                 is_sl_triggered = True
             elif direction == "SHORT" and curr_p >= sl_val:
                 is_sl_triggered = True
 
         # TP1 (50% Teilgewinn) automatisch buchen
-        if not is_sl_triggered and tp1_val is not None and not tp1_hit and curr_p > 0:
+        if price_valid and not is_sl_triggered and tp1_val is not None and not tp1_hit and curr_p > 0:
             is_tp1_triggered = (curr_p >= tp1_val) if direction == "LONG" else (curr_p <= tp1_val)
             if is_tp1_triggered:
                 try:
@@ -244,10 +309,17 @@ def run_position_guard_cycle() -> int:
                         user_id=pos.get("user_id"),
                         sync_db=False,
                         git_push=False,
-                        notify=True
+                        notify=True,
+                        require_tp1_unhit=True,
+                        expected_updated_at=initial_updated_map.get(position_key(pos)),
                     )
+                    if is_full:
+                        closed_keys.add(position_key(pos))
+                        logger.info(f"⚡ [AUTO-TP1] {sym} ({direction}) durch finalen Teilverkauf voll geschlossen.")
+                        continue
                     if updated_p:
                         updated_p["tp1_hit"] = True
+                        initial_updated_map[position_key(pos)] = updated_p.get("updated_at")
                         pos = updated_p
                         tp1_hit = True
                 except Exception as tp1_err:
@@ -255,7 +327,7 @@ def run_position_guard_cycle() -> int:
 
         # TP2 oder vollständiger Take-Profit
         check_tp_final = tp2_val or tp_val
-        if check_tp_final is not None and curr_p > 0:
+        if price_valid and check_tp_final is not None and curr_p > 0:
             if direction == "LONG" and curr_p >= check_tp_final:
                 is_tp2_triggered = True
             elif direction == "SHORT" and curr_p <= check_tp_final:
@@ -272,7 +344,7 @@ def run_position_guard_cycle() -> int:
                 reason_disp = f"🎯 Take-Profit erreicht ({curr_p:,.2f} {cmp_sym} {check_tp_final:,.2f} $)"
 
             try:
-                from manage_positions import archive_closed_position
+                from manage_positions import try_auto_close_position
                 from notifications import send_user_position_closed_notification
 
                 pos_to_close = dict(pos)
@@ -280,17 +352,23 @@ def run_position_guard_cycle() -> int:
                 pos_to_close["pnl_pct"] = round(raw_pnl, 2)
                 pos_to_close["pnl_leveraged_pct"] = round(lev_pnl, 2)
 
-                closed_rec = archive_closed_position(
+                closed_rec = try_auto_close_position(
                     pos_to_close,
+                    expected_updated_at=initial_updated_map.get(position_key(pos)),
                     exit_price=exit_p,
                     exit_reason=exit_reason,
                     exit_reason_display=reason_disp
                 )
-                send_user_position_closed_notification(closed_rec)
-                logger.info(f"⚡ [AUTO-CLOSE] {sym} ({direction}) automatisch geschlossen: {reason_disp} | Realisierter PnL: {closed_rec.get('realized_pnl_leveraged_pct'):+.2f}%")
+                if closed_rec is not None:
+                    closed_keys.add(position_key(pos))
+                    send_user_position_closed_notification(closed_rec)
+                    logger.info(f"⚡ [AUTO-CLOSE] {sym} ({direction}) automatisch geschlossen: {reason_disp} | Realisierter PnL: {closed_rec.get('realized_pnl_leveraged_pct'):+.2f}%")
+                    continue
+                logger.info(f"ℹ️ [AUTO-CLOSE UEBERSPRUNGEN] {sym}: Position wurde waehrend Bewertung per Telegram geaendert/geschlossen.")
             except Exception as ace:
                 logger.error(f"Fehler bei Auto-Close für {sym}: {ace}")
 
+            evaluated_positions.append(dict(pos))
             continue
 
         # 4. Abstände & CRV berechnen
@@ -316,20 +394,27 @@ def run_position_guard_cycle() -> int:
                 crv = round(reward / risk, 2)
 
         pos_eval = dict(pos)
-        pos_eval["current_price"] = curr_p
-        pos_eval["pnl_pct"] = round(raw_pnl, 2)
-        pos_eval["pnl_leveraged_pct"] = round(lev_pnl, 2)
+        if price_valid:
+            pos_eval["current_price"] = curr_p
+            pos_eval["pnl_pct"] = round(raw_pnl, 2)
+            pos_eval["pnl_leveraged_pct"] = round(lev_pnl, 2)
+            pos_eval["sl_distance_pct"] = sl_dist_pct
+            pos_eval["tp_distance_pct"] = tp_dist_pct
+            pos_eval["last_price_update"] = now_iso
+            pos_eval["last_price_update_str"] = now_str
+        else:
+            pos_eval.setdefault("current_price", curr_p)
+            pos_eval.setdefault("pnl_pct", round(raw_pnl, 2))
+            pos_eval.setdefault("pnl_leveraged_pct", round(lev_pnl, 2))
+            pos_eval.setdefault("sl_distance_pct", sl_dist_pct)
+            pos_eval.setdefault("tp_distance_pct", tp_dist_pct)
         pos_eval["stop_loss"] = sl_val
         pos_eval["take_profit"] = check_tp_final
         pos_eval["take_profit_1"] = tp1_val
         pos_eval["take_profit_2"] = tp2_val
         pos_eval["remaining_size_pct"] = pos.get("remaining_size_pct", 100.0)
         pos_eval["tp1_hit"] = tp1_hit
-        pos_eval["sl_distance_pct"] = sl_dist_pct
-        pos_eval["tp_distance_pct"] = tp_dist_pct
         pos_eval["crv"] = crv
-        pos_eval["last_price_update"] = now_iso
-        pos_eval["last_price_update_str"] = now_str
         pos_eval["updated_at"] = now_iso
 
         # 5. Technische Analyse auf 5m und 15m
@@ -351,20 +436,24 @@ def run_position_guard_cycle() -> int:
         evaluated_positions.append(pos_eval)
         logger.info(f"  • {sym} ({direction} {lev:g}x): Kurs={curr_p:,.2f} $ | PnL={lev_pnl:+.2f}% ({raw_pnl:+.2f}% Basis) | Status=[{ai_rec.get('action')}]")
 
-    # Speichern
-    save_user_positions(evaluated_positions)
-    update_db_user_positions(evaluated_positions)
+    # Speichern (ID-basiert mergen, damit waehrend des Laufs per Telegram angelegte/geaenderte Positionen erhalten bleiben)
+    merged_positions = merge_user_positions(
+        evaluated_positions,
+        initial_updated_map=initial_updated_map,
+        closed_keys=closed_keys,
+    )
+    update_db_user_positions(merged_positions)
 
     # 8. Push-Warnungen bei kritischen Statuswechseln auslösen
     try:
         from notifications import check_and_notify_user_positions
-        check_and_notify_user_positions(evaluated_positions)
+        check_and_notify_user_positions(merged_positions)
     except Exception as ne:
         logger.warning(f"Benachrichtigungs-Check übersprungen: {ne}")
 
     elapsed = time.time() - t0
-    logger.info(f"✅ Position Guard erfolgreich abgeschlossen ({len(evaluated_positions)} Trades aktiv überwacht in {elapsed:.2f}s).")
-    return len(evaluated_positions)
+    logger.info(f"✅ Position Guard erfolgreich abgeschlossen ({len(merged_positions)} Trades aktiv überwacht in {elapsed:.2f}s).")
+    return len(merged_positions)
 
 
 if __name__ == "__main__":

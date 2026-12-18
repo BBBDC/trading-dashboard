@@ -40,6 +40,16 @@ TICKER_OVERRIDES = {
 def resolve_asset_target(raw_sym: str) -> Dict[str, Any]:
     """Löst ein TradingView-Symbol in ein universelles Daten-Target auf."""
     s = raw_sym.strip().upper()
+
+    # Geprüftes Mapping (Rohstoffe, Indizes, FX, Krypto-Börsen, nicht testbare Symbole)
+    try:
+        from backtest_symbol_map import resolve_override
+        ov = resolve_override(s)
+        if ov:
+            return ov
+    except Exception:
+        pass
+
     if s in TICKER_OVERRIDES:
         o = TICKER_OVERRIDES[s]
         return {
@@ -105,25 +115,45 @@ def resolve_asset_target(raw_sym: str) -> Dict[str, Any]:
     }
 
 
-def evaluate_single_symbol(raw_sym: str) -> Dict[str, Any]:
+def evaluate_single_symbol(raw_sym: str, target_override: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
     """
     Führt den vollen Multi-Timeframe Matrix-Backtest für ein Symbol durch.
     Gibt die detaillierte Scorecard und Handlungsempfehlung zurück.
     """
     from backtest_data_loader import get_cached_bars
-    from backtest_matrix_engine import run_single_backtest, TIMEFRAMES, MODES
+    from backtest_matrix_engine import run_single_backtest, precompute_indicators, TIMEFRAMES, MODES
 
-    target = resolve_asset_target(raw_sym)
+    target = target_override or resolve_asset_target(raw_sym)
     sym = target["symbol"]
     name = target["name"]
     cat = target["category"]
+
+    if target.get("untestable") or target.get("source") == "none":
+        reason = target.get("untestable") or "Keine Datenquelle"
+        print(f"\n⛔ Überspringe nicht testbares Asset: {name} ({raw_sym}) - {reason}")
+        return {
+            "raw_symbol": raw_sym,
+            "symbol": sym,
+            "name": name,
+            "category": cat,
+            "evaluated_at": datetime.now(timezone.utc).isoformat(),
+            "tier": "INFORMATIV",
+            "tier_badge": "⚪ [INFORMATIV / REJECTED]",
+            "recommendation": reason,
+            "untestable": True,
+            "robust_setups_count": 0,
+            "robust_setups": [],
+            "total_trades": 0,
+            "total_r": 0.0,
+            "detailed_results": {}
+        }
 
     print(f"\n📊 Starte Onboarding-Backtest für: {name} ({raw_sym} ➔ {sym})")
 
     # Reibungskosten gemäß Asset-Klasse
     if cat == "Forex":
         fee_val, slip_val = 0.00005, 0.0001
-    elif cat in ("US-Tech", "DAX", "Index", "Commodity", "Aktien", "Tradegate / EU"):
+    elif cat in ("US-Tech", "DAX", "Index", "Commodity", "Aktien", "Tradegate / EU", "Anleihen/ETF"):
         fee_val, slip_val = 0.0002, 0.0001
     else:  # Crypto
         fee_val, slip_val = 0.00055, 0.0002
@@ -135,12 +165,13 @@ def evaluate_single_symbol(raw_sym: str) -> Dict[str, Any]:
 
     for tf in TIMEFRAMES:
         bars = get_cached_bars(target, interval=tf)
-        if len(bars) < 245:
+        pre = precompute_indicators(bars)
+        if pre is None:
             continue
 
         tf_results[tf] = {}
         for mode in MODES:
-            res = run_single_backtest(bars, mode=mode, timeframe=tf, fee_pct=fee_val, slippage_pct=slip_val)
+            res = run_single_backtest(bars, mode=mode, timeframe=tf, fee_pct=fee_val, slippage_pct=slip_val, precomputed=pre)
             if res and res["trades"] > 0:
                 tf_results[tf][mode] = res
                 total_trades_all += res["trades"]
@@ -243,6 +274,42 @@ def send_onboarding_notification(eval_summary: Dict[str, Any]):
     )
 
 
+def send_onboarding_batch_notification(eval_summaries: List[Dict[str, Any]]):
+    """Sendet eine kompakte Sammel-Nachricht bei >3 neuen Assets statt Einzel-Push-Flut."""
+    if not eval_summaries:
+        return
+    try:
+        from notifications import send_telegram_alert, send_ntfy_alert
+    except Exception:
+        return
+
+    pilots = [e for e in eval_summaries if e.get("tier") == "PILOT_LIVE"]
+    shadows = [e for e in eval_summaries if e.get("tier") == "SHADOW_PAPER"]
+    infos = [e for e in eval_summaries if e.get("tier") == "INFORMATIV"]
+
+    lines = [
+        f"🆕 <b>TradingView Watchlist: {len(eval_summaries)} neue Assets analysiert</b>",
+        "━━━━━━━━━━━━━━━━━━━━━━",
+        f"🟢 <b>PILOT_LIVE:</b> {len(pilots)} | 🟡 <b>SHADOW_PAPER:</b> {len(shadows)} | ⚪ <b>INFORMATIV:</b> {len(infos)}",
+    ]
+    if pilots:
+        lines.append("\n⭐ <b>PILOT_LIVE Treffer:</b>")
+        for p in pilots[:8]:
+            rs = (p.get("robust_setups") or [None])[0]
+            if rs:
+                lines.append(f"  • <b>{p['name']}</b> (<code>{p['raw_symbol']}</code>): {rs['timeframe']} ({rs['mode']}) | PF {rs['profit_factor']} | OOS {rs['oos_r']:+.1f}R")
+            else:
+                lines.append(f"  • <b>{p['name']}</b> (<code>{p['raw_symbol']}</code>)")
+    lines.append("\n🌐 <i>Details im Admin-Dashboard unter Backtest-Ergebnisse.</i>")
+
+    send_telegram_alert("\n".join(lines))
+    send_ntfy_alert(
+        title=f"{len(eval_summaries)} neue Watchlist-Assets ausgewertet",
+        message=f"PILOT_LIVE: {len(pilots)} | SHADOW_PAPER: {len(shadows)} | INFORMATIV: {len(infos)}",
+        click_url="https://bbbdc.github.io/trading-dashboard/"
+    )
+
+
 def evaluate_new_symbols(symbols: List[str]) -> List[Dict[str, Any]]:
     """Evaluierungs-Pipeline für eine Liste neu hinzugefügter Symbole."""
     if not symbols:
@@ -260,16 +327,23 @@ def evaluate_new_symbols(symbols: List[str]) -> List[Dict[str, Any]]:
         except Exception:
             all_evals = []
 
+    batch_mode = len(symbols) > 3
     new_results = []
     for s in symbols:
         res = evaluate_single_symbol(s)
         new_results.append(res)
-        send_onboarding_notification(res)
+        if not batch_mode:
+            send_onboarding_notification(res)
 
-        # In History einfügen
+        # In History einfügen (alte Auswertung desselben Symbols ersetzen, damit das Limit
+        # keine anderen Assets verdrängt)
+        all_evals = [e for e in all_evals if e.get("raw_symbol") != res.get("raw_symbol")]
         all_evals.insert(0, res)
 
-    all_evals = all_evals[:100]
+    if batch_mode:
+        send_onboarding_batch_notification(new_results)
+
+    all_evals = all_evals[:200]
     EVAL_LOG.parent.mkdir(parents=True, exist_ok=True)
     with open(EVAL_LOG, "w", encoding="utf-8") as f:
         json.dump(all_evals, f, indent=2, ensure_ascii=False)

@@ -1,0 +1,108 @@
+{
+  "acceptance_criteria": {
+    "min_trades": 100,
+    "min_pf": 1.25,
+    "min_exp_r": 0.12,
+    "min_exp_r_2x_cost": 0.0,
+    "max_q_fdr": 0.05,
+    "min_t_clustered": 2.5,
+    "causality": "Strict signal(t) -> Open(t+1), no lookahead, SL before TP"
+  },
+  "exclusion_criteria": [
+    "Unbegrenztes oder undefiniertes Risiko: Martingale, Grid, Nachkaufen in Verlustpositionen oder Strategien ohne festen initialen SL. Ohne SL gibt es kein R, also sind E[R] und PF nicht vergleichbar. Solche Strategien werden vorab ausgeschlossen.",
+    "Kausalitätsverletzung: repaintende Indikatoren (ZigZag, Fractals ohne Bestätigungsverzögerung, zentrierte Fenster), Entry auf Close(t) statt Open(t+1), Normierung über die ganze Stichprobe (globale z-Scores oder Perzentile statt rollierender Fenster bis t) oder Fills innerhalb der Signal-Bar. Bei Verstoß wird der Kandidat verworfen.",
+    "Zu wenige Signale: Wenn die vor dem Backtest geschätzte Trade-Zahl (Signalzählung ohne Auswertung der Renditen) über IS+Val im Zieluniversum unter 100 liegt, wird nicht gebacktestet. Fehlende Datenhistorie wird mitgezählt, z. B. SOLUSDT erst ab 2020.",
+    "Fehlende ökonomische Ex-ante-Hypothese oder zu viele Freiheitsgrade: mehr als 3 freie Parameter, Parameter-Grid-Suche auf IS+Val oder Kombinationen aus früheren Near-Miss-Ergebnissen ohne Präregistrierung. Jede Variante zählt als eigener Test in der FDR-Familie.",
+    "Kostenfragilität: Wenn der durchschnittliche SL-Abstand unter dem 10-Fachen der Roundtrip-Kosten liegt (Crypto 20 bp, also SL < 2 %; ETF 10 bp, also SL < 1 %), wird vorab ausgeschlossen. Sonst kann das Kriterium E[R] bei doppelten Kosten > 0 strukturell nicht stabil erfüllt werden."
+  ],
+  "candidates": [
+    {
+      "id": "STRAT_01",
+      "name": "Regime-gefilterter Donchian-20/10-Breakout",
+      "category": "Breakout",
+      "universes": ["CRYPTO_1d", "CRYPTO_4h", "ETF_1d"],
+      "hypothesis": "Time-Series-Momentum entsteht durch Underreaction und Herding und ist in Crypto besonders ausgeprägt. Breakouts gegen einen fallenden Langfristtrend verursachen einen großen Teil der Whipsaw-Verluste. Ein vorab festgelegter Regimefilter soll diese Trades entfernen, ohne den Kern-Edge zu verändern.",
+      "entry_rule": "Long, wenn Close_t > max(High_{t-20..t-1}) UND Close_t > SMA200_t UND SMA200_t > SMA200_{t-20}. Entry zu Open_{t+1}. Kein Neueinstieg, solange eine Position offen ist.",
+      "exit_rule": "Initialer SL = Open_{t+1} - 2.0*ATR14_t, ab Bar t+1 intrabar geprüft. Gap durch den SL wird zu Open gefillt. Trailing-Exit, wenn Close_s < min(Low_{s-10..s-1}), Exit zu Open_{s+1}. Kein TP. SL wird vor dem Trailing-Exit geprüft.",
+      "pre_screen_decision": "BACKTEST",
+      "pre_screen_reason": "Stärkster Prior: BL_Donchian_20 auf Crypto 1d hatte PF 1.608, E[R] +0.316 und t_cl 2.95, scheiterte aber an der FDR-Schwelle (q 0.058). Der Filter ist ökonomisch begründet und vor dem Test fixiert: genau 1 Spezifikation, kein Grid. Er zählt als neuer Test in der FDR-Familie. Risiko: Auf Crypto 1d kann der Filter N unter 100 drücken, deshalb vorher Signale zählen. Primärtest auf CRYPTO_1d, die anderen Universen gelten als Robustheitsreplikation."
+    },
+    {
+      "id": "STRAT_02",
+      "name": "Volatility-Compression-Squeeze-Breakout",
+      "category": "Volatility",
+      "universes": ["CRYPTO_4h", "CRYPTO_1d", "ETF_1d"],
+      "hypothesis": "Volatilität clustert und kehrt zum Mittelwert zurück. Auf Phasen extrem niedriger realisierter Volatilität folgt typischerweise eine Expansion. Der Ausbruch aus der Kompression zeigt die Richtung der Expansion an, mit günstigem R:R, weil der SL bei niedriger ATR eng ist.",
+      "entry_rule": "BBW_t = (BBupper20,2 - BBlower20,2)/SMA20 auf Bar t. Squeeze_t = rollierender Perzentilrang von BBW_t im Fenster [t-120..t] <= 0.10, und zwar an mindestens einer Bar in [t-5..t]. Long, wenn Squeeze UND Close_t > max(High_{t-20..t-1}) UND Close_t > BBupper_t. Short nur für CRYPTO als separater Test. Entry zu Open_{t+1}.",
+      "exit_rule": "Initialer SL = Entry - 1.5*ATR14_t. Chandelier-Trail = max(High seit Entry) - 3.0*ATR14, Prüfung auf Close, Exit zu Open des Folgebars. Time-Stop nach 20 Bars. Liegen SL und Trail in derselben Bar, gilt der SL.",
+      "pre_screen_decision": "BACKTEST",
+      "pre_screen_reason": "Volatility Clustering ist eines der robustesten Stylized Facts, und der Kandidat ist orthogonal zum reinen Donchian-Test, weil er nach Volatilitätszustand konditioniert. Der Perzentilrang ist strikt rollierend, es gibt also keine globale Normierung. Risiko: Kosten auf 4h. Durch die Kompression ist der SL-Abstand klein, deshalb muss vorab geprüft werden, ob der mediane SL über 2 % liegt (Ausschlusskriterium Kostenfragilität)."
+    },
+    {
+      "id": "STRAT_03",
+      "name": "Risikoadjustiertes Dual-Momentum (Cross-Sectional + Absolute)",
+      "category": "Trend",
+      "universes": ["ETF_1d"],
+      "hypothesis": "Cross-Asset-Momentum (Moskowitz/Ooi/Pedersen, Antonacci) ist über Jahrzehnte und Assetklassen dokumentiert. Die Normierung mit Volatilität verhindert, dass hochvolatile Assets das Ranking dominieren. Der Absolute-Momentum-Filter gegen die Cash-Rendite vermeidet systematische Bärenmärkte.",
+      "entry_rule": "Wöchentlich am letzten Handelstag t: Score_i = Ret_{t-126..t} / StdDev(daily ret, 126). Kauf der Top 3 aus SPY, QQQ, DIA, GLD, TLT, IEF, EWG, EWJ, EWU, FXE, FXY, DBC, wenn zusätzlich Ret126_i > kumulierte IRX-Rendite über 126 Tage. IRX ist nur die Hürde und wird nicht gehandelt. Entry zu Open_{t+1}.",
+      "exit_rule": "Exit zu Open_{t+1} nach dem Rebalancing-Tag, wenn ein Asset aus den Top 4 fällt (Hysterese gegen Turnover) oder das Absolute Momentum <= Hürde ist. Katastrophen-SL = Entry - 3.0*ATR20_t, intrabar. Der SL definiert 1R.",
+      "pre_screen_decision": "BACKTEST",
+      "pre_screen_reason": "Stärkste Literaturbasis aller Kandidaten. Mit 12 Assets über 14 Jahre und wöchentlichem Rebalancing sind über 100 Trades realistisch. CRYPTO wird bewusst ausgeschlossen: Ein Cross-Section aus 5 hoch korrelierten Assets (rho > 0.8 zu BTC) ist zu klein, und SOL fehlt vor 2020. Achtung: Die Trades sind zeitlich stark geclustert, deshalb muss der t-Wert nach Datum geclustert werden (t_clustered)."
+    },
+    {
+      "id": "STRAT_04",
+      "name": "Trend-Pullback mit Higher-Low-Strukturfilter",
+      "category": "Trend",
+      "universes": ["CRYPTO_4h", "CRYPTO_1d", "ETF_1d"],
+      "hypothesis": "In etablierten Trends liefern Pullbacks einen besseren Einstiegspreis als Breakouts. Ein bestätigtes Higher Low zeigt, dass die Nachfrage oberhalb des letzten Swing-Tiefs bleibt. Das Momentum-Wiederaufnahmesignal reduziert Entries in Trendbrüche hinein.",
+      "entry_rule": "Trend: EMA50_t > EMA200_t UND Close_t > EMA200_t. Pullback: mindestens 3 der letzten 5 Bars mit Low < EMA20, und das Pullback-Tief PL = min(Low_{t-5..t}) liegt über dem letzten bestätigten Swing-Low. Ein Swing-Low ist ein 5-Bar-Fractal, bestätigt erst 2 Bars nach dem Tief, also nicht repaintend. Trigger: Close_t > High_{t-1} UND Close_t > EMA20_t. Entry zu Open_{t+1}.",
+      "exit_rule": "SL = PL - 0.25*ATR14_t. TP = Entry + 2.5R. Liegen SL und TP in derselben Bar, gilt der SL. Zusätzlicher Exit, wenn Close < EMA50, zu Open des Folgebars. Time-Stop nach 30 Bars.",
+      "pre_screen_decision": "BACKTEST",
+      "pre_screen_reason": "Klar definierter struktureller SL statt eines willkürlichen ATR-Vielfachen. Vor dem Lauf muss der Kandidat gegen backtest_audit/run_pullback_reentry_is_val.py abgegrenzt werden. Ist er funktional identisch, wird er nicht erneut getestet: Das wäre Forking-Path-Inflation. Die Fractal-Bestätigungsverzögerung ist Pflicht, sonst liegt Lookahead vor."
+    },
+    {
+      "id": "STRAT_05",
+      "name": "Volume-Thrust-Breakout (Close-Location + relatives Volumen)",
+      "category": "Volume",
+      "universes": ["CRYPTO_4h", "CRYPTO_1d"],
+      "hypothesis": "Breakouts mit abnormal hohem Volumen und einem Close nahe dem Bar-Hoch zeigen aggressive, informierte Nachfrage, die einseitig absorbiert wird. Breakouts mit niedrigem Volumen sind häufiger Liquiditätsfallen oder Stop-Runs.",
+      "entry_rule": "RV_t = Volume_t / Median(Volume_{t-20..t-1}). CLV_t = (Close_t - Low_t)/(High_t - Low_t). Long, wenn Close_t > max(High_{t-55..t-1}) UND RV_t >= 2.0 UND CLV_t >= 0.7. Entry zu Open_{t+1}.",
+      "exit_rule": "SL = min(Low_t, Entry - 1.5*ATR14_t), intrabar. Trailing-Exit, wenn Close_s < min(Low_{s-20..s-1}), Exit zu Open_{s+1}. Time-Stop nach 40 Bars.",
+      "pre_screen_decision": "BACKTEST",
+      "pre_screen_reason": "Stützt sich auf die Near-Misses B4_VSA auf Crypto 4h (q 0.033, PF 1.202) und Donchian. Die Kombination zweier Near-Misses ist methodisch gefährlich (Garden of Forking Paths). Zulässig ist sie nur als genau eine präregistrierte Spezifikation mit fixen Schwellen (55 / 2.0 / 0.7) und Aufnahme in die FDR-Familie. Bei N < 100 auf 1d wird nur 4h ausgewertet. Exchange-Volumen in Crypto ist verrauscht (Wash Trading 2018-2019), deshalb wird der Median statt des Mittelwerts verwendet."
+    },
+    {
+      "id": "STRAT_06",
+      "name": "RSI(14)-Mean-Reversion Long ohne Regimefilter (Negativkontrolle)",
+      "category": "MeanReversion",
+      "universes": ["CRYPTO_4h", "CRYPTO_1d"],
+      "hypothesis": "Populäre Annahme: Ein überverkaufter Markt (RSI < 30) kehrt zum Mittelwert zurück. In trendenden Crypto-Märkten, besonders in den Bärenphasen 2018 und 2022, ist überverkauft aber oft Ausdruck von Momentum und nicht von Erschöpfung.",
+      "entry_rule": "Long, wenn RSI14_t < 30 UND RSI14_{t-1} >= 30. Entry zu Open_{t+1}.",
+      "exit_rule": "Exit, wenn RSI14 > 50, zu Open des Folgebars. Initialer SL = Entry - 2.0*ATR14_t, damit R definiert ist. Time-Stop nach 20 Bars.",
+      "pre_screen_decision": "BACKTEST",
+      "pre_screen_reason": "Nur als Negativkontrolle mit erwartetem Ergebnis FAIL. Läuft außerhalb der FDR-Familie und wird nie für den Live-Betrieb in Betracht gezogen. Besteht der Kandidat das Gate auf Crypto, ist das ein Warnsignal für Lookahead oder Fill-Bugs in der Pipeline. Die Originalvariante ohne SL wäre nach Ausschlusskriterium 1 auszuschließen. Hinweis: Auf ETF_1d (SPY/QQQ, Connors RSI2) gibt es einen echten, wenn auch schwachen Prior. Er wird bewusst hier nicht getestet, damit der Kontrollcharakter erhalten bleibt."
+    },
+    {
+      "id": "STRAT_07",
+      "name": "Martingale-Grid (Nachkaufen mit Positionsverdopplung)",
+      "category": "MeanReversion",
+      "universes": ["CRYPTO_4h", "CRYPTO_1d", "ETF_1d"],
+      "hypothesis": "Überhypte Annahme: Der Preis kehrt immer zurück, also führt Nachkaufen mit verdoppelter Größe alle x % tiefer zu einer fast sicheren Gewinnserie.",
+      "entry_rule": "Initialer Kauf zu Open_{t+1}. Je weitere 3 % Kursrückgang vom letzten Fill wird die Positionsgröße verdoppelt, ohne Limit.",
+      "exit_rule": "Exit, wenn der Durchschnittspreis + 1.5 % erreicht ist. Kein Stop-Loss.",
+      "pre_screen_decision": "EXCLUDE",
+      "pre_screen_reason": "Verstößt gegen Ausschlusskriterium 1: Risiko ist unbegrenzt, und ohne SL gibt es kein R. Die Trefferquote ist hoch, die Schiefe aber extrem negativ. Ein einziger Trendeinbruch führt zum Totalverlust (BTC -77 % 2018, LUNA/FTX 2022, SOL -95 %). Ein hoher PF im Backtest wäre hier Survivorship plus Pfadglück und kein Edge. Kein Backtest nötig."
+    },
+    {
+      "id": "STRAT_08",
+      "name": "Multi-Oszillator-Konfluenz (RSI + Stoch + MACD + CCI + Williams %R)",
+      "category": "MeanReversion",
+      "universes": ["CRYPTO_4h", "CRYPTO_1d", "ETF_1d"],
+      "hypothesis": "Überhypte Annahme: Wenn mehrere Oszillatoren gleichzeitig ein Signal geben, steigt die Trefferquote durch Konfirmation.",
+      "entry_rule": "Long, wenn mindestens 4 von 5 Bedingungen erfüllt sind: RSI14 < x1, StochK < x2, MACD-Hist dreht positiv, CCI20 < x3, %R < x4. Die Schwellen x1 bis x4 werden typischerweise auf IS+Val optimiert.",
+      "exit_rule": "Gegensignal mit mindestens 4 von 5 Bedingungen oder fixes TP/SL mit optimiertem Verhältnis.",
+      "pre_screen_decision": "EXCLUDE",
+      "pre_screen_reason": "Verstößt gegen Ausschlusskriterium 4. Alle fünf Indikatoren sind lineare Transformationen derselben jüngeren Preisänderung (paarweise rho > 0.8), die Konfluenz liefert also kaum unabhängige Information. Gleichzeitig wachsen die Freiheitsgrade kombinatorisch: über 4 Schwellen, die Wahl k von 5 und das TP/SL-Verhältnis. In der Einzel-Indikator-Studie hatte kein Oszillator allein einen Edge (0/72). Die Kombination von Nullsignalen erzeugt Overfit und keinen Edge. Außerdem tritt die Mindestanzahl an Bedingungen selten gleichzeitig auf, was das Risiko N < 100 erhöht (Ausschlusskriterium 3)."
+    }
+  ]
+}

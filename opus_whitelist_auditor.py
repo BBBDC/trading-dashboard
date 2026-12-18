@@ -31,6 +31,8 @@ from typing import Any, Dict, List, Optional, Tuple
 
 BASE_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(BASE_DIR))
+
+from db_store import atomic_write_json, file_lock, load_json_strict, update_json
 KB_DIR = BASE_DIR / "knowledge_base"
 BULK_FILE = KB_DIR / "asset_evaluations_bulk.json"
 ONBOARD_FILE = KB_DIR / "asset_evaluations.json"
@@ -59,7 +61,21 @@ DEFAULT_GOVERNOR_PARAMS: Dict[str, Any] = {
 }
 
 
+_STRICT_STATE_NAMES = {
+    "trade_memory.json",
+    "autonomous_portfolio.json",
+    "opus_governor_params.json",
+    "shadow_paper_portfolio.json",
+    "shadow_paper_archive.json",
+    "incubator_trades.json",
+}
+
+
 def _load(path: Path, default):
+    path = Path(path)
+    if path.name in _STRICT_STATE_NAMES:
+        with file_lock(path):
+            return load_json_strict(path, lambda: default, expected_type=None)
     try:
         if path.exists():
             with open(path, "r", encoding="utf-8") as f:
@@ -70,11 +86,9 @@ def _load(path: Path, default):
 
 
 def _save_atomic(path: Path, payload: Any) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_suffix(path.suffix + ".tmp")
-    with open(tmp, "w", encoding="utf-8") as f:
-        json.dump(payload, f, indent=2, ensure_ascii=False)
-    os.replace(tmp, path)
+    path = Path(path)
+    with file_lock(path):
+        atomic_write_json(path, payload, indent=2, ensure_ascii=False)
 
 
 def _clamp(val: Any, lo: float, hi: float, default: float, as_int: bool = False):
@@ -913,13 +927,39 @@ Antworte AUSSCHLIESSLICH mit einem validen JSON-Objekt:
 
     if apply:
         _save_atomic(GOVERNOR_PARAMS_FILE, clamped_params)
-        memory["learnings"] = dedup_learnings
-        memory["total_experience_records"] = len(dedup_learnings)
-        memory["master_constitution"] = constitution
-        memory["opus_synthesis_summary"] = clamped_params["synthesis_summary"]
-        memory["opus_synthesis_updated_at"] = clamped_params["updated_at"]
-        memory["updated_at"] = clamped_params["updated_at"]
-        _save_atomic(TRADE_MEMORY_FILE, memory)
+        dedup_keys = {
+            f"{str(it.get('timestamp', '')).strip()}|{str(it.get('symbol', '')).strip()}|{str(it.get('text', '')).strip()}"
+            for it in dedup_learnings
+            if isinstance(it, dict)
+        }
+        snapshot_keys = {
+            f"{str(it.get('timestamp', '')).strip()}|{str(it.get('symbol', '')).strip()}|{str(it.get('text', '')).strip()}"
+            for it in raw_learnings
+            if isinstance(it, dict)
+        }
+
+        def _merge_memory(cur_mem):
+            cur_list = list(cur_mem.get("learnings") or [])
+            concurrent_new = [
+                it for it in cur_list
+                if isinstance(it, dict)
+                and f"{str(it.get('timestamp', '')).strip()}|{str(it.get('symbol', '')).strip()}|{str(it.get('text', '')).strip()}" not in snapshot_keys
+                and f"{str(it.get('timestamp', '')).strip()}|{str(it.get('symbol', '')).strip()}|{str(it.get('text', '')).strip()}" not in dedup_keys
+            ]
+            merged_learnings = concurrent_new + list(dedup_learnings)
+            cur_mem["learnings"] = merged_learnings
+            cur_mem["total_experience_records"] = len(merged_learnings)
+            cur_mem["master_constitution"] = constitution
+            cur_mem["opus_synthesis_summary"] = clamped_params["synthesis_summary"]
+            cur_mem["opus_synthesis_updated_at"] = clamped_params["updated_at"]
+            cur_mem["updated_at"] = clamped_params["updated_at"]
+
+        update_json(
+            TRADE_MEMORY_FILE,
+            _merge_memory,
+            default_factory=lambda: {"updated_at": "", "total_experience_records": 0, "learnings": []},
+            expected_type=dict,
+        )
 
     return {
         "governor_params": clamped_params,

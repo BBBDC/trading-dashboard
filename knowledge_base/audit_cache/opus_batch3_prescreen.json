@@ -1,0 +1,184 @@
+{
+  "candidates": [
+    {
+      "id": "STRAT_21",
+      "name": "Supertrend(10,3)+ADX Trend Long 4h",
+      "family": "Trend",
+      "universe": "CRYPTO_4h",
+      "direction": "LONG",
+      "hypothesis": "Das Supertrend+ADX-Signal hatte auf 8h einen PF von 2.50; auf 4h gibt es mehr Trades, was das t_cl über 2.2 heben soll, ohne den Trendvorteil zu verwässern.",
+      "entry_rule": "Supertrend(ATR10,3) springt auf Bar t von bearish auf bullish (Close(t) > ST(t) und Close(t-1) <= ST(t-1)) UND ADX(14)(t) > 20 UND ADX(14)(t) > ADX(14)(t-3) UND Close(t) > SMA200(t); Entry Open(t+1)",
+      "exit_rule": "Initialer SL = Entry - 2.5*ATR14(t), höchstens 10% Abstand. Trail = Supertrend-Linie, nur auf geschlossenen Bars nachgezogen und nie gesenkt. Signal-Exit: Close < ST, dann Exit Open(t+1). Time-Stop nach 60 Bars (10 Tage)"
+    },
+    {
+      "id": "STRAT_22",
+      "name": "CMF>0.10 Trend Long 4h",
+      "family": "Volume",
+      "universe": "CRYPTO_4h",
+      "direction": "LONG",
+      "hypothesis": "STRAT_16 (CMF auf 8h) hat den Holdout bestanden; dieselbe Akkumulationslogik auf 4h prüft, ob der Vorteil über Zeitrahmen hinweg trägt, und liefert mehr unabhängige Trades.",
+      "entry_rule": "CMF(20)(t) > 0.10 UND CMF(20)(t-1) <= 0.10 (Kreuzung nach oben) UND Close(t) > EMA50(t) UND EMA50(t) > EMA50(t-5); Entry Open(t+1)",
+      "exit_rule": "SL = Entry - 2.5*ATR14(t). Trail: Chandelier = HighestHigh(22) - 3*ATR14, nur geschlossene Bars, nie gesenkt. Signal-Exit: CMF(20) < -0.05 oder Close < EMA50, dann Exit Open(t+1). Time-Stop nach 72 Bars"
+    },
+    {
+      "id": "STRAT_23",
+      "name": "OBV-Breakout Long 8h",
+      "family": "Volume",
+      "universe": "CRYPTO_8h",
+      "direction": "LONG",
+      "hypothesis": "Der OBV-Breakout auf 4h kam auf t_cl 2.39; auf 8h ist das Volumen weniger verrauscht, und das Preis-Bestätigungsfilter soll Fehlsignale reduzieren.",
+      "entry_rule": "OBV(t) > max(OBV(t-1..t-30)) UND Close(t) > max(High(t-1..t-20)) * 0.98 UND Close(t) > SMA100(t); Entry Open(t+1)",
+      "exit_rule": "SL = Entry - 2.5*ATR14(t), maximal 10%. Trail: Chandelier HH(15) - 3*ATR14, nur geschlossene Bars. Signal-Exit: OBV(t) < SMA20(OBV)(t) UND Close < EMA20, dann Exit Open(t+1). Time-Stop nach 45 Bars (15 Tage)"
+    },
+    {
+      "id": "STRAT_24",
+      "name": "Donchian-20 Short mit ATR-Trail 8h",
+      "family": "ShortTrend",
+      "universe": "CRYPTO_8h",
+      "direction": "SHORT",
+      "hypothesis": "Der Donchian-20-Short auf 4h (PF 1.65, t_cl 2.12) war knapp; auf 8h mit sauberem Trailing-Stop sollen Short-Squeezes weniger Ausstiege erzwingen, und die Strategie diversifiziert gegen STRAT_01.",
+      "entry_rule": "Close(t) < min(Low(t-1..t-20)) UND Close(t) < SMA200(t) UND SMA200(t) < SMA200(t-10); Entry Short Open(t+1)",
+      "exit_rule": "SL = Entry + 2.5*ATR14(t), maximal 10%. Trail: Chandelier-Short = LowestLow(10) + 3*ATR14, nur geschlossene Bars, nie angehoben. Signal-Exit: Close > max(High(t-1..t-10)), dann Exit Open(t+1). Time-Stop nach 45 Bars"
+    },
+    {
+      "id": "STRAT_25",
+      "name": "RSI2>90 Short-Mean-Reversion im Abwärtstrend 4h",
+      "family": "ShortMeanRev",
+      "universe": "CRYPTO_4h",
+      "direction": "SHORT",
+      "hypothesis": "Im Abwärtstrend sind kurzfristig überkaufte Erholungen Short-Gelegenheiten mit hoher Trefferquote, die kaum mit den Long-Trendstrategien korrelieren.",
+      "entry_rule": "Close(t) < SMA200(t) UND SMA200(t) < SMA200(t-20) UND RSI(2)(t) > 90 UND Close(t) < EMA50(t); Entry Short Open(t+1)",
+      "exit_rule": "SL = Entry + 2.0*ATR14(t), maximal 8%. TP: Close < SMA5, dann Exit Open(t+1); alternativ RSI(2) < 30. Kein Trail. Time-Stop nach 12 Bars (2 Tage)"
+    },
+    {
+      "id": "STRAT_26",
+      "name": "BB-Upper-Rejection Short im Abwärtstrend 8h",
+      "family": "ShortMeanRev",
+      "universe": "CRYPTO_8h",
+      "direction": "SHORT",
+      "hypothesis": "Ein Hoch über dem oberen Bollinger-Band, das mit Close wieder ins Band schließt, zeigt in einem bestätigten Bärentrend eine erschöpfte Erholung.",
+      "entry_rule": "Close(t) < SMA200(t) UND High(t) >= BB_upper(20,2)(t) UND Close(t) < BB_upper(20,2)(t) UND Close(t) < Open(t); Entry Short Open(t+1)",
+      "exit_rule": "SL = max(High(t), Entry + 1.5*ATR14(t)), maximal 8%. TP: Close <= BB_mid(20), dann Exit Open(t+1). Time-Stop nach 9 Bars (3 Tage)"
+    },
+    {
+      "id": "STRAT_27",
+      "name": "Ichimoku Kumo-Breakout Long 8h",
+      "family": "Trend",
+      "universe": "CRYPTO_8h",
+      "direction": "LONG",
+      "hypothesis": "Ein Close über der Wolke bei bullischer Wolke und Tenkan > Kijun markiert den Beginn eines Trends. Kausal wird nur die bereits sichtbare Wolke verwendet, ohne Chikou-Lookahead.",
+      "entry_rule": "Tenkan(9), Kijun(26), SenkouA = (Tenkan+Kijun)/2 und SenkouB = Mid(52), beide um 26 Bars verschoben, d.h. Kumo(t) wird aus den Werten von t-26 berechnet. Close(t) > max(SenkouA(t), SenkouB(t)) UND Close(t-1) <= max(SenkouA(t-1), SenkouB(t-1)) UND Tenkan(t) > Kijun(t) UND Close(t) > Close(t-26); Entry Open(t+1)",
+      "exit_rule": "SL = min(Kijun(t), Entry - 2.5*ATR14(t)), maximal 10%. Trail = Kijun(t), nur geschlossene Bars, nie gesenkt. Signal-Exit: Close < Kijun, dann Exit Open(t+1). Time-Stop nach 60 Bars"
+    },
+    {
+      "id": "STRAT_28",
+      "name": "Vortex VI+ > VI- Trend Long 4h",
+      "family": "Momentum",
+      "universe": "CRYPTO_4h",
+      "direction": "LONG",
+      "hypothesis": "Der Vortex-Cross misst die Richtungsdominanz unabhängig von ADX und Donchian und liefert so ein weiteres Trend-Signal mit anderer Konstruktion.",
+      "entry_rule": "VI+(14)(t) > VI-(14)(t) UND VI+(14)(t-1) <= VI-(14)(t-1) UND VI+(14)(t) - VI-(14)(t) > 0.05 UND Close(t) > SMA200(t); Entry Open(t+1)",
+      "exit_rule": "SL = Entry - 2.5*ATR14(t). Trail: Chandelier HH(22) - 3*ATR14, nur geschlossene Bars. Signal-Exit: VI- > VI+ für 2 aufeinanderfolgende Bars, dann Exit Open(t+1). Time-Stop nach 60 Bars"
+    },
+    {
+      "id": "STRAT_29",
+      "name": "Aroon-Trend Long 8h",
+      "family": "Trend",
+      "universe": "CRYPTO_8h",
+      "direction": "LONG",
+      "hypothesis": "Aroon Up nahe 100 bei niedrigem Aroon Down zeigt frische Hochs ohne frische Tiefs, also einen jungen Trend mit guter Fortsetzungswahrscheinlichkeit.",
+      "entry_rule": "AroonUp(25)(t) >= 90 UND AroonDown(25)(t) <= 30 UND AroonUp(25)(t-1) < 90 UND Close(t) > SMA100(t); Entry Open(t+1)",
+      "exit_rule": "SL = Entry - 2.5*ATR14(t), maximal 10%. Trail: Chandelier HH(20) - 3*ATR14. Signal-Exit: AroonDown(25) > AroonUp(25), dann Exit Open(t+1). Time-Stop nach 60 Bars"
+    },
+    {
+      "id": "STRAT_30",
+      "name": "KAMA-Trend Long 4h",
+      "family": "Trend",
+      "universe": "CRYPTO_4h",
+      "direction": "LONG",
+      "hypothesis": "KAMA flacht in Seitwärtsphasen ab und reagiert schnell in effizienten Trends, was Whipsaws gegenüber EMA-Crosses reduzieren soll.",
+      "entry_rule": "KAMA(10,2,30)(t) > KAMA(t-3) UND Close(t) > KAMA(t) UND Close(t-1) <= KAMA(t-1) UND EfficiencyRatio(10)(t) > 0.30 UND Close(t) > SMA200(t); Entry Open(t+1)",
+      "exit_rule": "SL = Entry - 2.0*ATR14(t). Trail = KAMA(t) - 1.0*ATR14(t), nur geschlossene Bars, nie gesenkt. Signal-Exit: Close < KAMA UND KAMA(t) < KAMA(t-1), dann Exit Open(t+1). Time-Stop nach 72 Bars"
+    },
+    {
+      "id": "STRAT_31",
+      "name": "Parabolic SAR + ADX Long 8h",
+      "family": "Trend",
+      "universe": "CRYPTO_8h",
+      "direction": "LONG",
+      "hypothesis": "Ein SAR-Flip nach bullish bei bestätigter Trendstärke (ADX) kombiniert einen frühen Entry mit einem eingebauten, beschleunigenden Trail.",
+      "entry_rule": "PSAR(0.02,0.2)(t) < Low(t) UND PSAR(t-1) > High(t-1) (Flip) UND ADX(14)(t) > 22 UND +DI(14)(t) > -DI(14)(t) UND Close(t) > SMA200(t); Entry Open(t+1)",
+      "exit_rule": "SL = max(PSAR(t), Entry - 3*ATR14(t)), maximal 10%. Trail = PSAR, nur auf geschlossenen Bars übernommen. Signal-Exit: PSAR flippt über den Preis (Close < PSAR), dann Exit Open(t+1). Time-Stop nach 60 Bars"
+    },
+    {
+      "id": "STRAT_32",
+      "name": "MFI-Trend Long 4h",
+      "family": "Volume",
+      "universe": "CRYPTO_4h",
+      "direction": "LONG",
+      "hypothesis": "Der volumengewichtete RSI (MFI) über 60 zeigt nachhaltigen Kaufdruck. Er ergänzt CMF, weil er auf Typical-Price-Flows und nicht auf der Close-Lage basiert.",
+      "entry_rule": "MFI(14)(t) > 60 UND MFI(14)(t-1) <= 60 UND MFI(14)(t) < 85 UND Close(t) > EMA50(t) UND EMA50(t) > SMA200(t); Entry Open(t+1)",
+      "exit_rule": "SL = Entry - 2.5*ATR14(t). Trail: Chandelier HH(22) - 3*ATR14. Signal-Exit: MFI(14) < 40, dann Exit Open(t+1). Time-Stop nach 60 Bars"
+    },
+    {
+      "id": "STRAT_33",
+      "name": "MACD-Zero-Cross + Regime Long 8h",
+      "family": "Momentum",
+      "universe": "CRYPTO_8h",
+      "direction": "LONG",
+      "hypothesis": "Der MACD-Nulldurchgang bestätigt, dass EMA12 über EMA26 liegt. Mit einem BTC-Regimefilter werden Signale in Bärenmärkten vermieden.",
+      "entry_rule": "MACD(12,26)(t) > 0 UND MACD(t-1) <= 0 UND MACD_Hist(12,26,9)(t) > 0 UND Close(t) > SMA200(t) UND BTC_Close(t) > BTC_SMA200(t), gemessen auf derselben, bereits geschlossenen 8h-Bar; Entry Open(t+1)",
+      "exit_rule": "SL = Entry - 2.5*ATR14(t), maximal 10%. Trail: Chandelier HH(22) - 3*ATR14. Signal-Exit: MACD < 0, dann Exit Open(t+1). Time-Stop nach 75 Bars (25 Tage)"
+    },
+    {
+      "id": "STRAT_34",
+      "name": "Supertrend(10,3) Short im Bärenregime 4h",
+      "family": "ShortTrend",
+      "universe": "CRYPTO_4h",
+      "direction": "SHORT",
+      "hypothesis": "Das Spiegelbild des starken Supertrend-Signals soll im Bärenregime die Short-Seite des Portfolios stärken und in Drawdowns der Long-Strategien Erträge liefern.",
+      "entry_rule": "Supertrend(10,3) flippt auf Bar t nach bearish (Close(t) < ST(t) und Close(t-1) >= ST(t-1)) UND ADX(14)(t) > 20 UND Close(t) < SMA200(t) UND BTC_Close(t) < BTC_SMA200(t); Entry Short Open(t+1)",
+      "exit_rule": "SL = Entry + 2.5*ATR14(t), maximal 10%. Trail = Supertrend-Linie, nur geschlossene Bars, nie angehoben. Signal-Exit: Close > ST, dann Exit Open(t+1). Time-Stop nach 48 Bars"
+    },
+    {
+      "id": "STRAT_35",
+      "name": "Inside-Bar-Breakout Long 4h",
+      "family": "Momentum",
+      "universe": "CRYPTO_4h",
+      "direction": "LONG",
+      "hypothesis": "Inside-Bar auf 8h kam auf t_cl 2.37; auf 4h liefert die Volatilitätskontraktion mit Ausbruch in Trendrichtung mehr Samples bei sehr engem, definiertem Risiko.",
+      "entry_rule": "Bar t-1 ist Inside-Bar (High(t-1) < High(t-2) UND Low(t-1) > Low(t-2)) UND Close(t) > High(t-2) UND Close(t) > EMA50(t) > SMA200(t); Entry Open(t+1)",
+      "exit_rule": "SL = min(Low(t-1), Entry - 1.5*ATR14(t)), maximal 6%. TP1: 50% Teilverkauf bei +2R. Rest mit Trail EMA20 - 0.5*ATR14, nur geschlossene Bars. Time-Stop nach 30 Bars"
+    },
+    {
+      "id": "STRAT_36",
+      "name": "Aroon-Down Short im Abwärtstrend 8h",
+      "family": "ShortTrend",
+      "universe": "CRYPTO_8h",
+      "direction": "SHORT",
+      "hypothesis": "Frische 25-Bar-Tiefs ohne frische Hochs zeigen im Bärenregime Fortsetzungsdruck. Dieser zweite Short-Trend mit anderer Konstruktion als Donchian erhöht die Short-Diversität.",
+      "entry_rule": "AroonDown(25)(t) >= 90 UND AroonUp(25)(t) <= 30 UND AroonDown(25)(t-1) < 90 UND Close(t) < SMA200(t) UND SMA50(t) < SMA200(t); Entry Short Open(t+1)",
+      "exit_rule": "SL = Entry + 2.5*ATR14(t), maximal 10%. Trail: Chandelier-Short LL(20) + 3*ATR14, nur geschlossene Bars. Signal-Exit: AroonUp(25) > AroonDown(25), dann Exit Open(t+1). Time-Stop nach 45 Bars"
+    },
+    {
+      "id": "STRAT_37",
+      "name": "Equity-ETF RSI2-Pullback im Aufwärtstrend",
+      "family": "ETF_Equity",
+      "universe": "ETF_EQ_1d",
+      "direction": "LONG",
+      "hypothesis": "Die Mean-Reversion auf allen 12 ETFs (PF 1.05) wurde durch FX und Bonds verwässert; reine Aktienindizes zeigen über SMA200 historisch eine robuste kurzfristige Umkehr. Nur SPY, QQQ, DIA, EWG, EWJ und EWU.",
+      "entry_rule": "Close(t) > SMA200(t) UND RSI(2)(t) < 10 UND Close(t) < SMA5(t) UND Close(t) > SMA200(t)*1.0 (kein Entry unter SMA200); Entry Open(t+1)",
+      "exit_rule": "SL = Entry - 3.0*ATR14(t) (Katastrophen-Stop). TP: Close > SMA5, dann Exit Open(t+1). Time-Stop nach 7 Handelstagen"
+    },
+    {
+      "id": "STRAT_38",
+      "name": "Equity-ETF 50-Tage-Breakout Trend Long",
+      "family": "ETF_Equity",
+      "universe": "ETF_EQ_1d",
+      "direction": "LONG",
+      "hypothesis": "50-Tage-Hochs bei Indizes im langfristigen Aufwärtstrend erfassen persistente Aktien-Trends. Das ist eine eigene, schwach mit Krypto korrelierte Ertragsquelle. Nur SPY, QQQ, DIA, EWG, EWJ und EWU.",
+      "entry_rule": "Close(t) > max(High(t-1..t-50)) UND Close(t) > SMA200(t) UND SMA50(t) > SMA200(t); Entry Open(t+1)",
+      "exit_rule": "SL = Entry - 3.0*ATR20(t). Trail: Close < min(Low(t-1..t-20)), dann Exit Open(t+1) (Donchian-20-Exit). Zusätzlich Chandelier HH(22) - 3.5*ATR20, nur geschlossene Bars. Time-Stop nach 120 Handelstagen"
+    }
+  ]
+}

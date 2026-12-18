@@ -1,0 +1,165 @@
+{
+  "notes": "Du hast 18 Varianten aufgezählt, verlangt waren aber genau 16. Ich habe deshalb CMO_4h und Heikin-Ashi_4h gestrichen. CMO_4h misst fast dasselbe wie das Momentum-Oszillator-im-Trend-Signal von STRAT_32 (4h). Ein Heikin-Ashi-Muster ist auf 4h sehr verrauscht und erzeugt viele Trades mit hohen Kosten. STRAT_73 und STRAT_74 übernehmen die Parameter von STRAT_32 und STRAT_42 genau so, wie sie in run_opus_batch3.py und run_opus_batch4.py stehen. Konventionen für alle Strategien: Das Signal wird auf dem geschlossenen Bar t berechnet und zu Open(t+1)=O eingestiegen. ATR = ATR14(t). Der Stop wird intrabar geprüft; liegt das Open schon unter dem Stop (Gap), wird zu min(SL, Open) gefüllt. Signal-Exits gelten auf dem Close von Bar t und werden zu Open(t+1) ausgeführt. Ein Trail darf den Stop nur anheben, nie senken. Es gibt kein Pyramiding: Solange eine Position offen ist, werden neue Signale ignoriert. Achtung Mehrfachtests: Mit diesen 16 kommen wir auf 74 getestete Strategien. Einzelne Holdout-Treffer mit t_cl um 2,0 sollten wir daher Bonferroni- bzw. Holm-korrigiert bewerten.",
+  "candidates": [
+    {
+      "id": "STRAT_59",
+      "name": "VWMA-Premium Donchian Breakout 4h",
+      "family": "Volume",
+      "universe": "CRYPTO_4h",
+      "direction": "LONG",
+      "hypothesis": "Liegt der volumengewichtete Durchschnitt über dem einfachen, wird bei steigenden Kursen überdurchschnittlich viel gehandelt; ein Ausbruch in dieser Lage ist eher echte Nachfrage als ein Fehlsignal.",
+      "entry_rule": "VWMA20(t) > SMA20(t) AND Close(t) > max(High[t-20..t-1]) AND Close(t) > EMA200(t) AND EMA50(t) > EMA200(t); Entry Open(t+1).",
+      "exit_rule": "Start-Stop: SL = min(O - 2.0*ATR, O*0.985). Chandelier-Trail: SL = max(SL, max(High[t-21..t]) - 3.0*ATR14(t)). Signal-Exit: Close(t) < min(Low[t-10..t-1]) OR VWMA20 < SMA20 auf 2 Bars in Folge. Zeit-Stop nach 60 Bars."
+    },
+    {
+      "id": "STRAT_60",
+      "name": "VWMA-Premium Donchian Breakout 8h",
+      "family": "Volume",
+      "universe": "CRYPTO_8h",
+      "direction": "LONG",
+      "hypothesis": "Gleiche Volumenlogik wie STRAT_59; auf 8h ist der Ausbruch weniger verrauscht, ähnlich wie bei den erfolgreichen 8h-Strategien STRAT_16, 23 und 43.",
+      "entry_rule": "VWMA20(t) > SMA20(t) AND Close(t) > max(High[t-20..t-1]) AND Close(t) > EMA200(t) AND EMA50(t) > EMA200(t); Entry Open(t+1).",
+      "exit_rule": "Start-Stop: SL = min(O - 2.5*ATR, O*0.98). Chandelier-Trail: SL = max(SL, max(High[t-21..t]) - 3.0*ATR14(t)). Signal-Exit: Close(t) < min(Low[t-10..t-1]) OR VWMA20 < SMA20 auf 2 Bars in Folge. Zeit-Stop nach 45 Bars."
+    },
+    {
+      "id": "STRAT_61",
+      "name": "ADL New-High Confirmed Breakout 4h",
+      "family": "Volume",
+      "universe": "CRYPTO_4h",
+      "direction": "LONG",
+      "hypothesis": "Macht die Accumulation/Distribution-Linie zusammen mit dem Preis ein neues 20-Bar-Hoch, schließt der Kurs über mehrere Bars mit hohem Volumen oben in seiner Spanne; das deutet auf Akkumulation hin.",
+      "entry_rule": "CLV(i) = ((C-L)-(H-C))/(H-L), bei H==L ist CLV=0; ADL(t) = Summe aller CLV(i)*Vol(i) bis t. Signal: ADL(t) > max(ADL[t-20..t-1]) AND Close(t) > max(High[t-20..t-1]) AND Close(t) > EMA200(t) AND EMA50(t) > EMA200(t); Entry Open(t+1).",
+      "exit_rule": "Start-Stop: SL = min(O - 2.0*ATR, O*0.985). Chandelier-Trail: SL = max(SL, max(High[t-21..t]) - 3.0*ATR14(t)). Signal-Exit: ADL(t) < min(ADL[t-10..t-1]) OR Close(t) < EMA50(t). Zeit-Stop nach 60 Bars."
+    },
+    {
+      "id": "STRAT_62",
+      "name": "ADL New-High Confirmed Breakout 8h",
+      "family": "Volume",
+      "universe": "CRYPTO_8h",
+      "direction": "LONG",
+      "hypothesis": "ADL-Bestätigung auf 8h, analog zum erfolgreichen OBV-Breakout STRAT_23; die ADL gewichtet zusätzlich, wo innerhalb der Kerze der Kurs schließt, und misst damit eine andere Information als OBV.",
+      "entry_rule": "ADL wie bei STRAT_61. Signal: ADL(t) > max(ADL[t-20..t-1]) AND Close(t) > max(High[t-20..t-1]) AND Close(t) > EMA200(t) AND EMA50(t) > EMA200(t); Entry Open(t+1).",
+      "exit_rule": "Start-Stop: SL = min(O - 2.5*ATR, O*0.98). Chandelier-Trail: SL = max(SL, max(High[t-14..t]) - 3.0*ATR14(t)). Signal-Exit: ADL(t) < min(ADL[t-10..t-1]) OR Close(t) < EMA50(t). Zeit-Stop nach 45 Bars."
+    },
+    {
+      "id": "STRAT_63",
+      "name": "CMO Momentum Thrust in Trend 8h",
+      "family": "Momentum",
+      "universe": "CRYPTO_8h",
+      "direction": "LONG",
+      "hypothesis": "Steigt der ungeglättete Chande Momentum Oscillator im etablierten Aufwärtstrend über 40, kommt starkes Kaufmomentum hinzu, das in Krypto erfahrungsgemäß noch einige Bars anhält.",
+      "entry_rule": "CMO14(t) = 100*(SU - SD)/(SU + SD); SU bzw. SD = Summe der positiven bzw. negativen Close-Differenzen über die letzten 14 Bars. Signal: CMO14(t) > 40 AND CMO14(t-1) <= 40 AND CMO14(t) < 80 AND Close(t) > EMA200(t) AND EMA50(t) > EMA200(t) AND EMA50(t) > EMA50(t-6); Entry Open(t+1).",
+      "exit_rule": "Start-Stop: SL = min(O - 2.5*ATR, O*0.98). Chandelier-Trail: SL = max(SL, max(High[t-21..t]) - 3.0*ATR14(t)). Signal-Exit: CMO14(t) < 0 OR Close(t) < EMA50(t). Zeit-Stop nach 45 Bars."
+    },
+    {
+      "id": "STRAT_64",
+      "name": "TRIX Signal-Cross Positive 4h",
+      "family": "Momentum",
+      "universe": "CRYPTO_4h",
+      "direction": "LONG",
+      "hypothesis": "TRIX ist dreifach geglättet und filtert Bar-Rauschen heraus; kreuzt es seine Signallinie, während TRIX schon positiv ist, beschleunigt sich ein bestehender Trend erneut.",
+      "entry_rule": "TRIX15(t) = 10000*(E3(t)/E3(t-1) - 1) mit E3 = EMA15(EMA15(EMA15(Close))); Sig(t) = EMA9(TRIX15)(t). Signal: TRIX15(t) > Sig(t) AND TRIX15(t-1) <= Sig(t-1) AND TRIX15(t) > 0 AND Close(t) > EMA200(t) AND EMA50(t) > EMA200(t); Entry Open(t+1).",
+      "exit_rule": "Start-Stop: SL = min(O - 2.0*ATR, O*0.985). Chandelier-Trail: SL = max(SL, max(High[t-21..t]) - 3.0*ATR14(t)). Signal-Exit: TRIX15(t) < Sig(t) AND TRIX15(t) < TRIX15(t-1). Zeit-Stop nach 60 Bars."
+    },
+    {
+      "id": "STRAT_65",
+      "name": "TRIX Signal-Cross Positive 8h",
+      "family": "Momentum",
+      "universe": "CRYPTO_8h",
+      "direction": "LONG",
+      "hypothesis": "Gleiche Logik wie STRAT_64 auf 8h; durch die längere Glättung werden Trendphasen über mehrere Wochen erfasst.",
+      "entry_rule": "TRIX15 und Sig wie bei STRAT_64. Signal: TRIX15(t) > Sig(t) AND TRIX15(t-1) <= Sig(t-1) AND TRIX15(t) > 0 AND Close(t) > EMA200(t) AND EMA50(t) > EMA200(t); Entry Open(t+1).",
+      "exit_rule": "Start-Stop: SL = min(O - 2.5*ATR, O*0.98). Chandelier-Trail: SL = max(SL, max(High[t-21..t]) - 3.0*ATR14(t)). Signal-Exit: TRIX15(t) < Sig(t) AND TRIX15(t) < TRIX15(t-1). Zeit-Stop nach 45 Bars."
+    },
+    {
+      "id": "STRAT_66",
+      "name": "KST Cross with Coppock Confirmation 8h",
+      "family": "Momentum",
+      "universe": "CRYPTO_8h",
+      "direction": "LONG",
+      "hypothesis": "Der Know Sure Thing kombiniert vier ROC-Horizonte; ein Signal-Cross oberhalb von null, bestätigt durch einen positiven Coppock-Wert, zeigt, dass kurzfristiges und mittelfristiges Momentum gleichzeitig nach oben drehen.",
+      "entry_rule": "KST(t) = 1*SMA10(ROC10) + 2*SMA10(ROC15) + 3*SMA10(ROC20) + 4*SMA15(ROC30); KSig(t) = SMA9(KST)(t); Coppock(t) = WMA10(ROC14 + ROC11)(t). Signal: KST(t) > KSig(t) AND KST(t-1) <= KSig(t-1) AND KST(t) > 0 AND Coppock(t) > 0 AND Close(t) > SMA200(t) AND EMA50(t) > SMA200(t); Entry Open(t+1).",
+      "exit_rule": "Start-Stop: SL = min(O - 2.5*ATR, O*0.98). Chandelier-Trail: SL = max(SL, max(High[t-21..t]) - 3.0*ATR14(t)). Signal-Exit: KST(t) < KSig(t) AND Coppock(t) < Coppock(t-1). Zeit-Stop nach 45 Bars."
+    },
+    {
+      "id": "STRAT_67",
+      "name": "Awesome Oscillator Zero-Cross in Trend 4h",
+      "family": "Momentum",
+      "universe": "CRYPTO_4h",
+      "direction": "LONG",
+      "hypothesis": "Kreuzt der Awesome Oscillator die Nulllinie nach oben, während der Kurs über der EMA200 liegt, ist eine Korrektur innerhalb des Trends vorbei und das Momentum zieht wieder an.",
+      "entry_rule": "AO(t) = SMA5(MP)(t) - SMA34(MP)(t) mit MP = (High+Low)/2. Signal: AO(t) > 0 AND AO(t-1) <= 0 AND AO(t) > AO(t-1) AND Close(t) > EMA200(t) AND EMA50(t) > EMA200(t); Entry Open(t+1).",
+      "exit_rule": "Start-Stop: SL = min(O - 2.0*ATR, O*0.985). Chandelier-Trail: SL = max(SL, max(High[t-21..t]) - 3.0*ATR14(t)). Signal-Exit: AO < 0 auf 2 Bars in Folge OR Close(t) < EMA50(t). Zeit-Stop nach 60 Bars."
+    },
+    {
+      "id": "STRAT_68",
+      "name": "Awesome Oscillator Zero-Cross in Trend 8h",
+      "family": "Momentum",
+      "universe": "CRYPTO_8h",
+      "direction": "LONG",
+      "hypothesis": "Gleicher Mechanismus wie STRAT_67 auf 8h; weniger falsche Nulldurchgänge und längere Folgebewegungen.",
+      "entry_rule": "AO wie bei STRAT_67. Signal: AO(t) > 0 AND AO(t-1) <= 0 AND AO(t) > AO(t-1) AND Close(t) > EMA200(t) AND EMA50(t) > EMA200(t); Entry Open(t+1).",
+      "exit_rule": "Start-Stop: SL = min(O - 2.5*ATR, O*0.98). Chandelier-Trail: SL = max(SL, max(High[t-21..t]) - 3.0*ATR14(t)). Signal-Exit: AO < 0 auf 2 Bars in Folge OR Close(t) < EMA50(t). Zeit-Stop nach 45 Bars."
+    },
+    {
+      "id": "STRAT_69",
+      "name": "Ultimate Oscillator Breakout 4h",
+      "family": "Momentum",
+      "universe": "CRYPTO_4h",
+      "direction": "LONG",
+      "hypothesis": "Ein Ultimate Oscillator über 60 zeigt Kaufdruck auf drei Zeithorizonten gleichzeitig; trifft er mit einem 20-Bar-Hoch zusammen, ist der Ausbruch über mehrere Horizonte bestätigt.",
+      "entry_rule": "BP = Close - min(Low, Close(t-1)); TR = max(High, Close(t-1)) - min(Low, Close(t-1)); Avg_n = Summe(BP, n) / Summe(TR, n); UO(t) = 100*(4*Avg7 + 2*Avg14 + Avg28)/7. Signal: UO(t) > 60 AND UO(t) < 80 AND Close(t) > max(High[t-20..t-1]) AND Close(t) > EMA200(t) AND EMA50(t) > EMA200(t); Entry Open(t+1).",
+      "exit_rule": "Start-Stop: SL = min(O - 2.0*ATR, O*0.985). Chandelier-Trail: SL = max(SL, max(High[t-21..t]) - 3.0*ATR14(t)). Signal-Exit: Close(t) < min(Low[t-10..t-1]) OR UO(t) < 40. Zeit-Stop nach 60 Bars."
+    },
+    {
+      "id": "STRAT_70",
+      "name": "TEMA 21/55 Cross + ADX 8h",
+      "family": "Trend",
+      "universe": "CRYPTO_8h",
+      "direction": "LONG",
+      "hypothesis": "TEMA reagiert schneller als EMA; ein Cross 21/55 nur bei ausreichend starkem Trend (ADX > 20, +DI über −DI) erwischt neue Trendschübe früher, ohne bei Seitwärtsphasen ständig hin- und herzuwechseln.",
+      "entry_rule": "TEMA_n = 3*E1 - 3*E2 + E3 mit E1 = EMA_n(Close), E2 = EMA_n(E1), E3 = EMA_n(E2). Signal: TEMA21(t) > TEMA55(t) AND TEMA21(t-1) <= TEMA55(t-1) AND ADX14(t) > 20 AND +DI14(t) > -DI14(t) AND Close(t) > EMA200(t); Entry Open(t+1).",
+      "exit_rule": "Start-Stop: SL = min(O - 2.5*ATR, O*0.98). Chandelier-Trail: SL = max(SL, max(High[t-21..t]) - 3.0*ATR14(t)). Signal-Exit: TEMA21(t) < TEMA55(t). Zeit-Stop nach 45 Bars."
+    },
+    {
+      "id": "STRAT_71",
+      "name": "Heikin-Ashi 3-Bar Bull Run 8h",
+      "family": "Pattern",
+      "universe": "CRYPTO_8h",
+      "direction": "LONG",
+      "hypothesis": "Drei grüne Heikin-Ashi-Kerzen in Folge ohne unteren Docht zeigen, dass Käufer jede Bar ohne nennenswerten Rücksetzer kontrolliert haben; im Aufwärtstrend ist das ein Zeichen, dass der Trend weiterläuft.",
+      "entry_rule": "HA_C(i) = (O+H+L+C)/4; HA_O(i) = (HA_O(i-1) + HA_C(i-1))/2, Startwert HA_O(0) = (O(0)+C(0))/2, Warm-up 50 Bars; HA_L(i) = min(L, HA_O, HA_C). Bull(i) = HA_C(i) > HA_O(i) AND (HA_O(i) - HA_L(i)) <= 0.02*ATR14(i). Signal: Bull(t) AND Bull(t-1) AND Bull(t-2) AND NOT (Bull(t-3) AND Bull(t-2) AND Bull(t-1)), also nur die erste Bar eines solchen Laufs, AND Close(t) > EMA200(t) AND EMA50(t) > EMA200(t); Entry Open(t+1).",
+      "exit_rule": "Start-Stop: SL = min(O - 2.5*ATR, min(Low[t-2..t]), O*0.98). Chandelier-Trail: SL = max(SL, max(High[t-21..t]) - 3.0*ATR14(t)). Signal-Exit: 2 rote HA-Kerzen in Folge (HA_C < HA_O) OR Close(t) < EMA50(t). Zeit-Stop nach 45 Bars."
+    },
+    {
+      "id": "STRAT_72",
+      "name": "Dual-Thrust Range Breakout in Trend 8h",
+      "family": "Volatility",
+      "universe": "CRYPTO_8h",
+      "direction": "LONG",
+      "hypothesis": "Steigt der Close einer Bar um mehr als einen festen Anteil der jüngsten Handelsspanne über ihr Open, ist das ein Ausbruch, wie ihn Momentum-Trader verfolgen; im Aufwärtstrend setzt er sich häufig fort.",
+      "entry_rule": "Spanne über die letzten 6 Bars (t-6..t-1): HH = max(High), HC = max(Close), LC = min(Close), LL = min(Low); Range(t) = max(HH - LC, HC - LL). Signal: Close(t) > Open(t) + 0.6*Range(t) AND Close(t) > EMA200(t) AND EMA50(t) > EMA200(t) AND Volume(t) > SMA20(Volume)(t); Entry Open(t+1).",
+      "exit_rule": "Start-Stop: SL = min(O - 0.6*Range(t), O - 1.5*ATR, O*0.985). Chandelier-Trail: SL = max(SL, max(High[t-14..t]) - 3.0*ATR14(t)). Signal-Exit: Close(t) < Open(t) - 0.6*Range(t), also ein Dual-Thrust-Abwärtssignal, OR Close(t) < EMA50(t). Zeit-Stop nach 30 Bars."
+    },
+    {
+      "id": "STRAT_73",
+      "name": "MFI-Trend 8h (STRAT_32 Port)",
+      "family": "Volume",
+      "universe": "CRYPTO_8h",
+      "direction": "LONG",
+      "hypothesis": "STRAT_32 (MFI-Trend auf 4h) hat den Holdout mit dem höchsten t_cl bestanden (2.74); dieselbe volumengewichtete Momentum-Logik sollte auch auf 8h funktionieren und gleichzeitig zeigen, ob das Signal über Timeframes hinweg robust ist.",
+      "entry_rule": "MFI14(t) > 60 AND MFI14(t-1) <= 60 AND MFI14(t) < 85 AND Close(t) > EMA50(t) AND EMA50(t) > SMA200(t); Entry Open(t+1). Parameter genau wie STRAT_32.",
+      "exit_rule": "Start-Stop: SL = O - 2.5*ATR. Chandelier-Trail: SL = max(SL, max(High[t-21..t]) - 3.0*ATR14(t)). Signal-Exit: MFI14(t) < 40. Zeit-Stop nach 45 Bars, weil 8h-Bars länger sind als bei STRAT_32 (dort 60 Bars auf 4h)."
+    },
+    {
+      "id": "STRAT_74",
+      "name": "Bollinger Narrow-Band Upper Breakout + Volume 8h (STRAT_42 Port)",
+      "family": "Volatility",
+      "universe": "CRYPTO_8h",
+      "direction": "LONG",
+      "hypothesis": "Volatilität verläuft in Phasen: Bricht der Kurs nach einer engen Bandphase mit erhöhtem Volumen über das obere Band, folgt oft eine Expansion; auf 8h sollten solche engen Phasen seltener sein, aber aussagekräftiger.",
+      "entry_rule": "BB(20, 2.0) auf Close, Bandbreite BBW = 4*SD/SMA20. Signal: Close(t) > BBup(t) AND Close(t-1) <= BBup(t-1) AND Close(t) > EMA200(t) AND EMA50(t) > EMA200(t) AND Volume(t) > SMA20(Volume)(t) AND BBW(t-1) < Median(BBW[t-100..t-1]); Entry Open(t+1). Parameter genau wie STRAT_42.",
+      "exit_rule": "Start-Stop: SL = min(BBmid(t), O - 1.5*ATR, O*0.985), nur gültig wenn SL < O. Trail wie bei STRAT_42. Signal-Exit: Close(t) < BBmid(t). Zeit-Stop nach 40 Bars, wie bei STRAT_42."
+    }
+  ]
+}

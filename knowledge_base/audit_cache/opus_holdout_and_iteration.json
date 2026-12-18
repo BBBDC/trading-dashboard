@@ -1,0 +1,157 @@
+{
+  "generated_at": "2026-12-01T21:24:27.662134+00:00",
+  "is_forensics": {
+    "STRAT_01_CRYPTO_4h": {
+      "exp_r_no_top5pct": 0.149,
+      "best_asset": "BNBUSDT",
+      "best_asset_share_pct": 35.0,
+      "best_year": 2020,
+      "best_year_share_pct": 46.3,
+      "by_asset_r": {
+        "BNBUSDT": 122.53,
+        "BTCUSDT": 82.26,
+        "ETHUSDT": 53.48,
+        "SOLUSDT": 26.68,
+        "XRPUSDT": 65.38
+      },
+      "by_year_r": {
+        "2018": 16.87,
+        "2019": 49.77,
+        "2020": 162.23,
+        "2021": 124.3,
+        "2022": -2.84
+      }
+    },
+    "STRAT_05_CRYPTO_4h": {
+      "exp_r_no_top5pct": 0.066,
+      "best_asset": "XRPUSDT",
+      "best_asset_share_pct": 33.8,
+      "best_year": 2020,
+      "best_year_share_pct": 44.3,
+      "by_asset_r": {
+        "BNBUSDT": 21.41,
+        "BTCUSDT": 31.3,
+        "ETHUSDT": 29.65,
+        "SOLUSDT": 13.56,
+        "XRPUSDT": 48.98
+      },
+      "by_year_r": {
+        "2018": 14.6,
+        "2019": 16.81,
+        "2020": 64.15,
+        "2021": 48.59,
+        "2022": 0.74
+      }
+    },
+    "correlation_01_vs_05": {
+      "pearson_r": 0.132,
+      "day_overlap_pct": 24.1
+    },
+    "placebo_is": {
+      "seeds": 10,
+      "mean_exp_r": 0.709,
+      "mean_pf": 2.423,
+      "mean_t_clustered": 2.77
+    }
+  },
+  "holdout_audit": {
+    "period": "2023-01-01 to latest",
+    "placebo_holdout": {
+      "seeds": 10,
+      "mean_exp_r": 0.195,
+      "mean_pf": 1.364,
+      "mean_t_clustered": 1.33
+    },
+    "strategies": {
+      "STRAT_01": {
+        "trades": 339,
+        "wr": 32.4,
+        "pf": 1.95,
+        "exp_r": 0.573,
+        "total_r": 194.4,
+        "t_stat": 3.1,
+        "t_clustered": 2.46,
+        "p_val": 0.006975,
+        "exp_r_2x_cost": 0.506,
+        "forensics": {
+          "exp_r_no_top5pct": -0.029,
+          "best_asset": "BTCUSDT",
+          "best_asset_share_pct": 32.7,
+          "best_year": 2023,
+          "best_year_share_pct": 41.0,
+          "by_asset_r": {
+            "BNBUSDT": 32.58,
+            "BTCUSDT": 63.58,
+            "ETHUSDT": 51.32,
+            "SOLUSDT": 27.64,
+            "XRPUSDT": 19.28
+          },
+          "by_year_r": {
+            "2023": 79.61,
+            "2024": 53.03,
+            "2025": 53.72,
+            "2026": 8.04
+          }
+        },
+        "beats_placebo": true,
+        "holdout_pass": true
+      },
+      "STRAT_05": {
+        "trades": 299,
+        "wr": 32.4,
+        "pf": 1.381,
+        "exp_r": 0.248,
+        "total_r": 74.15,
+        "t_stat": 1.97,
+        "t_clustered": 0.57,
+        "p_val": 0.282904,
+        "exp_r_2x_cost": 0.182,
+        "forensics": {
+          "exp_r_no_top5pct": -0.097,
+          "best_asset": "ETHUSDT",
+          "best_asset_share_pct": 34.0,
+          "best_year": 2024,
+          "best_year_share_pct": 59.2,
+          "by_asset_r": {
+            "BNBUSDT": 3.08,
+            "BTCUSDT": 21.09,
+            "ETHUSDT": 25.25,
+            "SOLUSDT": 15.3,
+            "XRPUSDT": 9.43
+          },
+          "by_year_r": {
+            "2023": 25.72,
+            "2024": 43.88,
+            "2025": 27.89,
+            "2026": -23.35
+          }
+        },
+        "beats_placebo": true,
+        "holdout_pass": false
+      }
+    }
+  },
+  "strat03_monthly_portfolio": {
+    "dual_momentum_monthly": {
+      "months": 153,
+      "cagr_pct": 5.74,
+      "sharpe": 0.59,
+      "max_dd_pct": -15.37,
+      "total_ret_pct": 103.8
+    },
+    "benchmark_spy": {
+      "months": 153,
+      "cagr_pct": 17.3,
+      "sharpe": 1.22,
+      "max_dd_pct": -19.45,
+      "total_ret_pct": 665.0
+    },
+    "benchmark_60_40": {
+      "months": 153,
+      "cagr_pct": 11.98,
+      "sharpe": 1.52,
+      "max_dd_pct": -9.35,
+      "total_ret_pct": 323.2
+    }
+  }
+}

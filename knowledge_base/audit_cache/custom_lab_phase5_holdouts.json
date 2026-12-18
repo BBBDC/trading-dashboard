@@ -1,0 +1,465 @@
+{
+  "runtime_sec": 9.3,
+  "R2": {
+    "prechecks": {
+      "nw_lag_sensitivity_isval": {
+        "lag_0": 3.64,
+        "lag_1": 3.24,
+        "lag_2": 3.16,
+        "lag_3": 3.13,
+        "lag_4": 3.17,
+        "lag_5": 3.24
+      },
+      "div_adjustment_samples": [
+        {
+          "date": "2024-03-15",
+          "spy_prev_c": 498.6324,
+          "spy_o": 495.5775,
+          "spy_c": 495.2084,
+          "tlt_prev_c": 82.7928,
+          "tlt_o": 82.873,
+          "tlt_c": 82.7662
+        },
+        {
+          "date": "2024-04-01",
+          "spy_prev_c": 508.0688,
+          "spy_o": 508.807,
+          "spy_c": 507.1849,
+          "tlt_prev_c": 84.2622,
+          "tlt_o": 83.3527,
+          "tlt_c": 82.6915
+        },
+        {
+          "date": "2024-05-01",
+          "spy_prev_c": 487.5836,
+          "spy_o": 487.0008,
+          "spy_c": 486.0003,
+          "tlt_prev_c": 78.8227,
+          "tlt_o": 79.4396,
+          "tlt_c": 79.4037
+        },
+        {
+          "date": "2024-06-21",
+          "spy_prev_c": 531.3125,
+          "spy_o": 530.493,
+          "spy_c": 530.6002,
+          "tlt_prev_c": 84.5333,
+          "tlt_o": 84.7852,
+          "tlt_c": 84.5333
+        }
+      ],
+      "mid_month_16d_placebo_isval": {
+        "n": 208,
+        "alpha_bps": 7.38,
+        "beta_bps_per_z": 5.6,
+        "t_hac": 0.39
+      }
+    },
+    "holdout_2024_07_to_2026_10": {
+      "regression": {
+        "n": 28,
+        "alpha_bps": 1.45,
+        "beta_bps_per_z": -5.04,
+        "t_hac": -0.2
+      },
+      "trade_1x_10bp": {
+        "months": 28,
+        "mean_bps": -7.3,
+        "sharpe_ann": -0.325,
+        "max_dd_pct": 4.94,
+        "wr_pct": 39.3
+      },
+      "trade_2x_20bp": {
+        "months": 28,
+        "mean_bps": -13.4,
+        "sharpe_ann": -0.601,
+        "max_dd_pct": 6.22,
+        "wr_pct": 39.3
+      },
+      "beta_to_spy_5d": 0.114,
+      "alpha_vs_spy_bps_per_mo": -17.68,
+      "per_year_2x_mean_bps": {
+        "2024": 43.1,
+        "2025": -12.5,
+        "2026": -48.5
+      }
+    },
+    "holdout_4x_40bp_mean_bps": -25.8,
+    "pooled_is_val_ho_236mo": {
+      "regression": {
+        "n": 236,
+        "alpha_bps": 5.25,
+        "beta_bps_per_z": 43.86,
+        "t_hac": 2.99
+      },
+      "trade_1x_10bp": {
+        "months": 236,
+        "mean_bps": 22.8,
+        "sharpe_ann": 0.686,
+        "max_dd_pct": 4.94,
+        "wr_pct": 58.9
+      },
+      "trade_2x_20bp": {
+        "months": 236,
+        "mean_bps": 16.4,
+        "sharpe_ann": 0.495,
+        "max_dd_pct": 6.22,
+        "wr_pct": 53.8
+      },
+      "beta_to_spy_5d": 0.207,
+      "alpha_vs_spy_bps_per_mo": 9.67,
+      "per_year_2x_mean_bps": {
+        "2007": 17.4,
+        "2008": 107.8,
+        "2009": 29.1,
+        "2010": 20.5,
+        "2011": 60.5,
+        "2012": 17.5,
+        "2013": -14.5,
+        "2014": 7.8,
+        "2015": 10.9,
+        "2016": 2.1,
+        "2017": 7.2,
+        "2018": 37.9,
+        "2019": -31.8,
+        "2020": 31.2,
+        "2021": 2.4,
+        "2022": 35.8,
+        "2023": -5.5,
+        "2024": 41.4,
+        "2025": -12.5,
+        "2026": -48.5
+      }
+    },
+    "gates": {
+      "primary_pass": false,
+      "secondary_pass_t_ge_3": false,
+      "verdict": "FAILED"
+    }
+  },
+  "R1_asset_holdout_12coins": {
+    "metrics_1x": {
+      "trades": 322,
+      "wr": 33.9,
+      "pf": 1.001,
+      "exp_r": 0.0006,
+      "total_r": 0.18,
+      "gross_pf": 1.187,
+      "gross_exp_r": 0.0949,
+      "trimmed_exp_r_95": -0.2732,
+      "cvar_5_r": -1.6795,
+      "max_dd_r": 43.77,
+      "t_stat": 0.01,
+      "t_clustered": 0.01,
+      "t_daymean": 0.36,
+      "p_val": 0.49773,
+      "boot_p": 0.397,
+      "long_stats": {
+        "trades": 137,
+        "wr": 32.1,
+        "pf": 1.02,
+        "exp_r": 0.012,
+        "total_r": 1.65
+      },
+      "short_stats": {
+        "trades": 185,
+        "wr": 35.1,
+        "pf": 0.986,
+        "exp_r": -0.0079,
+        "total_r": -1.47
+      },
+      "max_asset_share_pct": 8462.4,
+      "max_year_share_pct": 9216.8,
+      "leave_one_asset_out_min_exp_r": -0.0499,
+      "leave_one_year_out_min_exp_r": -0.0632,
+      "per_asset": {
+        "AAVEUSDT/BTC": {
+          "trades": 19,
+          "wr": 31.6,
+          "pf": 0.331,
+          "exp_r": -0.486,
+          "total_r": -9.23
+        },
+        "AVAXUSDT/BTC": {
+          "trades": 21,
+          "wr": 42.9,
+          "pf": 2.522,
+          "exp_r": 0.7232,
+          "total_r": 15.19
+        },
+        "BATUSDT/BTC": {
+          "trades": 32,
+          "wr": 34.4,
+          "pf": 0.451,
+          "exp_r": -0.3651,
+          "total_r": -11.68
+        },
+        "BCHUSDT/BTC": {
+          "trades": 25,
+          "wr": 36.0,
+          "pf": 0.825,
+          "exp_r": -0.1017,
+          "total_r": -2.54
+        },
+        "CRVUSDT/BTC": {
+          "trades": 18,
+          "wr": 33.3,
+          "pf": 0.597,
+          "exp_r": -0.267,
+          "total_r": -4.81
+        },
+        "DOTUSDT/BTC": {
+          "trades": 16,
+          "wr": 25.0,
+          "pf": 0.401,
+          "exp_r": -0.3762,
+          "total_r": -6.02
+        },
+        "KSMUSDT/BTC": {
+          "trades": 22,
+          "wr": 36.4,
+          "pf": 1.074,
+          "exp_r": 0.046,
+          "total_r": 1.01
+        },
+        "LINKUSDT/BTC": {
+          "trades": 40,
+          "wr": 32.5,
+          "pf": 1.261,
+          "exp_r": 0.1295,
+          "total_r": 5.18
+        },
+        "LTCUSDT/BTC": {
+          "trades": 41,
+          "wr": 36.6,
+          "pf": 1.1,
+          "exp_r": 0.0555,
+          "total_r": 2.27
+        },
+        "NEARUSDT/BTC": {
+          "trades": 17,
+          "wr": 29.4,
+          "pf": 1.107,
+          "exp_r": 0.0543,
+          "total_r": 0.92
+        },
+        "TRXUSDT/BTC": {
+          "trades": 37,
+          "wr": 32.4,
+          "pf": 1.109,
+          "exp_r": 0.0548,
+          "total_r": 2.03
+        },
+        "ZECUSDT/BTC": {
+          "trades": 34,
+          "wr": 32.4,
+          "pf": 1.38,
+          "exp_r": 0.2311,
+          "total_r": 7.86
+        }
+      },
+      "per_year": {
+        "2018": {
+          "trades": 6,
+          "wr": 50.0,
+          "pf": 4.877,
+          "exp_r": 1.7011,
+          "total_r": 10.21
+        },
+        "2019": {
+          "trades": 38,
+          "wr": 39.5,
+          "pf": 1.259,
+          "exp_r": 0.1225,
+          "total_r": 4.65
+        },
+        "2020": {
+          "trades": 63,
+          "wr": 38.1,
+          "pf": 1.507,
+          "exp_r": 0.2626,
+          "total_r": 16.54
+        },
+        "2021": {
+          "trades": 108,
+          "wr": 37.0,
+          "pf": 0.989,
+          "exp_r": -0.0062,
+          "total_r": -0.67
+        },
+        "2022": {
+          "trades": 107,
+          "wr": 25.2,
+          "pf": 0.571,
+          "exp_r": -0.2855,
+          "total_r": -30.55
+        }
+      }
+    },
+    "metrics_2x_80bp": {
+      "trades": 322,
+      "wr": 32.3,
+      "pf": 0.883,
+      "exp_r": -0.0737,
+      "total_r": -23.72,
+      "gross_pf": 1.187,
+      "gross_exp_r": 0.0949,
+      "trimmed_exp_r_95": -0.3473,
+      "cvar_5_r": -1.7587,
+      "max_dd_r": 53.16,
+      "t_stat": -0.8,
+      "t_clustered": -0.75,
+      "t_daymean": -0.41,
+      "p_val": 1.0,
+      "boot_p": 1.0,
+      "long_stats": {
+        "trades": 137,
+        "wr": 29.9,
+        "pf": 0.92,
+        "exp_r": -0.0516,
+        "total_r": -7.07
+      },
+      "short_stats": {
+        "trades": 185,
+        "wr": 34.1,
+        "pf": 0.853,
+        "exp_r": -0.09,
+        "total_r": -16.65
+      },
+      "max_asset_share_pct": 100.0,
+      "max_year_share_pct": 100.0,
+      "leave_one_asset_out_min_exp_r": -0.1249,
+      "leave_one_year_out_min_exp_r": -0.1362,
+      "per_asset": {
+        "AAVEUSDT/BTC": {
+          "trades": 19,
+          "wr": 31.6,
+          "pf": 0.282,
+          "exp_r": -0.556,
+          "total_r": -10.56
+        },
+        "AVAXUSDT/BTC": {
+          "trades": 21,
+          "wr": 38.1,
+          "pf": 2.286,
+          "exp_r": 0.6601,
+          "total_r": 13.86
+        },
+        "BATUSDT/BTC": {
+          "trades": 32,
+          "wr": 31.2,
+          "pf": 0.394,
+          "exp_r": -0.4336,
+          "total_r": -13.88
+        },
+        "BCHUSDT/BTC": {
+          "trades": 25,
+          "wr": 36.0,
+          "pf": 0.702,
+          "exp_r": -0.1893,
+          "total_r": -4.73
+        },
+        "CRVUSDT/BTC": {
+          "trades": 18,
+          "wr": 33.3,
+          "pf": 0.534,
+          "exp_r": -0.3292,
+          "total_r": -5.93
+        },
+        "DOTUSDT/BTC": {
+          "trades": 16,
+          "wr": 25.0,
+          "pf": 0.341,
+          "exp_r": -0.4531,
+          "total_r": -7.25
+        },
+        "KSMUSDT/BTC": {
+          "trades": 22,
+          "wr": 36.4,
+          "pf": 0.967,
+          "exp_r": -0.0218,
+          "total_r": -0.48
+        },
+        "LINKUSDT/BTC": {
+          "trades": 40,
+          "wr": 30.0,
+          "pf": 1.109,
+          "exp_r": 0.0597,
+          "total_r": 2.39
+        },
+        "LTCUSDT/BTC": {
+          "trades": 41,
+          "wr": 34.1,
+          "pf": 0.943,
+          "exp_r": -0.035,
+          "total_r": -1.44
+        },
+        "NEARUSDT/BTC": {
+          "trades": 17,
+          "wr": 29.4,
+          "pf": 0.994,
+          "exp_r": -0.0035,
+          "total_r": -0.06
+        },
+        "TRXUSDT/BTC": {
+          "trades": 37,
+          "wr": 32.4,
+          "pf": 0.963,
+          "exp_r": -0.0204,
+          "total_r": -0.75
+        },
+        "ZECUSDT/BTC": {
+          "trades": 34,
+          "wr": 29.4,
+          "pf": 1.226,
+          "exp_r": 0.1501,
+          "total_r": 5.1
+        }
+      },
+      "per_year": {
+        "2018": {
+          "trades": 6,
+          "wr": 50.0,
+          "pf": 4.309,
+          "exp_r": 1.6049,
+          "total_r": 9.63
+        },
+        "2019": {
+          "trades": 38,
+          "wr": 34.2,
+          "pf": 1.107,
+          "exp_r": 0.055,
+          "total_r": 2.09
+        },
+        "2020": {
+          "trades": 63,
+          "wr": 34.9,
+          "pf": 1.322,
+          "exp_r": 0.1835,
+          "total_r": 11.56
+        },
+        "2021": {
+          "trades": 108,
+          "wr": 36.1,
+          "pf": 0.889,
+          "exp_r": -0.0673,
+          "total_r": -7.27
+        },
+        "2022": {
+          "trades": 107,
+          "wr": 25.2,
+          "pf": 0.493,
+          "exp_r": -0.3713,
+          "total_r": -39.73
+        }
+      }
+    },
+    "fair_placebo_1000": {
+      "seeds": 1000,
+      "mean_exp_r": -0.0325,
+      "p95_exp_r": 0.0582,
+      "p95_trimmed_exp_r": -0.1402
+    },
+    "asset_holdout_pass": false
+  }
+}

@@ -1,0 +1,204 @@
+{
+  "candidates": [
+    {
+      "id": "STRAT_39",
+      "name": "CCI20-Trend-Breakout 4h",
+      "family": "Momentum",
+      "universe": "CRYPTO_4h",
+      "direction": "LONG",
+      "hypothesis": "Ein CCI-Ausbruch über +100 in einem bestehenden Aufwärtstrend zeigt beschleunigtes Momentum, das in Krypto oft mehrere 4h-Bars anhält.",
+      "entry_rule": "Auf Bar t: Close(t) > EMA200(t) AND EMA50(t) > EMA200(t) AND CCI20(t) > 100 AND CCI20(t-1) <= 100 AND Close(t) > max(High(t-10..t-1)); Entry zu Open(t+1). Kein neues Signal, solange eine Position offen ist.",
+      "exit_rule": "SL = Entry - 2.0*ATR14(t), mindestens 1.5% unter Entry. Chandelier-Trail = max(High seit Entry) - 3.0*ATR14, nur nachziehen. Signal-Exit: Close < EMA50 ODER CCI20 < -100, Exit zu Open(t+1). Time-Stop nach 60 Bars (10 Tage)."
+    },
+    {
+      "id": "STRAT_40",
+      "name": "TSI(25,13)-Signal-Cross Trend 8h",
+      "family": "Momentum",
+      "universe": "CRYPTO_8h",
+      "direction": "LONG",
+      "hypothesis": "Der doppelt geglättete TSI filtert Rauschen; ein Kreuz über die Signallinie oberhalb von 0 und im Regime markiert eine Momentum-Wiederaufnahme mit wenigen Fehlsignalen.",
+      "entry_rule": "Auf Bar t: TSI(25,13)(t) > Signal7(t) AND TSI(t-1) <= Signal7(t-1) AND TSI(t) > 0 AND Close(t) > EMA200(t) AND EMA50(t) > EMA50(t-6); Entry zu Open(t+1).",
+      "exit_rule": "SL = Entry - 2.5*ATR14(t), mindestens 2%. Trail = Highest Close seit Entry - 3.0*ATR14. Signal-Exit: TSI kreuzt unter Signal7 AND TSI < TSI(t-3), oder Close < EMA50. Time-Stop nach 45 Bars (15 Tage)."
+    },
+    {
+      "id": "STRAT_41",
+      "name": "Elder Force Index Trend 4h",
+      "family": "Volume",
+      "universe": "CRYPTO_4h",
+      "direction": "LONG",
+      "hypothesis": "Wenn der Force Index (Preisänderung × Volumen) positiv ist und über seinem Durchschnitt liegt, bestätigt echter Kaufdruck den Trend, ähnlich wie bei den bestandenen CMF/OBV-Strategien.",
+      "entry_rule": "EFI(t) = (Close(t)-Close(t-1))*Volume(t); EFI13 = EMA13(EFI). Auf Bar t: EFI13(t) > 0 AND EFI13(t-1) <= 0 AND EFI13(t) > 0.5*StdDev100(EFI13)(t) AND Close(t) > EMA200(t) AND EMA20(t) > EMA50(t); Entry zu Open(t+1).",
+      "exit_rule": "SL = Entry - 2.0*ATR14(t), mindestens 1.5%. Trail = max(High seit Entry) - 3.0*ATR14. Signal-Exit: EFI13 < 0 für 2 aufeinanderfolgende Bars ODER Close < EMA50. Time-Stop nach 60 Bars."
+    },
+    {
+      "id": "STRAT_42",
+      "name": "Bollinger-Upper-Breakout im Trend 4h",
+      "family": "Volatility",
+      "universe": "CRYPTO_4h",
+      "direction": "LONG",
+      "hypothesis": "Ein Schlusskurs über dem oberen Bollinger-Band nach einer Kompressionsphase in einem intakten Aufwärtstrend signalisiert eine Volatilitätsexpansion in Trendrichtung.",
+      "entry_rule": "BB(20,2). Auf Bar t: Close(t) > BBupper(t) AND Close(t-1) <= BBupper(t-1) AND BBwidth(t-1) < Median100(BBwidth)(t-1) AND Close(t) > EMA200(t) AND EMA50(t) > EMA200(t) AND Volume(t) > SMA20(Volume)(t); Entry zu Open(t+1).",
+      "exit_rule": "SL = min(BBmid(t), Entry - 1.5*ATR14(t)), höchstens Entry*(1-0.015). Trail: Exit, wenn Close < BBmid (SMA20). Time-Stop nach 40 Bars."
+    },
+    {
+      "id": "STRAT_43",
+      "name": "Keltner-Breakout 8h",
+      "family": "Volatility",
+      "universe": "CRYPTO_8h",
+      "direction": "LONG",
+      "hypothesis": "Ein Close über dem oberen Keltner-Kanal (EMA20 + 2·ATR) ist ein ATR-normalisierter Breakout, der in Krypto-Trendphasen auf 8h robust Folgebewegungen liefert.",
+      "entry_rule": "KC: Mitte = EMA20, Upper = EMA20 + 2.0*ATR10. Auf Bar t: Close(t) > KCupper(t) AND Close(t-1) <= KCupper(t-1) AND Close(t) > EMA200(t) AND EMA50(t) > EMA50(t-6); Entry zu Open(t+1).",
+      "exit_rule": "SL = Entry - 2.5*ATR14(t), mindestens 2%. Signal-Exit: Close < EMA20 (KC-Mitte). Trail = max(High seit Entry) - 3.5*ATR14. Time-Stop nach 45 Bars."
+    },
+    {
+      "id": "STRAT_44",
+      "name": "Turtle 55/20 4h mit Regime",
+      "family": "Trend",
+      "universe": "CRYPTO_4h",
+      "direction": "LONG",
+      "hypothesis": "Die langsamere Turtle-Variante (55er Breakout, 20er Exit) fängt die großen Krypto-Trendbeine mit weniger Fehlausbrüchen als Donchian-20/10 (STRAT_01) und ist damit eine eigenständige, wenig korrelierte Ergänzung.",
+      "entry_rule": "Auf Bar t: Close(t) > max(High(t-55..t-1)) AND Close(t) > EMA200(t) AND EMA50(t) > EMA200(t); Entry zu Open(t+1). Kein Pyramiding.",
+      "exit_rule": "SL = Entry - 2.0*ATR20(t) (Turtle-N), mindestens 2%. Signal-Exit: Close < min(Low(t-20..t-1)). Time-Stop nach 120 Bars (20 Tage)."
+    },
+    {
+      "id": "STRAT_45",
+      "name": "Turtle 55/20 1h mit 4h-Regime",
+      "family": "Trend",
+      "universe": "CRYPTO_1h",
+      "direction": "LONG",
+      "hypothesis": "Ein 55-Stunden-Breakout, gefiltert durch ein auf 4h bestätigtes Aufwärtsregime, erzeugt deutlich mehr unabhängige Trades pro Tag; der harte Mindest-SL hält die Kostenbelastung unter Kontrolle.",
+      "entry_rule": "Regime aus der zuletzt VOLLSTÄNDIG geschlossenen 4h-Bar vor t: Close4h > EMA200_4h AND EMA50_4h > EMA200_4h. Auf 1h-Bar t: Close(t) > max(High(t-55..t-1)) AND Regime == true AND ATR14(t)/Close(t) >= 0.6%; Entry zu Open(t+1).",
+      "exit_rule": "SL = Entry * (1 - max(2.5%, 2.0*ATR14(t)/Close(t))). Signal-Exit: Close < min(Low(t-20..t-1)). Exit auch bei Regime == false auf der nächsten geschlossenen 4h-Bar. Time-Stop nach 240 Bars (10 Tage)."
+    },
+    {
+      "id": "STRAT_46",
+      "name": "StochRSI-Pullback im Aufwärtstrend 4h",
+      "family": "Pullback",
+      "universe": "CRYPTO_4h",
+      "direction": "LONG",
+      "hypothesis": "Kurzfristig überverkaufte Rücksetzer (StochRSI) in einem starken Aufwärtstrend werden in Krypto bevorzugt gekauft und bieten ein besseres Chance-Risiko-Verhältnis als Breakouts.",
+      "entry_rule": "StochRSI(14,14,3,3): %K, %D. Auf Bar t: Close(t) > EMA200(t) AND EMA50(t) > EMA200(t) AND EMA50(t) > EMA50(t-10) AND min(%K(t-3..t-1)) < 20 AND %K(t) > %D(t) AND %K(t-1) <= %D(t-1) AND Close(t) > EMA200(t)*1.0 AND Low(t-3..t) > EMA200(t); Entry zu Open(t+1).",
+      "exit_rule": "SL = min(Low(t-5..t)) - 0.5*ATR14(t), höchstens Entry*(1-0.015) und nicht tiefer als Entry - 3*ATR14. TP1 = Entry + 2R für 50% der Position, danach Trail = max(High seit Entry) - 2.5*ATR14. Signal-Exit: Close < EMA50 für 2 Bars. Time-Stop nach 30 Bars."
+    },
+    {
+      "id": "STRAT_47",
+      "name": "Williams-%R-Trend-Pullback 8h",
+      "family": "Pullback",
+      "universe": "CRYPTO_8h",
+      "direction": "LONG",
+      "hypothesis": "Williams %R(14) unter -80 in einem bestätigten 8h-Aufwärtstrend markiert ein temporäres Erschöpfungstief; die Rückkehr über -50 bestätigt die Trendfortsetzung.",
+      "entry_rule": "Auf Bar t: Close(t) > EMA200(t) AND EMA50(t) > EMA200(t) AND min(WR14(t-5..t-1)) < -80 AND WR14(t) > -50 AND WR14(t-1) <= -50 AND Close(t) > EMA50(t)*0.97; Entry zu Open(t+1).",
+      "exit_rule": "SL = min(Low(t-6..t)) - 0.5*ATR14(t), mindestens 2% unter Entry. Trail = max(High seit Entry) - 3.0*ATR14, aktiv ab +1R. Signal-Exit: Close < EMA200 ODER WR14 < -80 nach Erreichen von +1R. Time-Stop nach 30 Bars (10 Tage)."
+    },
+    {
+      "id": "STRAT_48",
+      "name": "ROC-Momentum-Breakout 8h",
+      "family": "Momentum",
+      "universe": "CRYPTO_8h",
+      "direction": "LONG",
+      "hypothesis": "Ein extremes 20-Bar-ROC relativ zu seiner eigenen Historie im Aufwärtsregime erfasst Time-Series-Momentum, den robustesten Krypto-Faktor.",
+      "entry_rule": "ROC20(t) = Close(t)/Close(t-20) - 1. Auf Bar t: ROC20(t) > Quantile80(ROC20, t-180..t-1) AND ROC20(t-1) <= Quantile80(ROC20, t-181..t-2) AND ROC20(t) > 0 AND Close(t) > EMA200(t) AND Close(t) >= max(Close(t-20..t-1)); Entry zu Open(t+1).",
+      "exit_rule": "SL = Entry - 2.5*ATR14(t), mindestens 2%. Signal-Exit: ROC20 < 0 ODER Close < EMA50. Trail = max(High seit Entry) - 3.5*ATR14. Time-Stop nach 45 Bars."
+    },
+    {
+      "id": "STRAT_49",
+      "name": "Dual-EMA(20/50)+ADX-Breakout 4h",
+      "family": "Trend",
+      "universe": "CRYPTO_4h",
+      "direction": "LONG",
+      "hypothesis": "Ein Ausbruch aus der 20-Bar-Range ist nur dann tradebar, wenn EMA20 > EMA50 und ein steigender ADX > 20 eine sich entwickelnde Trendstärke bestätigen.",
+      "entry_rule": "Auf Bar t: EMA20(t) > EMA50(t) AND Close(t) > EMA200(t) AND ADX14(t) > 20 AND ADX14(t) > ADX14(t-3) AND DI+(t) > DI-(t) AND Close(t) > max(High(t-20..t-1)); Entry zu Open(t+1).",
+      "exit_rule": "SL = Entry - 2.0*ATR14(t), mindestens 1.5%. Signal-Exit: EMA20 kreuzt unter EMA50 ODER Close < min(Low(t-10..t-1)). Trail = max(High seit Entry) - 3.0*ATR14. Time-Stop nach 72 Bars."
+    },
+    {
+      "id": "STRAT_50",
+      "name": "Regime-Donchian-20/10 1h (harter SL)",
+      "family": "Trend",
+      "universe": "CRYPTO_1h",
+      "direction": "LONG",
+      "hypothesis": "Überträgt den bestandenen STRAT_01 auf 1h mit 4h-Regimefilter, um bei gleicher Logik deutlich mehr unabhängige Beobachtungen (höheres t_cl) zu erhalten; der Mindest-SL von 2.5% verhindert kostengetriebene Stop-outs.",
+      "entry_rule": "Regime aus der zuletzt vollständig geschlossenen 4h-Bar: Close4h > EMA200_4h AND EMA50_4h > EMA200_4h. Auf 1h-Bar t: Close(t) > max(High(t-20..t-1)) AND Close(t) > EMA200_1h(t) AND Regime == true; Entry zu Open(t+1). Cooldown: 6 Bars nach jedem Exit.",
+      "exit_rule": "SL = Entry * (1 - max(2.5%, 2.0*ATR14(t)/Close(t))). Signal-Exit: Close < min(Low(t-10..t-1)). Regime-Exit, wenn die 4h-Bedingung false wird. Time-Stop nach 168 Bars (7 Tage)."
+    },
+    {
+      "id": "STRAT_51",
+      "name": "CMF>0.10 Trend 1h",
+      "family": "Volume",
+      "universe": "CRYPTO_1h",
+      "direction": "LONG",
+      "hypothesis": "Der auf 8h bestandene CMF-Volumendruck (STRAT_16) sollte auf 1h bei gleichem Regime ebenfalls Akkumulation anzeigen und liefert dabei mehr unabhängige Tage.",
+      "entry_rule": "CMF auf 1h mit Länge 40. Regime aus der letzten geschlossenen 4h-Bar: Close4h > EMA200_4h AND EMA50_4h > EMA200_4h. Auf 1h-Bar t: CMF40(t) > 0.10 AND CMF40(t-1) <= 0.10 AND Close(t) > EMA50_1h(t) AND EMA50_1h(t) > EMA200_1h(t) AND Regime == true; Entry zu Open(t+1). Cooldown: 12 Bars.",
+      "exit_rule": "SL = Entry * (1 - max(2.5%, 2.0*ATR14(t)/Close(t))). Signal-Exit: CMF40 < -0.05 ODER Close < EMA200_1h. Trail = max(High seit Entry) - 4.0*ATR14_1h, aktiv ab +1R. Time-Stop nach 120 Bars (5 Tage)."
+    },
+    {
+      "id": "STRAT_52",
+      "name": "OBV-Breakout 1h",
+      "family": "Volume",
+      "universe": "CRYPTO_1h",
+      "direction": "LONG",
+      "hypothesis": "Gleichzeitige Neuhochs von OBV und Preis bestätigen volumengedeckte Ausbrüche; die 8h-Logik aus STRAT_23 wird mit 4h-Regime auf 1h übertragen.",
+      "entry_rule": "Regime aus der letzten geschlossenen 4h-Bar: Close4h > EMA200_4h AND EMA50_4h > EMA200_4h. Auf 1h-Bar t: OBV(t) > max(OBV(t-48..t-1)) AND Close(t) > max(High(t-24..t-1)) AND OBV(t) > EMA50(OBV)(t) AND Regime == true; Entry zu Open(t+1). Cooldown: 12 Bars. Positionsgröße pro Asset auf 25% des Strategie-Risikos begrenzt (MaxAsset-Konzentration).",
+      "exit_rule": "SL = Entry * (1 - max(2.5%, 2.0*ATR14(t)/Close(t))). Signal-Exit: OBV < EMA50(OBV) AND Close < EMA50_1h. Trail = max(High seit Entry) - 4.0*ATR14. Time-Stop nach 120 Bars."
+    },
+    {
+      "id": "STRAT_53",
+      "name": "MFI-Trend 1h",
+      "family": "Volume",
+      "universe": "CRYPTO_1h",
+      "direction": "LONG",
+      "hypothesis": "Der volumengewichtete MFI über 60 bei steigendem Trend (vgl. STRAT_32 auf 4h) zeigt nachhaltigen Kaufdruck; durch die höhere Frequenz verbessert sich die statistische Trennschärfe.",
+      "entry_rule": "Regime aus der letzten geschlossenen 4h-Bar: Close4h > EMA200_4h AND EMA50_4h > EMA200_4h. Auf 1h-Bar t: MFI14(t) > 60 AND MFI14(t-1) <= 60 AND MFI14(t) < 85 AND Close(t) > EMA50_1h(t) AND EMA50_1h(t) > EMA50_1h(t-12) AND Regime == true; Entry zu Open(t+1). Cooldown: 12 Bars.",
+      "exit_rule": "SL = Entry * (1 - max(2.5%, 2.0*ATR14(t)/Close(t))). Signal-Exit: MFI14 < 40 ODER Close < EMA200_1h. Trail = max(High seit Entry) - 4.0*ATR14, aktiv ab +1R. Time-Stop nach 96 Bars (4 Tage)."
+    },
+    {
+      "id": "STRAT_54",
+      "name": "Supertrend(10,3) Flip 1h mit 4h-Regime",
+      "family": "Trend",
+      "universe": "CRYPTO_1h",
+      "direction": "LONG",
+      "hypothesis": "Ein Supertrend-Flip auf 1h in Richtung des übergeordneten 4h-Trends ist ein frühes Trendfortsetzungssignal; der ATR-Stop des Supertrends liefert einen natürlichen Trailing-Exit.",
+      "entry_rule": "Supertrend ST(10,3.0) auf 1h. Regime aus der letzten geschlossenen 4h-Bar: Close4h > EMA200_4h AND EMA50_4h > EMA200_4h AND ADX14_4h > 18. Auf 1h-Bar t: Richtung ST wechselt von bearish(t-1) auf bullish(t) AND Close(t) > EMA200_1h(t) AND Regime == true; Entry zu Open(t+1).",
+      "exit_rule": "SL = Entry * (1 - max(2.5%, (Entry - ST(t))/Entry)), d.h. am Supertrend-Level, aber mindestens 2.5%. Trail: Exit, wenn ST auf bearish flippt UND Close < Entry*(1-1.0%) oder Gewinn > +1R (vermeidet kostentreibende Mini-Exits). Time-Stop nach 120 Bars."
+    },
+    {
+      "id": "STRAT_55",
+      "name": "Keltner-Breakout 4h mit Volumenfilter",
+      "family": "Volatility",
+      "universe": "CRYPTO_4h",
+      "direction": "LONG",
+      "hypothesis": "Auf 4h liefert ein Keltner-Breakout mit überdurchschnittlichem Volumen in Trendrichtung mehr Signale als auf 8h und bleibt durch den Volumen- und Regimefilter selektiv.",
+      "entry_rule": "KC: Mitte = EMA20, Upper = EMA20 + 2.0*ATR10. Auf Bar t: Close(t) > KCupper(t) AND Close(t-1) <= KCupper(t-1) AND Volume(t) > 1.3*SMA20(Volume)(t) AND Close(t) > EMA200(t) AND EMA50(t) > EMA200(t); Entry zu Open(t+1).",
+      "exit_rule": "SL = Entry - 2.0*ATR14(t), mindestens 1.5%. Signal-Exit: Close < EMA20. Trail = max(High seit Entry) - 3.0*ATR14. Time-Stop nach 60 Bars."
+    },
+    {
+      "id": "STRAT_56",
+      "name": "Bollinger-Squeeze-Breakout 1h",
+      "family": "Volatility",
+      "universe": "CRYPTO_1h",
+      "direction": "LONG",
+      "hypothesis": "Wenn die BB-Bandbreite auf 1h historisch eng ist (Squeeze) und dann nach oben im 4h-Aufwärtsregime ausbricht, folgt typischerweise eine Expansion, die groß genug ist, um einen SL von 2.5% und 20 bp Kosten zu tragen.",
+      "entry_rule": "BB(20,2) auf 1h. Regime aus der letzten geschlossenen 4h-Bar: Close4h > EMA200_4h AND EMA50_4h > EMA200_4h. Auf 1h-Bar t: BBwidth(t-1) < Quantile20(BBwidth, t-500..t-1) AND Close(t) > BBupper(t) AND Close(t) > max(High(t-24..t-1)) AND Volume(t) > 1.5*SMA24(Volume)(t) AND Regime == true; Entry zu Open(t+1).",
+      "exit_rule": "SL = Entry * (1 - max(2.5%, 2.0*ATR14(t)/Close(t))). TP = Entry + 2.5*(Entry - SL) für 50% der Position, danach Trail = max(High seit Entry) - 3.0*ATR14. Signal-Exit: Close < BBmid für 3 aufeinanderfolgende Bars. Time-Stop nach 72 Bars."
+    },
+    {
+      "id": "STRAT_57",
+      "name": "Regime-Donchian-20/10 Short 4h",
+      "family": "ShortTrend",
+      "universe": "CRYPTO_4h",
+      "direction": "SHORT",
+      "hypothesis": "In bestätigten Krypto-Bärenmärkten (Close < EMA200, BTC-Regime bearish) setzen sich Abwärtsausbrüche wegen Liquidationskaskaden fort; als Spiegelung von STRAT_01 sichert die Strategie das Long-Portfolio ab.",
+      "entry_rule": "Auf Bar t: Close(t) < min(Low(t-20..t-1)) AND Close(t) < EMA200(t) AND EMA50(t) < EMA200(t) AND EMA50(t) < EMA50(t-10) AND BTC_Close4h(t) < BTC_EMA200_4h(t); Entry Short zu Open(t+1).",
+      "exit_rule": "SL = Entry + 2.0*ATR14(t), mindestens 2% über Entry. Signal-Exit: Close > max(High(t-10..t-1)). Trail = min(Low seit Entry) + 3.0*ATR14. Time-Stop nach 60 Bars (10 Tage). Funding-Kosten in der Bewertung berücksichtigen."
+    },
+    {
+      "id": "STRAT_58",
+      "name": "EMA-Pullback-Rejection Short 1h",
+      "family": "ShortTrend",
+      "universe": "CRYPTO_1h",
+      "direction": "SHORT",
+      "hypothesis": "In einem 4h-Abwärtsregime werden Erholungen an die 1h-EMA50 abverkauft; eine bärische Ablehnung dort liefert hochfrequente Short-Einstiege mit klar definiertem Risiko.",
+      "entry_rule": "Regime aus der letzten geschlossenen 4h-Bar: Close4h < EMA200_4h AND EMA50_4h < EMA200_4h AND BTC_Close4h < BTC_EMA200_4h. Auf 1h-Bar t: EMA20_1h(t) < EMA50_1h(t) AND High(t) >= EMA50_1h(t) AND Close(t) < EMA20_1h(t) AND Close(t) < Open(t) AND RSI14(t) < 50 AND Regime == true; Entry Short zu Open(t+1). Cooldown: 12 Bars.",
+      "exit_rule": "SL = Entry * (1 + max(2.5%, (max(High(t-3..t)) + 0.5*ATR14(t))/Entry - 1)). TP1 = Entry - 2R für 50% der Position, danach Trail = min(Low seit Entry) + 3.0*ATR14. Signal-Exit: Close > EMA50_1h für 2 Bars ODER das 4h-Regime endet. Time-Stop nach 72 Bars (3 Tage)."
+    }
+  ]
+}

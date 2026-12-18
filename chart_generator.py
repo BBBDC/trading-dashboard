@@ -112,15 +112,16 @@ def format_timestamp(ts, tf):
         return ""
 
 
-def generate_svg_chart(bars, analysis_data, timeframe="4h", width=920, height=540, user_position=None):
+def generate_svg_chart(bars, analysis_data, timeframe="4h", width=920, height=540, user_position=None, n_bars=50, patterns=None, show_patterns=False):
     """
     Rendert ein 100% präzises SVG-Chart mit degencoder Bändern, OBs, FVGs, Signalen und VSA Wyckoff Volumen.
+    Optionaler kausaler Pattern-Layer (pending / confirmed / invalidated).
     """
     if not bars or len(bars) < 10:
         return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="100%" height="100%" style="background:#090d16;"><text x="{width/2}" y="{height/2}" fill="#64748b" text-anchor="middle" font-family="monospace">Lade Marktdaten...</text></svg>'
 
     total_bars = len(bars)
-    n_display = min(50, total_bars)
+    n_display = min(int(n_bars), total_bars)
     display_bars = bars[-n_display:]
     offset = total_bars - n_display
     closes = [b["c"] for b in bars]
@@ -442,6 +443,83 @@ def generate_svg_chart(bars, analysis_data, timeframe="4h", width=920, height=54
         except Exception:
             pass
 
+    # 6c. Kausaler Pattern-Layer (Pending / Confirmed / Invalidated)
+    if show_patterns and patterns is None:
+        try:
+            from pattern_detector import detect_patterns
+            patterns = detect_patterns(bars)
+        except Exception:
+            patterns = []
+
+    has_pattern_layer = bool(patterns) or bool(show_patterns)
+    if patterns:
+        def _clamp_x(x_val):
+            return max(margin_left, min(margin_left + chart_width, x_val))
+
+        def _clamp_y(y_val):
+            return max(margin_top + 4, min(margin_top + price_height - 4, y_val))
+
+        for pat in patterns:
+            p_status = getattr(pat, "status", None) if not isinstance(pat, dict) else pat.get("status")
+            p_dir = getattr(pat, "direction", None) if not isinstance(pat, dict) else pat.get("direction")
+            p_sub = getattr(pat, "subtype", "") if not isinstance(pat, dict) else pat.get("subtype", "")
+            p_pts = getattr(pat, "points", []) if not isinstance(pat, dict) else pat.get("points", [])
+            p_lines = getattr(pat, "lines", []) if not isinstance(pat, dict) else pat.get("lines", [])
+            p_conf = getattr(pat, "confirmed_at", None) if not isinstance(pat, dict) else pat.get("confirmed_at")
+            p_created = getattr(pat, "created_at", 0) if not isinstance(pat, dict) else pat.get("created_at", 0)
+
+            # Check if any point or line or confirmation overlaps visible window [offset, total_bars - 1]
+            vis_indices = [pt[0] for pt in p_pts] + ([p_conf] if p_conf is not None else []) + [p_created]
+            if not vis_indices or max(vis_indices) < offset or min(vis_indices) >= total_bars:
+                continue
+
+            if p_status == "confirmed":
+                col = "#10b981" if p_dir == "LONG" else "#f43f5e"
+                dash_attr = ""
+                op = "0.92"
+                sw = "1.8"
+            elif p_status == "pending":
+                col = "#f59e0b"
+                dash_attr = ' stroke-dasharray="5,4"'
+                op = "0.80"
+                sw = "1.4"
+            else:  # invalidated
+                col = "#64748b"
+                dash_attr = ' stroke-dasharray="2,3"'
+                op = "0.45"
+                sw = "1.1"
+
+            # Draw pattern lines (neckline, level, pole, channel)
+            for ln in p_lines:
+                lx1 = x_bar(ln["x1"] - offset)
+                lx2 = x_bar(ln["x2"] - offset)
+                if max(lx1, lx2) < margin_left or min(lx1, lx2) > margin_left + chart_width:
+                    continue
+                ly1 = _clamp_y(y_price(ln["y1"]))
+                ly2 = _clamp_y(y_price(ln["y2"]))
+                svg.append(
+                    f'<line x1="{_clamp_x(lx1):.1f}" y1="{ly1:.1f}" '
+                    f'x2="{_clamp_x(lx2):.1f}" y2="{ly2:.1f}" '
+                    f'stroke="{col}" stroke-width="{sw}"{dash_attr} opacity="{op}"/>'
+                )
+
+            # Draw structural pivot points & labels
+            for idx_pt, price_pt, lbl_pt in p_pts:
+                if offset <= idx_pt < total_bars:
+                    px = x_bar(idx_pt - offset)
+                    py = _clamp_y(y_price(price_pt))
+                    svg.append(f'<circle cx="{px:.1f}" cy="{py:.1f}" r="3.2" fill="{col}" stroke="#070a13" stroke-width="1" opacity="{op}"/>')
+                    dy_lbl = -7 if lbl_pt in ("P1", "P2", "T1", "T2", "LS", "H", "RS", "IMP1", "SWEEP") else 11
+                    svg.append(f'<text x="{px:.1f}" y="{_clamp_y(py + dy_lbl):.1f}" fill="{col}" font-size="8" font-weight="bold" text-anchor="middle" opacity="{op}">{lbl_pt}</text>')
+
+            # Draw confirmation marker & status tag at confirmed_at (or created_at if pending)
+            anchor_idx = p_conf if p_conf is not None else p_created
+            if offset <= anchor_idx < total_bars:
+                ax = _clamp_x(x_bar(anchor_idx - offset))
+                anchor_y = _clamp_y(y_price(bars[anchor_idx]["h" if p_dir == "SHORT" else "l"]) + (-14 if p_dir == "SHORT" else 16))
+                tag = f"{p_sub} [{p_status.upper()[:4]}]"
+                svg.append(f'<text x="{ax:.1f}" y="{anchor_y:.1f}" fill="{col}" font-size="8.5" font-weight="bold" text-anchor="middle" opacity="{op}">{tag}</text>')
+
     # 7. VSA Wyckoff Volume Panel (Exakte Benutzereinstellungen & Farben)
     svg.append(f'<text x="{margin_left + 8}" y="{y_vol_top + 14}" fill="#64748b" font-size="9" font-weight="bold">VSA WYCKOFF VOLUMEN (MA 20)</text>')
 
@@ -523,7 +601,10 @@ def generate_svg_chart(bars, analysis_data, timeframe="4h", width=920, height=54
     # 10. Header & degencoder Suite Badges
     asset_name = analysis_data.get("name", "") if analysis_data else ""
     svg.append(f'<text x="{margin_left}" y="{margin_top - 16}" fill="#f8fafc" font-size="13" font-weight="bold">{asset_name} ({timeframe})</text>')
-    svg.append(f'<text x="{margin_left + chart_width}" y="{margin_top - 16}" fill="#38bdf8" font-size="10" font-weight="bold" text-anchor="end">degencoder 13 1.8 233 · OB Retro · FVGs</text>')
+    badge_right = "degencoder 13 1.8 233 · OB Retro · FVGs"
+    if has_pattern_layer:
+        badge_right += " · [UNVALIDATED PATTERN LAYER]"
+    svg.append(f'<text x="{margin_left + chart_width}" y="{margin_top - 16}" fill="#38bdf8" font-size="10" font-weight="bold" text-anchor="end">{badge_right}</text>')
 
     svg.append('</svg>')
     return "\n".join(svg)

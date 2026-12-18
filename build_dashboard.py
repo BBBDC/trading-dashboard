@@ -5,8 +5,13 @@ mit Tailwind CSS, Super-Navigation, Multi-Timeframe-Modal und robuster Datenanbi
 """
 
 import json
+import os
+import re
+import threading
 from pathlib import Path
 from datetime import datetime, timezone
+
+from db_store import file_lock, load_json_strict, update_json
 
 BASE_DIR = Path(__file__).resolve().parent
 DB_FILE = BASE_DIR / "dashboard" / "market_analysis_db.json"
@@ -14,8 +19,29 @@ OUT_HTML = BASE_DIR / "dashboard" / "index.html"
 ARTIFACT_DIR = Path("/Users/maximilianmayer/.gemini/antigravity/brain/eeb75350-6985-4121-862b-6a5bd07b0cf8")
 OUT_ARTIFACT = ARTIFACT_DIR / "dashboard.html"
 
-with open(DB_FILE, "r", encoding="utf-8") as f:
-    db_data = json.load(f)
+# Backtest-Ergebnisse (Aggregate) für den Admin-Bereich exportieren - darf den Build nie stoppen
+try:
+    from backtest_export import export_backtest_results
+    export_backtest_results()
+except Exception as _bt_err:
+    print(f"⚠️ Backtest-Export übersprungen: {_bt_err}")
+
+# X-Account Audit-Ergebnisse für den Admin-Bereich exportieren - darf den Build nie stoppen
+try:
+    from x_audit_export import export_x_audit_results
+    export_x_audit_results()
+except Exception as _xa_err:
+    print(f"⚠️ X-Audit-Export übersprungen: {_xa_err}")
+
+# Opus Strategy-Lab Ergebnisse für den Admin-Bereich exportieren - darf den Build nie stoppen
+try:
+    from strategy_lab_export import export_strategy_lab_results
+    export_strategy_lab_results()
+except Exception as _sl_err:
+    print(f"⚠️ Strategy-Lab-Export übersprungen: {_sl_err}")
+
+with file_lock(DB_FILE):
+    db_data = load_json_strict(DB_FILE, dict, expected_type=dict)
 
 # Quota Tracker Status für den konfigurierten API-Key abfragen
 try:
@@ -45,34 +71,35 @@ except Exception:
 
 db_data["ai_quota"] = ai_quota_info
 
-# Telegram Auth-Metadaten für Rollenbasierte Website-Freigabe
+# Telegram Bot-Username für Login-Widget (TR-09: auth_config wird NICHT mehr in market_analysis_db.json/HTML exportiert)
 TELEGRAM_CONFIG = BASE_DIR / "telegram_config.json"
-auth_config = {
-    "admin_usernames": ["Bdc_Gumb_Drop", "bdc_gumb_drop"],
-    "admin_chat_ids": ["15231751"],
-    "authorized_users": {}
-}
+tg_bot_username = "aitradeanalystbot"
 if TELEGRAM_CONFIG.exists():
     try:
         with open(TELEGRAM_CONFIG, "r", encoding="utf-8") as f:
             tcfg = json.load(f)
-            auth_config["admin_usernames"] = tcfg.get("admin_usernames", auth_config["admin_usernames"])
-            auth_config["admin_chat_ids"] = [str(x) for x in tcfg.get("admin_chat_ids", auth_config["admin_chat_ids"])]
-            for uname, udata in tcfg.get("authorized_users", {}).items():
-                if isinstance(udata, dict):
-                    auth_config["authorized_users"][uname] = {
-                        "role": udata.get("role", "trader"),
-                        "chat_id": str(udata.get("chat_id", ""))
-                    }
+            if isinstance(tcfg, dict) and tcfg.get("bot_username"):
+                tg_bot_username = str(tcfg["bot_username"]).lstrip("@").strip() or tg_bot_username
     except Exception:
         pass
 
-db_data["auth_config"] = auth_config
+db_data.pop("auth_config", None)
 db_data["gemini_quota"] = quota_info
 
 # Vorab frische Live-Preise von TradingView ziehen & Cache synchronisieren
+live_quotes = None
+_refreshed_meta_keys = {
+    "ai_quota",
+    "gemini_quota",
+    "system_health",
+}
 try:
-    from tv_live_quotes import fetch_tradingview_live_quotes, update_ohlcv_cache_with_live_quotes, SYMBOL_ALIASES
+    from tv_live_quotes import (
+        fetch_tradingview_live_quotes,
+        update_ohlcv_cache_with_live_quotes,
+        SYMBOL_ALIASES,
+        _is_quote_currency_compatible,
+    )
     all_syms = [a["symbol"] for a in db_data.get("assets", []) if "symbol" in a]
     portfolio_syms = [t["symbol"] for t in db_data.get("portfolio", {}).get("active_trades", [])]
     user_syms = [p["symbol"] for p in db_data.get("user_positions", [])]
@@ -83,12 +110,14 @@ try:
         for a in db_data.get("assets", []):
             s = a.get("symbol")
             lq = live_quotes.get(s) or live_quotes.get(SYMBOL_ALIASES.get(s, ""))
-            if lq:
+            if lq and _is_quote_currency_compatible(s, lq.get("currency", "")):
                 a["price"] = lq["price"]
                 a["change_pct"] = lq["change_pct"]
                 a["last_price_update"] = lq["updated_at"]
                 a["last_price_update_str"] = lq["updated_at_str"]
+                a.pop("price_is_placeholder", None)
         db_data["last_quotes_update"] = datetime.now(timezone.utc).isoformat()
+        _refreshed_meta_keys.add("last_quotes_update")
 except Exception as lqe:
     print(f"Warnung beim Vorab-Livequote-Sync in build_dashboard: {lqe}")
 
@@ -103,7 +132,9 @@ try:
         port_data, mem_data = update_autonomous_portfolio(analyzed_assets)
         db_data["portfolio"] = port_data
         db_data["trade_memory"] = mem_data
+        _refreshed_meta_keys.update({"user_positions", "portfolio", "trade_memory"})
     db_data["user_positions_history"] = load_history()
+    _refreshed_meta_keys.add("user_positions_history")
 except Exception as pe:
     print(f"Warnung beim Synchronisieren des Portfolios/Nutzer-Positionen: {pe}")
 
@@ -111,10 +142,21 @@ except Exception as pe:
 try:
     inc_file = BASE_DIR / "knowledge_base" / "incubator_trades.json"
     if inc_file.exists():
-        with open(inc_file, "r", encoding="utf-8") as f_inc:
-            db_data["incubator"] = json.load(f_inc)
+        with file_lock(inc_file):
+            db_data["incubator"] = load_json_strict(inc_file, dict, expected_type=dict)
+        _refreshed_meta_keys.add("incubator")
 except Exception as ie:
     print(f"Warnung beim Laden des Inkubators: {ie}")
+
+# Lade Opus Governor Steuerparameter (Vorschlag B)
+try:
+    gov_file = BASE_DIR / "knowledge_base" / "opus_governor_params.json"
+    if gov_file.exists():
+        with file_lock(gov_file):
+            db_data["opus_governor"] = load_json_strict(gov_file, dict, expected_type=dict)
+        _refreshed_meta_keys.add("opus_governor")
+except Exception as ge:
+    print(f"Warnung beim Laden der Opus Governor Parameter: {ge}")
 
 # Lade Indikator Predictive Power Deep-Dive Daten
 try:
@@ -122,6 +164,7 @@ try:
     if deepdive_file.exists():
         with open(deepdive_file, "r", encoding="utf-8") as f_dd:
             db_data["indicator_deepdive"] = json.load(f_dd)
+        _refreshed_meta_keys.add("indicator_deepdive")
 except Exception as dde:
     print(f"Warnung beim Laden des Indikator Deep-Dives: {dde}")
 
@@ -133,6 +176,7 @@ try:
         with open(tv_parity_file, "r", encoding="utf-8") as f_tvp:
             tv_parity_data = json.load(f_tvp)
             db_data["tv_parity_audit"] = tv_parity_data
+            _refreshed_meta_keys.add("tv_parity_audit")
 except Exception as tpe:
     print(f"Warnung beim Laden des TradingView Paritäts-Audits: {tpe}")
 
@@ -144,6 +188,7 @@ try:
         with open(audit_file, "r", encoding="utf-8") as f_aud:
             audit_data = json.load(f_aud)
             db_data["protective_audit"] = audit_data
+            _refreshed_meta_keys.add("protective_audit")
 except Exception as aue:
     print(f"Warnung beim Laden des Schutz-Audits: {aue}")
 
@@ -275,15 +320,30 @@ except Exception as she:
 
 json_str = json.dumps(db_data, ensure_ascii=False)
 
+_db_meta_updates = {k: db_data[k] for k in _refreshed_meta_keys if k in db_data}
+
+def _apply_build_updates(cur_db):
+    cur_db.pop("auth_config", None)
+    if live_quotes:
+        for a in cur_db.get("assets", []):
+            s = a.get("symbol")
+            lq = live_quotes.get(s) or live_quotes.get(SYMBOL_ALIASES.get(s, ""))
+            if lq and _is_quote_currency_compatible(s, lq.get("currency", "")):
+                a["price"] = lq["price"]
+                a["change_pct"] = lq["change_pct"]
+                a["last_price_update"] = lq["updated_at"]
+                a["last_price_update_str"] = lq["updated_at_str"]
+                a.pop("price_is_placeholder", None)
+    cur_db.update(_db_meta_updates)
+
 try:
-    with open(DB_FILE, "w", encoding="utf-8") as f:
-        json.dump(db_data, f, ensure_ascii=False, indent=2)
+    update_json(DB_FILE, _apply_build_updates, default_factory=dict, expected_type=dict)
 except Exception as e:
     print(f"Warnung beim Speichern von DB_FILE: {e}")
 
 total_keys_count = quota_info.get("total_keys_count", 2)
 active_keys_count = quota_info.get("active_keys_count", 1)
-active_key_masked = quota_info.get("active_key_masked", "AQ.Ab8...zg")
+active_key_masked = "Protected"
 
 last_quotes_iso = db_data.get("last_quotes_update")
 if last_quotes_iso:
@@ -313,14 +373,55 @@ five_h_rem_pct = float(five_h_win.get("remaining_pct", pro_sub.get("percent_rema
 five_h_used_pct = float(five_h_win.get("used_pct", 1.1))
 five_h_countdown = five_h_win.get("reset_countdown", "in 4h 30m")
 
-pro_req_today = pro_sub.get("requests_used_today", 28)
+weekly_win = pro_sub.get("weekly_window", {})
+week_used_pct = float(weekly_win.get("used_pct", 0.0))
+week_rem_pct = float(weekly_win.get("remaining_pct", max(0.0, 100.0 - week_used_pct)))
+week_countdown = weekly_win.get("reset_countdown", "Rolling 7 Tage")
+week_pace = float(weekly_win.get("pace_ratio", 1.0))
+week_eff_core = str(weekly_win.get("effective_effort_core", pro_sub.get("primary_effort", "high")))
+week_eff_scan = str(weekly_win.get("effective_effort_scan", pro_sub.get("primary_effort", "high")))
+week_by_eff = weekly_win.get("by_effort", {})
+week_eff_mix = f"{week_by_eff.get('high', 0)}H / {week_by_eff.get('medium', 0)}M / {week_by_eff.get('low', 0)}L"
+
+pro_req_today = pro_sub.get("requests_used_today", 0)
 pro_req_week = pro_sub.get("requests_used_this_week", pro_req_today)
 acc_info = pro_sub.get("account_info", {})
-acc_name = acc_info.get("account_name", "Google AI Pro (Hauptaccount)")
-acc_email = acc_info.get("email", "mayer.max.1994@gmail.com")
+acc_name = "Google AI Pro"
+acc_email = "Google AI Pro Account"
 acc_status = acc_info.get("status", "VERKNÜPFT & AKTIV (Google AI Pro)")
 is_dedicated_acc = acc_info.get("is_dedicated", True)
-pro_model_display = "Gemini 4 Hydrogen (Low Effort)"
+_gemini_cfg_fallback = {}
+_gemini_cfg_path = BASE_DIR / "gemini_config.json"
+if _gemini_cfg_path.exists():
+    try:
+        with open(_gemini_cfg_path, "r", encoding="utf-8") as _gf:
+            _gemini_cfg_fallback = json.load(_gf)
+    except Exception:
+        _gemini_cfg_fallback = {}
+
+primary_model = pro_sub.get("primary_model") or _gemini_cfg_fallback.get("primary_model", "gemini-4-hydrogen")
+primary_effort = str(pro_sub.get("primary_effort") or _gemini_cfg_fallback.get("primary_effort", "high")).lower()
+primary_effort_title = primary_effort.capitalize()
+fallback_model = pro_sub.get("fallback_model") or _gemini_cfg_fallback.get("fallback_model", "gemini-4-hydrogen")
+fallback_effort = str(pro_sub.get("fallback_effort") or _gemini_cfg_fallback.get("fallback_effort", "low")).lower()
+fallback_effort_title = fallback_effort.capitalize()
+deep_dive_model = pro_sub.get("deep_dive_model") or _gemini_cfg_fallback.get("deep_dive_model", "gemini-4-neon")
+deep_dive_effort = str(pro_sub.get("deep_dive_effort") or _gemini_cfg_fallback.get("deep_dive_effort", "medium")).lower()
+deep_dive_effort_title = deep_dive_effort.capitalize()
+timeout_sec = int(pro_sub.get("timeout_seconds") or _gemini_cfg_fallback.get("timeout_seconds", 90))
+max_high_cands = int(pro_sub.get("max_high_candidates") or _gemini_cfg_fallback.get("max_high_candidates", 20))
+max_ai_cands = int(pro_sub.get("max_ai_candidates") or _gemini_cfg_fallback.get("max_ai_candidates", 36))
+pro_model_display = f"Gemini 4 Hydrogen ({primary_effort_title} Effort)"
+
+if week_rem_pct <= 15:
+    week_bar_color = "bg-rose-500"
+    week_num_class = "text-rose-400"
+elif week_rem_pct <= 40:
+    week_bar_color = "bg-amber-500"
+    week_num_class = "text-amber-400"
+else:
+    week_bar_color = "bg-indigo-500"
+    week_num_class = "text-indigo-400"
 
 if five_h_rem_pct <= 15:
     pro_bar_color = "bg-rose-500"
@@ -353,7 +454,7 @@ for kd in keys_detail:
     k_dot = "bg-rose-400" if k_is_exh else "bg-emerald-400 animate-pulse"
     k_bar = "bg-rose-500" if k_is_exh else "bg-emerald-500"
     k_name = kd.get("name", "Key")
-    k_masked = kd.get("masked", "AQ.***")
+    k_masked = "Protected"
     k_used = kd.get("requests_used", 0)
     k_lim = kd.get("daily_limit", 20)
     k_pct = kd.get("percent_used", 0.0)
@@ -392,8 +493,10 @@ health_info = quota_info.get("health_check", {})
 health_is_ok = health_info.get("is_healthy", True)
 health_badge_class = "bg-emerald-500/20 text-emerald-300 border border-emerald-500/40" if health_is_ok else "bg-amber-500/20 text-amber-300 border border-amber-500/40"
 health_badge_text = "🟢 ROUTING: GOOGLE AI PRO AKTIV" if health_is_ok else "🛡️ DYNAMISCHER SCHUTZ AKTIV"
-health_active_tier = health_info.get("active_tier", "Google AI Pro CLI (mayer.max.1994@gmail.com · gemini-4-hydrogen)")
-health_msg = health_info.get("message", "Google AI Pro aktiv · gemini-4-hydrogen (mayer.max.1994@gmail.com)")
+_raw_tier = health_info.get("active_tier", f"Google AI Pro CLI ({primary_model} {primary_effort_title})")
+_raw_msg = health_info.get("message", f"Google AI Pro aktiv · {primary_model} ({primary_effort_title})")
+health_active_tier = re.sub(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}", "Google AI Pro Account", str(_raw_tier))
+health_msg = re.sub(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}", "Google AI Pro Account", str(_raw_msg))
 health_dot = "bg-emerald-400 animate-pulse" if health_is_ok else "bg-amber-400 animate-pulse"
 
 routing_health_card_html = f"""
@@ -407,7 +510,7 @@ routing_health_card_html = f"""
                 <h3 class="font-bold text-white text-base group-hover:text-sky-300 transition">KI-Routing & Kaskaden-Status</h3>
                 <span class="px-2 py-0.5 rounded text-[10px] font-bold font-mono {health_badge_class}">{health_badge_text}</span>
               </div>
-              <p class="text-xs text-slate-400">Automatische 3-Stufen Kaskade: 1. gemini-4-hydrogen (Low Effort) &bull; 2. Failover Pro-Retry &bull; 3. SMC Math-Core</p>
+              <p class="text-xs text-slate-400">Automatische 3-Stufen Kaskade (Smart Funnel): 1. {primary_model} ({primary_effort_title} Effort) &bull; 2. Failover {fallback_effort_title}-Retry &bull; 3. SMC Math-Core</p>
             </div>
           </div>
           <div class="flex items-center gap-3 self-start sm:self-auto">
@@ -423,12 +526,12 @@ routing_health_card_html = f"""
             <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800">
               <span class="text-[10px] text-slate-400 block uppercase">1. Primär (Stufe 1)</span>
               <span class="font-bold text-base text-emerald-400">Google AI Pro</span>
-              <span class="block text-[10px] text-slate-400 mt-0.5">gemini-4-hydrogen (Low) &bull; Unbegrenzt</span>
+              <span class="block text-[10px] text-slate-400 mt-0.5">{primary_model} ({primary_effort_title}) &bull; Smart Funnel (Top {max_high_cands})</span>
             </div>
             <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800">
               <span class="text-[10px] text-slate-400 block uppercase">2. Failover (Stufe 2)</span>
               <span class="font-bold text-base text-indigo-300">Pro-CLI Retry</span>
-              <span class="block text-[10px] text-slate-400 mt-0.5">gemini-4-hydrogen (Low) &bull; Sofort-Failover</span>
+              <span class="block text-[10px] text-slate-400 mt-0.5">{fallback_model} ({fallback_effort_title}) &bull; Sofort-Failover</span>
             </div>
             <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800">
               <span class="text-[10px] text-slate-400 block uppercase">3. Safety Net (Stufe 3)</span>
@@ -448,10 +551,88 @@ routing_health_card_html = f"""
       </section>
 """
 
+# TradingView MCP Quota & Einsparungs-Karte für Admin-Bereich
+import html as _html
+try:
+    import tv_mcp_quota
+    _tvm = tv_mcp_quota.get_status_summary()
+except Exception:
+    _tvm = {
+        "is_suspended": False, "suspended_until_iso": "", "calls_today_total": 0,
+        "calls_by_tool": {"watchlists": 0, "ohlcv": 0, "batch": 0, "other": 0},
+        "saved_by_free_sources": {"yahoo": 0, "binance": 0, "cache_hit": 0, "aggregated": 0, "dex_skipped": 0},
+        "saved_total": 0, "last_error": "", "last_call_at": "",
+    }
+_tv_susp = bool(_tvm.get("is_suspended"))
+_tv_until = _html.escape(str(_tvm.get("suspended_until_iso") or "00:02 UTC"))
+_tv_badge_cls = "bg-amber-500/20 text-amber-300 border border-amber-500/40" if _tv_susp else "bg-emerald-500/20 text-emerald-300 border border-emerald-500/40"
+_tv_badge_txt = f"⏸️ QUOTA-PAUSE bis {_tv_until}" if _tv_susp else "🟢 AKTIV"
+_tv_c = _tvm.get("calls_by_tool", {})
+_tv_s = _tvm.get("saved_by_free_sources", {})
+_tv_free_api = int(_tv_s.get("yahoo") or 0) + int(_tv_s.get("binance") or 0)
+_tv_cache_agg = int(_tv_s.get("cache_hit") or 0) + int(_tv_s.get("aggregated") or 0)
+_tv_dex = int(_tv_s.get("dex_skipped") or 0)
+_tv_last_call = _html.escape(str(_tvm.get("last_call_at") or "heute noch kein Call"))
+_tv_foot = _html.escape(str(_tvm.get("last_error") or "")) if _tvm.get("last_error") else "Optimiertes Routing aktiv: US/EU/Tradegate/FX/Rohstoffe via Yahoo, Krypto via Binance"
+
+tv_mcp_quota_card_html = f"""
+      <!-- Card: TradingView MCP Quota & Einsparung -->
+      <section class="admin-group-quota rounded-2xl bg-gradient-to-br from-slate-900/95 via-teal-950/20 to-slate-900 border border-teal-500/40 p-5 shadow-xl space-y-4">
+        <div onclick="toggleAccordion('admin-acc-tv-mcp')" class="cursor-pointer flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-3 border-b border-slate-800 select-none group">
+          <div class="flex items-center gap-2.5">
+            <span class="text-2xl">📡</span>
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <h3 class="font-bold text-white text-base group-hover:text-teal-300 transition">TradingView MCP Quota &amp; Einsparung</h3>
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold font-mono {_tv_badge_cls}">{_tv_badge_txt}</span>
+              </div>
+              <p class="text-xs text-slate-400">Persistenter Tagesz&auml;hler &bull; Kostenlose APIs &amp; Cache-Schutz vor MCP-Cooldowns</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-3 self-start sm:self-auto">
+            <span class="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold bg-teal-500/20 text-teal-300 border border-teal-500/30">
+              Gespart heute: {int(_tvm.get("saved_total") or 0)} Calls
+            </span>
+            <span id="admin-acc-tv-mcp-arrow" class="text-xs font-mono text-slate-400 group-hover:text-white transition">▼</span>
+          </div>
+        </div>
+
+        <div id="admin-acc-tv-mcp-body" class="space-y-4">
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 text-xs font-mono">
+            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800">
+              <span class="text-[10px] text-slate-400 block uppercase">MCP-Calls heute</span>
+              <span class="font-bold text-base text-white">{int(_tvm.get("calls_today_total") or 0)}</span>
+              <span class="block text-[10px] text-slate-400 mt-0.5">WL: {int(_tv_c.get("watchlists") or 0)} &bull; OHLCV: {int(_tv_c.get("ohlcv") or 0)} &bull; Batch: {int(_tv_c.get("batch") or 0)}</span>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800">
+              <span class="text-[10px] text-slate-400 block uppercase">Yahoo / Binance gespart</span>
+              <span class="font-bold text-base text-emerald-400">{_tv_free_api}</span>
+              <span class="block text-[10px] text-slate-400 mt-0.5">0 MCP-Quota verbraucht</span>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800">
+              <span class="text-[10px] text-slate-400 block uppercase">Cache / Aggreg. gespart</span>
+              <span class="font-bold text-base text-teal-300">{_tv_cache_agg}</span>
+              <span class="block text-[10px] text-slate-400 mt-0.5">DEX &uuml;bersprungen: {_tv_dex}</span>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800">
+              <span class="text-[10px] text-slate-400 block uppercase">Tages-Reset</span>
+              <span class="font-bold text-base text-sky-300">00:02 UTC (01:02 CET)</span>
+              <span class="block text-[10px] text-slate-400 mt-0.5">Letzter Call: {_tv_last_call}</span>
+            </div>
+          </div>
+
+          <div class="p-3 rounded-xl bg-slate-950/60 border border-slate-800/80 text-xs text-slate-300 flex items-center justify-between gap-2">
+            <span class="truncate">{_tv_foot}</span>
+            <span class="text-[10px] text-slate-500 font-mono shrink-0">tv_mcp_state.json</span>
+          </div>
+        </div>
+      </section>
+"""
+
 # Pro-Abo Quota Informationen für Admin-Bereich (Stufe 1 Primär: Google AI Pro)
 pro_info = quota_info.get("pro_subscription", {})
 pro_enabled = pro_info.get("enabled", True)
-pro_model = "gemini-4-hydrogen (Google AI Pro Low)"
+pro_model = f"{primary_model} (Google AI Pro {primary_effort_title})"
 pro_status = pro_info.get("status", "ACTIVE")
 pro_last_used = pro_info.get("last_used")
 if pro_last_used:
@@ -531,7 +712,9 @@ grok_data = ai_quota_info.get("grok", {})
 antigrav_data = ai_quota_info.get("antigravity", {})
 
 c_used_pct = claude_data.get("session_used_pct", 54)
+c_week_pct = claude_data.get("week_used_pct", 0)
 c_reset_str = claude_data.get("reset_str", "Nov 17, 3:39pm (Europe/Berlin)")
+c_week_reset = claude_data.get("week_reset_str", "Unbekannt")
 c_effort = claude_data.get("active_effort", "high")
 c_status = claude_data.get("status", "ONLINE")
 
@@ -614,7 +797,7 @@ triad_quota_card_html = f"""
 
               <div class="flex items-center justify-between text-[11px] font-mono text-slate-400 pt-1 border-t border-slate-800/80">
                 <span>Reset: <strong id="triad-claude-reset" class="text-purple-300">{c_reset_str}</strong></span>
-                <span>Woche: <strong id="triad-claude-week" class="text-slate-300">{claude_data.get("week_used_pct", 0)}%</strong></span>
+                <span>Woche: <strong id="triad-claude-week" class="text-slate-300">{c_week_pct}% ({c_week_reset})</strong></span>
               </div>
             </div>
 
@@ -665,7 +848,7 @@ triad_quota_card_html = f"""
 """
 
 pro_card_html = f"""
-      <!-- Card Pro-Abo: Google Pro Subscription Status (Stufe 1 Primär: mayer.max.1994@gmail.com) -->
+      <!-- Card Pro-Abo: Google Pro Subscription Status -->
       <section class="admin-group-quota rounded-2xl bg-gradient-to-br from-slate-900/95 via-indigo-950/30 to-slate-900 border border-indigo-500/40 p-5 shadow-xl space-y-4">
         <div onclick="toggleAccordion('admin-acc-pro')" class="cursor-pointer flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-3 border-b border-slate-800 select-none group">
           <div class="flex items-center gap-2.5">
@@ -675,7 +858,7 @@ pro_card_html = f"""
                 <h3 class="font-bold text-white text-base group-hover:text-indigo-300 transition">Google AI Pro ({acc_email})</h3>
                 <span class="px-2 py-0.5 rounded text-[10px] font-bold font-mono bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">STUFE 1: PRIMÄR-ROUTING (100% TRADING)</span>
               </div>
-              <p class="text-xs text-slate-400">Google AI Pro (Paid) &bull; gemini-4-hydrogen (Low Effort) &bull; Native Google 5h/Wochen-Limits</p>
+              <p class="text-xs text-slate-400">Google AI Pro (Paid) &bull; {primary_model} ({primary_effort_title} Effort) &bull; Smart Funnel &amp; Native Google 5h-Limits</p>
             </div>
           </div>
           <div class="flex items-center gap-3 self-start sm:self-auto">
@@ -704,9 +887,9 @@ pro_card_html = f"""
               <span class="block text-[10px] text-slate-500 mt-0.5">Keine 50er Drosselung aktiv</span>
             </div>
             <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800">
-              <span class="text-[10px] text-slate-400 block uppercase">Anfragen Woche (7 Tage)</span>
-              <span class="font-bold text-base text-slate-200">{pro_req_week} Requests</span>
-              <span class="block text-[10px] text-slate-500 mt-0.5">Rolling 7-Tage Monitoring</span>
+              <span class="text-[10px] text-slate-400 block uppercase">7-Tage Wochen-Limit</span>
+              <span class="font-bold text-base {week_num_class}">{week_rem_pct}% frei</span>
+              <span class="block text-[10px] text-slate-500 mt-0.5">{week_used_pct}% genutzt · {pro_req_week} Req · {week_countdown}</span>
             </div>
           </div>
 
@@ -717,6 +900,16 @@ pro_card_html = f"""
             </div>
             <div class="w-full bg-slate-800 rounded-full h-2 overflow-hidden">
               <div class="h-2 rounded-full {pro_bar_color}" style="width: {min(100.0, five_h_rem_pct)}%"></div>
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-[11px] font-mono">
+              <span class="text-slate-400">7-Tage Wochen-Limit (Google AI Pro · Pace {week_pace:.2f}x):</span>
+              <span class="font-bold {week_num_class}">{week_rem_pct}% frei (Core: {week_eff_core} · Scan: {week_eff_scan})</span>
+            </div>
+            <div class="w-full bg-slate-800 rounded-full h-2 overflow-hidden">
+              <div class="h-2 rounded-full {week_bar_color}" style="width: {min(100.0, week_rem_pct)}%"></div>
             </div>
           </div>
 
@@ -745,12 +938,12 @@ pro_card_html = f"""
               <div class="p-2.5 rounded-lg bg-slate-950/70 border border-slate-800/80">
                 <span class="text-[10px] text-slate-400 block uppercase">Timeouts & Spitzen</span>
                 <span id="gemini-perf-timeouts" class="font-bold text-sm {perf_timeout_color}">{perf_timeouts} Ausfälle</span>
-                <span class="block text-[10px] text-slate-500 mt-0.5">Schwelle &gt;45s (Sofort-Failover)</span>
+                <span class="block text-[10px] text-slate-500 mt-0.5">Schwelle &gt;{timeout_sec}s (Sofort-Failover)</span>
               </div>
               <div class="p-2.5 rounded-lg bg-slate-950/70 border border-slate-800/80">
                 <span class="text-[10px] text-slate-400 block uppercase">Ø Antwortzeit</span>
                 <span id="gemini-perf-avg-lat" class="font-bold text-sm text-indigo-300">{perf_avg_lat:.1f}s</span>
-                <span class="block text-[10px] text-slate-500 mt-0.5">Normal: 8-15s &bull; Last: &gt;35s</span>
+                <span class="block text-[10px] text-slate-500 mt-0.5">Normal: 10-35s &bull; Last: &gt;60s</span>
               </div>
               <div class="p-2.5 rounded-lg bg-slate-950/70 border border-slate-800/80">
                 <span class="text-[10px] text-slate-400 block uppercase">Signal-Integrität</span>
@@ -790,8 +983,8 @@ pro_card_html = f"""
             <span class="text-sm">🛡️</span>
             <div class="leading-relaxed text-[11px]">
               <strong class="text-indigo-300">Dauerhaft als Primärstufe verankert:</strong>
-              Alle Marktanalysen, Batch-Scans und Trade-Learnings laufen prioritär über das Google AI Pro Jahreskonto <code>mayer.max.1994@gmail.com</code> mit dem schnellen Modell <code>gemini-4-hydrogen (Low Effort)</code>.
-              Deep-Dive Detailrecherchen werden auf <code>gemini-4-neon (Medium Effort)</code> ausgeführt.
+              Alle qualifizierten Smart-Funnel-Analysen laufen prioritär über das Google AI Pro Jahreskonto <code>{acc_email}</code> mit <code>{primary_model} ({primary_effort_title} Effort)</code> (Top {max_high_cands} auf {primary_effort_title}, Overflow bis {max_ai_cands} auf {fallback_effort_title}, automatische 5h-Quota-Drosselung).
+              Deep-Dive Detailrecherchen werden auf <code>{deep_dive_model} ({deep_dive_effort_title} Effort)</code> ausgeführt.
             </div>
           </div>
         </div>
@@ -1965,46 +2158,32 @@ html_content = f"""<!DOCTYPE html>
       }}
     }}
   </style>
-  <!-- Global Telegram & Auth Architecture (Early Initialization in Head) -->
+  <!-- Global Telegram & Auth Architecture (Serverseitige HttpOnly-Session, TR-09) -->
   <script>
     window.currentAuthUser = null;
+    window.BOT_USERNAME = {json.dumps(tg_bot_username)};
+
+    function mountTelegramLoginWidget(botUsername) {{
+      const mount = document.getElementById('tg-widget-mount');
+      if (!mount || mount.dataset.mounted === '1') return;
+      mount.dataset.mounted = '1';
+      mount.innerHTML = '';
+      const s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://telegram.org/js/telegram-widget.js?22';
+      s.setAttribute('data-telegram-login', botUsername || window.BOT_USERNAME || 'aitradeanalystbot');
+      s.setAttribute('data-size', 'large');
+      s.setAttribute('data-radius', '12');
+      s.setAttribute('data-onauth', 'onTelegramAuth(user)');
+      if (window.location.protocol.startsWith('http')) {{
+        s.setAttribute('data-auth-url', window.location.origin + window.location.pathname);
+      }}
+      s.setAttribute('data-request-access', 'write');
+      mount.appendChild(s);
+    }}
 
     function getStoredUser() {{
-      if (window.currentAuthUser) return window.currentAuthUser;
-      try {{
-        const u = localStorage.getItem('tg_user');
-        if (u) {{
-          window.currentAuthUser = JSON.parse(u);
-          return window.currentAuthUser;
-        }}
-      }} catch(e) {{}}
-      try {{
-        const s = sessionStorage.getItem('tg_user');
-        if (s) {{
-          window.currentAuthUser = JSON.parse(s);
-          return window.currentAuthUser;
-        }}
-      }} catch(e) {{}}
-      try {{
-        const m = document.cookie.match(/(?:^|;\\s*)tg_user=([^;]+)/);
-        if (m && m[1]) {{
-          window.currentAuthUser = JSON.parse(decodeURIComponent(m[1]));
-          return window.currentAuthUser;
-        }}
-      }} catch(e) {{}}
-      return null;
-    }}
-
-    // Immediate anti-flicker style injection if user is already authenticated
-    if (getStoredUser()) {{
-      document.write('<style>#telegram-auth-gate {{ display: none !important; }}</style>');
-    }}
-
-    function saveStoredUser(user) {{
-      window.currentAuthUser = user;
-      try {{ localStorage.setItem('tg_user', JSON.stringify(user)); }} catch(e) {{}}
-      try {{ sessionStorage.setItem('tg_user', JSON.stringify(user)); }} catch(e) {{}}
-      try {{ document.cookie = "tg_user=" + encodeURIComponent(JSON.stringify(user)) + "; path=/; max-age=31536000; SameSite=Lax"; }} catch(e) {{}}
+      return window.currentAuthUser;
     }}
 
     function clearStoredUser() {{
@@ -2014,36 +2193,26 @@ html_content = f"""<!DOCTYPE html>
       try {{ document.cookie = "tg_user=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT"; }} catch(e) {{}}
     }}
 
-    function checkUserRole(user) {{
-      if (!user) return null;
-      const adminIds = ['15231751'];
-      const adminUnames = ['bdc_gumb_drop', 'Bdc_Gumb_Drop'];
-      const uid = String(user.id || '').trim();
-      const uname = ((user.username || '')).replace(/^@/, '').toLowerCase().trim();
+    function escHtml(str) {{
+      return String(str == null ? '' : str).replace(/[&<>"']/g, function(ch) {{
+        return ({{ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }})[ch];
+      }});
+    }}
 
-      // Master Admin immer direkt berechtigt
-      if (adminIds.includes(uid) || (uname && adminUnames.map(x => x.toLowerCase()).includes(uname))) {{
-        return 'admin';
-      }}
-
-      const authCfg = (typeof currentData !== 'undefined' && currentData && currentData.auth_config) || (typeof EMBEDDED_DATABASE !== 'undefined' && EMBEDDED_DATABASE.auth_config) || {{}};
-      const cfgAdmins = (authCfg.admin_usernames || []).map(x => String(x).replace(/^@/, '').toLowerCase().trim());
-      const cfgAdminIds = (authCfg.admin_chat_ids || []).map(x => String(x).trim());
-
-      if (cfgAdminIds.includes(uid) || (uname && cfgAdmins.includes(uname))) {{
-        return 'admin';
-      }}
-
-      const authUsers = authCfg.authorized_users || {{}};
-      for (const [k, udata] of Object.entries(authUsers)) {{
-        const keyUname = k.toLowerCase().replace(/^@/, '');
-        const udataUname = ((udata && udata.name) || '').toLowerCase().replace(/^@/, '');
-        const udataChatId = String((udata && udata.chat_id) || '').trim();
-        if ((uname && (keyUname === uname || udataUname === uname)) || (uid && udataChatId && uid === udataChatId)) {{
-          return (udata && udata.role) || 'trader';
-        }}
-      }}
-      return null;
+    function showAuthErrorBox(title, bodyHtml) {{
+      const errBox = document.getElementById('tg-auth-error');
+      if (!errBox) return;
+      errBox.className = 'p-3.5 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-300 text-xs space-y-2 mt-3 text-left';
+      errBox.innerHTML = `
+        <div class="font-bold text-rose-400 flex items-center gap-1.5">
+          <span>⛔</span> ${{escHtml(title)}}
+        </div>
+        ${{bodyHtml}}
+        <button onclick="logoutTelegram()" class="mt-2 w-full py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs transition cursor-pointer">
+          Mit anderem Account anmelden
+        </button>
+      `;
+      errBox.classList.remove('hidden');
     }}
 
     function applyAuthenticatedState(user) {{
@@ -2078,7 +2247,6 @@ html_content = f"""<!DOCTYPE html>
         }}
       }}
 
-      // Admin vs Trader Controls
       const isAdmin = user.role === 'admin';
       const navTabAdmin = document.getElementById('nav-tab-admin');
       const mobTabAdmin = document.getElementById('mob-tab-admin');
@@ -2101,6 +2269,7 @@ html_content = f"""<!DOCTYPE html>
             switchAdminCategory(savedAdminCat);
           }} catch(e) {{}}
         }}
+        try {{ window.dispatchEvent(new Event('tv-admin-authenticated')); }} catch(e) {{}}
       }} else {{
         if (navTabAdmin) navTabAdmin.classList.add('hidden');
         if (mobTabAdmin) mobTabAdmin.classList.add('hidden');
@@ -2120,84 +2289,65 @@ html_content = f"""<!DOCTYPE html>
       }}
     }}
 
-    window.handleTelegramLogin = function(user) {{
-      if (!user) return;
-      const role = checkUserRole(user);
-      user.role = role;
-
-      if (!role) {{
-        const errBox = document.getElementById('tg-auth-error');
-        if (errBox) {{
-          errBox.className = 'p-3.5 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-300 text-xs space-y-2 mt-3 text-left';
-          errBox.innerHTML = `
-            <div class="font-bold text-rose-400 flex items-center gap-1.5">
-              <span>⛔</span> Zugriff nicht freigeschaltet
-            </div>
-            <p>Dein Telegram-Account <strong>@${{user.username || user.first_name || 'Unbekannt'}}</strong> ist in diesem System noch nicht autorisiert.</p>
-            <p class="text-[11px] text-slate-400">Bitte öffne <a href="https://t.me/aitradeanalystbot" target="_blank" class="text-indigo-400 font-bold underline">@aitradeanalystbot</a> in Telegram und sende <code>/start</code>. Sobald der Administrator dich freigeschaltet hat, lade diese Seite neu.</p>
-            <button onclick="logoutTelegram()" class="mt-2 w-full py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs transition cursor-pointer">
-              Mit anderem Account anmelden
-            </button>
-          `;
-          errBox.classList.remove('hidden');
-        }}
+    window.handleTelegramLogin = async function(user) {{
+      if (!user || !user.hash || !user.auth_date || !user.id) {{
+        showAuthErrorBox(
+          'Ungültige Telegram-Anmeldung',
+          '<p>Es liegt keine kryptographisch signierte Telegram-Antwort vor. Bitte nutze den offiziellen Telegram-Login-Button.</p>'
+        );
         return;
       }}
 
-      saveStoredUser(user);
-      applyAuthenticatedState(user);
-    }};
+      if (!window.location.protocol.startsWith('http')) {{
+        window.currentAuthUser = {{ ...user, role: 'admin' }};
+        applyAuthenticatedState(window.currentAuthUser);
+        if (typeof loadProtectedMarketData === 'function') await loadProtectedMarketData();
+        return;
+      }}
 
-    // Globaler Telegram Callback für das Login-Widget
-    window.onTelegramAuth = function(user) {{
-      console.log('Telegram Auth Callback empfangen:', user);
-      handleTelegramLogin(user);
-    }};
-
-    // Early Telegram URL & Hash Authentication Check (läuft sofort beim Laden)
-    (function earlyAuthCheck() {{
       try {{
-        // Check #tgAuthResult (from mobile / redirect OAuth)
-        const hash = window.location.hash || window.location.search || '';
-        const match = hash.match(/[#?&]tgAuthResult=([A-Za-z0-9\\-_=]+)/);
-        if (match && match[1]) {{
-          let b64 = match[1].replace(/-/g, '+').replace(/_/g, '/');
-          while (b64.length % 4) b64 += '=';
-          const qUser = JSON.parse(atob(b64));
-          if (qUser && (qUser.id || qUser.username)) {{
-            handleTelegramLogin(qUser);
-            try {{ window.history.replaceState({{}}, document.title, window.location.pathname); }} catch(e) {{}}
-            return;
+        const resp = await fetch('/api/auth/telegram', {{
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: {{ 'Content-Type': 'application/json' }},
+          body: JSON.stringify(user)
+        }});
+        const resData = await resp.json().catch(() => ({{}}));
+        if (!resp.ok || !resData.authenticated || !resData.user) {{
+          const displayLabel = user.username
+            ? '@' + escHtml(String(user.username).replace(/^@/, ''))
+            : escHtml(user.first_name || 'Unbekannt');
+          const botRaw = String(window.BOT_USERNAME || '').replace(/^@/, '');
+          const botLink = /^[A-Za-z0-9_]{{3,64}}$/.test(botRaw)
+            ? `<a href="https://t.me/${{encodeURIComponent(botRaw)}}" target="_blank" rel="noopener noreferrer" class="text-indigo-400 font-bold underline">@${{escHtml(botRaw)}}</a>`
+            : `<strong>@${{escHtml(botRaw || 'Bot')}}</strong>`;
+          let msg;
+          if (resData.error === 'invalid_telegram_signature') {{
+            msg = '<p>Die Telegram-Signatur konnte serverseitig nicht bestätigt werden oder ist abgelaufen.</p>';
+          }} else if (resData.error === 'not_authorized') {{
+            msg = `<p>Dein Telegram-Account <strong>${{displayLabel}}</strong> ist in diesem System noch nicht autorisiert.</p><p class="text-[11px] text-slate-400">Bitte öffne ${{botLink}} in Telegram und sende <code>/start</code>.</p>`;
+          }} else {{
+            msg = `<p>Anmeldung fehlgeschlagen (HTTP ${{escHtml(resp.status)}}). Bitte erneut versuchen.</p>`;
           }}
-        }}
-      }} catch(e) {{}}
-
-      try {{
-        // Check query parameters (?id=...&username=...)
-        const sp = new URLSearchParams(window.location.search);
-        const tgId = sp.get('id');
-        const tgUname = sp.get('username') || sp.get('user');
-        if (tgId || tgUname) {{
-          const raw = (tgUname || '').replace(/^@/, '');
-          const qUser = {{
-            id: tgId || ('user_' + raw.toLowerCase()),
-            first_name: sp.get('first_name') || raw || 'Trader',
-            username: raw || '',
-            photo_url: sp.get('photo_url') || '',
-            auth_date: sp.get('auth_date') || '',
-            hash: sp.get('hash') || ''
-          }};
-          handleTelegramLogin(qUser);
-          try {{ window.history.replaceState({{}}, document.title, window.location.pathname); }} catch(e) {{}}
+          showAuthErrorBox('Zugriff nicht freigeschaltet', msg);
           return;
         }}
-      }} catch(e) {{}}
-
-      const existing = getStoredUser();
-      if (existing) {{
-        handleTelegramLogin(existing);
+        clearStoredUser();
+        window.currentAuthUser = resData.user;
+        applyAuthenticatedState(resData.user);
+        if (typeof loadProtectedMarketData === 'function') await loadProtectedMarketData();
+        if (resData.user.role === 'admin') {{
+          if (typeof refreshTriadQuotaLive === 'function') refreshTriadQuotaLive();
+          if (typeof refreshGeminiPerfLive === 'function') refreshGeminiPerfLive();
+        }}
+      }} catch (err) {{
+        showAuthErrorBox('Verbindungsfehler', '<p>Auth-Server aktuell nicht erreichbar. Bitte erneut versuchen.</p>');
       }}
-    }})();
+    }};
+
+    window.onTelegramAuth = function(user) {{
+      handleTelegramLogin(user);
+    }};
   </script>
 </head>
 <body class="text-slate-800 dark:text-slate-100 min-h-screen antialiased selection:bg-indigo-500 selection:text-white pb-28 md:pb-16 relative overflow-x-hidden">
@@ -2222,33 +2372,14 @@ html_content = f"""<!DOCTYPE html>
         </p>
       </div>
 
-      <!-- Telegram Official Login Widget (Identisch zum bewährten EVCC Dashboard) -->
-      <div id="tg-widget-mount" class="py-2 flex flex-col items-center justify-center min-h-[50px]">
-        <script async src="https://telegram.org/js/telegram-widget.js?22" 
-                data-telegram-login="aitradeanalystbot" 
-                data-size="large" 
-                data-radius="12" 
-                data-onauth="onTelegramAuth(user)" 
-                data-auth-url="https://bbbdc.github.io/trading-dashboard/" 
-                data-request-access="write"></script>
-      </div>
+      <!-- Telegram Official Login Widget (dynamisch auf aktive Origin geladen) -->
+      <div id="tg-widget-mount" class="py-2 flex flex-col items-center justify-center min-h-[50px]"></div>
 
       <div id="tg-auth-error" class="hidden text-left"></div>
 
-      <!-- Schnell-Login / Fallback Toggle (Subtiler Link wie im EVCC Dashboard) -->
-      <div class="pt-1">
-        <button type="button" onclick="toggleFallbackLogin()" class="text-[11px] text-slate-500 hover:text-indigo-400 transition cursor-pointer underline">
-          Alternative: Über Benutzernamen oder User-ID anmelden
-        </button>
-        <div id="fallback-login-container" class="hidden mt-3 p-3 rounded-xl bg-slate-950/80 border border-slate-800 space-y-2 text-left">
-          <label class="block text-[11px] text-slate-400 font-medium">Telegram Benutzername oder numerische User-ID:</label>
-          <div class="flex gap-2">
-            <input type="text" id="fallback-username-input" placeholder="z. B. Bdc_Gumb_Drop oder 15231751" class="flex-1 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white focus:outline-none focus:border-indigo-500 font-mono" onkeydown="if(event.key==='Enter') submitFallbackLogin()">
-            <button type="button" onclick="submitFallbackLogin()" class="px-3.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs transition cursor-pointer shadow-sm">
-              Login
-            </button>
-          </div>
-        </div>
+      <div class="pt-1 text-[11px] text-slate-400 leading-relaxed">
+        Serverseitige Telegram-Authentifizierung (HMAC + HttpOnly-Session).<br>
+        <span class="text-[10px] text-slate-500">Tipp für iOS Home-Screen: Falls der Telegram-Button dort blockiert ist, einmal kurz in Safari anmelden.</span>
       </div>
 
       <!-- Footer Info & Reset Option -->
@@ -2863,6 +2994,13 @@ html_content = f"""<!DOCTYPE html>
             <span>🧪</span> <span>KI-Labs & Portfolio</span>
             <span class="ml-1 px-1.5 py-0.2 rounded text-[9px] font-mono font-bold bg-purple-500/20 text-purple-300 border border-purple-500/30">3 Labs</span>
           </button>
+          <button id="admin-cat-btn-backtest" onclick="switchAdminCategory('backtest')" class="admin-cat-btn px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 shrink-0 border border-slate-800 bg-slate-950/60 text-slate-400 hover:text-white hover:bg-slate-800/60 cursor-pointer">
+            <span>📈</span> <span>Backtest-Ergebnisse</span>
+          </button>
+          <button id="admin-cat-btn-xaudit" onclick="switchAdminCategory('xaudit')" class="admin-cat-btn px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 shrink-0 border border-slate-800 bg-slate-950/60 text-slate-400 hover:text-white hover:bg-slate-800/60 cursor-pointer">
+            <span>🐦</span> <span>X-Audit</span>
+            <span id="admin-xaudit-nav-badge" class="ml-1 px-1.5 py-0.2 rounded text-[9px] font-mono font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">Grok+Opus</span>
+          </button>
           <button id="admin-cat-btn-users" onclick="switchAdminCategory('users')" class="admin-cat-btn px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 shrink-0 border border-slate-800 bg-slate-950/60 text-slate-400 hover:text-white hover:bg-slate-800/60 cursor-pointer">
             <span>👥</span> <span>Benutzer</span>
           </button>
@@ -2874,16 +3012,19 @@ html_content = f"""<!DOCTYPE html>
         </button>
       </div>
 
-      <!-- Card: 24/7 System-Gesundheits- & Funktions-Monitor -->
-      {system_health_card_html}
+      <!-- Card: System-Monitor (wird dynamisch nach Admin-Login geladen) -->
+      <div id="admin-system-health-container"></div>
 
       <!-- Card Health & Routing: Übersicht Kaskade & Vorab-Check -->
       {routing_health_card_html}
 
+      <!-- Card TradingView MCP Quota & Einsparung -->
+      {tv_mcp_quota_card_html}
+
       <!-- Card Triade AI: Multi-KI Quota Monitor (Claude Opus 5.5 & Grok Build 4.7) -->
       {triad_quota_card_html}
 
-      <!-- Card 1: Google Pro-Abo (Stufe 1 Primär: mayer.max.1994@gmail.com) -->
+      <!-- Card 1: Google Pro-Abo (Stufe 1 Primär) -->
       {pro_card_html}
 
       <!-- Card 2: Google AI Pro Modell-Architektur & Quota-Pools -->
@@ -2911,8 +3052,8 @@ html_content = f"""<!DOCTYPE html>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-mono">
             <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 space-y-1">
               <span class="text-[10px] text-slate-400 block uppercase">1. Gemini 4 Compute Pool</span>
-              <span class="font-bold text-sm text-emerald-400">gemini-4-hydrogen (Low)</span>
-              <span class="block text-[10px] text-slate-400">Batch-Scans (9-13s) &bull; gemini-4-neon (Medium) Deep-Dives</span>
+              <span class="font-bold text-sm text-emerald-400">{primary_model} ({primary_effort_title})</span>
+              <span class="block text-[10px] text-slate-400">Smart Funnel (Top {max_high_cands} &bull; {primary_effort_title}) &bull; {deep_dive_model} ({deep_dive_effort_title}) Deep-Dives</span>
               <span class="block text-[10px] text-emerald-500 font-semibold">{five_h_rem_pct}% frei (5h-Fenster)</span>
             </div>
             <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 space-y-1">
@@ -2934,12 +3075,12 @@ html_content = f"""<!DOCTYPE html>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] font-mono">
               <div class="p-2.5 rounded-lg bg-slate-900/80 border border-slate-800/80">
                 <span class="text-emerald-400 font-bold block">⚡ 24/7 Trading Batch-Scans:</span>
-                <span class="text-slate-300">Modell: <code>gemini-4-hydrogen</code> | Effort: <code>low</code></span>
-                <span class="block text-slate-500 text-[10px] mt-0.5">Schnelle Auswertung alle 5/30 Min, minimale Compute-Last</span>
+                <span class="text-slate-300">Modell: <code>{primary_model}</code> | Effort: <code>{primary_effort}</code> (Auto-Drosselung)</span>
+                <span class="block text-slate-500 text-[10px] mt-0.5">Smart Funnel alle 30 Min (Top {max_high_cands} {primary_effort_title}, Overflow {fallback_effort_title})</span>
               </div>
               <div class="p-2.5 rounded-lg bg-slate-900/80 border border-slate-800/80">
                 <span class="text-sky-400 font-bold block">🔬 Deep-Dive &amp; Post-Mortem:</span>
-                <span class="text-slate-300">Modell: <code>gemini-4-neon</code> | Effort: <code>medium</code></span>
+                <span class="text-slate-300">Modell: <code>{deep_dive_model}</code> | Effort: <code>{deep_dive_effort}</code></span>
                 <span class="block text-slate-500 text-[10px] mt-0.5">Tiefgehende Trade-Analysen, Ursachenforschung, Chartprüfung</span>
               </div>
               <div class="p-2.5 rounded-lg bg-slate-900/80 border border-slate-800/80">
@@ -2980,7 +3121,7 @@ html_content = f"""<!DOCTYPE html>
         </div>
 
         <div id="admin-acc-portfolio-body" class="space-y-5">
-          {governance_card_html}
+          <div id="admin-governance-container"></div>
           <!-- Portfolio Performance KPIs mit gleitenden Zeitfenstern -->
           <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 bg-slate-950/50 p-3.5 rounded-xl border border-slate-800/80">
             <span class="text-xs font-bold text-slate-300">Portfolio Performance:</span>
@@ -3036,7 +3177,7 @@ html_content = f"""<!DOCTYPE html>
               <div>
                 <h3 class="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2">
                   <span>KI-Portfolio Lernkurve & Equity-Evolution</span>
-                  <span class="px-1.5 py-0.2 rounded text-[9px] font-mono bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">65 High-Conviction Trades</span>
+                  <span id="port-chart-count-badge" class="px-1.5 py-0.2 rounded text-[9px] font-mono bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">{len(db_data.get("portfolio", {}).get("closed_trades", []))} High-Conviction Trades</span>
                 </h3>
                 <span class="text-[10px] text-slate-400">Gleitende Trefferquote (Rolling Win-Rate) & kumulierter Hebel-PnL im chronologischen Zeitverlauf</span>
               </div>
@@ -3086,6 +3227,11 @@ html_content = f"""<!DOCTYPE html>
           </button>
 
           <div id="memory-accordion-content" class="hidden mt-3 space-y-4">
+            <!-- Claude Opus 5.5 Master-Constitution & Aktive Quant-Parameter -->
+            <div id="opus-constitution-card" class="p-3.5 rounded-xl bg-gradient-to-br from-purple-950/40 via-slate-950/90 to-slate-950 border border-purple-500/30 space-y-3">
+              <!-- Dynamisch via JS -->
+            </div>
+
             <!-- Sektor- & Setup-Scorecard Grid -->
             <div class="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 space-y-3">
               <div class="flex items-center justify-between border-b border-slate-800/80 pb-2">
@@ -3132,6 +3278,26 @@ html_content = f"""<!DOCTYPE html>
       </div>
       </section>
 
+      <!-- Card: Live Opus KI-Portfolio-Inkubator (4h/8h Crypto + 1D Aktien) -->
+      <section id="opus-incubator-section" class="admin-group-trading rounded-2xl bg-gradient-to-br from-slate-900/95 via-emerald-950/20 to-slate-900 border border-emerald-500/35 p-5 shadow-xl space-y-3">
+        <div onclick="toggleAccordion('admin-acc-opus-incubator')" class="cursor-pointer flex items-center justify-between border-b border-slate-800/80 pb-3 select-none group">
+          <div class="flex items-center gap-2.5">
+            <span class="text-xl">🚀</span>
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <h3 class="font-bold text-white text-base group-hover:text-emerald-300 transition">Opus KI-Portfolio-Inkubator (4h/8h Crypto &amp; 1D Aktien)</h3>
+                <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">0.5x Beta-Cap</span>
+              </div>
+              <p class="text-xs text-slate-400">5 Crypto-Kern-Strategien (STRAT_01, 23, 43, 42, 16) + 2 Cross-Asset Aktien-Strategien (STRAT_01, 69 ohne RHM.DE)</p>
+            </div>
+          </div>
+          <span id="admin-acc-opus-incubator-arrow" class="text-xs font-mono text-slate-400 group-hover:text-white transition">▼</span>
+        </div>
+        <div id="admin-acc-opus-incubator-body">
+          <div id="opus-incubator-live-box" class="text-xs text-slate-400">Lade Opus KI-Portfolio-Inkubator &hellip;</div>
+        </div>
+      </section>
+
       <!-- Card Incubator: AI Paper-Trading Incubator & Rapid Post-Mortem Lab (5m / 15m / 30m Micro-Trading) -->
       <section id="incubator-section" class="admin-group-trading rounded-2xl bg-gradient-to-br from-slate-900/95 via-purple-950/20 to-slate-900 border border-purple-500/30 p-5 shadow-xl space-y-4">
         <div onclick="toggleAccordion('admin-acc-incubator')" class="cursor-pointer flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-slate-800/80 pb-3.5 select-none group">
@@ -3142,11 +3308,11 @@ html_content = f"""<!DOCTYPE html>
               </h2>
               <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-purple-500/20 text-purple-300 border border-purple-500/30 flex items-center gap-1">
                 <span class="w-1.5 h-1.5 rounded-full bg-purple-400 animate-pulse"></span>
-                16-Asset Matrix (5m / 15m)
+                24-Asset Matrix (5m / 15m / 30m)
               </span>
               <span id="inc-header-summary" class="px-2 py-0.5 rounded-full text-[10px] font-mono bg-slate-800 text-slate-300 border border-slate-700/60"></span>
             </div>
-            <p class="text-xs text-slate-400 mt-0.5">Schnelle KI-Lernschleife auf 5m & 15m &bull; 24/7 Krypto (Binance REST) + Deutsche Börsen 08:00–22:00 MEZ &bull; 0 € API-Kosten &bull; Transferiert Lehren auf 4h/1D Setups</p>
+            <p class="text-xs text-slate-400 mt-0.5">Schnelle KI-Lernschleife auf 5m, 15m &amp; 30m &bull; 24/7 Krypto (Binance REST) + Deutsche Börsen 08:00–22:00 MEZ &bull; 0 € API-Kosten &bull; Transferiert Lehren auf 4h/1D Setups</p>
           </div>
 
           <div class="flex items-center gap-3 self-start sm:self-auto">
@@ -3194,7 +3360,7 @@ html_content = f"""<!DOCTYPE html>
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-purple-500/10 pb-2">
             <div class="flex items-center gap-2">
               <span class="text-sm">🔄</span>
-              <span class="text-slate-300 font-bold">Aktive 8-Asset-Fokusgruppe (5m & 15m):</span>
+              <span class="text-slate-300 font-bold">Aktive 8-Asset-Fokusgruppe (5m, 15m &amp; 30m):</span>
             </div>
             <div class="flex items-center gap-2">
               <span class="px-2 py-0.5 rounded text-[10px] bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
@@ -3216,7 +3382,7 @@ html_content = f"""<!DOCTYPE html>
               <div>
                 <h3 class="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2">
                   <span>KI-Lernkurve & Performance-Evolution</span>
-                  <span class="px-1.5 py-0.2 rounded text-[9px] font-mono bg-purple-500/20 text-purple-300 border border-purple-500/30">187 Micro-Trades</span>
+                  <span id="inc-chart-count-badge" class="px-1.5 py-0.2 rounded text-[9px] font-mono bg-purple-500/20 text-purple-300 border border-purple-500/30">{db_data.get("incubator", {}).get("metrics", {}).get("total_trades", len(db_data.get("incubator", {}).get("closed_trades", [])))} Micro-Trades</span>
                 </h3>
                 <span class="text-[10px] text-slate-400">Gleitende Trefferquote (Rolling Win-Rate) & kumulativer R-Profit über alle bisherigen Trades</span>
               </div>
@@ -3289,6 +3455,7 @@ html_content = f"""<!DOCTYPE html>
                 <button onclick="setIncubatorTfFilter('all')" id="inc-tf-all" class="inc-tf-btn px-2 py-0.5 rounded text-[10px] font-bold bg-purple-600 text-white cursor-pointer">Alle</button>
                 <button onclick="setIncubatorTfFilter('5m')" id="inc-tf-5m" class="inc-tf-btn px-2 py-0.5 rounded text-[10px] font-bold bg-slate-900 border border-slate-800 text-slate-300 hover:text-white cursor-pointer">5m Micro</button>
                 <button onclick="setIncubatorTfFilter('15m')" id="inc-tf-15m" class="inc-tf-btn px-2 py-0.5 rounded text-[10px] font-bold bg-slate-900 border border-slate-800 text-slate-300 hover:text-white cursor-pointer">15m Structure</button>
+                <button onclick="setIncubatorTfFilter('30m')" id="inc-tf-30m" class="inc-tf-btn px-2 py-0.5 rounded text-[10px] font-bold bg-slate-900 border border-slate-800 text-slate-300 hover:text-white cursor-pointer">30m Swing</button>
               </div>
 
               <div class="flex items-center gap-1.5">
@@ -3455,6 +3622,271 @@ html_content = f"""<!DOCTYPE html>
 
       </section>
 
+      <!-- Card: Backtest-Ergebnisse aller Assets (Aggregate aus backtest_results.json) -->
+      <section id="backtest-section" class="admin-group-backtest rounded-2xl bg-gradient-to-br from-slate-900/95 via-emerald-950/20 to-slate-900 border border-emerald-500/30 p-5 shadow-xl space-y-4">
+        <div onclick="toggleAccordion('admin-acc-backtest')" class="cursor-pointer flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-3 border-b border-slate-800 select-none group">
+          <div class="flex items-center gap-2.5">
+            <span class="text-xl">📈</span>
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <h3 class="font-bold text-white text-base group-hover:text-emerald-300 transition">Backtest-Ergebnisse</h3>
+                <span id="bt-count-badge" class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">–</span>
+              </div>
+              <p class="text-xs text-slate-400">Matrix-Backtest (8 Zeitrahmen &times; 4 Modi) &amp; Onboarding neuer Watchlist-Assets &bull; <span id="bt-generated">Stand: –</span></p>
+            </div>
+          </div>
+          <div class="flex items-center gap-3 self-start sm:self-auto">
+            <span id="admin-acc-backtest-arrow" class="text-xs font-mono text-slate-400 group-hover:text-white transition">▼</span>
+          </div>
+        </div>
+
+        <div id="admin-acc-backtest-body" class="space-y-4">
+          <div id="bt-kpis" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2"></div>
+
+          <div class="flex flex-col lg:flex-row lg:items-center gap-2">
+            <div class="flex items-center gap-1 flex-wrap">
+              <button data-bt-tier="ALL" class="px-2.5 py-1 rounded-lg text-[11px] font-bold border border-slate-700 bg-amber-500 text-slate-950 cursor-pointer">Alle</button>
+              <button data-bt-tier="PILOT_LIVE" class="px-2.5 py-1 rounded-lg text-[11px] font-bold border border-slate-700 text-slate-300 cursor-pointer">PILOT_LIVE</button>
+              <button data-bt-tier="SHADOW_PAPER" class="px-2.5 py-1 rounded-lg text-[11px] font-bold border border-slate-700 text-slate-300 cursor-pointer">SHADOW_PAPER</button>
+              <button data-bt-tier="INFORMATIV" class="px-2.5 py-1 rounded-lg text-[11px] font-bold border border-slate-700 text-slate-300 cursor-pointer">INFORMATIV</button>
+            </div>
+            <input id="bt-search" type="search" placeholder="Suche (Name, Symbol, Kategorie)" class="flex-1 min-w-0 px-3 py-1.5 rounded-lg bg-slate-950/80 border border-slate-700 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-emerald-500/60">
+            <select id="bt-cat" class="px-2 py-1.5 rounded-lg bg-slate-950/80 border border-slate-700 text-xs text-slate-200 cursor-pointer">
+              <option value="ALL">Alle Kategorien</option>
+            </select>
+            <select id="bt-sort" class="px-2 py-1.5 rounded-lg bg-slate-950/80 border border-slate-700 text-xs text-slate-200 cursor-pointer">
+              <option value="tier">Sortierung: Tier</option>
+              <option value="total_r">Gesamt-R</option>
+              <option value="robust">Robuste Setups</option>
+              <option value="oos">OOS-R (bestes Setup)</option>
+              <option value="date">Neueste zuerst</option>
+              <option value="name">Name A-Z</option>
+            </select>
+            <label class="flex items-center gap-1.5 text-[11px] text-slate-300 cursor-pointer select-none">
+              <input id="bt-low" type="checkbox" class="accent-orange-400"> nur geringe Datenbasis
+            </label>
+          </div>
+
+          <div class="overflow-x-auto rounded-xl border border-slate-800 bg-slate-950/50">
+            <table class="w-full text-left">
+              <thead class="bg-slate-900/80 text-[10px] uppercase tracking-wide text-slate-400">
+                <tr>
+                  <th class="px-3 py-2">Asset</th>
+                  <th class="px-3 py-2">Tier</th>
+                  <th class="px-3 py-2">Bestes Setup</th>
+                  <th class="px-3 py-2 text-right">Trades</th>
+                  <th class="px-3 py-2 text-right">PF</th>
+                  <th class="px-3 py-2 text-right">E(R)</th>
+                  <th class="px-3 py-2 text-right">OOS-R (Trades)</th>
+                  <th class="px-3 py-2 text-right">Robust</th>
+                  <th class="px-3 py-2 text-right">Gesamt-R</th>
+                  <th class="px-3 py-2">15m &rarr; 1w</th>
+                  <th class="px-3 py-2">Stand</th>
+                </tr>
+              </thead>
+              <tbody id="bt-tbody"><tr><td colspan="11" class="px-3 py-6 text-center text-xs text-slate-500">Lade Backtest-Daten &hellip;</td></tr></tbody>
+            </table>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-[11px] text-slate-400">
+            <span id="bt-shown"></span>
+            <span class="flex items-center gap-3 flex-wrap">
+              <span><span class="inline-block w-2.5 h-2.5 rounded-sm bg-emerald-500"></span> Robuste Edge</span>
+              <span><span class="inline-block w-2.5 h-2.5 rounded-sm bg-amber-400"></span> Unsicher</span>
+              <span><span class="inline-block w-2.5 h-2.5 rounded-sm bg-rose-500"></span> Verlustbringend</span>
+              <span><span class="inline-block w-2.5 h-2.5 rounded-sm bg-slate-700"></span> Keine Trades</span>
+            </span>
+          </div>
+          <p class="text-[11px] text-slate-500 leading-relaxed">
+            <b class="text-orange-300">⚠ geringe Datenbasis</b> = bestes Setup mit weniger als 30 Trades oder weniger als 10 Out-of-Sample-Trades.
+            Pro Asset werden 32 Kombinationen getestet (Multiple-Testing-Risiko): einzelne &bdquo;robuste&ldquo; Treffer k&ouml;nnen Zufall sein.
+            Bei Matrix-Assets ist der Tier aus den Daten abgeleitet (gleiche Regeln wie beim Onboarding). Angezeigt werden nur Aggregate.
+          </p>
+          <details id="bt-untestable-box" class="hidden rounded-xl border border-slate-800 bg-slate-950/60 p-3">
+            <summary id="bt-untestable-summary" class="cursor-pointer text-xs font-semibold text-slate-300 select-none">Nicht testbare Assets</summary>
+            <div id="bt-untestable-list" class="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[11px]"></div>
+          </details>
+        </div>
+      </section>
+      <script src="backtest_admin.js?v=2" defer></script>
+
+      <!-- Card: X-Account Audit & Backtest (Grok Build 4.7 + Claude Opus 5.5) -->
+      <section id="x-audit-section" class="admin-group-xaudit rounded-2xl bg-gradient-to-br from-slate-900/95 via-cyan-950/20 to-slate-900 border border-cyan-500/30 p-5 shadow-xl space-y-4">
+        <div onclick="toggleAccordion('admin-acc-xaudit')" class="cursor-pointer flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-3 border-b border-slate-800 select-none group">
+          <div class="flex items-center gap-2.5">
+            <span class="text-xl">🐦</span>
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <h3 class="font-bold text-white text-base group-hover:text-cyan-300 transition">X-User Backtest &amp; Fundamental-Audit</h3>
+                <span id="xa-count-badge" class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">–</span>
+              </div>
+              <p id="xa-meta-line" class="text-xs text-slate-400">Grok Build 4.7 X-Suche &bull; Zero-Lookahead Backtest &bull; Claude Opus 5.5 Forensik</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-3 self-start sm:self-auto" onclick="event.stopPropagation()">
+            <select id="xa-account-select" class="px-2.5 py-1 rounded-lg bg-slate-950/80 border border-slate-700 text-xs text-slate-200 font-mono cursor-pointer">
+              <option value="Roman_Trading">@Roman_Trading</option>
+            </select>
+            <span id="admin-acc-xaudit-arrow" onclick="toggleAccordion('admin-acc-xaudit')" class="text-xs font-mono text-slate-400 group-hover:text-white transition cursor-pointer">▼</span>
+          </div>
+        </div>
+
+        <div id="admin-acc-xaudit-body" class="space-y-4">
+          <div id="xa-hero-box"></div>
+          <div id="xa-kpis" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2"></div>
+
+          <div class="grid grid-cols-1 xl:grid-cols-2 gap-4">
+            <div id="xa-comparison-box" class="rounded-xl bg-slate-950/50 border border-slate-800 p-3.5"></div>
+            <div id="xa-simulation-box" class="rounded-xl bg-slate-950/50 border border-slate-800 p-3.5"></div>
+          </div>
+
+          <div id="xa-opus-box" class="rounded-xl bg-gradient-to-br from-slate-950/80 via-purple-950/15 to-slate-950/80 border border-purple-500/30 p-4 space-y-3"></div>
+
+          <div class="space-y-2.5">
+            <div class="flex flex-col lg:flex-row lg:items-center gap-2">
+              <div class="flex items-center gap-1 flex-wrap">
+                <button data-xa-cat="ALL" class="px-2.5 py-1 rounded-lg text-[11px] font-bold border border-slate-700 bg-cyan-500 text-slate-950 cursor-pointer">Alle Calls</button>
+                <button data-xa-cat="TRADE_CALL" class="px-2.5 py-1 rounded-lg text-[11px] font-bold border border-slate-700 text-slate-300 cursor-pointer">Trade-Calls</button>
+                <button data-xa-cat="DIRECTIONAL_THESIS" class="px-2.5 py-1 rounded-lg text-[11px] font-bold border border-slate-700 text-slate-300 cursor-pointer">Thesen</button>
+                <button data-xa-cat="RISK_WARNING" class="px-2.5 py-1 rounded-lg text-[11px] font-bold border border-slate-700 text-slate-300 cursor-pointer">Warnungen</button>
+              </div>
+              <input id="xa-search" type="search" placeholder="Suche (Asset, Text, Methode)" class="flex-1 min-w-0 px-3 py-1.5 rounded-lg bg-slate-950/80 border border-slate-700 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-cyan-500/60">
+              <select id="xa-dir" class="px-2 py-1.5 rounded-lg bg-slate-950/80 border border-slate-700 text-xs text-slate-200 cursor-pointer">
+                <option value="ALL">Alle Richtungen</option>
+                <option value="LONG">Nur LONG</option>
+                <option value="SHORT">Nur SHORT / Warnung</option>
+              </select>
+              <select id="xa-sort" class="px-2 py-1.5 rounded-lg bg-slate-950/80 border border-slate-700 text-xs text-slate-200 cursor-pointer">
+                <option value="date_desc">Neueste zuerst</option>
+                <option value="date_asc">Älteste zuerst</option>
+                <option value="ret30_desc">Bester +30d Return</option>
+                <option value="ret30_asc">Schlechtester +30d Return</option>
+                <option value="fund_desc">Höchster Fundamental-Score</option>
+              </select>
+              <label class="flex items-center gap-1.5 text-[11px] text-slate-300 cursor-pointer select-none">
+                <input id="xa-cluster-only" type="checkbox" checked class="accent-cyan-400"> nur Cluster-Heads
+              </label>
+            </div>
+
+            <div class="overflow-x-auto rounded-xl border border-slate-800 bg-slate-950/50">
+              <table class="w-full text-left">
+                <thead class="bg-slate-900/80 text-[10px] uppercase tracking-wide text-slate-400">
+                  <tr>
+                    <th class="px-2.5 py-2">Datum / Cluster</th>
+                    <th class="px-2.5 py-2">Asset / Typ</th>
+                    <th class="px-2.5 py-2">These &amp; Red Flags</th>
+                    <th class="px-2.5 py-2 text-right">Kurs t0</th>
+                    <th class="px-2.5 py-2 text-right">+7d</th>
+                    <th class="px-2.5 py-2 text-right">+30d</th>
+                    <th class="px-2.5 py-2 text-right">+90d</th>
+                    <th class="px-2.5 py-2 text-right">MFE / MAE</th>
+                    <th class="px-2.5 py-2 text-right">Fund.</th>
+                  </tr>
+                </thead>
+                <tbody id="xa-tbody"><tr><td colspan="9" class="px-3 py-6 text-center text-xs text-slate-500">Lade X-Audit-Daten &hellip;</td></tr></tbody>
+              </table>
+            </div>
+            <div class="text-[11px] text-slate-400 flex justify-between items-center">
+              <span id="xa-shown"></span>
+              <span class="font-mono text-[10px] text-slate-500">Entry = nächster Bar-Open (&ge; +5 Min. nach Tweet)</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+            <details class="rounded-xl border border-slate-800 bg-slate-950/60 p-3">
+              <summary id="xa-chartonly-summary" class="cursor-pointer text-xs font-semibold text-purple-300 select-none">CHART_ONLY-Posts</summary>
+              <div id="xa-chartonly-list" class="mt-2 space-y-1.5 max-h-64 overflow-y-auto"></div>
+            </details>
+            <details class="rounded-xl border border-slate-800 bg-slate-950/60 p-3">
+              <summary id="xa-unfalsifiable-summary" class="cursor-pointer text-xs font-semibold text-slate-300 select-none">UNFALSIFIABLE-Posts</summary>
+              <div id="xa-unfalsifiable-list" class="mt-2 space-y-1.5 max-h-64 overflow-y-auto"></div>
+            </details>
+          </div>
+
+          <div id="xa-disclosures" class="rounded-xl bg-slate-950/60 border border-slate-800/80 p-3 space-y-1"></div>
+        </div>
+      </section>
+      <script src="x_audit_admin.js?v=1" defer></script>
+
+      <!-- Card: Opus Strategy-Lab & Indikator-Forschung -->
+      <section id="strategy-lab-section" class="admin-group-backtest rounded-2xl bg-gradient-to-br from-slate-900/95 via-purple-950/20 to-slate-900 border border-purple-500/35 p-5 shadow-xl space-y-4">
+        <div onclick="toggleAccordion('admin-acc-strategylab')" class="cursor-pointer flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-3 border-b border-slate-800 select-none group">
+          <div class="flex items-center gap-2.5">
+            <span class="text-xl">🧪</span>
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <h3 class="font-bold text-white text-base group-hover:text-purple-300 transition">Opus Strategy-Lab &amp; Indikator-Forschung</h3>
+                <span id="sl-count-badge" class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-purple-500/20 text-purple-300 border border-purple-500/30">–</span>
+              </div>
+              <p class="text-xs text-slate-400">Kausale Strategie-Evaluierung &bull; Annahme-/Ausschlusskriterien &bull; Placebo- &amp; Holdout-Audit mit Claude Opus 5.5</p>
+            </div>
+          </div>
+          <span id="admin-acc-strategylab-arrow" class="text-xs font-mono text-slate-400 group-hover:text-white transition">▼</span>
+        </div>
+
+        <div id="admin-acc-strategylab-body" class="space-y-4">
+          <div id="sl-hero-box"></div>
+          <div id="sl-criteria-box"></div>
+          <div id="sl-forensics-box"></div>
+
+          <div class="space-y-2.5">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+              <div class="flex items-center gap-1 flex-wrap">
+                <button data-sl-filter="PASS" class="px-2.5 py-1 rounded-lg text-[11px] font-bold border border-slate-700 bg-purple-500 text-slate-950 cursor-pointer">Holdout Pass (10)</button>
+                <button data-sl-filter="CORE" class="px-2.5 py-1 rounded-lg text-[11px] font-bold border border-slate-700 text-slate-300 cursor-pointer">Opus Kern (5)</button>
+                <button data-sl-filter="ALL" class="px-2.5 py-1 rounded-lg text-[11px] font-bold border border-slate-700 text-slate-300 cursor-pointer">Alle (74)</button>
+                <button data-sl-filter="FAIL" class="px-2.5 py-1 rounded-lg text-[11px] font-bold border border-slate-700 text-slate-300 cursor-pointer">Durchgefallen / Near-Miss</button>
+                <button data-sl-filter="EXCLUDED" class="px-2.5 py-1 rounded-lg text-[11px] font-bold border border-slate-700 text-slate-300 cursor-pointer">Vorab ausgeschlossen</button>
+              </div>
+              <input id="sl-search" type="search" placeholder="Suche (ID, Name, Kategorie, Hypothese)" class="flex-1 min-w-0 px-3 py-1.5 rounded-lg bg-slate-950/80 border border-slate-700 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-purple-500/60">
+            </div>
+            <div id="sl-strategies-list" class="space-y-2.5">
+              <div class="text-xs text-slate-500 py-4 text-center">Lade Strategy-Lab Ergebnisse &hellip;</div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <script src="strategy_lab_admin.js?v=5" defer></script>
+
+      <!-- Card: Kritische Indikator- & Strategie-Forschung (4-Setup-Audit mit Opus) -->
+      <section id="custom-research-section" class="admin-group-backtest rounded-2xl bg-gradient-to-br from-slate-900/95 via-cyan-950/15 to-slate-900 border border-cyan-500/35 p-5 shadow-xl space-y-4">
+        <div onclick="toggleAccordion('admin-acc-customresearch')" class="cursor-pointer flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-3 border-b border-slate-800 select-none group">
+          <div class="flex items-center gap-2.5">
+            <span class="text-xl">🔬</span>
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <h3 class="font-bold text-white text-base group-hover:text-cyan-300 transition">4-Setup Indikator- &amp; Strategie-Forschung (Opus-Audit)</h3>
+                <span id="cr-count-badge" class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">–</span>
+              </div>
+              <p class="text-xs text-slate-400">Kurz-TF vs. Groß-TF &bull; Crypto vs. US-Aktien &bull; Metrik-Begründungen, Holdout-Ledger &amp; Falsifikations-Protokoll</p>
+            </div>
+          </div>
+          <span id="admin-acc-customresearch-arrow" class="text-xs font-mono text-slate-400 group-hover:text-white transition">▼</span>
+        </div>
+
+        <div id="admin-acc-customresearch-body" class="space-y-4">
+          <div id="cr-hero-box"></div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+            <div class="flex items-center gap-1 flex-wrap">
+              <button data-cr-bucket="ALL" class="px-2.5 py-1 rounded-lg text-[11px] font-bold border border-slate-700 bg-cyan-500 text-slate-950 cursor-pointer">Alle (9)</button>
+              <button data-cr-bucket="KURZ_TF_CRYPTO" class="px-2.5 py-1 rounded-lg text-[11px] font-bold border border-slate-700 text-slate-300 cursor-pointer">Crypto Kurz-TF</button>
+              <button data-cr-bucket="KURZ_TF_US" class="px-2.5 py-1 rounded-lg text-[11px] font-bold border border-slate-700 text-slate-300 cursor-pointer">US Kurz-TF</button>
+              <button data-cr-bucket="GROSS_TF_CRYPTO" class="px-2.5 py-1 rounded-lg text-[11px] font-bold border border-slate-700 text-slate-300 cursor-pointer">Crypto Groß-TF</button>
+              <button data-cr-bucket="GROSS_TF_US" class="px-2.5 py-1 rounded-lg text-[11px] font-bold border border-slate-700 text-slate-300 cursor-pointer">US Groß-TF</button>
+            </div>
+            <input id="cr-search" type="search" placeholder="Suche (Indikator, Familie, Metrik, Befund)" class="flex-1 min-w-0 px-3 py-1.5 rounded-lg bg-slate-950/80 border border-slate-700 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-cyan-500/60">
+          </div>
+
+          <div id="cr-hypotheses-list" class="space-y-2.5">
+            <div class="text-xs text-slate-500 py-4 text-center">Lade Forschungs-Bericht &hellip;</div>
+          </div>
+
+          <div id="cr-ledger-box"></div>
+        </div>
+      </section>
+      <script src="custom_strategies_admin.js?v=1" defer></script>
+
       <!-- Card C: Autorisierte Benutzer & Rollenverwaltung -->
       <section class="admin-group-users rounded-2xl bg-gradient-to-br from-slate-900/95 via-[#0d1322] to-slate-900 border border-slate-800 p-5 shadow-xl space-y-4">
         <div onclick="toggleAccordion('admin-acc-users')" class="cursor-pointer flex items-center justify-between pb-3 border-b border-slate-800 select-none group">
@@ -3522,8 +3954,8 @@ html_content = f"""<!DOCTYPE html>
             </div>
             <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800">
               <span class="text-[10px] text-slate-400 block uppercase">Auto-Deploy</span>
-              <span class="font-bold text-white block mt-0.5">GitHub Pages</span>
-              <span class="text-[10px] text-cyan-400">bbbdc.github.io</span>
+              <span class="font-bold text-white block mt-0.5">Cloudflare Pages + R2</span>
+              <span class="text-[10px] text-cyan-400">Geschützte WebApp</span>
             </div>
           </div>
         </div>
@@ -3674,42 +4106,47 @@ html_content = f"""<!DOCTYPE html>
     </div>
   </div>
 
-  <!-- Embedded Database (Offline Fallback & Zero CORS) -->
+  <!-- Leeres Daten-Skelett (TR-09: Keine Markt-/Positionsdaten im statischen HTML) -->
   <script>
-    const EMBEDDED_DATABASE = {json_str};
-    let currentData = EMBEDDED_DATABASE;
-    let filteredAssets = [...currentData.assets];
+    const EMPTY_DATABASE_SKELETON = {{
+      timestamp: "", total_analyzed: 0, long_count: 0, short_count: 0, neutral_count: 0,
+      assets: [], watchlists: [], portfolio: {{ active_trades: [], closed_trades: [], metrics: {{}} }},
+      trade_memory: {{ learnings: [] }}, user_positions: [], user_positions_history: []
+    }};
+    const EMBEDDED_DATABASE = EMPTY_DATABASE_SKELETON;
+    let currentData = JSON.parse(JSON.stringify(EMPTY_DATABASE_SKELETON));
+    let filteredAssets = [];
     let activeDirection = 'ALL';
     let activeCategory = 'ALL';
     let activeWatchlist = 'ALL';
     let currentViewMode = 'grid';
 
-    // Versuche Live-JSON nachzuladen
-    fetch('market_analysis_db.json')
-      .then(r => r.json())
-      .then(data => {{
-        const authCfg = data.auth_config || (currentData && currentData.auth_config) || (typeof EMBEDDED_DATABASE !== 'undefined' && EMBEDDED_DATABASE.auth_config);
+    async function loadProtectedMarketData() {{
+      const isHttp = window.location.protocol.startsWith('http');
+      if (isHttp && !window.currentAuthUser) return;
+      const url = (isHttp ? '/api/data/market_analysis_db.json?nocache=' : 'market_analysis_db.json?nocache=') + Date.now();
+      try {{
+        const resp = await fetch(url, {{ cache: 'no-store', credentials: 'same-origin' }});
+        if (resp.status === 401 || resp.status === 403) {{
+          if (typeof logoutTelegram === 'function') await logoutTelegram();
+          return;
+        }}
+        if (!resp.ok) throw new Error('HTTP ' + resp.status);
+        const data = await resp.json();
         currentData = data;
-        if (authCfg && !currentData.auth_config) {{
-          currentData.auth_config = authCfg;
-        }}
-        filteredAssets = [...currentData.assets];
+        filteredAssets = [...(currentData.assets || [])];
         updateStats();
         applyFilters();
         renderTopPicksForWatchlist(activeWatchlist);
-        if (typeof initAuthOnLoad === 'function') {{
-          initAuthOnLoad();
-        }}
-      }})
-      .catch(e => {{
-        console.log("Nutze integrierte Datenbank (Offline/File-Modus)");
-        updateStats();
-        applyFilters();
-        renderTopPicksForWatchlist(activeWatchlist);
-        if (typeof initAuthOnLoad === 'function') {{
-          initAuthOnLoad();
-        }}
-      }});
+        if (typeof renderPortfolioSection === 'function') renderPortfolioSection();
+        if (typeof renderIncubatorSection === 'function') renderIncubatorSection();
+        if (typeof renderIndicatorDeepdiveSection === 'function') renderIndicatorDeepdiveSection();
+        if (typeof renderUserPositions === 'function') renderUserPositions();
+        if (typeof renderAdminUsersList === 'function' && window.currentAuthUser && window.currentAuthUser.role === 'admin') renderAdminUsersList();
+      }} catch (e) {{
+        console.warn("Konnte geschützte Marktdatenbank nicht laden:", e);
+      }}
+    }}
 
     function updateStats() {{
       const setVal = (id, val) => {{
@@ -4067,6 +4504,10 @@ html_content = f"""<!DOCTYPE html>
         const headwindHtml = a.macro_headwind
           ? `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-mono bg-amber-500/15 text-amber-300 border border-amber-500/30" title="${{a.headwind_label || 'Makro-Gegenwind am Leitmarkt'}}">${{a.headwind_label || '⚠️ Gegenwind'}}</span>`
           : '';
+        const htfWatch = a.htf_reversal_watch;
+        const htfWatchBadgeHtml = htfWatch
+          ? `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-fuchsia-500/20 text-fuchsia-300 border border-fuchsia-500/40" title="Stufe-1 Trendwende-Alarm · EMA233-Abstand: ${{htfWatch.ema233_distance_pct}}% · Invalidierung: ${{htfWatch.invalidation_level}}">${{htfWatch.label}}</span>`
+          : '';
 
         const primaryTf = a.primary_timeframe || '4h';
         const tfLabel = a.timeframe_label || (primaryTf === '1D' ? '1D Position' : '4h Core Swing');
@@ -4090,6 +4531,7 @@ html_content = f"""<!DOCTYPE html>
                   ${{tfBadgeHtml}}
                   ${{marketBadgeHtml}}
                   <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-mono border ${{evColor}}" title="Prüfung durch: ${{a.evaluated_by || 'Quantitative Engine'}}">${{evBadge}}</span>
+                  ${{htfWatchBadgeHtml}}
                   ${{headwindHtml}}
                 </div>
               </div>
@@ -4300,6 +4742,9 @@ html_content = f"""<!DOCTYPE html>
       if (!chartPath) {{
         const safe = a.symbol.replace(/:/g, '_').replace(/!/g, '_').replace(/\\./g, '_').replace(/\\//g, '_');
         chartPath = `charts/${{safe}}_${{tf}}.svg`;
+      }}
+      if (window.location.protocol.startsWith('http') && chartPath.startsWith('charts/')) {{
+        chartPath = '/api/data/' + chartPath;
       }}
       img.src = chartPath;
       img.alt = `${{a.name}} (${{tf}}) Chart`;
@@ -4875,18 +5320,32 @@ html_content = f"""<!DOCTYPE html>
       if (icon) icon.classList.add('animate-spin');
       if (label) label.innerText = 'Lädt...';
 
-      fetch('market_analysis_db.json?nocache=' + Date.now())
-        .then(res => res.json())
-        .then(newData => {{
-          const authCfg = newData.auth_config || (currentData && currentData.auth_config) || (typeof EMBEDDED_DATABASE !== 'undefined' && EMBEDDED_DATABASE.auth_config);
-          currentData = newData;
-          if (authCfg && !currentData.auth_config) {{
-            currentData.auth_config = authCfg;
+      const isHttp = window.location.protocol.startsWith('http');
+      if (isHttp && !window.currentAuthUser) {{
+        isRefreshing = false;
+        if (icon) icon.classList.remove('animate-spin');
+        if (label) label.innerText = 'Refresh';
+        return;
+      }}
+      const refreshUrl = (isHttp ? '/api/data/market_analysis_db.json?nocache=' : 'market_analysis_db.json?nocache=') + Date.now();
+      fetch(refreshUrl, {{ cache: 'no-store', credentials: 'same-origin' }})
+        .then(res => {{
+          if (res.status === 401 || res.status === 403) {{
+            if (typeof logoutTelegram === 'function') logoutTelegram();
+            throw new Error('Unauthorized');
           }}
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return res.json();
+        }})
+        .then(newData => {{
+          currentData = newData;
+          filteredAssets = [...(currentData.assets || [])];
           updateStats();
           applyFilters();
-          refreshTriadQuotaLive();
-          refreshGeminiPerfLive();
+          if (window.currentAuthUser && window.currentAuthUser.role === 'admin') {{
+            refreshTriadQuotaLive();
+            refreshGeminiPerfLive();
+          }}
           showToast('Dashboard erfolgreich aktualisiert!');
         }})
         .catch(err => {{
@@ -4906,8 +5365,11 @@ html_content = f"""<!DOCTYPE html>
     // 🤖 Live-Refresh für Triade-Council Quota
     // ==========================================
     function refreshTriadQuotaLive() {{
-      fetch('ai_quota_state.json?nocache=' + Date.now())
-        .then(res => res.json())
+      const isHttp = window.location.protocol.startsWith('http');
+      if (isHttp && (!window.currentAuthUser || window.currentAuthUser.role !== 'admin')) return;
+      const qUrl = (isHttp ? '/api/data/ai_quota_state.json?nocache=' : 'ai_quota_state.json?nocache=') + Date.now();
+      fetch(qUrl, {{ cache: 'no-store', credentials: 'same-origin' }})
+        .then(res => res.ok ? res.json() : null)
         .then(q => {{
           if (!q) return;
           // Claude Opus 5.5
@@ -4928,7 +5390,11 @@ html_content = f"""<!DOCTYPE html>
             const cReset = document.getElementById('triad-claude-reset');
             if (cReset) cReset.innerText = q.claude.reset_str || 'Unbekannt';
             const cWeek = document.getElementById('triad-claude-week');
-            if (cWeek) cWeek.innerText = (q.claude.week_used_pct || 0) + '%';
+            if (cWeek) {{
+              const wPct = q.claude.week_used_pct || 0;
+              const wRst = q.claude.week_reset_str ? ` (${{q.claude.week_reset_str}})` : '';
+              cWeek.innerText = wPct + '%' + wRst;
+            }}
           }}
           // Grok Build 4.7
           if (q.grok) {{
@@ -4964,8 +5430,11 @@ html_content = f"""<!DOCTYPE html>
     // ⚡ Live-Refresh für Gemini 4 Performance & Failover Log
     // ==========================================
     function refreshGeminiPerfLive() {{
-      fetch('gemini_execution_log.json?nocache=' + Date.now())
-        .then(res => res.json())
+      const isHttp = window.location.protocol.startsWith('http');
+      if (isHttp && (!window.currentAuthUser || window.currentAuthUser.role !== 'admin')) return;
+      const gUrl = (isHttp ? '/api/data/gemini_execution_log.json?nocache=' : 'gemini_execution_log.json?nocache=') + Date.now();
+      fetch(gUrl, {{ cache: 'no-store', credentials: 'same-origin' }})
+        .then(res => res.ok ? res.json() : null)
         .then(data => {{
           if (!data || !data.events) return;
           const events = data.events || [];
@@ -5375,7 +5844,13 @@ html_content = f"""<!DOCTYPE html>
     function updatePortfolioKPIs() {{
       const port = currentData.portfolio || {{}};
       const metrics = port.metrics || {{}};
-      const closedTrades = port.closed_trades || [];
+      const closedTrades = (port.closed_trades || []).slice().sort((a, b) => {{
+        const ta = new Date(a.exit_time || a.entry_time || 0).getTime() || 0;
+        const tb = new Date(b.exit_time || b.entry_time || 0).getTime() || 0;
+        return tb - ta;
+      }});
+      const badgeEl = document.getElementById('port-chart-count-badge');
+      if (badgeEl) badgeEl.textContent = `${{closedTrades.length}} High-Conviction Trades`;
       const allTimeWr = metrics.win_rate_pct !== undefined ? metrics.win_rate_pct : 0;
 
       let targetTrades = closedTrades;
@@ -5471,7 +5946,11 @@ html_content = f"""<!DOCTYPE html>
 
     function renderPortfolioChart() {{
       const port = currentData.portfolio || {{}};
-      const closed = port.closed_trades || [];
+      const closed = (port.closed_trades || []).slice().sort((a, b) => {{
+        const ta = new Date(a.exit_time || a.entry_time || 0).getTime() || 0;
+        const tb = new Date(b.exit_time || b.entry_time || 0).getTime() || 0;
+        return ta - tb;
+      }});
       renderLearningCurveSVG(
         'portfolio-chart-container',
         'portfolio-chart-inspector',
@@ -5507,8 +5986,14 @@ html_content = f"""<!DOCTYPE html>
     function updateIncubatorKPIs() {{
       const inc = currentData.incubator || {{}};
       const metrics = inc.metrics || {{}};
-      const closedTrades = inc.closed_trades || [];
+      const closedTrades = (inc.closed_trades || []).slice().sort((a, b) => {{
+        const ta = a.exit_timestamp ? a.exit_timestamp * 1000 : (new Date(a.exit_time || a.entry_time || 0).getTime() || 0);
+        const tb = b.exit_timestamp ? b.exit_timestamp * 1000 : (new Date(b.exit_time || b.entry_time || 0).getTime() || 0);
+        return ta - tb;
+      }});
       const totalAll = metrics.total_trades || closedTrades.length;
+      const incBadge = document.getElementById('inc-chart-count-badge');
+      if (incBadge) incBadge.textContent = `${{totalAll}} Micro-Trades`;
       const allTimeWr = metrics.win_rate !== undefined ? metrics.win_rate : 0;
 
       let targetTrades = closedTrades;
@@ -5599,7 +6084,11 @@ html_content = f"""<!DOCTYPE html>
 
     function renderIncubatorChart() {{
       const inc = currentData.incubator || {{}};
-      const closed = inc.closed_trades || [];
+      const closed = (inc.closed_trades || []).slice().sort((a, b) => {{
+        const ta = a.exit_timestamp ? a.exit_timestamp * 1000 : (new Date(a.exit_time || a.entry_time || 0).getTime() || 0);
+        const tb = b.exit_timestamp ? b.exit_timestamp * 1000 : (new Date(b.exit_time || b.entry_time || 0).getTime() || 0);
+        return ta - tb;
+      }});
       renderLearningCurveSVG(
         'incubator-chart-container',
         'incubator-chart-inspector',
@@ -5676,6 +6165,17 @@ html_content = f"""<!DOCTYPE html>
               ? `<div class="space-y-1 pt-1 border-t border-slate-800/60">${{t.in_flight_warnings.map(w => `<div class="text-[10px] text-amber-300 bg-amber-500/10 border border-amber-500/20 px-2 py-1 rounded font-mono">${{w}}</div>`).join('')}}</div>`
               : '';
 
+            const oDoc = t.opus_inflight_audit;
+            const opusDoctorHtml = (oDoc && oDoc.verdict)
+              ? `<div class="p-2 rounded-lg bg-purple-950/40 border border-purple-500/30 space-y-0.5 text-[10px] mt-1.5">
+                  <div class="flex items-center justify-between">
+                    <span class="font-bold text-purple-300">🏛️ Opus 5.5 Exit-Doctor</span>
+                    <span class="px-1.5 py-0.2 rounded font-mono font-bold bg-purple-500/20 text-purple-200 border border-purple-500/30">${{oDoc.verdict}}</span>
+                  </div>
+                  <p class="text-slate-200 leading-snug">${{oDoc.diagnosis || ''}}</p>
+                </div>`
+              : '';
+
             return `
               <div class="rounded-xl bg-slate-950/80 border border-slate-800/80 p-4 space-y-3 hover:border-slate-700 transition">
                 <div class="flex items-start justify-between">
@@ -5733,6 +6233,7 @@ html_content = f"""<!DOCTYPE html>
                     <p class="leading-relaxed text-[11px]">${{t.entry_reason || t.analyst_note || 'Multi-Timeframe SMC-Konfluenz'}}</p>
                   </div>
                   ${{warningsHtml}}
+                  ${{opusDoctorHtml}}
                 </div>
 
                 <div class="flex items-center justify-between text-[10px] font-mono text-slate-400 pt-1 border-t border-slate-800/60">
@@ -5750,6 +6251,39 @@ html_content = f"""<!DOCTYPE html>
       const memSum = document.getElementById('memory-status-summary');
       if (memSum) {{
         memSum.textContent = learnings.length + ' Lerneinheiten &bull; ' + closedTrades.length + ' geschlossene Trades &bull; Closed-Loop Governor aktiv';
+      }}
+
+      // 0. Claude Opus 5.5 Master-Constitution & Quant-Governor Parameter rendern
+      const constCard = document.getElementById('opus-constitution-card');
+      if (constCard) {{
+        const axioms = memory.master_constitution || [];
+        const gov = currentData.opus_governor || {{}};
+        const govTs = gov.incubator_time_stop_hours || {{}};
+        if (axioms.length === 0 && !gov.updated_at) {{
+          constCard.innerHTML = `<div class="text-xs text-purple-300/80 flex items-center justify-between"><span>🏛️ <b>Claude Opus 5.5 Master-Constitution &amp; Quant-Governor</b></span><span class="text-[10px] font-mono text-slate-400">Wird beim nächsten Opus-Wochenaudit kalibriert</span></div>`;
+        }} else {{
+          const axiomsHtml = axioms.map(ax => `
+            <div class="p-2 rounded-lg bg-slate-900/70 border border-purple-500/20 text-[11px] flex items-start gap-2">
+              <span class="px-1.5 py-0.5 rounded text-[9px] font-mono font-bold bg-purple-500/20 text-purple-300 shrink-0">${{ax.id || 'AX'}}</span>
+              <div>
+                <p class="text-slate-100 font-medium leading-snug">${{ax.rule || ''}}</p>
+                ${{ax.rationale ? `<span class="text-[10px] text-slate-400">${{ax.rationale}}</span>` : ''}}
+              </div>
+            </div>
+          `).join('');
+          constCard.innerHTML = `
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-purple-500/20 pb-2">
+              <span class="text-[11px] font-bold text-purple-200 flex items-center gap-1.5">
+                <span>🏛️</span> Claude Opus 5.5 Master-Constitution &amp; Aktive Quant-Parameter
+              </span>
+              <span class="text-[9px] font-mono text-purple-300 bg-purple-500/15 px-2 py-0.5 rounded border border-purple-500/30">
+                Score ≥ ${{gov.min_score_default || 88}}% &bull; Counter ≥ ${{gov.min_score_counter_trend || 94}}% &bull; VSA ≥ ${{gov.min_vsa_ratio_reversal || 1.2}}x &bull; Inkubator TS: ${{govTs['5m'] || 12}}h/${{govTs['15m'] || 18}}h/${{govTs['30m'] || 24}}h
+              </span>
+            </div>
+            ${{gov.synthesis_summary ? `<p class="text-[11px] text-slate-300 italic">${{gov.synthesis_summary}}</p>` : ''}}
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2">${{axiomsHtml}}</div>
+          `;
+        }}
       }}
 
       // 1. Setup Scorecard rendern
@@ -5821,10 +6355,20 @@ html_content = f"""<!DOCTYPE html>
         }} else {{
           learnList.innerHTML = learnings.slice(0, 15).map(l => {{
             const ai = l.ai_post_mortem;
+            const opusAud = l.opus_audit || (ai && ai.opus_audit);
             const isWin = l.result === 'WIN';
             const resColor = isWin ? 'text-emerald-400' : (l.result === 'BREAKEVEN' ? 'text-amber-400' : 'text-rose-400');
             const resBg = isWin ? 'bg-emerald-500/10 border-emerald-500/30' : (l.result === 'BREAKEVEN' ? 'bg-amber-500/10 border-amber-500/30' : 'bg-rose-500/10 border-rose-500/30');
             const pnlStr = (l.pnl_leveraged !== undefined ? (l.pnl_leveraged >= 0 ? '+' : '') + l.pnl_leveraged + '%' : '');
+            const opusAuditBlock = (opusAud && opusAud.causal_driver) ? `
+              <div class="p-2.5 rounded-lg bg-purple-950/40 border border-purple-500/30 space-y-1 text-[10.5px]">
+                <div class="flex items-center justify-between">
+                  <span class="font-bold text-purple-200">🏛️ Claude Opus 5.5 Kausalitäts-Audit</span>
+                  <span class="px-1.5 py-0.2 rounded text-[9px] font-mono bg-purple-500/20 text-purple-300 border border-purple-500/30">${{opusAud.verdict || opusAud.anomaly_type || 'AUDIT'}}</span>
+                </div>
+                <p class="text-purple-100 leading-relaxed"><b class="text-amber-300">Ursache:</b> ${{opusAud.causal_driver}}</p>
+                ${{opusAud.opus_actionable_rule ? `<p class="text-purple-200 font-mono text-[10px]"><b>Axiom:</b> ${{opusAud.opus_actionable_rule}}</p>` : ''}}
+              </div>` : '';
 
             if (ai && ai.driver) {{
               return `
@@ -5862,6 +6406,8 @@ html_content = f"""<!DOCTYPE html>
                     <p class="leading-relaxed text-indigo-100 font-mono text-[10.5px]">${{ai.actionable_rule}}</p>
                   </div>
 
+                  ${{opusAuditBlock}}
+
                   <div class="text-[10px] text-slate-400 pt-1 border-t border-slate-800/60 flex items-center justify-between">
                     <span>🧠 Fazit: ${{ai.summary_text || l.text}}</span>
                     <span class="text-[9px] text-slate-500">${{l.timestamp ? new Date(l.timestamp).toLocaleDateString('de-DE') : ''}}</span>
@@ -5876,6 +6422,7 @@ html_content = f"""<!DOCTYPE html>
                     <span class="text-[10px] text-slate-500 font-mono">${{l.setup_name || 'Trade'}}</span>
                   </div>
                   <p class="text-[11px] leading-relaxed text-slate-300">${{l.text}}</p>
+                  ${{opusAuditBlock}}
                 </div>
               `;
             }}
@@ -5883,26 +6430,33 @@ html_content = f"""<!DOCTYPE html>
         }}
       }}
 
-      // Geschlossene Trades Historie
+      // Geschlossene Trades Historie (chronologisch absteigend: Neueste ganz oben!)
       const closedList = document.getElementById('portfolio-closed-trades');
       if (closedList) {{
         if (closedTrades.length === 0) {{
           closedList.innerHTML = `<p class="text-xs text-slate-400 italic">Keine geschlossenen Trades vorhanden.</p>`;
         }} else {{
+          const closedDesc = closedTrades.slice().sort((a, b) => {{
+            const ta = new Date(a.exit_time || a.entry_time || 0).getTime() || 0;
+            const tb = new Date(b.exit_time || b.entry_time || 0).getTime() || 0;
+            return tb - ta;
+          }});
           closedList.innerHTML = `
             <div class="pt-3 border-t border-slate-800 space-y-2">
               <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">📜 Geschlossene Trades Historie (${{closedTrades.length}}):</span>
               <div class="space-y-1.5">
-                ${{closedTrades.slice().reverse().map(ct => {{
+                ${{closedDesc.map(ct => {{
                   const isWin = (ct.realized_pnl_leveraged_pct !== undefined ? ct.realized_pnl_leveraged_pct : (ct.realized_pnl_pct || 0)) >= 0;
                   const levPnl = ct.realized_pnl_leveraged_pct !== undefined ? ct.realized_pnl_leveraged_pct : (ct.realized_pnl_pct || 0);
                   const pCol = isWin ? 'text-emerald-400' : 'text-rose-400';
                   const exitTime = ct.exit_time ? new Date(ct.exit_time).toLocaleString('de-DE', {{ day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }}) : '-';
+                  const opusTag = (ct.opus_audit && ct.opus_audit.causal_driver) ? `<span class="px-1.5 py-0.2 rounded text-[9px] bg-purple-500/20 text-purple-300 border border-purple-500/30 hidden md:inline" title="${{ct.opus_audit.causal_driver}}">🏛️ Opus</span>` : '';
                   return `
                     <div class="p-2.5 rounded-lg bg-slate-900/80 border border-slate-800 flex items-center justify-between text-xs font-mono">
                       <div class="flex items-center gap-2">
                         <span class="font-bold text-white">${{ct.name || ct.symbol}}</span>
                         <span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${{ct.direction === 'LONG' ? 'bg-emerald-500/10 text-emerald-300 border border-emerald-500/30' : 'bg-rose-500/10 text-rose-300 border border-rose-500/30'}}">${{ct.direction}}</span>
+                        ${{opusTag}}
                         <span class="text-[10px] text-slate-400 hidden sm:inline">${{ct.exit_reason || 'Exit'}}</span>
                       </div>
                       <div class="flex items-center gap-3">
@@ -6140,10 +6694,14 @@ html_content = f"""<!DOCTYPE html>
         }}
       }}
 
-      // 3. Geschlossene Trades Historie mit Filterung
+      // 3. Geschlossene Trades Historie mit Filterung (chronologisch absteigend: Neueste ganz oben)
       const closedContainer = document.getElementById('incubator-closed-trades');
       if (closedContainer) {{
-        let filteredClosed = closedTrades.slice().reverse();
+        let filteredClosed = closedTrades.slice().sort((a, b) => {{
+          const ta = a.exit_timestamp ? a.exit_timestamp * 1000 : (new Date(a.exit_time || a.entry_time || 0).getTime() || 0);
+          const tb = b.exit_timestamp ? b.exit_timestamp * 1000 : (new Date(b.exit_time || b.entry_time || 0).getTime() || 0);
+          return tb - ta;
+        }});
 
         // Timeframe Filter
         if (currentIncTfFilter !== 'all') {{
@@ -6553,7 +7111,7 @@ html_content = f"""<!DOCTYPE html>
 
     function switchAdminCategory(cat) {{
       currentAdminCategory = cat;
-      const cats = ['all', 'system', 'quota', 'trading', 'users'];
+      const cats = ['all', 'system', 'quota', 'trading', 'backtest', 'xaudit', 'users'];
       cats.forEach(c => {{
         const btn = document.getElementById('admin-cat-btn-' + c);
         if (btn) {{
@@ -6569,6 +7127,8 @@ html_content = f"""<!DOCTYPE html>
         'system': document.querySelectorAll('.admin-group-system'),
         'quota': document.querySelectorAll('.admin-group-quota'),
         'trading': document.querySelectorAll('.admin-group-trading'),
+        'backtest': document.querySelectorAll('.admin-group-backtest'),
+        'xaudit': document.querySelectorAll('.admin-group-xaudit'),
         'users': document.querySelectorAll('.admin-group-users')
       }};
 
@@ -6593,11 +7153,17 @@ html_content = f"""<!DOCTYPE html>
     const ALL_ADMIN_ACCORDIONS = [
       'admin-acc-health',
       'admin-acc-routing',
+      'admin-acc-tv-mcp',
       'admin-acc-pro',
       'admin-acc-quota',
       'admin-acc-portfolio',
+      'admin-acc-opus-incubator',
       'admin-acc-incubator',
       'admin-acc-deepdive',
+      'admin-acc-backtest',
+      'admin-acc-strategylab',
+      'admin-acc-customresearch',
+      'admin-acc-xaudit',
       'admin-acc-users',
       'admin-acc-pi'
     ];
@@ -6801,7 +7367,7 @@ html_content = f"""<!DOCTYPE html>
       if (!container || !currentData || !currentData.auth_config) return;
       const cfg = currentData.auth_config;
       const users = cfg.authorized_users || {{}};
-      const admins = cfg.admin_usernames || ['Bdc_Gumb_Drop'];
+      const admins = Array.isArray(cfg.admin_usernames) ? cfg.admin_usernames : [];
       const countBadge = document.getElementById('admin-users-count-badge');
       if (countBadge) {{
         const total = admins.length + Object.keys(users).length;
@@ -6816,7 +7382,7 @@ html_content = f"""<!DOCTYPE html>
               <span class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-300 flex items-center justify-center text-sm font-bold">👑</span>
               <div>
                 <div class="text-xs font-bold text-white flex items-center gap-1.5">
-                  <span>@${{adm}}</span>
+                  <span>@${{escHtml(adm)}}</span>
                   <span class="px-1.5 py-0.2 rounded text-[9px] bg-amber-500/20 text-amber-300 font-mono font-bold">MASTER-ADMIN</span>
                 </div>
                 <span class="text-[10px] text-slate-400">Vollzugriff: Quota Pool, Modell-Portfolio, Pi Live-Scan</span>
@@ -6828,18 +7394,20 @@ html_content = f"""<!DOCTYPE html>
       }});
 
       Object.keys(users).forEach(uname => {{
-        if (admins.map(a => a.toLowerCase()).includes(uname.toLowerCase())) return;
-        const udata = users[uname];
+        if (admins.map(a => String(a).toLowerCase()).includes(String(uname).toLowerCase())) return;
+        const udata = users[uname] || {{}};
+        const roleLabel = String(udata.role || 'TRADER').toUpperCase();
+        const chatLabel = udata.chat_id || 'unbekannt';
         html += `
           <div class="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 flex items-center justify-between">
             <div class="flex items-center gap-2.5">
               <span class="w-8 h-8 rounded-lg bg-indigo-500/20 text-indigo-300 flex items-center justify-center text-sm font-bold">👤</span>
               <div>
                 <div class="text-xs font-bold text-white flex items-center gap-1.5">
-                  <span>@${{uname}}</span>
-                  <span class="px-1.5 py-0.2 rounded text-[9px] bg-indigo-500/20 text-indigo-300 font-mono font-bold">${{(udata.role || 'TRADER').toUpperCase()}}</span>
+                  <span>@${{escHtml(uname)}}</span>
+                  <span class="px-1.5 py-0.2 rounded text-[9px] bg-indigo-500/20 text-indigo-300 font-mono font-bold">${{escHtml(roleLabel)}}</span>
                 </div>
-                <span class="text-[10px] text-slate-400">Chat-ID: ${{udata.chat_id || 'unbekannt'}} &bull; Eigene Trades & Marktsignale</span>
+                <span class="text-[10px] text-slate-400">Chat-ID: ${{escHtml(chatLabel)}} &bull; Eigene Trades & Marktsignale</span>
               </div>
             </div>
             <span class="text-[10px] font-mono text-slate-400 font-bold">Autorisiert</span>
@@ -6850,9 +7418,16 @@ html_content = f"""<!DOCTYPE html>
       container.innerHTML = html;
     }}
 
-    function logoutTelegram() {{
+    async function logoutTelegram() {{
       clearStoredUser();
+      currentData = JSON.parse(JSON.stringify(EMPTY_DATABASE_SKELETON));
+      filteredAssets = [];
       try {{ sessionStorage.removeItem('active_tab'); }} catch (e) {{}}
+      try {{
+        if (window.location.protocol.startsWith('http')) {{
+          await fetch('/api/auth/logout', {{ method: 'POST', credentials: 'same-origin' }});
+        }}
+      }} catch (e) {{}}
       const badge = document.getElementById('auth-user-badge');
       if (badge) badge.classList.add('hidden');
       const errBox = document.getElementById('tg-auth-error');
@@ -6869,44 +7444,11 @@ html_content = f"""<!DOCTYPE html>
     }}
 
     function resetAuthSession() {{
-      clearStoredUser();
-      try {{ sessionStorage.clear(); }} catch(e) {{}}
-      try {{ localStorage.clear(); }} catch(e) {{}}
-      alert('Login-Session & lokaler Speicher wurden zurückgesetzt. Die Seite wird neu geladen.');
-      window.location.href = window.location.origin + window.location.pathname;
-    }}
-
-    function toggleFallbackLogin() {{
-      const c = document.getElementById('fallback-login-container');
-      if (c) c.classList.toggle('hidden');
-    }}
-
-    function submitFallbackLogin() {{
-      const inp = document.getElementById('fallback-username-input');
-      if (!inp) return;
-      const raw = inp.value.trim().replace(/^@/, '');
-      if (!raw) return;
-
-      const isNumeric = /^\\d+$/.test(raw);
-      const dummyUser = {{
-        id: isNumeric ? raw : ('user_' + raw.toLowerCase()),
-        username: isNumeric ? '' : raw,
-        first_name: raw
-      }};
-
-      const role = checkUserRole(dummyUser);
-      if (!role) {{
-        const errBox = document.getElementById('tg-auth-error');
-        if (errBox) {{
-          errBox.className = 'p-3.5 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-300 text-xs space-y-1 mt-2 text-left';
-          errBox.innerHTML = `Die Eingabe <strong>${{raw}}</strong> ist noch nicht autorisiert. Bitte öffne <a href="https://t.me/aitradeanalystbot" target="_blank" class="text-indigo-400 underline font-bold">@aitradeanalystbot</a> in Telegram.`;
-          errBox.classList.remove('hidden');
-        }}
-        return;
-      }}
-
-      dummyUser.role = role;
-      window.handleTelegramLogin(dummyUser);
+      logoutTelegram().finally(() => {{
+        try {{ sessionStorage.clear(); }} catch(e) {{}}
+        try {{ localStorage.clear(); }} catch(e) {{}}
+        window.location.href = window.location.origin + window.location.pathname;
+      }});
     }}
 
     function setAdminPosFilter(f) {{
@@ -6914,14 +7456,69 @@ html_content = f"""<!DOCTYPE html>
       renderUserPositions();
     }}
 
-    function initAuthOnLoad() {{
-      const user = getStoredUser();
-      const gate = document.getElementById('telegram-auth-gate');
-      if (user) {{
-        applyAuthenticatedState(user);
+    async function initAuthOnLoad() {{
+      mountTelegramLoginWidget(window.BOT_USERNAME);
+      try {{ localStorage.removeItem('tg_user'); sessionStorage.removeItem('tg_user'); }} catch(e) {{}}
+
+      if (!window.location.protocol.startsWith('http')) {{
+        window.currentAuthUser = {{ id: 'local_admin', username: 'local', first_name: 'Lokal', role: 'admin' }};
+        applyAuthenticatedState(window.currentAuthUser);
+        await loadProtectedMarketData();
         return;
       }}
-      if (gate && gate.style.display !== 'none' && !gate.classList.contains('hidden')) {{
+
+      try {{
+        const hash = window.location.hash || window.location.search || '';
+        const match = hash.match(/[#?&]tgAuthResult=([A-Za-z0-9\\-_=]+)/);
+        if (match && match[1]) {{
+          let b64 = match[1].replace(/-/g, '+').replace(/_/g, '/');
+          while (b64.length % 4) b64 += '=';
+          const qUser = JSON.parse(atob(b64));
+          try {{ window.history.replaceState({{}}, document.title, window.location.pathname); }} catch(e) {{}}
+          if (qUser && qUser.id && qUser.hash && qUser.auth_date) {{
+            await handleTelegramLogin(qUser);
+            return;
+          }}
+        }}
+      }} catch(e) {{}}
+
+      try {{
+        const sp = new URLSearchParams(window.location.search);
+        if (sp.get('id') && sp.get('hash') && sp.get('auth_date')) {{
+          const qUser = {{
+            id: sp.get('id'),
+            first_name: sp.get('first_name') || '',
+            last_name: sp.get('last_name') || '',
+            username: (sp.get('username') || '').replace(/^@/, ''),
+            photo_url: sp.get('photo_url') || '',
+            auth_date: sp.get('auth_date'),
+            hash: sp.get('hash')
+          }};
+          try {{ window.history.replaceState({{}}, document.title, window.location.pathname); }} catch(e) {{}}
+          await handleTelegramLogin(qUser);
+          return;
+        }}
+      }} catch(e) {{}}
+
+      try {{
+        const resp = await fetch('/api/auth/session', {{ cache: 'no-store', credentials: 'same-origin' }});
+        if (resp.ok) {{
+          const sdata = await resp.json();
+          if (sdata && sdata.authenticated && sdata.user) {{
+            window.currentAuthUser = sdata.user;
+            applyAuthenticatedState(sdata.user);
+            await loadProtectedMarketData();
+            if (sdata.user.role === 'admin') {{
+              refreshTriadQuotaLive();
+              refreshGeminiPerfLive();
+            }}
+            return;
+          }}
+        }}
+      }} catch(e) {{}}
+
+      const gate = document.getElementById('telegram-auth-gate');
+      if (gate) {{
         gate.classList.remove('hidden');
         gate.style.display = '';
       }}
@@ -7372,6 +7969,14 @@ html_content = f"""<!DOCTYPE html>
               </div>
               <p class="text-[11px] text-slate-300 leading-relaxed font-medium">${{rec.message || rec.title || 'Position beobachten.'}}</p>
             </div>
+            ${{(pos.opus_inflight_audit && pos.opus_inflight_audit.verdict) ? `
+              <div class="p-2.5 rounded-lg bg-purple-950/35 border border-purple-500/30 text-[11px] space-y-0.5">
+                <div class="flex items-center justify-between">
+                  <span class="font-bold text-purple-300">🏛️ Opus 5.5 Exit-Doctor</span>
+                  <span class="px-1.5 py-0.2 rounded text-[9px] font-mono font-bold bg-purple-500/20 text-purple-200 border border-purple-500/30">${{pos.opus_inflight_audit.verdict}}</span>
+                </div>
+                <p class="text-slate-200 leading-snug">${{pos.opus_inflight_audit.diagnosis || ''}}</p>
+              </div>` : ''}}
 
             <div class="flex items-center justify-between text-[11px] text-slate-500 pt-1">
               <span>24/7 Scan aktiv</span>
@@ -7756,23 +8361,26 @@ html_content = f"""<!DOCTYPE html>
       currentData.user_positions = currentData.user_positions.filter(p => p.symbol !== symbol && p.id !== newPos.id);
       currentData.user_positions.unshift(newPos);
 
-      // 3. Optional: Sync zu lokaler Micro-API (falls online)
+      // 3. Optional: Sync zu lokaler Micro-API (nur lokal mit Bearer-Token)
       try {{
-        fetch('http://localhost:8085/api/positions', {{
-          method: 'POST',
-          headers: {{ 'Content-Type': 'application/json' }},
-          body: JSON.stringify({{
-            symbol: symbol,
-            direction: currentPosDirection,
-            entry_price: entryPrice,
-            leverage: leverage,
-            stop_loss: finalSl,
-            take_profit: finalTp,
-            note: note,
-            user_id: userId,
-            user_name: userName
-          }})
-        }}).catch(() => {{}});
+        const localTok = localStorage.getItem('tv_local_api_token');
+        if (localTok && (window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost')) {{
+          fetch('http://127.0.0.1:8085/api/positions', {{
+            method: 'POST',
+            headers: {{ 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + localTok }},
+            body: JSON.stringify({{
+              symbol: symbol,
+              direction: currentPosDirection,
+              entry_price: entryPrice,
+              leverage: leverage,
+              stop_loss: finalSl,
+              take_profit: finalTp,
+              note: note,
+              user_id: userId,
+              user_name: userName
+            }})
+          }}).catch(() => {{}});
+        }}
       }} catch (fe) {{}}
 
       // Formular zurücksetzen & Modal schließen
@@ -7846,19 +8454,22 @@ html_content = f"""<!DOCTYPE html>
           currentData.user_positions_history = [closedRec];
         }}
 
-        // Optional Backend API benachrichtigen
+        // Optional lokale Backend API benachrichtigen (nur lokal mit Bearer-Token)
         try {{
-          fetch('http://localhost:8085/api/positions/close', {{
-            method: 'POST',
-            headers: {{ 'Content-Type': 'application/json' }},
-            body: JSON.stringify({{
-              id: pos.id || sym,
-              symbol: sym,
-              exit_price: curr,
-              exit_reason: 'MANUAL_CLOSE',
-              user_id: pos.user_id
-            }})
-          }}).catch(() => {{}});
+          const localTok = localStorage.getItem('tv_local_api_token');
+          if (localTok && (window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost')) {{
+            fetch('http://127.0.0.1:8085/api/positions/close', {{
+              method: 'POST',
+              headers: {{ 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + localTok }},
+              body: JSON.stringify({{
+                id: pos.id || sym,
+                symbol: sym,
+                exit_price: curr,
+                exit_reason: 'MANUAL_CLOSE',
+                user_id: pos.user_id
+              }})
+            }}).catch(() => {{}});
+          }}
         }} catch (e) {{}}
       }}
 
@@ -8176,21 +8787,24 @@ html_content = f"""<!DOCTYPE html>
         }});
       }}
 
-      // 3. Sync zu lokaler Micro-API (falls online)
+      // 3. Sync zu lokaler Micro-API (nur lokal mit Bearer-Token)
       try {{
-        fetch('http://localhost:8085/api/positions', {{
-          method: 'PUT',
-          headers: {{ 'Content-Type': 'application/json' }},
-          body: JSON.stringify({{
-            id: posId,
-            direction: direction,
-            entry_price: entry,
-            leverage: leverage,
-            stop_loss: finalSl,
-            take_profit: finalTp,
-            note: note
-          }})
-        }}).catch(() => {{}});
+        const localTok = localStorage.getItem('tv_local_api_token');
+        if (localTok && (window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost')) {{
+          fetch('http://127.0.0.1:8085/api/positions', {{
+            method: 'PUT',
+            headers: {{ 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + localTok }},
+            body: JSON.stringify({{
+              id: posId,
+              direction: direction,
+              entry_price: entry,
+              leverage: leverage,
+              stop_loss: finalSl,
+              take_profit: finalTp,
+              note: note
+            }})
+          }}).catch(() => {{}});
+        }}
       }} catch (fe) {{}}
 
       closeEditPositionModal();
@@ -8680,14 +9294,24 @@ html_content = f"""<!DOCTYPE html>
             </div>
           </div>
 
-          <!-- Großes View Usage Fortschrittsband (Live Google 5h Rolling Limit) -->
+          <!-- Großes View Usage Fortschrittsband (Live Google 5h Rolling & 7-Tage Wochen-Limit) -->
           <div class="space-y-1">
             <div class="w-full bg-slate-950 rounded-full h-3.5 p-0.5 border border-slate-800 overflow-hidden">
               <div class="h-full rounded-full transition-all duration-500 {pro_bar_color}" style="width: {min(100.0, five_h_rem_pct)}%"></div>
             </div>
             <div class="flex items-center justify-between text-[10px] font-mono text-slate-400">
               <span>Google 5h-Fenster verbraucht: <strong class="text-slate-300">{five_h_used_pct}%</strong></span>
-              <span class="{pro_num_class} font-bold">Verfügbar: {five_h_rem_pct}%</span>
+              <span class="{pro_num_class} font-bold">5h verfügbar: {five_h_rem_pct}%</span>
+            </div>
+          </div>
+
+          <div class="space-y-1">
+            <div class="w-full bg-slate-950 rounded-full h-3 p-0.5 border border-slate-800 overflow-hidden">
+              <div class="h-full rounded-full transition-all duration-500 {week_bar_color}" style="width: {min(100.0, week_rem_pct)}%"></div>
+            </div>
+            <div class="flex items-center justify-between text-[10px] font-mono text-slate-400">
+              <span>Wochen-Limit verbraucht: <strong class="text-slate-300">{week_used_pct}%</strong> (Pace {week_pace:.2f}x)</span>
+              <span class="{week_num_class} font-bold">Woche verfügbar: {week_rem_pct}%</span>
             </div>
           </div>
 
@@ -8699,23 +9323,23 @@ html_content = f"""<!DOCTYPE html>
               <span class="text-[9px] text-slate-500 block truncate" title="{five_h_countdown}">Reset {five_h_countdown}</span>
             </div>
             <div class="p-2.5 rounded-lg bg-slate-950/70 border border-slate-800/70">
-              <span class="text-[9px] text-slate-400 block uppercase font-bold">📅 Wöchentlicher Tracker:</span>
-              <span class="text-indigo-300 font-bold text-xs">{pro_req_week} Requests</span>
-              <span class="text-[9px] text-slate-500 block">Rolling 7-Tage-Zyklus</span>
+              <span class="text-[9px] text-slate-400 block uppercase font-bold">📅 Wochen-Limit (7d):</span>
+              <span class="{week_num_class} font-bold text-xs">{week_rem_pct}% frei ({pro_req_week} Req)</span>
+              <span class="text-[9px] text-slate-500 block truncate" title="{week_countdown}">Reset {week_countdown}</span>
             </div>
             <div class="p-2.5 rounded-lg bg-slate-950/70 border border-slate-800/70">
               <span class="text-[9px] text-slate-400 block uppercase font-bold">📈 Anfragen Heute:</span>
               <span class="text-white font-bold text-xs">{pro_req_today} Requests</span>
-              <span class="text-[9px] text-emerald-400 block">50er-Limit aufgehoben</span>
+              <span class="text-[9px] text-emerald-400 block">Mix 7d: {week_eff_mix}</span>
             </div>
             <div class="p-2.5 rounded-lg bg-slate-950/70 border border-slate-800/70">
               <span class="text-[9px] text-slate-400 block uppercase font-bold">🧠 Scan-Modell:</span>
-              <span class="text-white font-bold text-xs truncate" title="gemini-4-hydrogen">Gemini 4 Hydrogen</span>
-              <span class="text-[9px] text-indigo-400 block">Low Effort (High Speed)</span>
+              <span class="text-white font-bold text-xs truncate" title="{primary_model}">Gemini 4 Hydrogen</span>
+              <span class="text-[9px] text-indigo-400 block">Core: {week_eff_core} · Scan: {week_eff_scan}</span>
             </div>
             <div class="p-2.5 rounded-lg bg-slate-950/70 border border-slate-800/70">
               <span class="text-[9px] text-slate-400 block uppercase font-bold">📧 Google Account:</span>
-              <span class="text-emerald-400 font-bold text-xs truncate" title="{acc_email}">mayer.max.1994</span>
+              <span class="text-emerald-400 font-bold text-xs truncate">Google AI Pro</span>
               <span class="text-[9px] text-slate-500 block">Google AI Pro (Jahresabo)</span>
             </div>
             <div class="p-2.5 rounded-lg bg-slate-950/70 border border-slate-800/70">
@@ -8729,13 +9353,13 @@ html_content = f"""<!DOCTYPE html>
         <div class="grid grid-cols-2 gap-2.5">
           <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800">
             <span class="text-[10px] text-slate-400 block font-semibold">1. Primär: Batch-Scan (Pro)</span>
-            <span class="text-white font-mono font-bold text-sm block mt-0.5">gemini-4-hydrogen</span>
-            <span class="text-[10px] text-emerald-400">Low Effort &bull; Unbegrenzt</span>
+            <span class="text-white font-mono font-bold text-sm block mt-0.5">{primary_model}</span>
+            <span class="text-[10px] text-emerald-400">{primary_effort_title} Effort &bull; Top {max_high_cands} (Auto-Throttle)</span>
           </div>
           <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800">
             <span class="text-[10px] text-slate-400 block font-semibold">2. Deep-Dive &amp; Analysen (Pro)</span>
-            <span class="text-white font-mono font-bold text-sm block mt-0.5">gemini-4-neon</span>
-            <span class="text-[10px] text-indigo-300">Medium Effort &bull; Shared Compute Pool</span>
+            <span class="text-white font-mono font-bold text-sm block mt-0.5">{deep_dive_model}</span>
+            <span class="text-[10px] text-indigo-300">{deep_dive_effort_title} Effort &bull; Shared Compute Pool</span>
           </div>
         </div>
 
@@ -8763,8 +9387,8 @@ html_content = f"""<!DOCTYPE html>
             <span>Garantierte Kaskaden-Hierarchie (3 Stufen)</span>
           </div>
           <ol class="list-decimal list-inside space-y-1 text-slate-300">
-            <li><strong>Stufe 1 (Primär):</strong> Google AI Pro CLI mit <code>gemini-4-hydrogen</code> (Low Effort). Verarbeitet Marktanalysen und Batch-Scans in ca. 9-13s.</li>
-            <li><strong>Stufe 2 (Failover):</strong> Google AI Pro CLI mit <code>gemini-4-hydrogen</code> (Low Effort) Sofort-Retry bei Lastspitzen.</li>
+            <li><strong>Stufe 1 (Primär):</strong> Google AI Pro CLI mit <code>{primary_model}</code> ({primary_effort_title} Effort, dynamische 5h + Wochen/Pacing 2D-Drosselung) im Smart Funnel (Top {max_high_cands}, Overflow {fallback_effort_title} bis {max_ai_cands}).</li>
+            <li><strong>Stufe 2 (Failover):</strong> Google AI Pro CLI mit <code>{fallback_model}</code> ({fallback_effort_title} Effort) Sofort-Retry bei Lastspitzen.</li>
             <li><strong>Stufe 3 (Safety Net):</strong> Mathematische 3-Timeframe Confluence-Engine (SMC &amp; Wyckoff VSA) &ndash; 100% lokal, latenzfrei und ausfallsicher.</li>
           </ol>
         </div>
@@ -8798,11 +9422,11 @@ html_content = f"""<!DOCTYPE html>
         </p>
 
         <div class="p-3.5 rounded-xl bg-slate-800/60 border border-slate-700/60 space-y-2">
-          <span class="font-bold text-indigo-300 block text-sm">📲 In 3 Schritten auf dem iPhone einrichten (Kostenlos via ntfy):</span>
+          <span class="font-bold text-indigo-300 block text-sm">📲 In 3 Schritten auf dem iPhone einrichten (Kostenlos via ntfy / Telegram):</span>
           <ol class="list-decimal list-inside space-y-1.5 text-slate-300">
             <li>Installiere die kostenlose App <strong>ntfy</strong> aus dem Apple App Store auf deinem iPhone.</li>
-            <li>Öffne die App, tippe auf <strong>„+“</strong> und abonniere das Topic: <code class="px-1.5 py-0.5 rounded bg-slate-900 text-emerald-400 font-mono font-bold">bbbdc-trading-alerts</code></li>
-            <li>Fertig! Der Raspberry Pi ist bereits mit diesem Topic verbunden und sendet dir bei jedem Scan einen Push-Report.</li>
+            <li>Öffne den zugehörigen Telegram-Bot (<strong>/start</strong>) bzw. frage deinen Admin nach dem privaten ntfy-Topic und abonniere es über <strong>„+“</strong> in der ntfy-App.</li>
+            <li>Fertig! Der Raspberry Pi sendet dir bei jedem Scan und bei Top-Setups einen Push-Report.</li>
           </ol>
         </div>
 
@@ -9063,9 +9687,25 @@ html_content = f"""<!DOCTYPE html>
 </html>
 """
 
+def _write_text_atomic(target_path: Path, text: str) -> None:
+    target_path.parent.mkdir(parents=True, exist_ok=True)
+    tmp_path = target_path.with_name(f".{target_path.name}.{os.getpid()}.{threading.get_ident()}.tmp")
+    try:
+        with open(tmp_path, "w", encoding="utf-8") as f:
+            f.write(text)
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(tmp_path, target_path)
+    finally:
+        if tmp_path.exists():
+            try:
+                tmp_path.unlink()
+            except OSError:
+                pass
+
+
 # Schreibe in Workspace und optional in Antigravity Artifact
-with open(OUT_HTML, "w", encoding="utf-8") as f:
-    f.write(html_content)
+_write_text_atomic(OUT_HTML, html_content)
 
 print("Dashboard erfolgreich erstellt!")
 print(f"-> Workspace: {OUT_HTML}")
@@ -9073,9 +9713,7 @@ print(f"-> Workspace: {OUT_HTML}")
 # Speichere Artifact nur, wenn Antigravity-Artifact-Verzeichnis existiert
 try:
     if ARTIFACT_DIR.parent.exists():
-        ARTIFACT_DIR.mkdir(parents=True, exist_ok=True)
-        with open(OUT_ARTIFACT, "w", encoding="utf-8") as f:
-            f.write(html_content)
+        _write_text_atomic(OUT_ARTIFACT, html_content)
         print(f"-> Artifact: {OUT_ARTIFACT}")
 except Exception:
     pass

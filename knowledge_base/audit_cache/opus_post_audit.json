@@ -1,0 +1,111 @@
+{
+  "overall_assessment": "Die Pipeline wirkt grundsätzlich glaubwürdig. Die Negativkontrolle STRAT_06 fällt wie erwartet durch, die Kostenverdopplung kehrt die Gate-Passer nicht um, und Clustering-Korrektur plus FDR trennen sauber. Inhaltlich gibt es aber nur EINEN Effekt: Beide Gate-Passer sind Long-Breakouts auf Krypto-4h, also Time-Series-Momentum auf Krypto in den IS-Jahren mit Bullen-Phasen. Dazu sind die Kennzahlen von STRAT_01 (PF 2.86, +1.01R pro Trade, 1d sogar PF 12.6) für Donchian-Breakouts so ungewöhnlich hoch, dass vor dem Holdout ein Audit nur auf IS-Daten Pflicht ist. Der Holdout wird für beide freigegeben, aber erst nach einer Preregistrierung und den unten genannten Vorbedingungen. Andernfalls verbrennen wir den einmaligen Test womöglich an einem Lookahead-Bug oder an Beta.",
+  "holdout_approved_ids": ["STRAT_01_CRYPTO_4h", "STRAT_05_CRYPTO_4h"],
+  "holdout_preconditions": [
+    "Lookahead-Audit nur auf IS-Daten: Signal erst auf geschlossener Kerze, Einstieg zum Open der nächsten Kerze, Donchian-Hoch und -Tief ohne die aktuelle Kerze, Exit-Level der 10er-Linie ohne Werte vom selben Bar, Regimefilter nur aus abgeschlossenen Daten.",
+    "Ausreißer-Abhängigkeit prüfen: exp_r ohne die besten 5 % der Trades, Anteil des besten Assets und des besten Jahres an total_r. Ein Warnsignal liegt vor, wenn ein Asset oder ein Jahr mehr als 40 % ausmacht.",
+    "Survivorship prüfen: Ist das Krypto-Universum zeitpunktgenau, also inklusive delisteter und kollabierter Coins (LUNA, FTT usw.), oder wurde es aus heutigen Listings gebaut?",
+    "Placebo-Benchmark nur auf IS-Daten: zufällige Long-Einstiege mit gleichem Regimefilter, gleicher Haltedauer und gleicher SL-Verteilung. Der Edge muss klar über dem Placebo liegen, sonst ist er Beta.",
+    "Korrelation STRAT_01 gegen STRAT_05 messen (Trade-Überlappung und Korrelation der täglichen R-Reihen). Liegt sie über 0.6, zählt der Holdout als EIN Test und nicht als zwei unabhängige Bestätigungen.",
+    "Pass-Kriterien vor dem Lauf einfrieren (Code-Hash, Parameter, Universum): exp_r_2x_cost > 0, PF > 1.3, t_clustered ≥ 2.0 (kürzerer Zeitraum), kein Asset über 30 % des total_r, Überrendite gegenüber dem Placebo-Benchmark. 2023–2024 war ein starker Bullenmarkt, deshalb ist ein absolutes Plus allein KEIN Beleg.",
+    "Danach keine Parameteränderung mehr. Scheitert ein Kandidat im Holdout, wird er verworfen und nicht neu justiert."
+  ],
+  "strategy_reviews": [
+    {
+      "id": "STRAT_01_CRYPTO_4h",
+      "verdict": "GATE_PASS",
+      "why": "Das stärkste Ergebnis im Set: N=347, t_cl 3.55 (höher als das naive t, also kaum Zeit-Clustering), q 0.0023, und bei doppelten Kosten bleibt der Wert praktisch unverändert (0.966R). Ein Breakout mit 36 % Trefferquote braucht dafür einen Durchschnittsgewinn von etwa 4.5–5R. Das ist für einen 10-Bar-Trailing-Exit auf 4h ungewöhnlich hoch und typisch für Lookahead im Kanal/Exit oder für die Dominanz weniger Altcoin-Rallyes aus 2017/2021.",
+      "next_step": "Zuerst das IS-Audit (Lookahead, Top-Trade-Abhängigkeit, Survivorship, Placebo), danach den preregistrierten Holdout-Audit."
+    },
+    {
+      "id": "STRAT_01_CRYPTO_1d",
+      "verdict": "FAILED",
+      "why": "Das Mindest-N wird klar verfehlt (43), und q 0.0596 liegt über der FDR-Grenze. PF 12.6 bei 55.8 % Trefferquote ist kein glaubwürdiger Edge, sondern ein Zeichen für wenige extreme Ausreißer in kleinem N. Das Vorzeichen stimmt mit 4h überein und liefert damit höchstens einen schwachen Robustheitshinweis.",
+      "next_step": "Nicht eigenständig weiterverfolgen. Nur als Konsistenzcheck zu STRAT_01_CRYPTO_4h führen."
+    },
+    {
+      "id": "STRAT_01_ETF_1d",
+      "verdict": "FAILED",
+      "why": "Das naive t von 2.09 halbiert sich durch Clustering auf 1.07. Die Breakouts auf korrelierten ETFs fallen also zeitlich zusammen, und die effektive Stichprobe ist viel kleiner als 526. Bei doppelten Kosten bleiben nur 0.109R, q 0.19. Das passt zur bekannten Lehre: Kurzfristige Breakouts auf liquiden Makro-ETFs sind seit den 2000ern weitgehend wegarbitriert.",
+      "next_step": "Verwerfen."
+    },
+    {
+      "id": "STRAT_02_CRYPTO_4h",
+      "verdict": "NEAR_MISS",
+      "why": "Das Vorzeichen ist positiv (0.288R, PF 1.43), aber t_cl 1.88 und q 0.0596 verfehlen das Gate. Auf ETF ist das Ergebnis negativ, auf Krypto-1d insignifikant, es generalisiert also nicht über Universen. Vermutlich ist der Effekt eine verwässerte Teilmenge des allgemeinen Krypto-Breakout-Effekts aus STRAT_01.",
+      "next_step": "Verwerfen und nicht iterieren. Jede Parametrisierung des Squeeze-Filters wäre Data-Mining auf demselben Effekt."
+    },
+    {
+      "id": "STRAT_02_CRYPTO_1d",
+      "verdict": "FAILED",
+      "why": "N=51 und t_cl 0.66, q 0.28. Statistisch ist das nicht von null zu unterscheiden.",
+      "next_step": "Verwerfen."
+    },
+    {
+      "id": "STRAT_02_ETF_1d",
+      "verdict": "FAILED",
+      "why": "Der Erwartungswert ist schon vor Kosten negativ (-0.042R, PF 0.94) und fällt bei doppelten Kosten auf -0.122R. Auf ETFs gibt es keinen Edge.",
+      "next_step": "Verwerfen."
+    },
+    {
+      "id": "STRAT_03_ETF_1d",
+      "verdict": "NEAR_MISS",
+      "why": "Ökonomisch plausibel und kostenrobust (0.31R bei doppelten Kosten), q 0.044 besteht die FDR-Grenze, aber t_cl 2.29 liegt unter der Gate-Schwelle 2.5. Gründe: Das Universum ist klein (rund 12 handelbare ETFs, IRX nur als Cash-Proxy), die Rotationssignale hängen stark vom Regime ab, und der Großteil der Rendite stammt aus wenigen Phasen, die Drawdowns vermeiden (z. B. 2008). Damit ist die effektive Zahl unabhängiger Beobachtungen deutlich kleiner als 233. Außerdem ist Dual Momentum eine Portfolio-Rotation. Wird es als Einzeltrade mit SL/R ausgewertet, verzerrt das die Verteilung und steigert die Varianz. Eine Iteration ist zulässig, aber nur genau einmal, theoriegetrieben und preregistriert: monatliches Rebalancing ist die kanonische Spezifikation (Antonacci GEM) und kein Fitting. Weitere Varianten müssen aber in die FDR-Familie eingerechnet werden. Achtung: Monatliches Rebalancing senkt die Trade-Zahl und macht ein t ≥ 2.5 auf Trade-Ebene schwerer. Sinnvoller ist eine Auswertung auf Portfolio-Ebene mit Monatsrenditen gegen einen 60/40- oder SPY-Benchmark. Ein späterer ETF-Holdout ab 2022 wäre geschönt, weil 2022 für Absolute Momentum ein ideales Jahr war (Aktien und Anleihen gleichzeitig fallend).",
+      "next_step": "Iteration: genau EINE preregistrierte Variante (monatliches Rebalancing, Lookback 12M, Universum und Cash-Regel eingefroren), ausgewertet auf Portfolio-Ebene mit Monatsrenditen und Benchmark-Vergleich. Kein weiteres Tuning von Lookback, Top-N oder SL."
+    },
+    {
+      "id": "STRAT_04_CRYPTO_4h",
+      "verdict": "FAILED",
+      "why": "Das Vorzeichen ist positiv, aber das Signal schwach: t_cl 1.62, q 0.09, und 0.142R schrumpfen bei doppelten Kosten auf 0.101R. Pullback-Einstiege haben kleinere R-Vielfache und reagieren daher deutlich empfindlicher auf Kosten und Rauschen als Breakouts.",
+      "next_step": "Verwerfen."
+    },
+    {
+      "id": "STRAT_04_CRYPTO_1d",
+      "verdict": "FAILED",
+      "why": "N=37 liegt weit unter dem Mindest-N, und t_cl 1.3 ist insignifikant.",
+      "next_step": "Verwerfen."
+    },
+    {
+      "id": "STRAT_04_ETF_1d",
+      "verdict": "FAILED",
+      "why": "0.054R vor Kosten werden bei doppelten Kosten negativ (-0.003R), t_cl 0.94. Was an Edge da ist, reicht nicht einmal für die Kosten.",
+      "next_step": "Verwerfen."
+    },
+    {
+      "id": "STRAT_05_CRYPTO_4h",
+      "verdict": "GATE_PASS",
+      "why": "N=272, 0.533R pro Trade, kostenrobust (0.486R bei doppelten Kosten), q 0.027. t_cl 2.61 liegt aber nur knapp über der Schwelle, und das naive t von 3.21 fällt durch Clustering deutlich. Das Ergebnis ist also fragiler als bei STRAT_01. Der Signaltyp (Breakout-Kerze mit Volumen-Thrust) überschneidet sich vermutlich stark mit STRAT_01 und ist damit kein unabhängiger Beleg.",
+      "next_step": "Holdout-Audit nach denselben Vorbedingungen, mit Korrelations- und Überlappungstest gegen STRAT_01 vor dem Lauf."
+    },
+    {
+      "id": "STRAT_05_CRYPTO_1d",
+      "verdict": "FAILED",
+      "why": "N=32 verfehlt das Mindest-N, q 0.0596 die FDR-Grenze. PF 3.69 in so kleinem N ist von Ausreißern getrieben. Die Richtung stützt höchstens die 4h-Variante.",
+      "next_step": "Nicht eigenständig weiterverfolgen. Nur als Konsistenzcheck führen."
+    },
+    {
+      "id": "STRAT_06_CRYPTO_4h",
+      "verdict": "FAILED",
+      "why": "Die Negativkontrolle funktioniert: Die Pipeline erzeugt für Mean-Reversion gegen den Trend keinen falschen positiven Edge (PF 0.68, -0.186R). Dass t von -4.0 durch Clustering auf -1.79 fällt, zeigt, dass die Korrektur greift. Einschränkung: Eine signifikant negative Kontrolle ist kein echter Placebo (sie misst Anti-Momentum). Für die Gate-Passer brauchen wir zusätzlich einen Placebo mit zufälligen Long-Einstiegen.",
+      "next_step": "Als Kontrolle beibehalten. Ergänzend einen Zufalls-Einstieg-Placebo bauen, der dem Regimefilter und der SL-Verteilung entspricht."
+    },
+    {
+      "id": "STRAT_06_CRYPTO_1d",
+      "verdict": "FAILED",
+      "why": "Das Ergebnis liegt bei null (-0.024R, t_cl -0.23), wie von einer Kontrolle ohne Edge erwartet. Es gibt keinen Hinweis auf systematischen positiven Bias in der Engine.",
+      "next_step": "Als Kontrolle beibehalten."
+    },
+    {
+      "id": "STRAT_07",
+      "verdict": "EXCLUDED",
+      "why": "Der Ausschluss ist korrekt. Ohne SL ist R nicht definiert, das Risiko ist unbegrenzt und die Schiefe stark negativ. Ein positiver Backtest wäre nur ein Beleg für Survivorship und Pfadglück, und ein einziger Crash wie 2018 oder 2022 führt zum Totalverlust.",
+      "next_step": "Verwerfen, dauerhaft auf die Ausschlussliste."
+    },
+    {
+      "id": "STRAT_08",
+      "verdict": "EXCLUDED",
+      "why": "Der Ausschluss ist korrekt. Die fünf Oszillatoren sind hoch korrelierte Transformationen derselben Preisänderung, liefern also kaum zusätzliche Information. Gleichzeitig wachsen die Freiheitsgrade kombinatorisch, und die Einzelstudie fand 0/72 Edges. Konfluenz aus Nullsignalen ergibt nur Overfit und dazu das Risiko N < 100.",
+      "next_step": "Verwerfen."
+    }
+  ]
+}

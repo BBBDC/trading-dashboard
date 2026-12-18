@@ -12,6 +12,8 @@ import logging
 from pathlib import Path
 from datetime import datetime, timezone
 
+from db_store import file_lock, load_json_strict, update_json
+
 BASE_DIR = Path(__file__).resolve().parent
 DB_FILE = BASE_DIR / "dashboard" / "market_analysis_db.json"
 WATCHLISTS_FILE = BASE_DIR / "knowledge_base" / "live_watchlists.json"
@@ -27,25 +29,18 @@ def ensure_symbol_in_watchlists(symbol):
     if not WATCHLISTS_FILE.exists():
         return
     try:
-        with open(WATCHLISTS_FILE, "r", encoding="utf-8") as f:
-            data = json.load(f)
+        added_wl_name = {"name": None}
 
-        watchlists = data.get("watchlists", [])
-        found = False
-        for wl in watchlists:
-            if symbol in wl.get("symbols", []):
-                found = True
-                break
-
-        if not found:
-            # Suche nach 'Eigene Trades' oder füge zur ersten passenden Watchlist hinzu
+        def _add_symbol_if_missing(data):
+            watchlists = data.get("watchlists", [])
+            if any(symbol in wl.get("symbols", []) for wl in watchlists):
+                return data
             target_wl = None
             for wl in watchlists:
                 if wl.get("name") in ("Eigene Trades", "User Trades"):
                     target_wl = wl
                     break
             if not target_wl and watchlists:
-                # Eigene Watchlist-Kategorie anlegen
                 target_wl = {
                     "id": 99999999,
                     "name": "Eigene Trades",
@@ -54,14 +49,16 @@ def ensure_symbol_in_watchlists(symbol):
                     "symbols": []
                 }
                 watchlists.append(target_wl)
-
             if target_wl:
                 target_wl.setdefault("symbols", []).append(symbol)
                 data["watchlists"] = watchlists
                 data["updated_at"] = datetime.now(timezone.utc).isoformat()
-                with open(WATCHLISTS_FILE, "w", encoding="utf-8") as f:
-                    json.dump(data, f, indent=2, ensure_ascii=False)
-                logger.info(f"✅ {symbol} dauerhaft in Watchlist '{target_wl.get('name')}' aufgenommen (24/7 Überwachung aktiv).")
+                added_wl_name["name"] = target_wl.get("name")
+            return data
+
+        update_json(WATCHLISTS_FILE, _add_symbol_if_missing, default_factory=dict, expected_type=dict)
+        if added_wl_name["name"]:
+            logger.info(f"✅ {symbol} dauerhaft in Watchlist '{added_wl_name['name']}' aufgenommen (24/7 Überwachung aktiv).")
     except Exception as e:
         logger.warning(f"Konnte Symbol nicht in Watchlist eintragen: {e}")
 
@@ -77,8 +74,9 @@ def rescan_and_evaluate_asset(symbol, user_pos=None):
     # Falls keine Position übergeben wurde, in user_positions.json nachsehen
     if not user_pos and POSITIONS_FILE.exists():
         try:
-            with open(POSITIONS_FILE, "r", encoding="utf-8") as f:
-                pos_list = json.load(f).get("positions", [])
+            with file_lock(POSITIONS_FILE):
+                pos_data = load_json_strict(POSITIONS_FILE, lambda: {"positions": []}, expected_type=None)
+            pos_list = pos_data.get("positions", []) if isinstance(pos_data, dict) else (pos_data if isinstance(pos_data, list) else [])
             for p in pos_list:
                 if p.get("symbol") == symbol:
                     user_pos = p
@@ -169,30 +167,28 @@ def rescan_and_evaluate_asset(symbol, user_pos=None):
     if quant_res:
         asset_entry.update(quant_res)
 
-    # 5. In DB mergen
+    # 5. In DB mergen (gelockt und atomar)
     if DB_FILE.exists():
         try:
-            with open(DB_FILE, "r", encoding="utf-8") as f:
-                db = json.load(f)
-            assets = db.get("assets", [])
-            updated = False
-            for i, a in enumerate(assets):
-                if a.get("symbol") == symbol:
-                    # Bestehende Watchlist-Zugehörigkeiten bewahren
-                    if a.get("watchlists") and not asset_entry.get("watchlists"):
-                        asset_entry["watchlists"] = a["watchlists"]
-                    if a.get("source_watchlist") and not asset_entry.get("source_watchlist"):
-                        asset_entry["source_watchlist"] = a["source_watchlist"]
-                    assets[i] = asset_entry
-                    updated = True
-                    break
-            if not updated:
-                assets.append(asset_entry)
+            def _merge_asset_into_db(db):
+                assets = list(db.get("assets", []))
+                entry_copy = dict(asset_entry)
+                updated = False
+                for i, a in enumerate(assets):
+                    if a.get("symbol") == symbol:
+                        if a.get("watchlists") and not entry_copy.get("watchlists"):
+                            entry_copy["watchlists"] = a["watchlists"]
+                        if a.get("source_watchlist") and not entry_copy.get("source_watchlist"):
+                            entry_copy["source_watchlist"] = a["source_watchlist"]
+                        assets[i] = entry_copy
+                        updated = True
+                        break
+                if not updated:
+                    assets.append(entry_copy)
+                db["assets"] = assets
+                db["total_analyzed"] = len(assets)
 
-            db["assets"] = assets
-            db["total_analyzed"] = len(assets)
-            with open(DB_FILE, "w", encoding="utf-8") as f:
-                json.dump(db, f, indent=2, ensure_ascii=False)
+            update_json(DB_FILE, _merge_asset_into_db, default_factory=dict, expected_type=dict)
             logger.info(f"✅ Marktdatenbank für {symbol} aktualisiert (Live-Kurs: {current_price:,.2f} $ | Signal: {asset_entry.get('signal')})")
         except Exception as e:
             logger.error(f"Fehler beim Speichern in DB: {e}")

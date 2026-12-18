@@ -16,32 +16,53 @@ from pathlib import Path
 from datetime import datetime, timezone
 import zoneinfo
 
+from db_store import file_lock, load_json_strict, update_json
+
 BASE_DIR = Path(__file__).resolve().parent
 DB_FILE = BASE_DIR / "dashboard" / "market_analysis_db.json"
 CACHE_DIR = BASE_DIR / "knowledge_base" / "ohlcv_cache"
 TZ_BERLIN = zoneinfo.ZoneInfo("Europe/Berlin")
 
-# Symbol Aliases für TradingView Scanner
+# Symbol Aliases für TradingView Scanner (strikte Waehrungs- und Asset-Klasse-Treue, TR-11)
 SYMBOL_ALIASES = {
     "TVC:DJI": "DJ:DJI",
     "TVC:NDX": "NASDAQ:NDX",
     "BINANCE:BATUSD": "BINANCE:BATUSDT",
     "INDEX:BTCUSD": "COINBASE:BTCUSD",
-    "CAPITALCOM:COPPER": "COMEX:HG1!",
-    "CAPITALCOM:ALUMINUM": "TVC:ALUMINUM",
-    "CAPITALCOM:CORN": "CBOT:ZC1!",
-    "TRADEGATE:34Q0": "NASDAQ:COIN"
 }
 
 REVERSE_ALIASES = {v: k for k, v in SYMBOL_ALIASES.items()}
+
+
+def _expected_symbol_currency(symbol: str) -> str:
+    s = str(symbol or "").strip().upper()
+    if s.startswith(("TRADEGATE:", "XETR:", "FWB:", "GETTEX:", "LSX:", "EURONEXT:")):
+        return "EUR"
+    ticker = s.split(":")[-1]
+    if ticker.endswith((".DE", ".F", ".SG", ".PA", ".AS", ".MI")):
+        return "EUR"
+    if s == "TVC:UKX" or ticker in ("^FTSE",) or ticker.endswith(".L"):
+        return "GBP"
+    if s == "TVC:NI225" or ticker in ("^N225",):
+        return "JPY"
+    if s.startswith(("NASDAQ:", "NYSE:", "AMEX:", "OTC:")):
+        return "USD"
+    return ""
+
+
+def _is_quote_currency_compatible(symbol: str, quote_currency: str) -> bool:
+    expected = _expected_symbol_currency(symbol)
+    if not expected or not quote_currency:
+        return True
+    return str(quote_currency).strip().upper() == expected
 
 
 def get_all_database_symbols():
     if not DB_FILE.exists():
         return []
     try:
-        with open(DB_FILE, "r", encoding="utf-8") as f:
-            db = json.load(f)
+        with file_lock(DB_FILE):
+            db = load_json_strict(DB_FILE, dict, expected_type=dict)
         return [a["symbol"] for a in db.get("assets", []) if "symbol" in a]
     except Exception:
         return []
@@ -102,7 +123,11 @@ def fetch_tradingview_live_quotes(symbols=None):
                 low_p = float(d[4]) if d[4] is not None else price
                 vol = float(d[5]) if d[5] is not None else 0.0
                 desc = str(d[6]) if len(d) > 6 and d[6] else orig_sym
-                curr = str(d[7]) if len(d) > 7 and d[7] else "USD"
+                curr = str(d[7]) if len(d) > 7 and d[7] else ""
+                if not _is_quote_currency_compatible(orig_sym, curr):
+                    continue
+                if not curr:
+                    curr = _expected_symbol_currency(orig_sym) or "USD"
 
                 quotes_map[orig_sym] = {
                     "symbol": orig_sym,
@@ -171,6 +196,8 @@ def update_ohlcv_cache_with_live_quotes(quotes_map):
     now_ts = int(time.time())
 
     for sym, q in quotes_map.items():
+        if not _is_quote_currency_compatible(sym, q.get("currency", "")):
+            continue
         price = q["price"]
         high_p = q["high"]
         low_p = q["low"]
@@ -183,46 +210,39 @@ def update_ohlcv_cache_with_live_quotes(quotes_map):
                 continue
 
             try:
-                with open(cache_file, "r", encoding="utf-8") as f:
-                    cdata = json.load(f)
-                bars = cdata.get("bars", [])
-                if not bars:
-                    continue
-
-                last_bar = bars[-1]
-                
-                # --- LOCAL CANDLE BUILDER ---
-                # Prüfe ob eine neue Kerzenperiode (1h, 4h, 1D) begonnen hat
                 int_sec_map = {"1h": 3600, "4h": 14400, "1D": 86400}
                 int_sec = int_sec_map.get(interval, 3600)
-                
                 curr_bar_period = (now_ts // int_sec) * int_sec
-                last_bar_period = (int(last_bar.get("t", 0)) // int_sec) * int_sec
 
-                if curr_bar_period > last_bar_period:
-                    # Vorherige Kerze ist abgeschlossen -> Neue Kerze starten und Historie erweitern!
-                    new_bar = {
-                        "t": curr_bar_period,
-                        "o": price,
-                        "h": max(price, high_p),
-                        "l": min(price, low_p),
-                        "c": price,
-                        "v": vol if vol > 0 else 0.0
-                    }
-                    bars.append(new_bar)
-                    if len(bars) > 250:
-                        bars = bars[-250:]
-                    cdata["bars"] = bars
-                else:
-                    # Laufende Kerze mit frischem Live-Kurs aktualisieren
-                    last_bar["c"] = price
-                    last_bar["h"] = max(last_bar.get("h", price), price, high_p)
-                    last_bar["l"] = min(last_bar.get("l", price), price, low_p)
-                    if vol > 0:
-                        last_bar["v"] = max(last_bar.get("v", 0), vol)
+                def _mutate_cache(cdata):
+                    bars = cdata.get("bars", [])
+                    if not bars:
+                        return None
+                    last_bar = bars[-1]
+                    last_bar_period = (int(last_bar.get("t", 0)) // int_sec) * int_sec
+                    bar_high = max(price, high_p) if interval == "1D" else price
+                    bar_low = min(price, low_p) if interval == "1D" else price
+                    if curr_bar_period > last_bar_period:
+                        bars.append({
+                            "t": curr_bar_period,
+                            "o": price,
+                            "h": bar_high,
+                            "l": bar_low,
+                            "c": price,
+                            "v": (vol if vol > 0 else 0.0) if interval == "1D" else 0.0,
+                        })
+                        if len(bars) > 250:
+                            bars = bars[-250:]
+                        cdata["bars"] = bars
+                    else:
+                        last_bar["c"] = price
+                        last_bar["h"] = max(last_bar.get("h", price), bar_high)
+                        last_bar["l"] = min(last_bar.get("l", price), bar_low)
+                        if interval == "1D" and vol > 0:
+                            last_bar["v"] = max(last_bar.get("v", 0), vol)
+                    return cdata
 
-                with open(cache_file, "w", encoding="utf-8") as f_out:
-                    json.dump(cdata, f_out)
+                update_json(cache_file, _mutate_cache, default_factory=dict, expected_type=dict, indent=None)
                 updated_count += 1
             except Exception:
                 pass
@@ -238,8 +258,8 @@ def sync_all_live_prices():
     if not DB_FILE.exists():
         return False, 0, f"DB {DB_FILE} existiert nicht"
 
-    with open(DB_FILE, "r", encoding="utf-8") as f:
-        db = json.load(f)
+    with file_lock(DB_FILE):
+        db = load_json_strict(DB_FILE, dict, expected_type=dict)
 
     all_assets = db.get("assets", [])
     symbols = [a["symbol"] for a in all_assets if "symbol" in a]
@@ -280,20 +300,42 @@ def sync_all_live_prices():
     cache_updates = update_ohlcv_cache_with_live_quotes(quotes_map)
 
     # 3. Autonomes Portfolio und Nutzer-Positionen updaten
+    port_data = None
+    mem_data = None
+    user_pos_data = None
     try:
         from portfolio_engine import update_autonomous_portfolio, evaluate_user_positions
         port_data, mem_data = update_autonomous_portfolio(all_assets)
         user_pos_data = evaluate_user_positions(all_assets)
-        db["portfolio"] = port_data
-        db["trade_memory"] = mem_data
-        db["user_positions"] = user_pos_data.get("positions", [])
     except Exception as pe:
         print(f"Warnung bei Portfolio-Update: {pe}", file=sys.stderr)
 
-    tmp_file = DB_FILE.with_suffix(".tmp")
-    with open(tmp_file, "w", encoding="utf-8") as f:
-        json.dump(db, f, indent=2, ensure_ascii=False)
-    tmp_file.replace(DB_FILE)
+    def _apply_live_updates(cur_db):
+        cur_assets = cur_db.get("assets", [])
+        for a in cur_assets:
+            sym = a.get("symbol")
+            q = quotes_map.get(sym)
+            if not q and sym:
+                alias = SYMBOL_ALIASES.get(sym)
+                if alias:
+                    q = quotes_map.get(alias)
+            if q and _is_quote_currency_compatible(sym, q.get("currency", "")):
+                a["price"] = q["price"]
+                a["change_pct"] = q["change_pct"]
+                a["last_price_update"] = q["updated_at"]
+                a["last_price_update_str"] = q["updated_at_str"]
+                a.pop("price_is_placeholder", None)
+        cur_db["assets"] = cur_assets
+        cur_db["last_quotes_update"] = now_iso
+        cur_db["last_quotes_update_str"] = now_str
+        if port_data is not None:
+            cur_db["portfolio"] = port_data
+        if mem_data is not None:
+            cur_db["trade_memory"] = mem_data
+        if user_pos_data is not None:
+            cur_db["user_positions"] = user_pos_data.get("positions", [])
+
+    update_json(DB_FILE, _apply_live_updates, default_factory=dict, expected_type=dict)
 
     return True, len(quotes_map), f"{len(quotes_map)} Live-Kurse aktualisiert ({cache_updates} Cache-Dateien synchronisiert)"
 

@@ -1,0 +1,31 @@
+{
+  "cross_asset_winners": [
+    "STRAT_01",
+    "STRAT_69"
+  ],
+  "equity_near_misses": [
+    "STRAT_42",
+    "STRAT_74",
+    "STRAT_43",
+    "STRAT_16",
+    "STRAT_23",
+    "STRAT_61"
+  ],
+  "crypto_only": [
+    "STRAT_32",
+    "STRAT_60"
+  ],
+  "equity_summary": "Nur Regime-Donchian-20/10 (STRAT_01) und Ultimate-Oscillator-Breakout (STRAT_69) bestehen die Prüfung auf Crypto UND auf Aktien/ETFs 1D, sowohl IS+Val 2008–2021 als auch Holdout 2022–2026. Damit sind sie die einzigen echten Cross-Asset-Kandidaten, wobei STRAT_69 die Kostengrenze nur knapp schafft (exp_r bei doppelten Kosten 0.094, Holdout t_clustered 2.53). Fünf weitere Strategien sind Aktien-Near-Misses. STRAT_42 und STRAT_74 liefern identische Zahlen, sind also dieselbe Strategie und zählen nur einmal. STRAT_32 und STRAT_60 bleiben Crypto-only. Die 4h-Werte (PF 2.4–3.5, Trefferquote ~61 % bei Breakout-Systemen, die sonst um 35–40 % liegen) zählen nicht als eigener Beleg: Sie decken nur ~2,5 Jahre eines starken Bullenmarkts ab, haben keinen eigenen IS/Holdout-Split, überschneiden sich zeitlich mit dem 1D-Holdout und sind deutlich besser als auf 1D. Deshalb sollten sie vor jeder Nutzung auf Lookahead, Session-Gaps und Kostenmodell geprüft werden. Empfehlung: STRAT_01 und STRAT_69 in den Crypto- und den Aktien-Inkubator (Aktien zunächst als Paper-Trading mit halber Positionsgröße). Vorher eine Kontrolle ohne RHM.DE durchführen und die Signal-Korrelation der beiden Breakout-Systeme messen. Near-Misses nur in den Crypto-Inkubator und auf Aktien im Schattenmodus mitloggen.",
+  "per_strategy": {
+    "STRAT_01": "Stärkster Cross-Asset-Gewinner: robust auf Crypto und Aktien 1D (IS t_cl 5.11, Holdout t_cl 3.19, exp_r bei doppelten Kosten 0.23). Allerdings stammen 23,9 % des Holdout-R aus RHM.DE, daher vor der Freigabe eine Kontrolle ohne RHM.DE durchführen. Die 4h-Trefferquote von 61 % ist für Donchian ungewöhnlich hoch und sollte auf Lookahead geprüft werden. Freigabe für Crypto- und Aktien-Inkubator.",
+    "STRAT_69": "Zweiter Cross-Asset-Gewinner mit breiter Streuung (bester Titel GLD nur 11,6 %). Er besteht aber knapp (Holdout t_cl 2.53, IS exp_r bei doppelten Kosten 0.094). Für beide Inkubatoren geeignet, auf Aktien mit reduzierter Größe. Die Korrelation mit STRAT_01 sollte geprüft werden.",
+    "STRAT_42": "Aktien-Near-Miss: Der Holdout ist stark (t_cl 2.54, exp_r bei doppelten Kosten 0.19), aber der IS-Teil 2008–2021 ist zu schwach (exp_r bei doppelten Kosten 0.079). Die gute Holdout-Phase könnte also Glück oder Regime sein. Crypto-Inkubator ja, Aktien im Schattenmodus.",
+    "STRAT_74": "Liefert auf 1D und 4h exakt dieselben Zahlen wie STRAT_42, ist also funktional ein Duplikat und kein unabhängiger Beleg. Wird wie STRAT_42 eingestuft und darf im Portfolio nicht doppelt gewichtet werden.",
+    "STRAT_43": "Aktien-Near-Miss: IS solide (t_cl 4.2), im Holdout aber nur p 0.036 bei t_cl 1.79, also nicht robust genug. Primär für Crypto, auf Aktien beobachten.",
+    "STRAT_16": "Aktien-Near-Miss: IS gut (t_cl 3.85), aber die Kosten-Marge ist dünn (exp_r bei doppelten Kosten 0.084). Der Holdout ist nur knapp signifikant (t_cl 2.02). Primär für Crypto.",
+    "STRAT_23": "Schwacher Aktien-Near-Miss: IS stark (t_cl 4.82), im Holdout aber nur noch exp_r 0.092 und t_cl 2.08; der Edge schwächt sich deutlich ab. Primär für Crypto.",
+    "STRAT_61": "Schwacher Aktien-Near-Miss: Die IS-Kosten-Marge ist dünn (exp_r bei doppelten Kosten 0.047), der Holdout ist ordentlich (t_cl 2.25). Insgesamt reicht das nicht für eine Aktien-Freigabe; primär für Crypto.",
+    "STRAT_32": "Auf Aktien nicht bestätigt: Der Holdout ist nicht signifikant (p 0.12, t_cl 1.17, exp_r bei doppelten Kosten 0.028), und 22 % des R stammen aus RHM.DE. Crypto-only.",
+    "STRAT_60": "Auf Aktien nicht bestätigt: Bei doppelten Kosten fast kein Edge mehr (IS 0.022), Holdout t_cl 1.65, und 24,5 % des R stammen aus RHM.DE. Crypto-only, auch dort eher eine Randposition."
+  }
+}

@@ -108,6 +108,14 @@ def fetch_live_watchlists(access_token):
     """Fragt die aktuellen Watchlists des Users direkt über den MCP-Server ab."""
     if not access_token:
         return []
+    try:
+        import tv_mcp_quota
+        if tv_mcp_quota.is_suspended():
+            print("Hinweis: TradingView MCP Quota-Pause aktiv -> Nutze lokalen Watchlist-Cache.", file=sys.stderr)
+            return []
+    except Exception:
+        tv_mcp_quota = None
+
     url = "https://mcp.tradingview.com/mcp"
     req_data = {
         "jsonrpc": "2.0",
@@ -124,12 +132,19 @@ def fetch_live_watchlists(access_token):
         "Accept": "text/event-stream, application/json"
     }
     try:
+        if tv_mcp_quota:
+            tv_mcp_quota.record_mcp_call("watchlists")
         req = urllib.request.Request(url, data=json.dumps(req_data).encode("utf-8"), headers=headers)
         with urllib.request.urlopen(req, timeout=12) as resp:
             body = resp.read().decode("utf-8")
             res = json.loads(body)
             if "result" in res and "content" in res["result"]:
                 txt = res["result"]["content"][0].get("text", "{}")
+                if res["result"].get("isError"):
+                    if tv_mcp_quota and ("TOOL_QUOTA_EXCEEDED" in txt or "cooldown" in txt.lower()):
+                        tv_mcp_quota.mark_suspended(txt)
+                    print(f"Hinweis: TradingView MCP abgelehnt ({txt[:220]}) -> Nutze Fallback-Liste.", file=sys.stderr)
+                    return []
                 parsed = json.loads(txt)
                 return parsed.get("watchlists", [])
     except Exception as e:

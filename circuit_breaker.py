@@ -30,10 +30,12 @@ Nur Standardbibliothek.
 
 from __future__ import annotations
 
+import json
 import math
 import re
 from dataclasses import dataclass
 from datetime import datetime, timezone
+from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 __all__ = [
@@ -205,6 +207,79 @@ TRIAD_WHITELIST = {
         "notes": "Amazon 1D L&S: OOS E[R]=0.39, PF 1.42, 2.552d IS / 1.099d OOS (Schattenbuch)"
     }
 }
+
+_DYNAMIC_WHITELIST_FILE = Path(__file__).resolve().parent / "knowledge_base" / "triad_whitelist_dynamic.json"
+_DYNAMIC_WHITELIST_MTIME = 0.0
+_STATIC_WHITELIST_BASE = {k: dict(v) for k, v in TRIAD_WHITELIST.items()}
+
+
+def load_dynamic_triad_whitelist(force: bool = False) -> int:
+    """
+    Lädt geprüfte, von Claude Opus 5.5 + harten Mathe-Gates freigegebene
+    Erweiterungen und Updates (inkl. Upgrades/Downgrades/Deaktivierungen
+    bestehender Zellen) aus knowledge_base/triad_whitelist_dynamic.json in TRIAD_WHITELIST.
+    """
+    global _DYNAMIC_WHITELIST_MTIME
+    if not _DYNAMIC_WHITELIST_FILE.exists():
+        return 0
+    try:
+        mtime = _DYNAMIC_WHITELIST_FILE.stat().st_mtime
+        if not force and mtime == _DYNAMIC_WHITELIST_MTIME:
+            return 0
+        with open(_DYNAMIC_WHITELIST_FILE, "r", encoding="utf-8") as f:
+            raw = json.load(f)
+        cells = raw.get("entries", raw) if isinstance(raw, dict) else {}
+        if not isinstance(cells, dict):
+            return 0
+
+        disabled_keys = set()
+        if isinstance(raw, dict) and isinstance(raw.get("disabled_keys"), list):
+            disabled_keys.update(str(k) for k in raw["disabled_keys"] if k)
+
+        merged = {k: dict(v) for k, v in _STATIC_WHITELIST_BASE.items()}
+        loaded = 0
+        for key, cell in cells.items():
+            if not isinstance(cell, dict):
+                continue
+            tier = cell.get("tier")
+            if tier == "REJECTED":
+                disabled_keys.add(str(key))
+                continue
+            syms = cell.get("symbols")
+            tf = cell.get("timeframe")
+            dirs = cell.get("allowed_directions")
+            risk = float(cell.get("risk_pct", 0.0) or 0.0)
+            if (
+                not isinstance(syms, list) or not syms
+                or not isinstance(tf, str) or not tf
+                or not isinstance(dirs, list) or not dirs
+                or tier not in ("PILOT_LIVE", "SHADOW_PAPER")
+                or risk < 0.0 or risk > 0.15
+            ):
+                continue
+            clean_cell = dict(cell)
+            if tier == "SHADOW_PAPER":
+                clean_cell["risk_pct"] = 0.0
+                if "max_risk_cash" in clean_cell:
+                    clean_cell["max_risk_cash"] = 0.0
+            elif tier == "PILOT_LIVE" and clean_cell.get("risk_pct", 0.0) <= 0.0:
+                clean_cell["risk_pct"] = 0.15
+                clean_cell["max_risk_cash"] = 15.0
+            merged[str(key)] = clean_cell
+            loaded += 1
+
+        for dk in disabled_keys:
+            merged.pop(dk, None)
+
+        TRIAD_WHITELIST.clear()
+        TRIAD_WHITELIST.update(merged)
+        _DYNAMIC_WHITELIST_MTIME = mtime
+        return loaded
+    except Exception:
+        return 0
+
+
+load_dynamic_triad_whitelist(force=True)
 
 # Megacap-Tech-Aktien mit säkularem Aufwärtstrend: Short auf 1D/3D/1W streng verboten!
 SECULAR_BULL_TICKERS = {"NVDA", "AAPL", "MSFT", "AVGO", "GOOG", "GOOGL", "META"}
@@ -799,6 +874,9 @@ def check_triad_whitelist(
       - notes (str)
       - whitelist_cell (dict)
     """
+    # 0. Dynamische Whitelist bei Änderung im laufenden Betrieb nachladen
+    load_dynamic_triad_whitelist()
+
     sym = str(symbol or "").strip().upper()
     tf = str(timeframe or "").strip().lower()
     dir_clean = str(direction or "").strip().upper()

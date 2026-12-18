@@ -207,8 +207,9 @@ def _run_pipeline_locked(force_download=False, skip_download=False, git_push=Fal
     stage_banner(f"✅ PIPELINE ERFOLGREICH ABGESCHLOSSEN ({elapsed}s)")
 
     if DB_FILE.exists():
-        with open(DB_FILE, "r", encoding="utf-8") as f:
-            db = json.load(f)
+        from db_store import file_lock, load_json_strict
+        with file_lock(DB_FILE):
+            db = load_json_strict(DB_FILE, dict, expected_type=dict)
 
         total = db.get("total_analyzed", 0)
         long_cnt = db.get("long_count", 0)
@@ -255,49 +256,22 @@ def _run_pipeline_locked(force_download=False, skip_download=False, git_push=Fal
             print(f"Benachrichtigungs-Fehler: {e}")
 
 
-def git_sync_dashboard():
-    stage_banner("STUFE 6: Git-Hosting Synchronisation")
-    import subprocess
+def cloud_sync_dashboard():
+    stage_banner("STUFE 6: Cloudflare R2 Cloud-Synchronisation (TR-09)")
     try:
-        res = subprocess.run(["git", "rev-parse", "--is-inside-work-tree"], cwd=str(BASE_DIR), capture_output=True, text=True)
-        if res.returncode != 0:
-            print("Kein Git-Repository gefunden.")
-            return
-
-        subprocess.run(["git", "add", "dashboard/", "knowledge_base/live_watchlists.json", "knowledge_base/autonomous_portfolio.json", "knowledge_base/trade_memory.json", "knowledge_base/user_positions.json"], cwd=str(BASE_DIR), check=True)
-
-        diff_res = subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=str(BASE_DIR))
-        committed = False
-        if diff_res.returncode == 0:
-            print("Keine neuen Dashboard-Änderungen zum Committen.")
+        from cloudflare_r2_sync import sync_trading_to_r2
+        res = sync_trading_to_r2()
+        if not res.get("enabled"):
+            print("ℹ️ Cloudflare R2 Sync noch nicht aktiviert (cloudflare_config.json fehlt oder enabled=false).")
         else:
-            now_str = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
-            commit_msg = f"chore(dashboard): auto-update scan results ({now_str})"
-            subprocess.run(["git", "commit", "-m", commit_msg], cwd=str(BASE_DIR), check=True)
-            print(f"✅ Dashboard erfolgreich committet: {commit_msg}")
-            committed = True
-
-        # Nur pushen, wenn tatsächlich ein neuer Commit vorliegt oder ungesendete Commits existieren
-        if not committed:
-            status_res = subprocess.run(["git", "status", "-sb"], cwd=str(BASE_DIR), capture_output=True, text=True)
-            if "ahead" not in status_res.stdout:
-                print("Dashboard ist bereits synchron mit Git-Hosting. Kein Push erforderlich.")
-                return
-
-        remote_res = subprocess.run(["git", "remote", "get-url", "origin"], cwd=str(BASE_DIR), capture_output=True, text=True)
-        if remote_res.returncode == 0 and remote_res.stdout.strip():
-            origin_url = remote_res.stdout.strip()
-            print(f"Pushe Dashboard-Update zu Git-Hosting ({origin_url})...")
-            push_res = subprocess.run(["git", "push", "origin", "main"], cwd=str(BASE_DIR), capture_output=True, text=True)
-            if push_res.returncode == 0:
-                print("✅ Git Push erfolgreich abgeschlossen! Dashboard-Hosting ist aktuell.")
-            else:
-                print(f"⚠️ Git Push Warnung: {push_res.stderr.strip()}")
-        else:
-            print("ℹ️ Lokales Dashboard committet. Kein Git-Remote 'origin' konfiguriert.")
-            print("   Tipp: Sobald du 'git remote add origin <url>' ausführst, wird automatisch gepusht.")
+            print(f"✅ R2 Cloud-Sync abgeschlossen: {res['uploaded']} hochgeladen, {res['skipped']} unveraendert, {res['errors']} Fehler.")
     except Exception as e:
-        print(f"Git-Sync Fehler: {e}")
+        print(f"⚠️ R2 Cloud-Sync Fehler: {e}")
+
+
+def git_sync_dashboard():
+    """Rueckwaertskompatibler Einstieg: synct geschuetzt nach Cloudflare R2 statt Daten auf GitHub zu pushen (TR-09)."""
+    cloud_sync_dashboard()
 
 
 def main():

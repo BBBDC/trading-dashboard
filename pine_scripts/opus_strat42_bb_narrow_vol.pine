@@ -1,0 +1,69 @@
+//@version=6
+// STRAT_42: BB-Narrow-Breakout + Vol (Opus Portfolio Incubator 1:1)
+// Target Timeframe: 4h (Crypto Spot BINANCE:*USDT)
+// Hinweis: Spot-Charts nutzen (keine Perps). ta.stdev = Population Std (ddof=0) wie Python.
+indicator("Opus STRAT_42: BB-Narrow-Breakout + Vol [4h]", shorttitle="OPUS_S42", overlay=true, max_labels_count=500)
+
+maxHold = input.int(40, "Max Hold (Bars)", minval=5)
+showTable = input.bool(true, "Status-Tabelle anzeigen")
+
+bbMid  = ta.sma(close, 20)
+bbSd   = ta.stdev(close, 20)
+bbUp   = bbMid + 2.0 * bbSd
+bbW    = bbMid > 0 ? (4.0 * bbSd) / bbMid : na
+bbMed  = ta.percentile_nearest_rank(bbW[1], 100, 50)
+ema50  = ta.ema(close, 50)
+ema200 = ta.ema(close, 200)
+volSma = ta.sma(volume, 20)
+atr14  = ta.atr(14)
+
+bool trendOk  = not na(ema50) and not na(ema200) and close > ema200 and ema50 > ema200
+bool narrowOk = not na(bbW[1]) and not na(bbMed) and bbW[1] < bbMed
+bool entrySig = barstate.isconfirmed and trendOk and narrowOk and close > bbUp and close[1] <= bbUp[1] and volume > volSma
+bool exitSig  = barstate.isconfirmed and not na(bbMid) and close < bbMid
+
+var bool  inPos       = false
+var float activeSL    = na
+var int   barsHeld    = 0
+var bool  pendingExit = false
+bool plotEntry = false
+bool plotExit  = false
+
+if inPos
+    barsHeld += 1
+    if pendingExit or low <= activeSL
+        inPos := false
+        pendingExit := false
+        activeSL := na
+        plotExit := true
+    else if barsHeld >= maxHold or exitSig
+        pendingExit := true
+
+if not inPos and entrySig[1] and not na(atr14[1]) and not na(bbMid[1])
+    float slCand = math.min(bbMid[1], math.min(open - 1.5 * atr14[1], open * 0.985))
+    if slCand > 0 and slCand < open and (open - slCand) / open >= 0.005
+        inPos := true
+        activeSL := slCand
+        barsHeld := 0
+        pendingExit := false
+        plotEntry := true
+
+plot(bbMid, "BB Mid 20", color=color.new(color.aqua, 25), linewidth=1)
+plot(bbUp, "BB Upper", color=color.new(color.teal, 50), linewidth=1)
+plot(ema200, "EMA 200", color=color.new(color.orange, 20), linewidth=2)
+plot(inPos ? activeSL : na, "Stop Loss", color=color.red, style=plot.style_linebr, linewidth=2)
+
+plotshape(plotEntry, title="Long Entry", style=shape.triangleup, location=location.belowbar, color=color.green, size=size.small, text="S42")
+plotshape(plotExit, title="Exit", style=shape.triangledown, location=location.abovebar, color=color.red, size=size.small, text="X")
+
+bool tfOk = timeframe.period == "240"
+if showTable and barstate.islast
+    var table tbl = table.new(position.top_right, 2, 4, bgcolor=color.new(color.gray, 80), border_width=1)
+    table.cell(tbl, 0, 0, "STRAT_42", text_color=color.white, text_size=size.small)
+    table.cell(tbl, 1, 0, tfOk ? "4h (OK)" : "WARN: 4h!", text_color=tfOk ? color.lime : color.red, text_size=size.small)
+    table.cell(tbl, 0, 1, "BB Narrow", text_color=color.silver, text_size=size.tiny)
+    table.cell(tbl, 1, 1, narrowOk ? "SQUEEZE" : "WIDE", text_color=narrowOk ? color.lime : color.gray, text_size=size.tiny)
+    table.cell(tbl, 0, 2, "Trend EMA200", text_color=color.silver, text_size=size.tiny)
+    table.cell(tbl, 1, 2, trendOk ? "BULL" : "WAIT", text_color=trendOk ? color.lime : color.orange, text_size=size.tiny)
+    table.cell(tbl, 0, 3, "Status", text_color=color.silver, text_size=size.tiny)
+    table.cell(tbl, 1, 3, inPos ? "OPEN (" + str.tostring(barsHeld) + "b)" : "FLAT", text_color=inPos ? color.aqua : color.gray, text_size=size.tiny)

@@ -28,6 +28,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import List, Dict, Any, Optional, Tuple
 
+from db_store import CorruptStateError, atomic_write_json, file_lock, load_json_strict, update_json
+
 from degencoder_engine import (
     calculate_degencoder_bands,
     detect_degencoder_order_blocks,
@@ -1048,14 +1050,15 @@ def trigger_comparative_batch_post_mortem(closed_trades: List[Dict[str, Any]], i
     except ImportError:
         return closed_trades
 
-    # Lade existierendes Gedächtnis
-    memory_data = {"updated_at": "", "total_experience_records": 0, "learnings": []}
-    if TRADE_MEMORY_FILE.exists():
-        try:
-            with open(TRADE_MEMORY_FILE, "r", encoding="utf-8") as f:
-                memory_data = json.load(f)
-        except Exception:
-            pass
+    # Lade existierendes Gedächtnis gelockt & strikt
+    default_mem = {"updated_at": "", "total_experience_records": 0, "learnings": []}
+    try:
+        with file_lock(TRADE_MEMORY_FILE):
+            memory_data = load_json_strict(TRADE_MEMORY_FILE, lambda: dict(default_mem), expected_type=dict)
+    except CorruptStateError as ce:
+        print(f"  ❌ Abbruch KI-Post-Mortem wegen korrupter trade_memory.json: {ce}")
+        return closed_trades
+    added_learnings: List[Dict[str, Any]] = []
 
     # Finde unanalysierte geschlossene Trades
     pending = [t for t in closed_trades if not t.get("ai_post_mortem") and t.get("status") in ["CLOSED_SL", "CLOSED_BE", "CLOSED_TP1", "CLOSED_TP2", "CLOSED_TIME"]]
@@ -1118,6 +1121,7 @@ def trigger_comparative_batch_post_mortem(closed_trades: List[Dict[str, Any]], i
                         "ai_post_mortem": ev or {}
                     }
                     memory_data.setdefault("learnings", []).insert(0, new_learning)
+                    added_learnings.insert(0, new_learning)
 
                 # Füge übergreifende Cross-Market Insights hinzu
                 for ins in cross_insights:
@@ -1142,6 +1146,7 @@ def trigger_comparative_batch_post_mortem(closed_trades: List[Dict[str, Any]], i
                         }
                     }
                     memory_data.setdefault("learnings", []).insert(0, new_cross)
+                    added_learnings.insert(0, new_cross)
 
                 print(" ✅ OK (Gemini 3.8 Flash High)")
             else:
@@ -1189,19 +1194,28 @@ def trigger_comparative_batch_post_mortem(closed_trades: List[Dict[str, Any]], i
                     }
                 }
                 memory_data.setdefault("learnings", []).insert(0, new_axiom)
+                added_learnings.insert(0, new_axiom)
             print(" ✅ OK (Claude Opus Meta-Audit abgeschlossen)")
         else:
             status_msg = opus_meta.get("summary", "Übersprungen") if isinstance(opus_meta, dict) else "Übersprungen"
             print(f" ℹ️ Opus Meilenstein: {status_msg}")
 
-    # Speichern des aktualisierten Gedächtnisses
-    memory_data["total_experience_records"] = len(memory_data.get("learnings", []))
-    memory_data["updated_at"] = datetime.now(timezone.utc).isoformat()
+    # Speichern des aktualisierten Gedächtnisses (gelocktes RMW ohne Überschreiben fremder Learnings)
     try:
-        KB_DIR.mkdir(parents=True, exist_ok=True)
-        with open(TRADE_MEMORY_FILE, "w", encoding="utf-8") as f:
-            json.dump(memory_data, f, indent=2, ensure_ascii=False)
-        print(f"  💾 KI-Gedächtnis erfolgreich aktualisiert: {memory_data['total_experience_records']} Gesamt-Erfahrungen!")
+        def _merge_inc_learnings(cur_mem):
+            cur_learnings = list(cur_mem.get("learnings") or [])
+            merged_learnings = list(added_learnings) + cur_learnings
+            cur_mem["learnings"] = merged_learnings
+            cur_mem["total_experience_records"] = len(merged_learnings)
+            cur_mem["updated_at"] = datetime.now(timezone.utc).isoformat()
+
+        updated_mem = update_json(
+            TRADE_MEMORY_FILE,
+            _merge_inc_learnings,
+            default_factory=lambda: {"updated_at": "", "total_experience_records": 0, "learnings": []},
+            expected_type=dict,
+        )
+        print(f"  💾 KI-Gedächtnis erfolgreich aktualisiert: {updated_mem['total_experience_records']} Gesamt-Erfahrungen!")
     except Exception as e:
         print(f"  ⚠️ Konnte trade_memory.json nicht schreiben: {e}")
 
@@ -1322,15 +1336,12 @@ def load_incubator_state() -> Dict[str, Any]:
         "ai_insights": []
     }
     if INCUBATOR_FILE.exists():
-        try:
-            with open(INCUBATOR_FILE, "r", encoding="utf-8") as f:
-                existing = json.load(f)
-                if isinstance(existing, dict):
-                    data.update(existing)
-                    data["today_focus_assets"] = get_active_market_rotation_assets()
-                    data["all_matrix_assets"] = ALL_INCUBATOR_ASSETS
-        except Exception:
-            pass
+        with file_lock(INCUBATOR_FILE):
+            existing = load_json_strict(INCUBATOR_FILE, lambda: dict(data), expected_type=dict)
+        if isinstance(existing, dict):
+            data.update(existing)
+            data["today_focus_assets"] = get_active_market_rotation_assets()
+            data["all_matrix_assets"] = ALL_INCUBATOR_ASSETS
 
     # Initialisiere / synchronisiere lifetime_metrics
     closed = data.get("closed_trades", [])
@@ -1350,12 +1361,11 @@ def load_incubator_state() -> Dict[str, Any]:
 
 
 def save_incubator_state(data: Dict[str, Any]) -> None:
-    """Speichert den Zustand sauber in incubator_trades.json."""
+    """Speichert den Zustand gelockt und atomar in incubator_trades.json."""
     try:
-        KB_DIR.mkdir(parents=True, exist_ok=True)
         data["updated_at"] = datetime.now(timezone.utc).isoformat()
-        with open(INCUBATOR_FILE, "w", encoding="utf-8") as f:
-            json.dump(data, f, indent=2, ensure_ascii=False)
+        with file_lock(INCUBATOR_FILE):
+            atomic_write_json(INCUBATOR_FILE, data, indent=2, ensure_ascii=False)
     except Exception as e:
         print(f"⚠️ Fehler beim Speichern von incubator_trades.json: {e}")
 

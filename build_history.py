@@ -14,15 +14,7 @@ OUT_FILE = BASE_DIR / "dashboard" / "history.html"
 
 
 def generate_history_html():
-    events = []
-    if HISTORY_FILE.exists():
-        try:
-            with open(HISTORY_FILE, "r", encoding="utf-8") as f:
-                events = json.load(f)
-        except Exception:
-            events = []
-
-    events_json_str = json.dumps(events, ensure_ascii=False)
+    # TR-09: Keine privaten Event-/Trade-Daten in statisches history.html einbetten.
 
     html = f"""<!DOCTYPE html>
 <html lang="de" class="dark">
@@ -522,9 +514,9 @@ def generate_history_html():
             <span>Aktualisieren</span>
           </button>
 
-          <a href="https://ntfy.sh/bbbdc-trading-alerts" target="_blank" rel="noopener" class="liquid-btn px-3 py-1.5 rounded-xl bg-indigo-600/20 hover:bg-indigo-600/30 border border-indigo-500/40 text-xs font-semibold text-indigo-300 hover:text-white flex items-center gap-1.5 transition active:scale-95 shadow-sm">
-            <span>🔔</span>
-            <span class="hidden sm:inline">ntfy Feed</span>
+          <a href="index.html" class="liquid-btn px-3 py-1.5 rounded-xl bg-indigo-600/20 hover:bg-indigo-600/30 border border-indigo-500/40 text-xs font-semibold text-indigo-300 hover:text-white flex items-center gap-1.5 transition active:scale-95 shadow-sm">
+            <span>📊</span>
+            <span class="hidden sm:inline">Dashboard</span>
           </a>
         </div>
 
@@ -671,8 +663,14 @@ def generate_history_html():
   </main>
 
   <script>
-    let initialEvents = {events_json_str};
+    let initialEvents = [];
     let currentFilter = 'ALL';
+
+    function escHtml(str) {{
+      return String(str == null ? '' : str).replace(/[&<>"']/g, function(ch) {{
+        return ({{ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }})[ch];
+      }});
+    }}
 
     function timeAgo(dateString) {{
       const date = new Date(dateString);
@@ -754,11 +752,11 @@ def generate_history_html():
                   ${{isInit ? '⚙️' : '🔔'}}
                 </div>
                 <div>
-                  <h3 class="text-sm font-bold text-white tracking-tight">${{evt.title || 'Signal-Update'}}</h3>
+                  <h3 class="text-sm font-bold text-white tracking-tight">${{escHtml(evt.title || 'Signal-Update')}}</h3>
                   <div class="flex items-center gap-2 text-[11px] text-slate-400">
-                    <span>${{displayTime}}</span>
+                    <span>${{escHtml(displayTime)}}</span>
                     <span>•</span>
-                    <span class="text-indigo-400 font-medium">${{relativeTime}}</span>
+                    <span class="text-indigo-400 font-medium">${{escHtml(relativeTime)}}</span>
                   </div>
                 </div>
               </div>
@@ -781,7 +779,7 @@ def generate_history_html():
         if (isInit) {{
           html += `
             <div class="p-3.5 rounded-xl bg-indigo-950/20 border border-indigo-500/20 text-xs text-indigo-200">
-              ${{evt.summary || 'Baseline-Initialisierung des Marktes durchgeführt.'}}
+              ${{escHtml(evt.summary || 'Baseline-Initialisierung des Marktes durchgeführt.')}}
             </div>
           `;
         }} else if (changes.length > 0) {{
@@ -791,37 +789,37 @@ def generate_history_html():
             const isLong = c.new_signal === 'LONG';
             const isShort = c.new_signal === 'SHORT';
             const sigColor = isLong ? 'emerald' : (isShort ? 'rose' : 'slate');
-            const ticker = c.symbol.split(':').pop();
+            const ticker = String(c.symbol || '').split(':').pop();
 
             html += `
               <div class="rounded-xl bg-slate-900/80 border border-slate-800 p-3.5 space-y-2.5">
                 <div class="flex items-start justify-between gap-2">
                   <div>
                     <div class="flex items-center gap-1.5">
-                      <span class="text-xs font-bold text-white">${{c.name}}</span>
-                      <span class="text-[10px] font-mono text-slate-400">(${{ticker}})</span>
+                      <span class="text-xs font-bold text-white">${{escHtml(c.name)}}</span>
+                      <span class="text-[10px] font-mono text-slate-400">(${{escHtml(ticker)}})</span>
                     </div>
-                    <div class="text-[10px] text-slate-500">${{c.category || 'Asset'}}</div>
+                    <div class="text-[10px] text-slate-500">${{escHtml(c.category || 'Asset')}}</div>
                   </div>
 
                   <!-- Transition Badge -->
                   <div class="flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-bold font-mono bg-${{sigColor}}-500/10 text-${{sigColor}}-400 border border-${{sigColor}}-500/30">
-                    <span>${{c.old_signal}}</span>
+                    <span>${{escHtml(c.old_signal)}}</span>
                     <span>➔</span>
-                    <span>${{c.new_signal}}</span>
-                    <span>(${{c.new_score}}%)</span>
+                    <span>${{escHtml(c.new_signal)}}</span>
+                    <span>(${{escHtml(c.new_score)}}%)</span>
                   </div>
                 </div>
 
                 <div class="text-[11px] text-slate-300 font-medium bg-slate-950/40 px-2.5 py-1.5 rounded-lg border border-slate-800/60 flex items-center justify-between">
-                  <div><span class="text-indigo-400 font-semibold">Setup:</span> ${{c.setup_name}}</div>
-                  ${{c.evaluated_by ? `<span class="text-[9px] font-mono text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded border border-emerald-500/20">🤖 ${{c.evaluated_by}}</span>` : ''}}
+                  <div><span class="text-indigo-400 font-semibold">Setup:</span> ${{escHtml(c.setup_name)}}</div>
+                  ${{c.evaluated_by ? `<span class="text-[9px] font-mono text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded border border-emerald-500/20">🤖 ${{escHtml(c.evaluated_by)}}</span>` : ''}}
                 </div>
 
                 ${{c.change_reason ? `
                   <div class="text-[11px] text-amber-200/95 bg-amber-500/10 border border-amber-500/20 px-2.5 py-1.5 rounded-lg flex items-start gap-1.5">
                     <span class="text-amber-400 font-bold shrink-0">💡 Grund:</span>
-                    <span class="leading-relaxed">${{c.change_reason}}</span>
+                    <span class="leading-relaxed">${{escHtml(c.change_reason)}}</span>
                   </div>
                 ` : ''}}
 
@@ -829,22 +827,22 @@ def generate_history_html():
                   <div class="grid grid-cols-3 gap-1.5 text-center text-[10px] font-mono pt-1">
                     <div class="bg-slate-950/60 p-1.5 rounded border border-slate-800/80">
                       <span class="text-slate-400 block text-[9px] uppercase">Entry</span>
-                      <span class="font-bold text-white">${{c.entry_range[0].toLocaleString('de-DE', {{minimumFractionDigits: 2, maximumFractionDigits: 2}})}}</span>
+                      <span class="font-bold text-white">${{escHtml(c.entry_range[0].toLocaleString('de-DE', {{minimumFractionDigits: 2, maximumFractionDigits: 2}}))}}</span>
                     </div>
                     <div class="bg-slate-950/60 p-1.5 rounded border border-slate-800/80">
                       <span class="text-rose-400 block text-[9px] uppercase">Stop Loss</span>
-                      <span class="font-bold text-rose-300">${{c.stop_loss.toLocaleString('de-DE', {{minimumFractionDigits: 2, maximumFractionDigits: 2}})}}</span>
+                      <span class="font-bold text-rose-300">${{escHtml(c.stop_loss.toLocaleString('de-DE', {{minimumFractionDigits: 2, maximumFractionDigits: 2}}))}}</span>
                     </div>
                     <div class="bg-slate-950/60 p-1.5 rounded border border-slate-800/80">
                       <span class="text-emerald-400 block text-[9px] uppercase">Ziel (TP2)</span>
-                      <span class="font-bold text-emerald-300">${{c.take_profit_2.toLocaleString('de-DE', {{minimumFractionDigits: 2, maximumFractionDigits: 2}})}}</span>
+                      <span class="font-bold text-emerald-300">${{escHtml(c.take_profit_2.toLocaleString('de-DE', {{minimumFractionDigits: 2, maximumFractionDigits: 2}}))}}</span>
                     </div>
                   </div>
                 ` : ''}}
 
                 ${{c.note ? `
                   <p class="text-[11px] text-slate-400 italic border-l-2 border-indigo-500/40 pl-2 py-0.5">
-                    ${{c.note}}
+                    ${{escHtml(c.note)}}
                   </p>
                 ` : ''}}
 
@@ -885,15 +883,36 @@ def generate_history_html():
     function refreshHistory() {{
       const icon = document.getElementById('refresh-icon');
       if (icon) icon.classList.add('animate-spin');
-      fetch('history.json?nocache=' + Date.now())
-        .then(res => res.json())
+      const isHttp = window.location.protocol.startsWith('http');
+      const url = (isHttp ? '/api/data/history.json?nocache=' : 'history.json?nocache=') + Date.now();
+      fetch(url, {{ cache: 'no-store', credentials: 'same-origin' }})
+        .then(res => {{
+          if (res.status === 401 || res.status === 403) {{
+            const tc = document.getElementById('timeline-container');
+            if (tc) {{
+              tc.innerHTML = `<div class="rounded-2xl bg-slate-900/90 border border-indigo-500/30 p-6 text-center space-y-3">
+                <div class="text-2xl">🔐</div>
+                <div class="text-sm font-bold text-white">Anmeldung erforderlich</div>
+                <p class="text-xs text-slate-400">Bitte melde dich zuerst über das Haupt-Dashboard mit Telegram an.</p>
+                <a href="index.html" class="inline-block px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold">Zum Login</a>
+              </div>`;
+            }}
+            const ce = document.getElementById('event-counter-text');
+            if (ce) ce.innerText = 'Nicht angemeldet';
+            return null;
+          }}
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return res.json();
+        }})
         .then(data => {{
+          if (!data) return;
           initialEvents = data;
           renderEvents(initialEvents);
-          if (icon) icon.classList.remove('animate-spin');
         }})
         .catch(err => {{
-          console.warn("Konnte history.json nicht nachladen, nutze gecachte Daten:", err);
+          console.warn("Konnte Historie nicht nachladen:", err);
+        }})
+        .finally(() => {{
           if (icon) icon.classList.remove('animate-spin');
         }});
     }}
@@ -1082,14 +1101,24 @@ def generate_history_html():
     // Initial render
     initGlassSettings();
     applyTheme(getThemeMode(), false);
-    renderEvents(initialEvents);
+    if (!window.location.protocol.startsWith('http')) {{
+      renderEvents(initialEvents);
+    }}
+    refreshHistory();
   </script>
 </body>
 </html>
 """
 
-    with open(OUT_FILE, "w", encoding="utf-8") as f:
+    import os
+    import threading
+    OUT_FILE.parent.mkdir(parents=True, exist_ok=True)
+    tmp_out = OUT_FILE.with_name(f".{OUT_FILE.name}.{os.getpid()}.{threading.get_ident()}.tmp")
+    with open(tmp_out, "w", encoding="utf-8") as f:
         f.write(html)
+        f.flush()
+        os.fsync(f.fileno())
+    os.replace(tmp_out, OUT_FILE)
 
     print(f"✅ Historie-Webseite erfolgreich erstellt: {OUT_FILE}")
 

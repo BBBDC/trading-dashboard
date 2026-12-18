@@ -1,0 +1,81 @@
+//@version=6
+// STRAT_01: Regime-Donchian-20/10 (Opus Portfolio Incubator 1:1)
+// Target Timeframes: 4h (Crypto Spot BINANCE:*USDT) | 1D (Aktien/ETFs)
+// Hinweis: Crypto auf Spot-Charts nutzen (keine Perps). Aktien Yahoo vs. TradingView ADJ beachten.
+indicator("Opus STRAT_01: Regime-Donchian-20/10 [4h / 1D]", shorttitle="OPUS_S01", overlay=true, max_labels_count=500)
+
+maxHold = input.int(120, "Max Hold (Bars)", minval=10)
+showTable = input.bool(true, "Status-Tabelle anzeigen")
+
+// Indikatoren (1:1 zu opus_portfolio_incubator.py)
+sma200 = ta.sma(close, 200)
+atr14  = ta.atr(14)
+hi20   = ta.highest(high[1], 20)
+lo10   = ta.lowest(low[1], 10)
+
+trendOk  = not na(sma200) and not na(sma200[20]) and close > sma200 and sma200 > sma200[20]
+entrySig = barstate.isconfirmed and trendOk and not na(hi20) and close > hi20
+exitSig  = barstate.isconfirmed and not na(lo10) and close < lo10
+
+// Kausale Positions-Simulation (Signal Bar t -> Entry Open[t+1])
+var bool  inPos       = false
+var float activeSL    = na
+var float initSL      = na
+var int   barsHeld    = 0
+var bool  pendingExit = false
+
+bool plotEntry = false
+bool plotExit  = false
+string exitTxt = ""
+
+if inPos
+    barsHeld += 1
+    if pendingExit
+        inPos := false
+        pendingExit := false
+        activeSL := na
+        initSL := na
+        plotExit := true
+        exitTxt := "EXIT"
+    else if low <= activeSL
+        inPos := false
+        activeSL := na
+        initSL := na
+        plotExit := true
+        exitTxt := "SL"
+    else
+        if barsHeld >= maxHold
+            pendingExit := true
+        else if exitSig
+            pendingExit := true
+
+if not inPos and entrySig[1] and not na(atr14[1]) and atr14[1] > 0
+    float slCand = open - 2.0 * atr14[1]
+    if slCand > 0 and (open - slCand) / open >= 0.005
+        inPos := true
+        activeSL := slCand
+        initSL := slCand
+        barsHeld := 0
+        pendingExit := false
+        plotEntry := true
+
+plot(sma200, "SMA 200", color=color.new(color.orange, 20), linewidth=2)
+plot(hi20, "Donchian High 20", color=color.new(color.teal, 60), linewidth=1)
+plot(lo10, "Donchian Low 10", color=color.new(color.red, 60), linewidth=1)
+plot(inPos ? activeSL : na, "Stop Loss", color=color.red, style=plot.style_linebr, linewidth=2)
+
+plotshape(plotEntry, title="Long Entry", style=shape.triangleup, location=location.belowbar, color=color.green, size=size.small, text="S01")
+plotshape(plotExit, title="Exit", style=shape.triangledown, location=location.abovebar, color=color.red, size=size.small, text="X")
+
+// Timeframe-Warnung (4h = "240", 1D = "D" / "1D")
+bool tfOk = timeframe.period == "240" or timeframe.isdaily
+if showTable and barstate.islast
+    var table tbl = table.new(position.top_right, 2, 4, bgcolor=color.new(color.gray, 80), border_width=1)
+    table.cell(tbl, 0, 0, "STRAT_01", text_color=color.white, text_size=size.small)
+    table.cell(tbl, 1, 0, tfOk ? timeframe.period + " (OK)" : "WARN: 4h/1D!", text_color=tfOk ? color.lime : color.red, text_size=size.small)
+    table.cell(tbl, 0, 1, "Trend SMA200", text_color=color.silver, text_size=size.tiny)
+    table.cell(tbl, 1, 1, trendOk ? "BULL" : "WAIT", text_color=trendOk ? color.lime : color.orange, text_size=size.tiny)
+    table.cell(tbl, 0, 2, "Status", text_color=color.silver, text_size=size.tiny)
+    table.cell(tbl, 1, 2, inPos ? "OPEN (" + str.tostring(barsHeld) + "b)" : "FLAT", text_color=inPos ? color.aqua : color.gray, text_size=size.tiny)
+    table.cell(tbl, 0, 3, "Stop Loss", text_color=color.silver, text_size=size.tiny)
+    table.cell(tbl, 1, 3, inPos ? str.tostring(activeSL, format.mintick) : "–", text_color=color.red, text_size=size.tiny)
