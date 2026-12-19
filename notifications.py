@@ -603,7 +603,16 @@ def format_telegram_change_notification(changes, click_url):
             if not ev_badge:
                 ev_raw = str(c.get("evaluated_by", ""))
                 ev_raw_l = ev_raw.lower()
-                if "gemini-4-hydrogen" in ev_raw_l:
+                if "gemini-helium" in ev_raw_l:
+                    if "[high]" in ev_raw_l or "(high)" in ev_raw_l:
+                        ev_badge = "🤖 Gemini Helium (High)"
+                    elif "[medium]" in ev_raw_l or "(medium)" in ev_raw_l:
+                        ev_badge = "🤖 Gemini Helium (Med)"
+                    elif "[low]" in ev_raw_l or "(low)" in ev_raw_l:
+                        ev_badge = "⚡ Gemini Helium (Low)"
+                    else:
+                        ev_badge = "🤖 Gemini Helium"
+                elif "gemini-4-hydrogen" in ev_raw_l:
                     if "[high]" in ev_raw_l or "(high)" in ev_raw_l:
                         ev_badge = "🤖 Gemini 4 Hydrogen (High)"
                     elif "[medium]" in ev_raw_l or "(medium)" in ev_raw_l:

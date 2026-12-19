@@ -910,16 +910,16 @@
               <span id="header-engine-badge" class="hidden md:inline-flex px-2 py-0.5 rounded-full text-[10px] font-semibold bg-indigo-500/15 text-indigo-200 border border-indigo-500/30 items-center gap-1.5 shadow-sm">
                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
                 <span class="text-slate-400">KI:</span>
-                <span class="font-bold text-white">Gemini 4 Hydrogen · Google AI Pro</span>
+                <span class="font-bold text-white">Gemini Helium · Google AI Pro</span>
               </span>
-              <button id="header-quota-badge" onclick="openQuotaModal()" class="inline-flex px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/25 items-center gap-1 shadow-sm cursor-pointer transition active:scale-95 shrink-0" title="Google Gemini Pro Restvolumen & Quota-Details (Account: Google AI Pro Account)">
+              <button id="header-quota-badge" onclick="openQuotaModal()" class="inline-flex px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/25 items-center gap-1 shadow-sm cursor-pointer transition active:scale-95 shrink-0" title="Gemini Helium Restvolumen & Quota-Details direkt aus agy usage (Account: Google AI Pro Account)">
                 <span>⚡</span>
-                <span>Gemini 4: <strong class="text-emerald-400">99.8% frei</strong> (10 Req)</span>
-                <span class="hidden sm:inline text-[9px] opacity-80">· 5h-Reset in 4h 28m (11:30 CET)</span>
+                <span>Helium: <strong id="hdr-gemini-5h-rem" class="text-emerald-400">89.0% frei</strong> (<span id="hdr-gemini-req-today">10</span> Req)</span>
+                <span id="hdr-gemini-5h-reset" class="hidden sm:inline text-[9px] opacity-80">· 5h-Reset in 0h 20m (10:30 CET)</span>
               </button>
               <span id="header-trader-badge" class="inline-flex px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 items-center gap-1.5" title="TradingView Live-Feed Status">
                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                <span>⚡ TV Live: 07:01 CET</span>
+                <span>⚡ TV Live: 10:10 CET</span>
               </span>
               <button onclick="switchDashboardTab('admin')" class="hidden xl:inline-flex px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-500/10 text-amber-300 border border-amber-500/20 items-center gap-1.5 shadow-sm cursor-pointer hover:opacity-80 transition" title="24/7 System-Gesundheits- & Infrastruktur-Monitor">
                 <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
@@ -1223,7 +1223,7 @@
       
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
         
-        <!-- Top Pick Aktien/Traditionell: EURLKR (FX_IDC:EURLKR) -->
+        <!-- Top Pick Aktien/Traditionell: EURIDR (FX_IDC:EURIDR) -->
         <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-slate-900/90 via-[#0d1322] to-slate-900 border border-slate-700 p-5">
           <div class="absolute -right-12 -top-12 w-48 h-48 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
           <div class="flex items-start justify-between">
@@ -1232,20 +1232,20 @@
                 Top Opportunity · Aktien
               </span>
               <span class="text-xs font-mono text-slate-300 font-semibold">68% Score · NEUTRAL</span>
-              <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 font-semibold" title="Handlungs-Chart: 1D Lauerstellung (Warten auf Trigger)">⏱️ 1D Chart (Warten auf Trigger)</span>
+              <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 font-semibold" title="Handlungs-Chart: 4h Lauerstellung (Warten auf Trigger)">⏱️ 4h Chart (Warten auf Trigger)</span>
               <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-purple-500/15 text-purple-300 border border-purple-500/30">📐 Quantitative Engine</span>
               
             </div>
-            <span class="font-mono text-xs text-slate-400">FX_IDC:EURLKR</span>
+            <span class="font-mono text-xs text-slate-400">FX_IDC:EURIDR</span>
           </div>
 
           <div class="mt-3 flex items-baseline justify-between">
             <div>
-              <h3 class="text-2xl font-bold text-white tracking-tight">EURLKR</h3>
+              <h3 class="text-2xl font-bold text-white tracking-tight">EURIDR</h3>
               <p class="text-xs text-slate-400">Indizes / Devisen</p>
             </div>
             <div class="text-right">
-              <span class="font-mono text-2xl font-extrabold text-white">357.60 USD</span>
+              <span class="font-mono text-2xl font-extrabold text-white">19,570.00 USD</span>
               <span class="block text-xs font-mono text-slate-400">Live aus Markt-Scan</span>
             </div>
           </div>
@@ -1253,38 +1253,38 @@
           <div class="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-mono">
             <div class="p-2 rounded-lg bg-slate-800/60 border border-slate-700/60">
               <span class="text-slate-400 block text-[11px]">Setup</span>
-              <span class="text-slate-300 font-semibold truncate block">🔭 HTF Reversal Watch (1D LONG)</span>
+              <span class="text-slate-300 font-semibold truncate block">Beobachten / Lauerstellung am Support (Warten auf Trigger)</span>
             </div>
             <div class="p-2 rounded-lg bg-slate-800/60 border border-slate-700/60">
               <span class="text-slate-400 block text-[11px]">Entry Zone</span>
-              <span class="text-white font-semibold">356.51 - 356.51 $</span>
+              <span class="text-white font-semibold">19,605.00 - 19,605.00 $</span>
             </div>
             <div class="p-2 rounded-lg bg-slate-800/60 border border-slate-700/60">
               <span class="text-slate-400 block text-[11px]">Stop-Loss</span>
-              <span class="text-rose-400 font-semibold">345.81 $</span>
+              <span class="text-rose-400 font-semibold">19,016.85 $</span>
             </div>
             <div class="p-2 rounded-lg bg-slate-800/60 border border-slate-700/60">
               <span class="text-slate-400 block text-[11px]">Take-Profit 2</span>
-              <span class="text-cyan-400 font-semibold">377.90 $ (2.0 CRV)</span>
+              <span class="text-cyan-400 font-semibold">20,781.30 $ (2.0 CRV)</span>
             </div>
           </div>
 
           <p class="mt-3 text-xs text-slate-300 leading-relaxed">
-            <strong>Super-Analyst Rationale:</strong> 🔭 HTF REVERSAL WATCH (1D LONG): 1D degencoder Buy-Signal, 1D Reg. Bullische Divergenz · Abstand zur EMA233: -1.2% (Stufe-1-Alarm, Auto-Trade wartet auf EMA233/4h-Bestätigung).
+            <strong>Super-Analyst Rationale:</strong> Unterstützungszone erreicht: Der Kurs sitzt in einer validen Zone, wartet jedoch auf einen bestätigenden Reversal-Trigger (Trigger-Sperre aktiv, Score auf 68% gedeckelt).
           </p>
 
           <div class="mt-4 flex items-center justify-between pt-3 border-t border-slate-800/80">
-            <button onclick="openDetailModal('FX_IDC:EURLKR')" class="text-xs font-semibold text-rose-400 hover:text-rose-300 flex items-center gap-1 transition cursor-pointer">
+            <button onclick="openDetailModal('FX_IDC:EURIDR')" class="text-xs font-semibold text-rose-400 hover:text-rose-300 flex items-center gap-1 transition cursor-pointer">
               Multi-Timeframe Details →
             </button>
-            <a href="https://www.tradingview.com/chart/?symbol=FX_IDC:EURLKR" target="_blank" class="text-xs text-slate-400 hover:text-white transition flex items-center gap-1">
+            <a href="https://www.tradingview.com/chart/?symbol=FX_IDC:EURIDR" target="_blank" class="text-xs text-slate-400 hover:text-white transition flex items-center gap-1">
               TradingView Chart ↗
             </a>
           </div>
         </div>
         
         
-        <!-- Top Crypto Opportunity: DAIEUR (KRAKEN:DAIEUR) -->
+        <!-- Top Crypto Opportunity: SWAPUSD (POLONIEX:SWAPUSD) -->
         <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-indigo-950/40 via-slate-900/90 to-slate-900 border border-indigo-500/30 p-5">
           <div class="absolute -right-12 -top-12 w-48 h-48 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none"></div>
           <div class="flex items-start justify-between">
@@ -1297,48 +1297,48 @@
               <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-purple-500/15 text-purple-300 border border-purple-500/30">📐 Quantitative Engine</span>
               
             </div>
-            <span class="font-mono text-xs text-slate-400">KRAKEN:DAIEUR</span>
+            <span class="font-mono text-xs text-slate-400">POLONIEX:SWAPUSD</span>
           </div>
 
           <div class="mt-3 flex items-baseline justify-between">
             <div>
-              <h3 class="text-2xl font-bold text-white tracking-tight">DAIEUR</h3>
+              <h3 class="text-2xl font-bold text-white tracking-tight">SWAPUSD</h3>
               <p class="text-xs text-slate-400">Crypto · 24/7 Krypto</p>
             </div>
             <div class="text-right">
-              <span class="font-mono text-2xl font-extrabold text-white">0.93 USD</span>
-              <span class="block text-xs font-mono text-slate-400">BULLISH (1D)</span>
+              <span class="font-mono text-2xl font-extrabold text-white">0.03 USD</span>
+              <span class="block text-xs font-mono text-slate-400">BEARISH (1D)</span>
             </div>
           </div>
 
           <div class="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-mono">
             <div class="p-2 rounded-lg bg-slate-800/60 border border-slate-700/60">
               <span class="text-slate-400 block text-[11px]">Setup</span>
-              <span class="text-indigo-300 font-semibold truncate block">🔭 HTF Reversal Watch (3D SHORT)</span>
+              <span class="text-indigo-300 font-semibold truncate block">Beobachten / Lauerstellung am Support (Warten auf Trigger)</span>
             </div>
             <div class="p-2 rounded-lg bg-slate-800/60 border border-slate-700/60">
               <span class="text-slate-400 block text-[11px]">Entry / Trigger</span>
-              <span class="text-white font-semibold">0.93 - 0.93 $</span>
+              <span class="text-white font-semibold">0.03 - 0.03 $</span>
             </div>
             <div class="p-2 rounded-lg bg-slate-800/60 border border-slate-700/60">
               <span class="text-slate-400 block text-[11px]">Stop-Loss</span>
-              <span class="text-rose-400 font-semibold">0.90 $</span>
+              <span class="text-rose-400 font-semibold">0.03 $</span>
             </div>
             <div class="p-2 rounded-lg bg-slate-800/60 border border-slate-700/60">
               <span class="text-slate-400 block text-[11px]">Take-Profit 2</span>
-              <span class="text-cyan-400 font-semibold">0.99 $ (2.0 CRV)</span>
+              <span class="text-cyan-400 font-semibold">0.03 $ (2.0 CRV)</span>
             </div>
           </div>
 
           <p class="mt-3 text-xs text-slate-300 leading-relaxed">
-            <strong>Super-Analyst Rationale:</strong> 🔭 HTF REVERSAL WATCH (3D SHORT): 3D degencoder Sell-Signal, 3D Reg. Bärische Divergenz · Abstand zur EMA233: +3.5% (Stufe-1-Alarm, Auto-Trade wartet auf EMA233/4h-Bestätigung).
+            <strong>Super-Analyst Rationale:</strong> Unterstützungszone erreicht: Der Kurs sitzt in einer validen Zone, wartet jedoch auf einen bestätigenden Reversal-Trigger (Trigger-Sperre aktiv, Score auf 68% gedeckelt).
           </p>
 
           <div class="mt-4 flex items-center justify-between pt-3 border-t border-slate-800/80">
-            <button onclick="openDetailModal('KRAKEN:DAIEUR')" class="text-xs font-semibold text-indigo-400 hover:text-indigo-300 flex items-center gap-1 transition cursor-pointer">
+            <button onclick="openDetailModal('POLONIEX:SWAPUSD')" class="text-xs font-semibold text-indigo-400 hover:text-indigo-300 flex items-center gap-1 transition cursor-pointer">
               Multi-Timeframe Details →
             </button>
-            <a href="https://www.tradingview.com/chart/?symbol=KRAKEN:DAIEUR" target="_blank" class="text-xs text-slate-400 hover:text-white transition flex items-center gap-1">
+            <a href="https://www.tradingview.com/chart/?symbol=POLONIEX:SWAPUSD" target="_blank" class="text-xs text-slate-400 hover:text-white transition flex items-center gap-1">
               TradingView Chart ↗
             </a>
           </div>
@@ -1689,12 +1689,12 @@
                 <h3 class="font-bold text-white text-base group-hover:text-sky-300 transition">KI-Routing & Kaskaden-Status</h3>
                 <span class="px-2 py-0.5 rounded text-[10px] font-bold font-mono bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">🟢 ROUTING: GOOGLE AI PRO AKTIV</span>
               </div>
-              <p class="text-xs text-slate-400">Automatische 3-Stufen Kaskade (Smart Funnel): 1. gemini-4-hydrogen (High Effort) &bull; 2. Failover Low-Retry &bull; 3. SMC Math-Core</p>
+              <p class="text-xs text-slate-400">Automatische 3-Stufen Kaskade (Smart Funnel): 1. gemini-helium (High Effort) &bull; 2. Failover Medium-Retry &bull; 3. SMC Math-Core</p>
             </div>
           </div>
           <div class="flex items-center gap-3 self-start sm:self-auto">
             <span class="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold bg-sky-500/20 text-sky-300 border border-sky-500/30">
-              Aktive Engine: Google AI Pro CLI (Google AI Pro Account · gemini-4-hydrogen High)
+              Aktive Engine: Google AI Pro CLI (Google AI Pro Account · gemini-helium High)
             </span>
             <span id="admin-acc-routing-arrow" class="text-xs font-mono text-slate-400 group-hover:text-white transition">▼</span>
           </div>
@@ -1705,12 +1705,12 @@
             <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800">
               <span class="text-[10px] text-slate-400 block uppercase">1. Primär (Stufe 1)</span>
               <span class="font-bold text-base text-emerald-400">Google AI Pro</span>
-              <span class="block text-[10px] text-slate-400 mt-0.5">gemini-4-hydrogen (High) &bull; Smart Funnel (Top 20)</span>
+              <span class="block text-[10px] text-slate-400 mt-0.5">gemini-helium (High) &bull; Smart Funnel (Top 20)</span>
             </div>
             <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800">
               <span class="text-[10px] text-slate-400 block uppercase">2. Failover (Stufe 2)</span>
               <span class="font-bold text-base text-indigo-300">Pro-CLI Retry</span>
-              <span class="block text-[10px] text-slate-400 mt-0.5">gemini-4-hydrogen (Low) &bull; Sofort-Failover</span>
+              <span class="block text-[10px] text-slate-400 mt-0.5">gemini-helium (Medium) &bull; Sofort-Failover</span>
             </div>
             <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800">
               <span class="text-[10px] text-slate-400 block uppercase">3. Safety Net (Stufe 3)</span>
@@ -1722,7 +1722,7 @@
           <div class="p-3 rounded-xl bg-slate-950/60 border border-slate-800/80 text-xs text-slate-300 flex items-center justify-between">
             <span class="flex items-center gap-2">
               <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-              <span><b>Health-Check Status:</b> Google AI Pro CLI aktiv & einsatzbereit (gemini-4-hydrogen High)</span>
+              <span><b>Health-Check Status:</b> Google AI Pro CLI aktiv & einsatzbereit (gemini-helium High)</span>
             </span>
             <span class="text-[10px] text-slate-500 font-mono">Dynamischer Schutz</span>
           </div>
@@ -1747,7 +1747,7 @@
           </div>
           <div class="flex items-center gap-3 self-start sm:self-auto">
             <span class="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold bg-teal-500/20 text-teal-300 border border-teal-500/30">
-              Gespart heute: 1582 Calls
+              Gespart heute: 1563 Calls
             </span>
             <span id="admin-acc-tv-mcp-arrow" class="text-xs font-mono text-slate-400 group-hover:text-white transition">▼</span>
           </div>
@@ -1757,28 +1757,28 @@
           <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 text-xs font-mono">
             <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800">
               <span class="text-[10px] text-slate-400 block uppercase">MCP-Calls heute</span>
-              <span class="font-bold text-base text-white">56</span>
-              <span class="block text-[10px] text-slate-400 mt-0.5">WL: 2 &bull; OHLCV: 54 &bull; Batch: 0</span>
+              <span class="font-bold text-base text-white">49</span>
+              <span class="block text-[10px] text-slate-400 mt-0.5">WL: 2 &bull; OHLCV: 47 &bull; Batch: 0</span>
             </div>
             <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800">
               <span class="text-[10px] text-slate-400 block uppercase">Yahoo / Binance gespart</span>
-              <span class="font-bold text-base text-emerald-400">81</span>
+              <span class="font-bold text-base text-emerald-400">126</span>
               <span class="block text-[10px] text-slate-400 mt-0.5">0 MCP-Quota verbraucht</span>
             </div>
             <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800">
               <span class="text-[10px] text-slate-400 block uppercase">Cache / Aggreg. gespart</span>
-              <span class="font-bold text-base text-teal-300">1467</span>
-              <span class="block text-[10px] text-slate-400 mt-0.5">DEX &uuml;bersprungen: 34</span>
+              <span class="font-bold text-base text-teal-300">1384</span>
+              <span class="block text-[10px] text-slate-400 mt-0.5">DEX &uuml;bersprungen: 53</span>
             </div>
             <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800">
               <span class="text-[10px] text-slate-400 block uppercase">Tages-Reset</span>
               <span class="font-bold text-base text-sky-300">00:02 UTC (01:02 CET)</span>
-              <span class="block text-[10px] text-slate-400 mt-0.5">Letzter Call: 2026-12-18 06:01:17 UTC</span>
+              <span class="block text-[10px] text-slate-400 mt-0.5">Letzter Call: 2026-12-19 06:00:06 UTC</span>
             </div>
           </div>
 
           <div class="p-3 rounded-xl bg-slate-950/60 border border-slate-800/80 text-xs text-slate-300 flex items-center justify-between gap-2">
-            <span class="truncate">Optimiertes Routing aktiv: US/EU/Tradegate/FX/Rohstoffe via Yahoo, Krypto via Binance</span>
+            <span class="truncate">tool_pre_invoke blocked by plugin ToolQuotaPlugin: TOOL_QUOTA_EXCEEDED - Tool call quota exceeded (You’ve reached your daily usage limit, and a 10-minute MCP cooldown has been enabled. Increase your usage limits to 50 calls per minute and 5</span>
             <span class="text-[10px] text-slate-500 font-mono shrink-0">tv_mcp_state.json</span>
           </div>
         </div>
@@ -1809,7 +1809,7 @@
         </div>
 
         <div id="admin-acc-triad-quota-body" class="space-y-4">
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             
             <!-- Claude Opus 5.5 Kachel -->
             <div class="p-4 rounded-xl bg-slate-950/80 border border-purple-500/30 space-y-3">
@@ -1839,6 +1839,37 @@
               <div class="flex items-center justify-between text-[11px] font-mono text-slate-400 pt-1 border-t border-slate-800/80">
                 <span>Reset: <strong id="triad-claude-reset" class="text-purple-300">Standby (bereit)</strong></span>
                 <span>Woche: <strong id="triad-claude-week" class="text-slate-300">15% (Dec 22, 5am (Europe/Berlin))</strong></span>
+              </div>
+            </div>
+
+            <!-- Antigravity Claude/GPT Pool (agy usage) -->
+            <div class="p-4 rounded-xl bg-slate-950/80 border border-teal-500/30 space-y-3">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span class="text-lg">🧠</span>
+                  <div>
+                    <h4 class="font-bold text-sm text-teal-200">Antigravity Claude / GPT</h4>
+                    <span class="text-[10px] text-slate-400">Natives Quota aus agy usage</span>
+                  </div>
+                </div>
+                <span id="triad-ag-claude-badge" class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                  LIVE
+                </span>
+              </div>
+
+              <div class="space-y-1">
+                <div class="flex justify-between text-xs font-mono">
+                  <span class="text-slate-400">Wochen-Limit frei:</span>
+                  <span id="triad-ag-claude-week-text" class="font-bold text-teal-400">50.0% frei (50.0% genutzt)</span>
+                </div>
+                <div class="w-full bg-slate-800 rounded-full h-2.5 overflow-hidden">
+                  <div id="triad-ag-claude-bar" class="h-2.5 rounded-full bg-teal-500 transition-all duration-500" style="width: 50.0%"></div>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between text-[11px] font-mono text-slate-400 pt-1 border-t border-slate-800/80">
+                <span>5h frei: <strong id="triad-ag-claude-5h" class="text-teal-300">100.0%</strong></span>
+                <span>Reset: <strong id="triad-ag-claude-reset" class="text-slate-300">in 12h 19m (22:29 CET)</strong></span>
               </div>
             </div>
 
@@ -1900,12 +1931,12 @@
                 <h3 class="font-bold text-white text-base group-hover:text-indigo-300 transition">Google AI Pro (Google AI Pro Account)</h3>
                 <span class="px-2 py-0.5 rounded text-[10px] font-bold font-mono bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">STUFE 1: PRIMÄR-ROUTING (100% TRADING)</span>
               </div>
-              <p class="text-xs text-slate-400">Google AI Pro (Paid) &bull; gemini-4-hydrogen (High Effort) &bull; Smart Funnel &amp; Native Google 5h-Limits</p>
+              <p class="text-xs text-slate-400">Google AI Pro (Paid) &bull; gemini-helium (High Effort) &bull; Smart Funnel &amp; <span id="gem-pro-source-badge" class="px-1.5 py-0.5 rounded text-[10px] font-mono bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">agy usage (Live)</span></p>
             </div>
           </div>
           <div class="flex items-center gap-3 self-start sm:self-auto">
             <span class="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
-              gemini-4-hydrogen (Google AI Pro High)
+              gemini-helium (Google AI Pro High)
             </span>
             <span id="admin-acc-pro-arrow" class="text-xs font-mono text-slate-400 group-hover:text-white transition">▼</span>
           </div>
@@ -1914,54 +1945,54 @@
         <div id="admin-acc-pro-body" class="space-y-4">
           <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs font-mono">
             <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800">
-              <span class="text-[10px] text-slate-400 block uppercase">5h Rolling Limit (Google)</span>
-              <span class="font-bold text-base text-emerald-400">99.8% frei</span>
-              <span class="block text-[10px] text-slate-500 mt-0.5">0.2% verbraucht</span>
+              <span class="text-[10px] text-slate-400 block uppercase">5h Rolling Limit (agy usage)</span>
+              <span id="gem-pro-5h-rem" class="font-bold text-base text-emerald-400">89.0% frei</span>
+              <span id="gem-pro-5h-used" class="block text-[10px] text-slate-500 mt-0.5">11.0% verbraucht</span>
             </div>
             <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800">
               <span class="text-[10px] text-slate-400 block uppercase">5h Reset-Zeitfenster</span>
-              <span class="font-bold text-base text-indigo-300">in 4h 28m (11:30 CET)</span>
-              <span class="block text-[10px] text-slate-500 mt-0.5">Google Cloud Original-Zyklus</span>
+              <span id="gem-pro-5h-reset" class="font-bold text-base text-indigo-300">in 0h 20m (10:30 CET)</span>
+              <span id="gem-pro-updated-at" class="block text-[10px] text-slate-500 mt-0.5">Stand: 19.12.2026 10:10:14 CET</span>
             </div>
             <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800">
               <span class="text-[10px] text-slate-400 block uppercase">Anfragen Heute</span>
-              <span class="font-bold text-base text-emerald-400">10 Requests</span>
-              <span class="block text-[10px] text-slate-500 mt-0.5">Keine 50er Drosselung aktiv</span>
+              <span id="gem-pro-req-today" class="font-bold text-base text-emerald-400">10 Requests</span>
+              <span class="block text-[10px] text-slate-500 mt-0.5">Lokaler Batch-Zähler (kein Schätzwert)</span>
             </div>
             <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800">
-              <span class="text-[10px] text-slate-400 block uppercase">7-Tage Wochen-Limit</span>
-              <span class="font-bold text-base text-indigo-400">87.3% frei</span>
-              <span class="block text-[10px] text-slate-500 mt-0.5">12.7% genutzt · 922 Req · in 6d 0h (24.12. 08:00 CET)</span>
+              <span class="text-[10px] text-slate-400 block uppercase">7-Tage Wochen-Limit (agy usage)</span>
+              <span id="gem-pro-week-rem" class="font-bold text-base text-amber-400">29.0% frei</span>
+              <span id="gem-pro-week-used-meta" class="block text-[10px] text-slate-500 mt-0.5">71.0% genutzt · 916 Req · in 12h 45m (22:55 CET)</span>
             </div>
           </div>
 
           <div class="space-y-1.5">
             <div class="flex items-center justify-between text-[11px] font-mono">
-              <span class="text-slate-400">Verfügbares 5h-Restvolumen (Google CodeAssist):</span>
-              <span class="font-bold text-emerald-400">99.8% frei</span>
+              <span class="text-slate-400">Verfügbares 5h-Restvolumen (agy usage · Gemini Models):</span>
+              <span id="gem-pro-5h-bar-label" class="font-bold text-emerald-400">89.0% frei</span>
             </div>
             <div class="w-full bg-slate-800 rounded-full h-2 overflow-hidden">
-              <div class="h-2 rounded-full bg-emerald-500" style="width: 99.8%"></div>
+              <div id="gem-pro-5h-bar" class="h-2 rounded-full bg-emerald-500 transition-all duration-500" style="width: 89.0%"></div>
             </div>
           </div>
 
           <div class="space-y-1.5">
             <div class="flex items-center justify-between text-[11px] font-mono">
-              <span class="text-slate-400">7-Tage Wochen-Limit (Google AI Pro · Pace 0.93x):</span>
-              <span class="font-bold text-indigo-400">87.3% frei (Core: high · Scan: high)</span>
+              <span id="gem-pro-week-bar-title" class="text-slate-400">7-Tage Wochen-Limit (agy usage · Pace 0.77x):</span>
+              <span id="gem-pro-week-bar-label" class="font-bold text-amber-400">29.0% frei (Core: high · Scan: medium)</span>
             </div>
             <div class="w-full bg-slate-800 rounded-full h-2 overflow-hidden">
-              <div class="h-2 rounded-full bg-indigo-500" style="width: 87.3%"></div>
+              <div id="gem-pro-week-bar" class="h-2 rounded-full bg-amber-500 transition-all duration-500" style="width: 29.0%"></div>
             </div>
           </div>
 
-          <!-- 📊 Gemini 4 Hydrogen: Zuverlässigkeits- & Ausfall-Monitor -->
+          <!-- 📊 Gemini Helium: Zuverlässigkeits- & Ausfall-Monitor -->
           <div class="mt-4 pt-4 border-t border-slate-800/80 space-y-3">
             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
               <div class="flex items-center gap-2">
                 <span class="text-lg">📊</span>
                 <div>
-                  <h4 class="font-bold text-sm text-sky-200">Gemini 4 Hydrogen · 24h Zuverlässigkeit & Ausfall-Monitor</h4>
+                  <h4 class="font-bold text-sm text-sky-200">Gemini Helium · 24h Zuverlässigkeit & Ausfall-Monitor</h4>
                   <span class="text-[10px] text-slate-400">Echtzeit-Tracking von Google AI Pro Latenzen, Timeouts und Kaskaden-Failover</span>
                 </div>
               </div>
@@ -2016,57 +2047,57 @@
                   <tbody id="gemini-perf-table-body">
                     
         <tr class="border-b border-slate-800/60 hover:bg-slate-800/30 transition text-xs font-mono">
-          <td class="py-2 px-2 text-slate-300 font-bold whitespace-nowrap">07:01 CET</td>
-          <td class="py-2 px-2 text-slate-300 truncate max-w-[170px]" title="TRADEGATE:D2MN">TRADEGATE:D2MN</td>
-          <td class="py-2 px-2 text-emerald-400 font-bold whitespace-nowrap">21.7s</td>
+          <td class="py-2 px-2 text-slate-300 font-bold whitespace-nowrap">09:32 CET</td>
+          <td class="py-2 px-2 text-slate-300 truncate max-w-[170px]" title="CRYPTOCAP:BTC.D">CRYPTOCAP:BTC.D</td>
+          <td class="py-2 px-2 text-emerald-400 font-bold whitespace-nowrap">11.3s</td>
+          <td class="py-2 px-2 whitespace-nowrap"><span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">● SUCCESS</span></td>
+          <td class="py-2 px-2 text-[11px] text-indigo-300 font-sans truncate max-w-[220px]" title="Direkt (Stufe 1 Pro)">Direkt (Stufe 1 Pro)</td>
+        </tr>
+        
+        <tr class="border-b border-slate-800/60 hover:bg-slate-800/30 transition text-xs font-mono">
+          <td class="py-2 px-2 text-slate-300 font-bold whitespace-nowrap">09:32 CET</td>
+          <td class="py-2 px-2 text-slate-300 truncate max-w-[170px]" title="BINANCE:TRXUSDT">BINANCE:TRXUSDT</td>
+          <td class="py-2 px-2 text-emerald-400 font-bold whitespace-nowrap">17.8s</td>
+          <td class="py-2 px-2 whitespace-nowrap"><span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">● SUCCESS</span></td>
+          <td class="py-2 px-2 text-[11px] text-indigo-300 font-sans truncate max-w-[220px]" title="Direkt (Stufe 1 Pro)">Direkt (Stufe 1 Pro)</td>
+        </tr>
+        
+        <tr class="border-b border-slate-800/60 hover:bg-slate-800/30 transition text-xs font-mono">
+          <td class="py-2 px-2 text-slate-300 font-bold whitespace-nowrap">09:31 CET</td>
+          <td class="py-2 px-2 text-slate-300 truncate max-w-[170px]" title="COINBASE:BCHUSD, COINBASE:LTCUSD">COINBASE:BCHUSD, COINBASE:LTCUSD</td>
+          <td class="py-2 px-2 text-emerald-400 font-bold whitespace-nowrap">32.4s</td>
+          <td class="py-2 px-2 whitespace-nowrap"><span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">● SUCCESS</span></td>
+          <td class="py-2 px-2 text-[11px] text-indigo-300 font-sans truncate max-w-[220px]" title="Direkt (Stufe 1 Pro)">Direkt (Stufe 1 Pro)</td>
+        </tr>
+        
+        <tr class="border-b border-slate-800/60 hover:bg-slate-800/30 transition text-xs font-mono">
+          <td class="py-2 px-2 text-slate-300 font-bold whitespace-nowrap">09:31 CET</td>
+          <td class="py-2 px-2 text-slate-300 truncate max-w-[170px]" title="BINANCE:GMXUSDT, COINBASE:EOSUSD">BINANCE:GMXUSDT, COINBASE:EOSUSD</td>
+          <td class="py-2 px-2 text-emerald-400 font-bold whitespace-nowrap">33.0s</td>
           <td class="py-2 px-2 whitespace-nowrap"><span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">● SUCCESS</span></td>
           <td class="py-2 px-2 text-[11px] text-indigo-300 font-sans truncate max-w-[220px]" title="Direkt (Stufe 1 Pro)">Direkt (Stufe 1 Pro)</td>
         </tr>
         
         <tr class="border-b border-slate-800/60 hover:bg-slate-800/30 transition text-xs font-mono">
           <td class="py-2 px-2 text-slate-300 font-bold whitespace-nowrap">05:31 CET</td>
-          <td class="py-2 px-2 text-slate-300 truncate max-w-[170px]" title="TVC:DXY, COINBASE:ETHBTC">TVC:DXY, COINBASE:ETHBTC</td>
-          <td class="py-2 px-2 text-emerald-400 font-bold whitespace-nowrap">25.3s</td>
+          <td class="py-2 px-2 text-slate-300 truncate max-w-[170px]" title="CRYPTOCAP:BTC.D, COINBASE:ETHBTC">CRYPTOCAP:BTC.D, COINBASE:ETHBTC</td>
+          <td class="py-2 px-2 text-emerald-400 font-bold whitespace-nowrap">29.3s</td>
           <td class="py-2 px-2 whitespace-nowrap"><span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">● SUCCESS</span></td>
           <td class="py-2 px-2 text-[11px] text-indigo-300 font-sans truncate max-w-[220px]" title="Direkt (Stufe 1 Pro)">Direkt (Stufe 1 Pro)</td>
         </tr>
         
         <tr class="border-b border-slate-800/60 hover:bg-slate-800/30 transition text-xs font-mono">
           <td class="py-2 px-2 text-slate-300 font-bold whitespace-nowrap">05:31 CET</td>
-          <td class="py-2 px-2 text-slate-300 truncate max-w-[170px]" title="KRAKEN:EWTUSD, BINANCE:BATUSD">KRAKEN:EWTUSD, BINANCE:BATUSD</td>
-          <td class="py-2 px-2 text-emerald-400 font-bold whitespace-nowrap">19.6s</td>
+          <td class="py-2 px-2 text-slate-300 truncate max-w-[170px]" title="KRAKEN:KSMUSD, BINANCE:TRXUSDT">KRAKEN:KSMUSD, BINANCE:TRXUSDT</td>
+          <td class="py-2 px-2 text-emerald-400 font-bold whitespace-nowrap">29.0s</td>
           <td class="py-2 px-2 whitespace-nowrap"><span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">● SUCCESS</span></td>
           <td class="py-2 px-2 text-[11px] text-indigo-300 font-sans truncate max-w-[220px]" title="Direkt (Stufe 1 Pro)">Direkt (Stufe 1 Pro)</td>
         </tr>
         
         <tr class="border-b border-slate-800/60 hover:bg-slate-800/30 transition text-xs font-mono">
-          <td class="py-2 px-2 text-slate-300 font-bold whitespace-nowrap">05:31 CET</td>
-          <td class="py-2 px-2 text-slate-300 truncate max-w-[170px]" title="FX:USDCHF, BINANCE:TRXUSDT">FX:USDCHF, BINANCE:TRXUSDT</td>
-          <td class="py-2 px-2 text-emerald-400 font-bold whitespace-nowrap">24.8s</td>
-          <td class="py-2 px-2 whitespace-nowrap"><span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">● SUCCESS</span></td>
-          <td class="py-2 px-2 text-[11px] text-indigo-300 font-sans truncate max-w-[220px]" title="Direkt (Stufe 1 Pro)">Direkt (Stufe 1 Pro)</td>
-        </tr>
-        
-        <tr class="border-b border-slate-800/60 hover:bg-slate-800/30 transition text-xs font-mono">
-          <td class="py-2 px-2 text-slate-300 font-bold whitespace-nowrap">01:33 CET</td>
-          <td class="py-2 px-2 text-slate-300 truncate max-w-[170px]" title="CRYPTOCAP:BTC.D, FX:USDJPY">CRYPTOCAP:BTC.D, FX:USDJPY</td>
-          <td class="py-2 px-2 text-emerald-400 font-bold whitespace-nowrap">35.8s</td>
-          <td class="py-2 px-2 whitespace-nowrap"><span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">● SUCCESS</span></td>
-          <td class="py-2 px-2 text-[11px] text-indigo-300 font-sans truncate max-w-[220px]" title="Direkt (Stufe 1 Pro)">Direkt (Stufe 1 Pro)</td>
-        </tr>
-        
-        <tr class="border-b border-slate-800/60 hover:bg-slate-800/30 transition text-xs font-mono">
-          <td class="py-2 px-2 text-slate-300 font-bold whitespace-nowrap">01:33 CET</td>
-          <td class="py-2 px-2 text-slate-300 truncate max-w-[170px]" title="COINBASE:ETHBTC, COINBASE:ETHUSD">COINBASE:ETHBTC, COINBASE:ETHUSD</td>
-          <td class="py-2 px-2 text-emerald-400 font-bold whitespace-nowrap">31.9s</td>
-          <td class="py-2 px-2 whitespace-nowrap"><span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">● SUCCESS</span></td>
-          <td class="py-2 px-2 text-[11px] text-indigo-300 font-sans truncate max-w-[220px]" title="Direkt (Stufe 1 Pro)">Direkt (Stufe 1 Pro)</td>
-        </tr>
-        
-        <tr class="border-b border-slate-800/60 hover:bg-slate-800/30 transition text-xs font-mono">
-          <td class="py-2 px-2 text-slate-300 font-bold whitespace-nowrap">01:32 CET</td>
-          <td class="py-2 px-2 text-slate-300 truncate max-w-[170px]" title="KRAKEN:KSMUSD">KRAKEN:KSMUSD</td>
-          <td class="py-2 px-2 text-emerald-400 font-bold whitespace-nowrap">23.9s</td>
+          <td class="py-2 px-2 text-slate-300 font-bold whitespace-nowrap">05:30 CET</td>
+          <td class="py-2 px-2 text-slate-300 truncate max-w-[170px]" title="COINBASE:EOSUSD, BINANCE:GMXUSDT">COINBASE:EOSUSD, BINANCE:GMXUSDT</td>
+          <td class="py-2 px-2 text-emerald-400 font-bold whitespace-nowrap">27.2s</td>
           <td class="py-2 px-2 whitespace-nowrap"><span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">● SUCCESS</span></td>
           <td class="py-2 px-2 text-[11px] text-indigo-300 font-sans truncate max-w-[220px]" title="Direkt (Stufe 1 Pro)">Direkt (Stufe 1 Pro)</td>
         </tr>
@@ -2081,7 +2112,7 @@
             <span class="text-sm">🛡️</span>
             <div class="leading-relaxed text-[11px]">
               <strong class="text-indigo-300">Dauerhaft als Primärstufe verankert:</strong>
-              Alle qualifizierten Smart-Funnel-Analysen laufen prioritär über das Google AI Pro Jahreskonto <code>Google AI Pro Account</code> mit <code>gemini-4-hydrogen (High Effort)</code> (Top 20 auf High, Overflow bis 36 auf Low, automatische 5h-Quota-Drosselung).
+              Alle qualifizierten Smart-Funnel-Analysen laufen prioritär über das Google AI Pro Jahreskonto <code>Google AI Pro Account</code> mit <code>gemini-helium (High Effort)</code> (Top 20 auf High, Overflow bis 36 auf Medium, automatische 5h-Quota-Drosselung).
               Deep-Dive Detailrecherchen werden auf <code>gemini-4-neon (Medium Effort)</code> ausgeführt.
             </div>
           </div>
@@ -2099,7 +2130,7 @@
                 <h3 class="font-bold text-white text-base group-hover:text-indigo-300 transition">Google AI Pro &amp; Triade Modell-Architektur</h3>
                 <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">DUALE QUOTA-POOLS &amp; EFFORT-STUFEN</span>
               </div>
-              <p class="text-xs text-slate-400">Dedizierte Compute-Pools: Gemini 4 Compute Pool &bull; Antigravity Claude 5.5 Pool &bull; Grok 4.7 News</p>
+              <p class="text-xs text-slate-400">Dedizierte Compute-Pools: Gemini Helium Compute Pool &bull; Antigravity Claude 5.5 Pool &bull; Grok 4.7 News</p>
             </div>
           </div>
           <div class="flex items-center gap-3 self-start sm:self-auto">
@@ -2113,16 +2144,16 @@
         <div id="admin-acc-quota-body" class="space-y-4">
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-mono">
             <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 space-y-1">
-              <span class="text-[10px] text-slate-400 block uppercase">1. Gemini 4 Compute Pool</span>
-              <span class="font-bold text-sm text-emerald-400">gemini-4-hydrogen (High)</span>
+              <span class="text-[10px] text-slate-400 block uppercase">1. Gemini Helium Compute Pool</span>
+              <span class="font-bold text-sm text-emerald-400">gemini-helium (High)</span>
               <span class="block text-[10px] text-slate-400">Smart Funnel (Top 20 &bull; High) &bull; gemini-4-neon (Medium) Deep-Dives</span>
-              <span class="block text-[10px] text-emerald-500 font-semibold">99.8% frei (5h-Fenster)</span>
+              <span id="arch-gemini-5h-rem" class="block text-[10px] text-emerald-500 font-semibold">5h: 89.0% frei &bull; Woche: 29.0% frei</span>
             </div>
             <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 space-y-1">
               <span class="text-[10px] text-slate-400 block uppercase">2. Claude 5.5 Rate Pool</span>
               <span class="font-bold text-sm text-purple-300">claude-sonnet-5-5 (Med)</span>
               <span class="block text-[10px] text-slate-400">Chat &amp; Dev &bull; claude-opus-5-5 für tiefgreifende Architektur</span>
-              <span class="block text-[10px] text-purple-400 font-semibold">Separater Rate-Limit Topf</span>
+              <span id="arch-ag-claude-status" class="block text-[10px] text-teal-400 font-semibold">AG Pool: Woche 50.0% frei &bull; 5h 100.0% frei</span>
             </div>
             <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 space-y-1">
               <span class="text-[10px] text-slate-400 block uppercase">3. Grok &amp; Lokal Core</span>
@@ -2137,8 +2168,8 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] font-mono">
               <div class="p-2.5 rounded-lg bg-slate-900/80 border border-slate-800/80">
                 <span class="text-emerald-400 font-bold block">⚡ 24/7 Trading Batch-Scans:</span>
-                <span class="text-slate-300">Modell: <code>gemini-4-hydrogen</code> | Effort: <code>high</code> (Auto-Drosselung)</span>
-                <span class="block text-slate-500 text-[10px] mt-0.5">Smart Funnel alle 30 Min (Top 20 High, Overflow Low)</span>
+                <span class="text-slate-300">Modell: <code>gemini-helium</code> | Effort: <code>high</code> (Auto-Drosselung)</span>
+                <span class="block text-slate-500 text-[10px] mt-0.5">Smart Funnel alle 30 Min (Top 20 High, Overflow Medium)</span>
               </div>
               <div class="p-2.5 rounded-lg bg-slate-900/80 border border-slate-800/80">
                 <span class="text-sky-400 font-bold block">🔬 Deep-Dive &amp; Post-Mortem:</span>
@@ -2277,7 +2308,7 @@
               <div>
                 <div class="flex items-center gap-2">
                   <span class="text-xs font-bold text-slate-100">KI-Trade-Gedächtnis & Selbstverbesserungs-Hub</span>
-                  <span class="px-2 py-0.5 rounded-full text-[9px] font-mono font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">Gemini 4 Pro Engine</span>
+                  <span class="px-2 py-0.5 rounded-full text-[9px] font-mono font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">Gemini Helium Pro Engine</span>
                 </div>
                 <span class="block text-[10px] text-slate-400 mt-0.5" id="memory-status-summary">Lade Erfahrungsspeicher...</span>
               </div>
@@ -4691,6 +4722,124 @@
             const gStatus = document.getElementById('triad-grok-status');
             if (gStatus) gStatus.innerText = q.grok.expires_at_str || 'OAuth 2.0 (Dauerhaft aktiv)';
           }
+          // Gemini Helium & Antigravity Claude/GPT (exakte Werte aus agy usage, keine Schätzungen)
+          if (q.gemini) {
+            const g = q.gemini;
+            const rem5 = g.five_hour_remaining_pct;
+            const used5 = g.five_hour_used_pct;
+            const remW = g.weekly_remaining_pct;
+            const usedW = g.weekly_used_pct;
+            const fmtPct = v => (v === null || v === undefined) ? '–' : `${Number(v).toFixed(1)}%`;
+            const pctCls = v => (v === null || v === undefined) ? 'text-slate-400' : (v <= 15 ? 'text-rose-400' : (v <= 40 ? 'text-amber-400' : 'text-emerald-400'));
+            const barCls = (v, defCls) => (v === null || v === undefined) ? 'bg-slate-600' : (v <= 15 ? 'bg-rose-500' : (v <= 40 ? 'bg-amber-500' : defCls));
+            const barW = v => (v === null || v === undefined) ? 0 : Math.min(100, Math.max(0, Number(v)));
+
+            const srcBadge = document.getElementById('gem-pro-source-badge');
+            if (srcBadge) {
+              srcBadge.innerText = g.source || 'agy usage';
+              srcBadge.className = 'px-1.5 py-0.5 rounded text-[10px] font-mono ' + (g.is_live ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30' : 'bg-amber-500/15 text-amber-300 border border-amber-500/30');
+            }
+            const updEl = document.getElementById('gem-pro-updated-at');
+            if (updEl) updEl.innerText = 'Stand: ' + (g.fetched_at_str || '–');
+
+            const hRem = document.getElementById('hdr-gemini-5h-rem');
+            if (hRem) { hRem.innerText = `${fmtPct(rem5)} frei`; hRem.className = pctCls(rem5); }
+            const hReq = document.getElementById('hdr-gemini-req-today');
+            if (hReq) hReq.innerText = String(g.requests_used_today ?? 0);
+            const hRst = document.getElementById('hdr-gemini-5h-reset');
+            if (hRst) hRst.innerText = `· 5h-Reset ${g.five_hour_reset_countdown || '–'}`;
+
+            const p5Rem = document.getElementById('gem-pro-5h-rem');
+            if (p5Rem) { p5Rem.innerText = `${fmtPct(rem5)} frei`; p5Rem.className = 'font-bold text-base ' + pctCls(rem5); }
+            const p5Used = document.getElementById('gem-pro-5h-used');
+            if (p5Used) p5Used.innerText = `${fmtPct(used5)} verbraucht`;
+            const p5Rst = document.getElementById('gem-pro-5h-reset');
+            if (p5Rst) p5Rst.innerText = g.five_hour_reset_countdown || '–';
+            const p5Lbl = document.getElementById('gem-pro-5h-bar-label');
+            if (p5Lbl) { p5Lbl.innerText = `${fmtPct(rem5)} frei`; p5Lbl.className = 'font-bold ' + pctCls(rem5); }
+            const p5Bar = document.getElementById('gem-pro-5h-bar');
+            if (p5Bar) { p5Bar.style.width = `${barW(rem5)}%`; p5Bar.className = 'h-2 rounded-full transition-all duration-500 ' + barCls(rem5, 'bg-emerald-500'); }
+
+            const pReq = document.getElementById('gem-pro-req-today');
+            if (pReq) pReq.innerText = `${g.requests_used_today ?? 0} Requests`;
+
+            const wCls = (remW === null || remW === undefined) ? 'text-slate-400' : (remW <= 15 ? 'text-rose-400' : (remW <= 40 ? 'text-amber-400' : 'text-indigo-400'));
+            const pwRem = document.getElementById('gem-pro-week-rem');
+            if (pwRem) { pwRem.innerText = `${fmtPct(remW)} frei`; pwRem.className = 'font-bold text-base ' + wCls; }
+            const pwMeta = document.getElementById('gem-pro-week-used-meta');
+            if (pwMeta) pwMeta.innerText = `${fmtPct(usedW)} genutzt · ${g.requests_used_this_week ?? 0} Req · ${g.weekly_reset_countdown || '–'}`;
+            const paceTxt = (g.pace_ratio === null || g.pace_ratio === undefined) ? '–' : `${Number(g.pace_ratio).toFixed(2)}x`;
+            const pwTitle = document.getElementById('gem-pro-week-bar-title');
+            if (pwTitle) pwTitle.innerText = `7-Tage Wochen-Limit (agy usage · Pace ${paceTxt}):`;
+            const pwLbl = document.getElementById('gem-pro-week-bar-label');
+            if (pwLbl) { pwLbl.innerText = `${fmtPct(remW)} frei (Core: ${g.effective_effort_core || 'high'} · Scan: ${g.effective_effort_scan || 'high'})`; pwLbl.className = 'font-bold ' + wCls; }
+            const pwBar = document.getElementById('gem-pro-week-bar');
+            if (pwBar) { pwBar.style.width = `${barW(remW)}%`; pwBar.className = 'h-2 rounded-full transition-all duration-500 ' + barCls(remW, 'bg-indigo-500'); }
+
+            const archG = document.getElementById('arch-gemini-5h-rem');
+            if (archG) archG.innerText = `5h: ${fmtPct(rem5)} frei • Woche: ${fmtPct(remW)} frei`;
+
+            const m5Top = document.getElementById('modal-gem-5h-rem');
+            if (m5Top) { m5Top.innerText = `${fmtPct(rem5)} 5h-Restvolumen`; m5Top.className = 'font-mono font-extrabold text-sm ' + pctCls(rem5); }
+            const m5Rst = document.getElementById('modal-gem-5h-reset');
+            if (m5Rst) m5Rst.innerText = `5h-Reset ${g.five_hour_reset_countdown || '–'}`;
+            const m5Bar = document.getElementById('modal-gem-5h-bar');
+            if (m5Bar) { m5Bar.style.width = `${barW(rem5)}%`; m5Bar.className = 'h-full rounded-full transition-all duration-500 ' + barCls(rem5, 'bg-emerald-500'); }
+            const m5Used = document.getElementById('modal-gem-5h-used');
+            if (m5Used) m5Used.innerText = fmtPct(used5);
+            const m5In = document.getElementById('modal-gem-5h-rem-inline');
+            if (m5In) { m5In.innerText = `5h verfügbar: ${fmtPct(rem5)}`; m5In.className = 'font-bold ' + pctCls(rem5); }
+            const mwBar = document.getElementById('modal-gem-week-bar');
+            if (mwBar) { mwBar.style.width = `${barW(remW)}%`; mwBar.className = 'h-full rounded-full transition-all duration-500 ' + barCls(remW, 'bg-indigo-500'); }
+            const mwUsed = document.getElementById('modal-gem-week-used');
+            if (mwUsed) mwUsed.innerText = `${fmtPct(usedW)} (Pace ${paceTxt})`;
+            const mwIn = document.getElementById('modal-gem-week-rem-inline');
+            if (mwIn) { mwIn.innerText = `Woche verfügbar: ${fmtPct(remW)}`; mwIn.className = 'font-bold ' + wCls; }
+            const mK5 = document.getElementById('modal-gem-tile-5h');
+            if (mK5) { mK5.innerText = `${fmtPct(rem5)} frei`; mK5.className = 'font-bold text-xs ' + pctCls(rem5); }
+            const mK5R = document.getElementById('modal-gem-tile-5h-rst');
+            if (mK5R) mK5R.innerText = `Reset ${g.five_hour_reset_countdown || '–'}`;
+            const mKW = document.getElementById('modal-gem-tile-week');
+            if (mKW) { mKW.innerText = `${fmtPct(remW)} frei (${g.requests_used_this_week ?? 0} Req)`; mKW.className = 'font-bold text-xs ' + wCls; }
+            const mKWR = document.getElementById('modal-gem-tile-week-rst');
+            if (mKWR) mKWR.innerText = `Reset ${g.weekly_reset_countdown || '–'}`;
+            const mReq = document.getElementById('modal-gem-req-today');
+            if (mReq) mReq.innerText = `${g.requests_used_today ?? 0} Requests`;
+            const mEff = document.getElementById('modal-gem-efforts');
+            if (mEff) mEff.innerText = `Core: ${g.effective_effort_core || 'high'} · Scan: ${g.effective_effort_scan || 'high'}`;
+            const mPool = document.getElementById('modal-gem-pool-rem');
+            if (mPool) { mPool.innerText = `${fmtPct(rem5)} frei (${g.requests_used_today ?? 0} Batches heute)`; mPool.className = 'font-mono font-bold text-xs ' + pctCls(rem5); }
+            const mPoolBar = document.getElementById('modal-gem-pool-bar');
+            if (mPoolBar) { mPoolBar.style.width = `${barW(rem5)}%`; mPoolBar.className = 'h-2 rounded-full transition-all duration-500 ' + barCls(rem5, 'bg-emerald-500'); }
+            const mPoolIn = document.getElementById('modal-gem-pool-inline');
+            if (mPoolIn) mPoolIn.innerText = fmtPct(rem5);
+            const mPoolRst = document.getElementById('modal-gem-pool-rst');
+            if (mPoolRst) mPoolRst.innerText = `Reset ${g.five_hour_reset_countdown || '–'}`;
+          }
+          if (q.antigravity_claude) {
+            const ac = q.antigravity_claude;
+            const c5 = ac.five_hour_remaining_pct;
+            const cw = ac.weekly_remaining_pct;
+            const cuw = ac.weekly_used_pct;
+            const fmtPct = v => (v === null || v === undefined) ? '–' : `${Number(v).toFixed(1)}%`;
+            const cCls = (cw === null || cw === undefined) ? 'text-slate-400' : (cw <= 15 ? 'text-rose-400' : (cw <= 40 ? 'text-amber-400' : 'text-teal-400'));
+            const cBarCls = (cw === null || cw === undefined) ? 'bg-slate-600' : (cw <= 15 ? 'bg-rose-500' : (cw <= 40 ? 'bg-amber-500' : 'bg-teal-500'));
+            const acBadge = document.getElementById('triad-ag-claude-badge');
+            if (acBadge) {
+              acBadge.innerText = ac.is_live ? 'LIVE' : 'CACHE';
+              acBadge.className = 'px-2 py-0.5 rounded text-[10px] font-mono font-bold ' + (ac.is_live ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30' : 'bg-amber-500/15 text-amber-300 border border-amber-500/30');
+            }
+            const acTxt = document.getElementById('triad-ag-claude-week-text');
+            if (acTxt) { acTxt.innerText = `${fmtPct(cw)} frei (${fmtPct(cuw)} genutzt)`; acTxt.className = 'font-bold ' + cCls; }
+            const acBar = document.getElementById('triad-ag-claude-bar');
+            if (acBar) { acBar.style.width = `${(cw === null || cw === undefined) ? 0 : Math.min(100, Math.max(0, Number(cw)))}%`; acBar.className = 'h-2.5 rounded-full transition-all duration-500 ' + cBarCls; }
+            const ac5 = document.getElementById('triad-ag-claude-5h');
+            if (ac5) ac5.innerText = fmtPct(c5);
+            const acRst = document.getElementById('triad-ag-claude-reset');
+            if (acRst) acRst.innerText = ac.weekly_reset_countdown || '–';
+            const archAc = document.getElementById('arch-ag-claude-status');
+            if (archAc) archAc.innerText = `AG Pool: Woche ${fmtPct(cw)} frei • 5h ${fmtPct(c5)} frei`;
+          }
         })
         .catch(err => console.debug('AI Quota Live Fetch übersprungen:', err));
     }
@@ -4698,7 +4847,7 @@
     setTimeout(refreshTriadQuotaLive, 1000);
 
     // ==========================================
-    // ⚡ Live-Refresh für Gemini 4 Performance & Failover Log
+    // ⚡ Live-Refresh für Gemini Helium Performance & Failover Log
     // ==========================================
     function refreshGeminiPerfLive() {
       const isHttp = window.location.protocol.startsWith('http');
@@ -4707,8 +4856,7 @@
       fetch(gUrl, { cache: 'no-store', credentials: 'same-origin' })
         .then(res => res.ok ? res.json() : null)
         .then(data => {
-          if (!data || !data.events) return;
-          const events = data.events || [];
+          const events = Array.isArray(data) ? data : (data && Array.isArray(data.events) ? data.events : []);
           if (!events.length) return;
           
           const now = Date.now();
@@ -8560,29 +8708,29 @@
               <span class="text-[11px] text-slate-300 font-mono mt-0.5 block">👤 Google AI Pro: <strong class="text-white">Google AI Pro Account</strong></span>
             </div>
             <div class="text-left sm:text-right">
-              <span class="font-mono font-extrabold text-sm text-emerald-400">99.8% 5h-Restvolumen</span>
-              <span class="block text-[10px] text-slate-400 font-mono">5h-Reset in 4h 28m (11:30 CET)</span>
+              <span id="modal-gem-5h-rem" class="font-mono font-extrabold text-sm text-emerald-400">89.0% 5h-Restvolumen</span>
+              <span id="modal-gem-5h-reset" class="block text-[10px] text-slate-400 font-mono">5h-Reset in 0h 20m (10:30 CET)</span>
             </div>
           </div>
 
-          <!-- Großes View Usage Fortschrittsband (Live Google 5h Rolling & 7-Tage Wochen-Limit) -->
+          <!-- Großes View Usage Fortschrittsband (Live agy usage 5h Rolling & 7-Tage Wochen-Limit) -->
           <div class="space-y-1">
             <div class="w-full bg-slate-950 rounded-full h-3.5 p-0.5 border border-slate-800 overflow-hidden">
-              <div class="h-full rounded-full transition-all duration-500 bg-emerald-500" style="width: 99.8%"></div>
+              <div id="modal-gem-5h-bar" class="h-full rounded-full transition-all duration-500 bg-emerald-500" style="width: 89.0%"></div>
             </div>
             <div class="flex items-center justify-between text-[10px] font-mono text-slate-400">
-              <span>Google 5h-Fenster verbraucht: <strong class="text-slate-300">0.2%</strong></span>
-              <span class="text-emerald-400 font-bold">5h verfügbar: 99.8%</span>
+              <span>Google 5h-Fenster verbraucht: <strong id="modal-gem-5h-used" class="text-slate-300">11.0%</strong></span>
+              <span id="modal-gem-5h-rem-inline" class="text-emerald-400 font-bold">5h verfügbar: 89.0%</span>
             </div>
           </div>
 
           <div class="space-y-1">
             <div class="w-full bg-slate-950 rounded-full h-3 p-0.5 border border-slate-800 overflow-hidden">
-              <div class="h-full rounded-full transition-all duration-500 bg-indigo-500" style="width: 87.3%"></div>
+              <div id="modal-gem-week-bar" class="h-full rounded-full transition-all duration-500 bg-amber-500" style="width: 29.0%"></div>
             </div>
             <div class="flex items-center justify-between text-[10px] font-mono text-slate-400">
-              <span>Wochen-Limit verbraucht: <strong class="text-slate-300">12.7%</strong> (Pace 0.93x)</span>
-              <span class="text-indigo-400 font-bold">Woche verfügbar: 87.3%</span>
+              <span>Wochen-Limit verbraucht: <strong id="modal-gem-week-used" class="text-slate-300">71.0% (Pace 0.77x)</strong></span>
+              <span id="modal-gem-week-rem-inline" class="text-amber-400 font-bold">Woche verfügbar: 29.0%</span>
             </div>
           </div>
 
@@ -8590,23 +8738,23 @@
           <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 pt-2 border-t border-slate-800/80 text-[11px] font-mono">
             <div class="p-2.5 rounded-lg bg-slate-950/70 border border-slate-800/70">
               <span class="text-[9px] text-slate-400 block uppercase font-bold">⏳ 5h-Rolling-Limit:</span>
-              <span class="text-emerald-400 font-bold text-xs">99.8% frei</span>
-              <span class="text-[9px] text-slate-500 block truncate" title="in 4h 28m (11:30 CET)">Reset in 4h 28m (11:30 CET)</span>
+              <span id="modal-gem-tile-5h" class="text-emerald-400 font-bold text-xs">89.0% frei</span>
+              <span id="modal-gem-tile-5h-rst" class="text-[9px] text-slate-500 block truncate" title="in 0h 20m (10:30 CET)">Reset in 0h 20m (10:30 CET)</span>
             </div>
             <div class="p-2.5 rounded-lg bg-slate-950/70 border border-slate-800/70">
               <span class="text-[9px] text-slate-400 block uppercase font-bold">📅 Wochen-Limit (7d):</span>
-              <span class="text-indigo-400 font-bold text-xs">87.3% frei (922 Req)</span>
-              <span class="text-[9px] text-slate-500 block truncate" title="in 6d 0h (24.12. 08:00 CET)">Reset in 6d 0h (24.12. 08:00 CET)</span>
+              <span id="modal-gem-tile-week" class="text-amber-400 font-bold text-xs">29.0% frei (916 Req)</span>
+              <span id="modal-gem-tile-week-rst" class="text-[9px] text-slate-500 block truncate" title="in 12h 45m (22:55 CET)">Reset in 12h 45m (22:55 CET)</span>
             </div>
             <div class="p-2.5 rounded-lg bg-slate-950/70 border border-slate-800/70">
               <span class="text-[9px] text-slate-400 block uppercase font-bold">📈 Anfragen Heute:</span>
-              <span class="text-white font-bold text-xs">10 Requests</span>
-              <span class="text-[9px] text-emerald-400 block">Mix 7d: 547H / 186M / 189L</span>
+              <span id="modal-gem-req-today" class="text-white font-bold text-xs">10 Requests</span>
+              <span class="text-[9px] text-emerald-400 block">Mix 7d: 540H / 187M / 189L</span>
             </div>
             <div class="p-2.5 rounded-lg bg-slate-950/70 border border-slate-800/70">
               <span class="text-[9px] text-slate-400 block uppercase font-bold">🧠 Scan-Modell:</span>
-              <span class="text-white font-bold text-xs truncate" title="gemini-4-hydrogen">Gemini 4 Hydrogen</span>
-              <span class="text-[9px] text-indigo-400 block">Core: high · Scan: high</span>
+              <span class="text-white font-bold text-xs truncate" title="gemini-helium">Gemini Helium</span>
+              <span id="modal-gem-efforts" class="text-[9px] text-indigo-400 block">Core: high · Scan: medium</span>
             </div>
             <div class="p-2.5 rounded-lg bg-slate-950/70 border border-slate-800/70">
               <span class="text-[9px] text-slate-400 block uppercase font-bold">📧 Google Account:</span>
@@ -8624,7 +8772,7 @@
         <div class="grid grid-cols-2 gap-2.5">
           <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800">
             <span class="text-[10px] text-slate-400 block font-semibold">1. Primär: Batch-Scan (Pro)</span>
-            <span class="text-white font-mono font-bold text-sm block mt-0.5">gemini-4-hydrogen</span>
+            <span class="text-white font-mono font-bold text-sm block mt-0.5">gemini-helium</span>
             <span class="text-[10px] text-emerald-400">High Effort &bull; Top 20 (Auto-Throttle)</span>
           </div>
           <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800">
@@ -8639,15 +8787,15 @@
           <div class="flex items-center justify-between">
             <div class="flex items-center gap-1.5">
               <span class="text-xs font-bold text-white">Google AI Pro Compute Pool (Rolling 5h)</span>
-              <span class="px-1.5 py-0.2 rounded text-[10px] bg-emerald-500/20 text-emerald-300 font-mono">Unbegrenztes Abo</span>
+              <span class="px-1.5 py-0.2 rounded text-[10px] bg-emerald-500/20 text-emerald-300 font-mono">agy usage</span>
             </div>
-            <span class="font-mono font-bold text-xs text-emerald-400">99.8% frei (10 Batches heute)</span>
+            <span id="modal-gem-pool-rem" class="font-mono font-bold text-xs text-emerald-400">89.0% frei (10 Batches heute)</span>
           </div>
           <div class="w-full bg-slate-800 rounded-full h-2 overflow-hidden">
-            <div class="h-2 rounded-full bg-emerald-500" style="width: 99.8%"></div>
+            <div id="modal-gem-pool-bar" class="h-2 rounded-full bg-emerald-500 transition-all duration-500" style="width: 89.0%"></div>
           </div>
           <div class="flex items-center justify-between text-[11px] text-slate-400 pt-0.5">
-            <span>Verbleibend: <strong class="text-white font-mono">99.8%</strong> (Reset in 4h 28m (11:30 CET))</span>
+            <span>Verbleibend: <strong id="modal-gem-pool-inline" class="text-white font-mono">89.0%</strong> (<span id="modal-gem-pool-rst">Reset in 0h 20m (10:30 CET)</span>)</span>
             <span>Status: <strong class="text-emerald-400 font-mono">Aktiv (Google AI Pro Account)</strong></span>
           </div>
         </div>
@@ -8658,8 +8806,8 @@
             <span>Garantierte Kaskaden-Hierarchie (3 Stufen)</span>
           </div>
           <ol class="list-decimal list-inside space-y-1 text-slate-300">
-            <li><strong>Stufe 1 (Primär):</strong> Google AI Pro CLI mit <code>gemini-4-hydrogen</code> (High Effort, dynamische 5h + Wochen/Pacing 2D-Drosselung) im Smart Funnel (Top 20, Overflow Low bis 36).</li>
-            <li><strong>Stufe 2 (Failover):</strong> Google AI Pro CLI mit <code>gemini-4-hydrogen</code> (Low Effort) Sofort-Retry bei Lastspitzen.</li>
+            <li><strong>Stufe 1 (Primär):</strong> Google AI Pro CLI mit <code>gemini-helium</code> (High Effort, dynamische 5h + Wochen/Pacing 2D-Drosselung) im Smart Funnel (Top 20, Overflow Medium bis 36).</li>
+            <li><strong>Stufe 2 (Failover):</strong> Google AI Pro CLI mit <code>gemini-helium</code> (Medium Effort) Sofort-Retry bei Lastspitzen.</li>
             <li><strong>Stufe 3 (Safety Net):</strong> Mathematische 3-Timeframe Confluence-Engine (SMC &amp; Wyckoff VSA) &ndash; 100% lokal, latenzfrei und ausfallsicher.</li>
           </ol>
         </div>

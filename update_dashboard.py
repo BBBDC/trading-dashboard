@@ -78,10 +78,22 @@ def _run_pipeline_locked(force_download=False, skip_download=False, git_push=Fal
         )
         g_st = ai_state.get("gemini", {})
         if g_st:
+            g_5h_r = g_st.get("five_hour_remaining_pct")
+            g_wk_r = g_st.get("weekly_remaining_pct")
+            g_pace = g_st.get("pace_ratio")
+            g_5h_txt = f"{g_5h_r:.1f}% frei" if g_5h_r is not None else "n/a"
+            g_wk_txt = f"{g_wk_r:.1f}% frei" if g_wk_r is not None else "n/a"
+            g_pace_txt = f"Pace {g_pace:.2f}x | " if g_pace is not None else ""
             print(
-                f"   ⚡ Gemini 4 Pro: 5h {g_st.get('five_hour_remaining_pct', 100.0):.1f}% frei | "
-                f"Woche {g_st.get('weekly_remaining_pct', 100.0):.1f}% frei (Pace {g_st.get('pace_ratio', 1.0):.2f}x | "
+                f"   ⚡ Gemini Helium ({g_st.get('source', 'agy usage')}): 5h {g_5h_txt} | "
+                f"Woche {g_wk_txt} ({g_pace_txt}"
                 f"Core={g_st.get('effective_effort_core', 'high')}, Scan={g_st.get('effective_effort_scan', 'high')})"
+            )
+        ag_c = ai_state.get("antigravity_claude", {})
+        if ag_c and ag_c.get("weekly_remaining_pct") is not None:
+            print(
+                f"   🏛️ Antigravity Claude/GPT: 5h {ag_c.get('five_hour_remaining_pct', 0):.1f}% frei | "
+                f"Woche {ag_c.get('weekly_remaining_pct', 0):.1f}% frei"
             )
         print(f"   ⚡ Grok Build 4.7: {ai_state['grok']['estimated_pct']}% Last (Status: {ai_state['grok']['status']}, Effort: {ai_state['grok']['active_effort']})")
     except Exception as e:

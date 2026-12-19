@@ -885,7 +885,16 @@ def assign_macro_headwind_and_evaluator_labels(analyzed_assets):
 
         ev = str(a.get("evaluated_by", "quantitative_engine"))
         ev_lower = ev.lower()
-        if "gemini-4-hydrogen" in ev_lower:
+        if "gemini-helium" in ev_lower:
+            if "[high]" in ev_lower or "(high)" in ev_lower:
+                eval_badge = "🤖 Gemini Helium (High)"
+            elif "[medium]" in ev_lower or "(medium)" in ev_lower:
+                eval_badge = "🤖 Gemini Helium (Med)"
+            elif "[low]" in ev_lower or "(low)" in ev_lower:
+                eval_badge = "⚡ Gemini Helium (Low)"
+            else:
+                eval_badge = "🤖 Gemini Helium"
+        elif "gemini-4-hydrogen" in ev_lower:
             if "[high]" in ev_lower or "(high)" in ev_lower:
                 eval_badge = "🤖 Gemini 4 Hydrogen (High)"
             elif "[medium]" in ev_lower or "(medium)" in ev_lower:
@@ -1121,10 +1130,10 @@ def analyze_all_markets(due_symbols=None, use_gemini=True, force_all=False):
 
     gemini_conf = load_gemini_config()
     has_gemini = use_gemini and gemini_conf.get("enabled", True)
-    p_mod = gemini_conf.get("primary_model", "gemini-4-hydrogen")
+    p_mod = gemini_conf.get("primary_model", "gemini-helium")
     p_eff = gemini_conf.get("primary_effort", "high")
-    f_mod = gemini_conf.get("fallback_model", "gemini-4-hydrogen")
-    f_eff = gemini_conf.get("fallback_effort", "low")
+    f_mod = gemini_conf.get("fallback_model", "gemini-helium")
+    f_eff = gemini_conf.get("fallback_effort", "medium")
     if has_gemini:
         print("🤖 Gemini KI-Kaskade aktiv (Smart Funnel + dynamische Quota-Drosselung):")
         print(f"   • Stufe 1 (Primary Pro): {p_mod} [{p_eff}]")
@@ -1359,7 +1368,7 @@ def analyze_all_markets(due_symbols=None, use_gemini=True, force_all=False):
         print(
             f"\n🌪️ Smart Funnel: {total_qualified}/{due_evaluated_count} fällige Assets qualifiziert "
             f"({filtered_out_cnt} lokal auf Math-Core) -> Core/Pilot Prio>=2: {len(core_batch)} [{p_eff}], "
-            f"Trend-Scan Prio 1: {len(scan_batch)} [{p_eff}/Auto], Overflow: {len(overflow_batch)} [low]."
+            f"Trend-Scan Prio 1: {len(scan_batch)} [{p_eff}/Auto], Overflow: {len(overflow_batch)} [{f_eff}]."
         )
 
         batch_size = int(gemini_conf.get("batch_size", 2))
@@ -1407,7 +1416,7 @@ def analyze_all_markets(due_symbols=None, use_gemini=True, force_all=False):
         _run_ai_batches(core_batch, effort_override=None, label=f"Core/Pilot Prio>=2 [{p_eff}]")
         _run_ai_batches(scan_batch, effort_override=None, label=f"Trend-Scan Prio 1 [{p_eff}]")
         if overflow_batch:
-            _run_ai_batches(overflow_batch, effort_override="low", label="Overflow [low]")
+            _run_ai_batches(overflow_batch, effort_override=f_eff, label=f"Overflow [{f_eff}]")
 
         print(f"KI-Kaskadenauswertung abgeschlossen: {ai_success_count}/{len(gemini_batch)} Assets erfolgreich durch KI bewertet.")
     elif has_gemini:

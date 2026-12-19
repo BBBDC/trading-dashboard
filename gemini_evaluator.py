@@ -2,7 +2,7 @@
 """
 TradingView Super-Analyst – Multi-Tier Gemini AI Evaluation Engine.
 Unterstützt:
-1. Stufe 1 (Primary Pro): Gemini 3.8 Flash (High) / Gemini 4 über aktives Pro-Abo (agy CLI) oder API-Key
+1. Stufe 1 (Primary Pro): Gemini Helium (High) über aktives Pro-Abo (agy CLI) oder API-Key
 2. Stufe 2 (Fallback AI): Gemini 2.5 Flash als schneller, robuster KI-Fallback
 3. Stufe 3 (Fallback Math Core): Vollständige quantitative Confluence-Engine (SMC & Wyckoff VSA)
 
@@ -25,12 +25,12 @@ AGY_BIN = Path("/home/admin/.local/bin/agy")
 
 DEFAULT_CONFIG = {
     "enabled": True,
-    "primary_model": "gemini-4-hydrogen",
+    "primary_model": "gemini-helium",
     "primary_effort": "high",
     "deep_dive_model": "gemini-4-neon",
     "deep_dive_effort": "medium",
-    "fallback_model": "gemini-4-hydrogen",
-    "fallback_effort": "low",
+    "fallback_model": "gemini-helium",
+    "fallback_effort": "medium",
     "use_pro_subscription": True,
     "api_key": "",
     "temperature": 0.2,
@@ -38,7 +38,7 @@ DEFAULT_CONFIG = {
     "max_high_candidates": 20,
     "max_ai_candidates": 36,
     "timeout_seconds": 90,
-    "fallback_timeout_seconds": 35,
+    "fallback_timeout_seconds": 60,
     "quota_throttle_medium_pct": 60.0,
     "quota_throttle_low_pct": 80.0,
     "quota_hard_stop_pct": 98.0,
@@ -52,7 +52,7 @@ DEFAULT_CONFIG = {
     "weekly_pacing_min_used_pct": 30.0,
     "weekly_pacing_min_lead_pct": 12.0,
     "cascade_fallback_to_math": True,
-    "comment": "Google AI Pro (Smart Funnel + 2D-Governance): 1. gemini-4-hydrogen (High via agy CLI, dynamische 5h + Wochen/Pacing 2D-Governance) -> 2. gemini-4-hydrogen (Low Failover) -> 3. Math-Core"
+    "comment": "Google AI Pro (Smart Funnel + Live agy usage): 1. gemini-helium (High via agy CLI) -> 2. gemini-helium (Medium Failover) -> 3. Math-Core"
 }
 
 
@@ -143,7 +143,7 @@ def call_gemini_via_pro_cli(prompt, model=None, effort=None, timeout=None):
         return None, f"agy CLI unter {AGY_BIN} nicht gefunden."
 
     conf = load_config()
-    cli_model = model or conf.get("primary_model", "gemini-4-hydrogen")
+    cli_model = model or conf.get("primary_model", "gemini-helium")
     cli_effort = effort or conf.get("primary_effort", "high")
     timeout = timeout or conf.get("timeout_seconds", 90)
 
@@ -376,7 +376,7 @@ def evaluate_batch_trades_post_mortem(trades_list):
     """
     Führt eine vergleichende Multi-Trade Post-Mortem-Analyse für 2 bis 5 abgeschlossene Trades durch.
     Analysiert Kausalitäten (Cross-Trade-Synthese): Was unterschied Gewinner von Verlierern?
-    Nutzt prioritär Gemini 4 via Google AI Pro CLI (mayer.max.1994@gmail.com).
+    Nutzt prioritär Gemini Helium / Deep-Dive via Google AI Pro CLI (mayer.max.1994@gmail.com).
     """
     if not trades_list:
         return None
@@ -990,7 +990,7 @@ def probe_key_pool_model_38_health(timeout=3.5):
         return _health_cache["model_38_healthy"], _health_cache["message"]
 
     conf = load_config()
-    primary_model = conf.get("primary_model", "gemini-4-hydrogen")
+    primary_model = conf.get("primary_model", "gemini-helium")
     primary_effort = str(conf.get("primary_effort", "high")).capitalize()
 
     _health_cache["last_checked"] = now
@@ -1042,17 +1042,19 @@ def resolve_dynamic_neon_effort(requested_effort=None, conf=None, live_quota=Non
         except Exception:
             wk_st = None
 
-    five_h_used = float(live_q.get("five_hour_used_pct", 0.0)) if isinstance(live_q, dict) else 0.0
-    w_used = float(wk_st.get("used_pct", 0.0)) if isinstance(wk_st, dict) else 0.0
+    five_h_used = live_q.get("five_hour_used_pct") if isinstance(live_q, dict) else None
+    w_used = wk_st.get("used_pct") if isinstance(wk_st, dict) else None
+    five_h_val = float(five_h_used) if five_h_used is not None else 0.0
+    w_val = float(w_used) if w_used is not None else 0.0
 
-    if five_h_used >= 95.0 or w_used >= 92.0:
+    if five_h_val >= 95.0 or w_val >= 92.0:
         return None
-    if five_h_used >= 75.0 or w_used >= 75.0:
-        return _RANK_EFFORT.get(min(req_rank, 1))
+    if five_h_val >= 75.0 or w_val >= 75.0:
+        return _RANK_EFFORT.get(min(req_rank, 2))
     return _RANK_EFFORT.get(req_rank)
 
 
-def resolve_dynamic_hydrogen_effort(
+def resolve_dynamic_gemini_effort(
     requested_effort=None,
     conf=None,
     live_quota=None,
@@ -1060,23 +1062,19 @@ def resolve_dynamic_hydrogen_effort(
     weekly_status=None,
 ):
     """
-    2D-Governor für gemini-4-hydrogen (kombiniert 5h-Rolling-Limit × 7-Tage-Wochenlimit/Pacing × Funnel-Priorität):
-    - Das strengere Limit (min(5h-Cap, Wochen-Cap)) gewinnt immer!
-    - 5h-Rolling-Schwellen: <60% angefordert, 60-80% medium, 80-98% low, >=98% None (Math-Core)
-    - Wochen-Schwellen (Option C + Pacing):
-      • Pacing-Bremse (>=30% genutzt & Pace >=1.35x & Vorsprung >=12%): Prio 1 auf medium, Prio >=2 bleibt high
-      • 55-75% Woche: Prio 1 auf medium, Prio >=2 (Core/Active/Pilot) bleibt high
-      • 75-90% Woche: Prio >=3 (Open Pos / Active Setup) auf medium, Prio <=2 auf low
-      • 90-96% Woche: Prio >=3 auf low, Prio <=2 -> None (Math-Core Notreserve)
-      • >=96% Woche: Hard-Stopp für alle -> None (Math-Core)
+    2D-Governor für gemini-helium (echte Live-Werte aus `agy usage`, keine Schätzungen):
+    - Das strengere Limit (min(5h-Cap, Wochen-Cap)) gewinnt immer.
+    - Untergrenze ist das konfigurierte Fallback-Effort ('medium'), kein 'low' mehr.
+    - Hard-Stopp (5h >= quota_hard_stop_pct oder Woche >= weekly_hard_stop_pct) -> None (Math-Core).
     """
     conf = conf or load_config()
     eff = str(requested_effort or conf.get("primary_effort", "high")).lower().strip()
+    fb_eff = str(conf.get("fallback_effort", "medium")).lower().strip()
+    min_rank = max(1, _EFFORT_RANK.get(fb_eff, 2))
     req_rank = _EFFORT_RANK.get(eff, 3)
     prio = int(priority_tier) if priority_tier is not None else 1
 
     th_med = float(conf.get("quota_throttle_medium_pct", 60.0))
-    th_low = float(conf.get("quota_throttle_low_pct", 80.0))
     th_stop = float(conf.get("quota_hard_stop_pct", 98.0))
 
     live_q = live_quota
@@ -1090,20 +1088,16 @@ def resolve_dynamic_hydrogen_effort(
     five_h_used = None
     rank_5h = req_rank
     note_5h = None
-    if isinstance(live_q, dict):
-        five_h_used = float(live_q.get("five_hour_used_pct", 0.0))
+    if isinstance(live_q, dict) and live_q.get("five_hour_used_pct") is not None:
+        five_h_used = float(live_q["five_hour_used_pct"])
         rem_pct = float(live_q.get("five_hour_remaining_pct", max(0.0, 100.0 - five_h_used)))
         is_multi = bool(live_q.get("is_multi_day_limit", False))
         if five_h_used >= th_stop or rem_pct <= max(0.5, 100.0 - th_stop):
             rank_5h = 0
             note_5h = f"{'Multi-Day' if is_multi else '5h'}-Limit Schutz ({five_h_used:.1f}% >= {th_stop:.0f}%)"
-        elif not is_multi:
-            if five_h_used >= th_low and req_rank > 1:
-                rank_5h = 1
-                note_5h = f"5h-Drosselung {eff}->low ({five_h_used:.1f}%)"
-            elif five_h_used >= th_med and req_rank > 2:
-                rank_5h = 2
-                note_5h = f"5h-Drosselung {eff}->medium ({five_h_used:.1f}%)"
+        elif not is_multi and five_h_used >= th_med and req_rank > min_rank:
+            rank_5h = min_rank
+            note_5h = f"5h-Drosselung {eff}->{fb_eff} ({five_h_used:.1f}%)"
 
     wk_st = weekly_status
     if wk_st is None:
@@ -1115,47 +1109,28 @@ def resolve_dynamic_hydrogen_effort(
 
     rank_week = req_rank
     note_week = None
-    if isinstance(wk_st, dict):
-        w_used = float(wk_st.get("used_pct", 0.0))
+    if isinstance(wk_st, dict) and wk_st.get("used_pct") is not None:
+        w_used = float(wk_st["used_pct"])
         w_stop = float(conf.get("weekly_hard_stop_pct", 96.0))
-        w_hp_low = float(conf.get("weekly_throttle_high_prio_low_pct", 90.0))
         w_hp_med = float(conf.get("weekly_throttle_high_prio_medium_pct", 75.0))
-        w_p1_low = float(conf.get("weekly_throttle_p1_low_pct", 75.0))
         w_p1_med = float(conf.get("weekly_throttle_p1_medium_pct", 55.0))
         is_pacing = bool(wk_st.get("is_pacing_ahead", False))
-        pace_ratio = float(wk_st.get("pace_ratio", 1.0))
+        pace_ratio = float(wk_st.get("pace_ratio") or 1.0)
 
         if w_used >= w_stop:
             rank_week = 0
             note_week = f"Wochen-Hard-Stopp ({w_used:.1f}% >= {w_stop:.0f}%)"
-        elif w_used >= w_hp_low:
-            if prio >= 3:
-                if req_rank > 1:
-                    rank_week = 1
-                    note_week = f"Wochen-Notreserve (Prio>=3 auf low, {w_used:.1f}%)"
-            else:
-                rank_week = 0
-                note_week = f"Wochen-Notreserve (Prio<=2 -> Math-Core, {w_used:.1f}%)"
         elif w_used >= w_hp_med:
-            if prio >= 3:
-                if req_rank > 2:
-                    rank_week = 2
-                    note_week = f"Wochen-Schonung (Prio>=3 auf medium, {w_used:.1f}%)"
-            else:
-                if req_rank > 1:
-                    rank_week = 1
-                    note_week = f"Wochen-Schonung (Prio<=2 auf low, {w_used:.1f}%)"
-        elif w_used >= w_p1_low and prio <= 2:
-            if req_rank > 1:
-                rank_week = 1
-                note_week = f"Wochen-Schonung (Prio<=2 auf low, {w_used:.1f}%)"
+            if req_rank > min_rank:
+                rank_week = min_rank
+                note_week = f"Wochen-Schonung ({w_used:.1f}% -> {fb_eff})"
         elif w_used >= w_p1_med:
-            if prio <= 1 and req_rank > 2:
-                rank_week = 2
-                note_week = f"Wochen-Budget ({w_used:.1f}% -> Prio 1 auf medium)"
-        elif is_pacing and prio <= 1 and req_rank > 2:
-            rank_week = 2
-            note_week = f"Wochen-Pacing {w_used:.1f}% ({pace_ratio:.2f}x Soll -> Prio 1 auf medium)"
+            if prio <= 1 and req_rank > min_rank:
+                rank_week = min_rank
+                note_week = f"Wochen-Budget ({w_used:.1f}% -> Prio 1 auf {fb_eff})"
+        elif is_pacing and prio <= 1 and req_rank > min_rank:
+            rank_week = min_rank
+            note_week = f"Wochen-Pacing {w_used:.1f}% ({pace_ratio:.2f}x Soll -> Prio 1 auf {fb_eff})"
 
     final_rank = min(rank_5h, rank_week)
     final_eff = _RANK_EFFORT.get(final_rank)
@@ -1176,23 +1151,26 @@ def resolve_dynamic_hydrogen_effort(
     return final_eff, five_h_used, final_note
 
 
+resolve_dynamic_hydrogen_effort = resolve_dynamic_gemini_effort
+
+
 def evaluate_batch_with_cascade(assets_batch, effort_override=None, priority_tier=None):
     """
-    Google AI Pro Kaskade mit 2D Smart-Quota-Drosselung (5h + Woche/Pacing):
-    - STUFE 1 (PRIMÄR): Google Pro-Abo via CLI (gemini-4-hydrogen mit Effort 'high' bzw. dynamischer Drosselung).
-    - STUFE 2 (FAILOVER): Google Pro-Abo via CLI (gemini-4-hydrogen mit Effort 'low') bei Nicht-Quota-Fehlern.
+    Google AI Pro Kaskade mit echter Live-Quota (`agy usage`):
+    - STUFE 1 (PRIMÄR): Google Pro-Abo via CLI (gemini-helium mit Effort 'high' bzw. Drosselung bis 'medium').
+    - STUFE 2 (FAILOVER): Google Pro-Abo via CLI (gemini-helium mit Effort 'medium') bei Nicht-Quota-Fehlern.
     - STUFE 3 (SAFETY NET): Quantitative Confluence Math-Engine (SMC, Wyckoff VSA, Golden Pocket).
     """
     conf = load_config()
     if not conf.get("enabled", True):
         return None, "KI-Auswertung in gemini_config.json deaktiviert", "disabled"
 
-    primary_model = conf.get("primary_model", "gemini-4-hydrogen")
+    primary_model = conf.get("primary_model", "gemini-helium")
     primary_effort = conf.get("primary_effort", "high")
-    fallback_model = conf.get("fallback_model", "gemini-4-hydrogen")
-    fallback_effort = conf.get("fallback_effort", "low")
+    fallback_model = conf.get("fallback_model", "gemini-helium")
+    fallback_effort = conf.get("fallback_effort", "medium")
     timeout = int(conf.get("timeout_seconds", 90))
-    fallback_timeout = int(conf.get("fallback_timeout_seconds", 35))
+    fallback_timeout = int(conf.get("fallback_timeout_seconds", 60))
     use_pro_sub = conf.get("use_pro_subscription", True)
 
     if priority_tier is None:
@@ -1221,10 +1199,10 @@ def evaluate_batch_with_cascade(assets_batch, effort_override=None, priority_tie
         record_gemini_execution_event = None
 
     # =========================================================================
-    # STUFE 1: Google AI Pro CLI mit gemini-4-hydrogen (Effort: high / dynamisch)
+    # STUFE 1: Google AI Pro CLI mit gemini-helium (Effort: high / dynamisch bis medium)
     # =========================================================================
     if use_pro_sub:
-        eff1, _, throttle_note = resolve_dynamic_hydrogen_effort(
+        eff1, _, throttle_note = resolve_dynamic_gemini_effort(
             requested_effort, conf=conf, priority_tier=priority_tier
         )
         if eff1 is None:
@@ -1305,7 +1283,7 @@ def evaluate_batch_with_cascade(assets_batch, effort_override=None, priority_tie
         print(f" [Stufe 1 ({err1}) -> Failover auf Stufe 2 {fallback_effort}]...", end="", flush=True)
 
     # =========================================================================
-    # STUFE 2: Google AI Pro CLI Fallback mit gemini-4-hydrogen (Effort: low)
+    # STUFE 2: Google AI Pro CLI Fallback mit gemini-helium (Effort: medium)
     # =========================================================================
     print(f" (Stufe 2: Pro CLI Fallback {fallback_model} [{fallback_effort}])...", end="", flush=True)
     res, err = call_gemini_via_pro_cli(prompt, model=fallback_model, effort=fallback_effort, timeout=fallback_timeout)

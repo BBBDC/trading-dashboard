@@ -250,6 +250,7 @@ def update_and_check_quotas() -> Dict[str, Any]:
     efforts = determine_dynamic_efforts(claude_info, grok_info, is_macro=False)
 
     gemini_state = {}
+    ag_claude_state = {}
     try:
         from gemini_quota_tracker import get_quota_summary_for_dashboard
         g_sum = get_quota_summary_for_dashboard()
@@ -257,21 +258,55 @@ def update_and_check_quotas() -> Dict[str, Any]:
         g_5h = g_pro.get("five_hour_window", {})
         g_wk = g_pro.get("weekly_window", {})
         gemini_state = {
-            "primary_model": g_pro.get("primary_model", "gemini-4-hydrogen"),
+            "primary_model": g_pro.get("primary_model", "gemini-helium"),
             "primary_effort": g_pro.get("primary_effort", "high"),
-            "five_hour_used_pct": float(g_5h.get("used_pct", 0.0)),
-            "five_hour_remaining_pct": float(g_5h.get("remaining_pct", 100.0)),
-            "five_hour_reset_countdown": g_5h.get("reset_countdown", "Rolling 5h"),
-            "weekly_used_pct": float(g_wk.get("used_pct", 0.0)),
-            "weekly_remaining_pct": float(g_wk.get("remaining_pct", 100.0)),
-            "weekly_reset_countdown": g_wk.get("reset_countdown", "Rolling 7d"),
-            "pace_ratio": float(g_wk.get("pace_ratio", 1.0)),
+            "fallback_model": g_pro.get("fallback_model", "gemini-helium"),
+            "fallback_effort": g_pro.get("fallback_effort", "medium"),
+            "source": g_pro.get("source", "agy usage (nicht verfügbar)"),
+            "is_live": bool(g_pro.get("is_live", False)),
+            "is_cached": bool(g_pro.get("is_cached", False)),
+            "is_estimated": False,
+            "fetched_at": g_pro.get("fetched_at"),
+            "fetched_at_str": g_pro.get("fetched_at_str", "Nicht verfügbar"),
+            "requests_used_today": int(g_pro.get("requests_used_today", 0) or 0),
+            "requests_used_this_week": int(g_pro.get("requests_used_this_week", 0) or 0),
+            "by_effort": g_wk.get("by_effort", {}),
+            "five_hour_used_pct": g_5h.get("used_pct"),
+            "five_hour_remaining_pct": g_5h.get("remaining_pct"),
+            "five_hour_reset_str": g_5h.get("reset_str"),
+            "five_hour_reset_countdown": g_5h.get("reset_countdown", "Nicht verfügbar"),
+            "weekly_used_pct": g_wk.get("used_pct"),
+            "weekly_remaining_pct": g_wk.get("remaining_pct"),
+            "weekly_reset_str": g_wk.get("reset_str"),
+            "weekly_reset_countdown": g_wk.get("reset_countdown", "Nicht verfügbar"),
+            "pace_ratio": g_wk.get("pace_ratio"),
             "is_pacing_ahead": bool(g_wk.get("is_pacing_ahead", False)),
             "effective_effort_core": g_wk.get("effective_effort_core", g_pro.get("primary_effort", "high")),
             "effective_effort_scan": g_wk.get("effective_effort_scan", g_pro.get("primary_effort", "high")),
         }
+        ag_c = g_sum.get("antigravity_claude", {})
+        if ag_c:
+            ag_c5 = ag_c.get("five_hour_window", {})
+            ag_cw = ag_c.get("weekly_window", {})
+            ag_claude_state = {
+                "name": ag_c.get("name", "Antigravity Claude / GPT Pool"),
+                "source": ag_c.get("source", gemini_state["source"]),
+                "is_live": bool(ag_c.get("is_live", False)),
+                "is_cached": bool(ag_c.get("is_cached", False)),
+                "is_estimated": False,
+                "fetched_at_str": ag_c.get("fetched_at_str", gemini_state["fetched_at_str"]),
+                "five_hour_used_pct": ag_c5.get("used_pct"),
+                "five_hour_remaining_pct": ag_c5.get("remaining_pct"),
+                "five_hour_reset_str": ag_c5.get("reset_str"),
+                "five_hour_reset_countdown": ag_c5.get("reset_countdown", "Nicht verfügbar"),
+                "weekly_used_pct": ag_cw.get("used_pct"),
+                "weekly_remaining_pct": ag_cw.get("remaining_pct"),
+                "weekly_reset_str": ag_cw.get("reset_str"),
+                "weekly_reset_countdown": ag_cw.get("reset_countdown", "Nicht verfügbar"),
+            }
     except Exception:
         gemini_state = {}
+        ag_claude_state = {}
 
     full_state = {
         "updated_at": datetime.now(timezone.utc).isoformat(),
@@ -303,6 +338,7 @@ def update_and_check_quotas() -> Dict[str, Any]:
             "error": grok_info.get("error")
         },
         "gemini": gemini_state,
+        "antigravity_claude": ag_claude_state,
         "antigravity": {
             "name": "Antigravity Core",
             "provider": "Google DeepMind Engine",
@@ -533,33 +569,54 @@ def format_telegram_quota_summary() -> str:
         from gemini_quota_tracker import get_quota_summary_for_dashboard
         g_quota = get_quota_summary_for_dashboard()
         pro = g_quota.get("pro_subscription", {})
-        g_model = pro.get("primary_model", "gemini-4-hydrogen")
+        g_model = pro.get("primary_model", "gemini-helium")
+        g_src = pro.get("source", "agy usage")
         five_h = pro.get("five_hour_window", {})
         g_wk = pro.get("weekly_window", {})
-        g_rem = float(five_h.get("remaining_pct", 100.0))
-        g_used = float(five_h.get("used_pct", 0.0))
-        g_reset = five_h.get("reset_countdown", "Rolling 5h")
+        g_rem = five_h.get("remaining_pct")
+        g_used = five_h.get("used_pct")
+        g_reset = five_h.get("reset_countdown", "Nicht verfügbar")
         g_today = pro.get("requests_used_today", 0)
         g_week_req = pro.get("requests_used_this_week", g_today)
-        g_wk_used = float(g_wk.get("used_pct", 0.0))
-        g_wk_rem = float(g_wk.get("remaining_pct", 100.0))
-        g_wk_reset = g_wk.get("reset_countdown", "Rolling 7d")
-        g_pace = float(g_wk.get("pace_ratio", 1.0))
+        g_wk_used = g_wk.get("used_pct")
+        g_wk_rem = g_wk.get("remaining_pct")
+        g_wk_reset = g_wk.get("reset_countdown", "Nicht verfügbar")
+        g_pace = g_wk.get("pace_ratio")
         eff_core = g_wk.get("effective_effort_core", pro.get("primary_effort", "high"))
         eff_scan = g_wk.get("effective_effort_scan", pro.get("primary_effort", "high"))
         by_eff = g_wk.get("by_effort", {})
-        g_bar = make_bar(int(round(g_used)))
-        g_wk_bar = make_bar(int(round(g_wk_used)))
         eff_mix = f"{by_eff.get('high', 0)}H/{by_eff.get('medium', 0)}M/{by_eff.get('low', 0)}L"
         if by_eff.get("neon", 0):
             eff_mix += f"/{by_eff.get('neon', 0)}N"
+        g_5h_line = (
+            f"<code>[{make_bar(int(round(g_used)))}]</code> <b>{g_used:.1f}%</b> ({g_rem:.1f}% frei · {g_reset})"
+            if g_used is not None and g_rem is not None
+            else f"<i>Nicht verfügbar ({g_src})</i>"
+        )
+        pace_txt = f" · Pace {g_pace:.2f}x" if g_pace is not None else ""
+        g_wk_line = (
+            f"<code>[{make_bar(int(round(g_wk_used)))}]</code> <b>{g_wk_used:.1f}%</b> ({g_wk_rem:.1f}% frei{pace_txt})"
+            if g_wk_used is not None and g_wk_rem is not None
+            else f"<i>Nicht verfügbar ({g_src})</i>"
+        )
+        ag_c = g_quota.get("antigravity_claude", {})
+        ag_c_line = ""
+        if ag_c:
+            ag_c5 = ag_c.get("five_hour_window", {})
+            ag_cw = ag_c.get("weekly_window", {})
+            c5_r = ag_c5.get("remaining_pct")
+            cw_r = ag_cw.get("remaining_pct")
+            c5_txt = f"{c5_r:.1f}% frei" if c5_r is not None else "–"
+            cw_txt = f"{cw_r:.1f}% frei ({ag_cw.get('reset_countdown', '–')})" if cw_r is not None else "–"
+            ag_c_line = f"• AG Claude/GPT Pool: 5h <b>{c5_txt}</b> | Woche <b>{cw_txt}</b>\n"
         gemini_block = (
-            f"⚡ <b>Gemini 4 Generation (Google AI Pro)</b>\n"
+            f"⚡ <b>Gemini Helium (Google AI Pro · {g_src})</b>\n"
             f"• Status: 🟢 <b>ONLINE</b> | Effort: <code>Core: {eff_core} · Scan: {eff_scan}</code>\n"
             f"• Scan-Modell: <code>{g_model}</code> (Smart Funnel)\n"
-            f"• 5h-Session: <code>[{g_bar}]</code> <b>{g_used:.1f}%</b> ({g_rem:.1f}% frei · {g_reset})\n"
-            f"• Wochen-Limit: <code>[{g_wk_bar}]</code> <b>{g_wk_used:.1f}%</b> ({g_wk_rem:.1f}% frei · Pace {g_pace:.2f}x)\n"
+            f"• 5h-Session: {g_5h_line}\n"
+            f"• Wochen-Limit: {g_wk_line}\n"
             f"• Wochen-Reset: <b>{g_wk_reset}</b>\n"
+            f"{ag_c_line}"
             f"• Batches Heute / 7d: <b>{g_today}</b> / <b>{g_week_req}</b> (<code>{eff_mix}</code>)\n\n"
         )
     except Exception:

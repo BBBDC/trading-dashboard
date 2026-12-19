@@ -1159,10 +1159,10 @@ def get_admin_hub_text_and_markup():
         try:
             from gemini_evaluator import load_config as _load_gem_cfg
             _gcfg = _load_gem_cfg()
-            p_mod = p_mod or _gcfg.get("primary_model", "gemini-4-hydrogen")
+            p_mod = p_mod or _gcfg.get("primary_model", "gemini-helium")
             p_eff = p_eff or _gcfg.get("primary_effort", "high")
         except Exception:
-            p_mod = p_mod or "gemini-4-hydrogen"
+            p_mod = p_mod or "gemini-helium"
             p_eff = p_eff or "high"
     p_eff_title = str(p_eff).capitalize()
     five_h = pro.get("five_hour_window", {})
@@ -1309,17 +1309,17 @@ def get_admin_quota_details_text_and_markup():
         try:
             from gemini_evaluator import load_config as _load_gem_cfg
             _gcfg = _load_gem_cfg()
-            p_mod = p_mod or _gcfg.get("primary_model", "gemini-4-hydrogen")
+            p_mod = p_mod or _gcfg.get("primary_model", "gemini-helium")
             p_eff = p_eff or _gcfg.get("primary_effort", "high")
-            f_mod = f_mod or _gcfg.get("fallback_model", "gemini-4-hydrogen")
-            f_eff = f_eff or _gcfg.get("fallback_effort", "low")
+            f_mod = f_mod or _gcfg.get("fallback_model", "gemini-helium")
+            f_eff = f_eff or _gcfg.get("fallback_effort", "medium")
             d_mod = d_mod or _gcfg.get("deep_dive_model", "gemini-4-neon")
             d_eff = d_eff or _gcfg.get("deep_dive_effort", "medium")
         except Exception:
-            p_mod = p_mod or "gemini-4-hydrogen"
+            p_mod = p_mod or "gemini-helium"
             p_eff = p_eff or "high"
-            f_mod = f_mod or "gemini-4-hydrogen"
-            f_eff = f_eff or "low"
+            f_mod = f_mod or "gemini-helium"
+            f_eff = f_eff or "medium"
             d_mod = d_mod or "gemini-4-neon"
             d_eff = d_eff or "medium"
     p_eff_l = str(p_eff).lower()
@@ -1328,15 +1328,20 @@ def get_admin_quota_details_text_and_markup():
     d_eff_t = str(d_eff).lower().capitalize()
 
     five_h = pro.get("five_hour_window", {})
-    five_h_rem = float(five_h.get("remaining_pct", pro.get("percent_remaining", 100.0)))
-    five_h_used = float(five_h.get("used_pct", 0.0))
-    five_h_reset = five_h.get("reset_countdown", "in wenigen Stunden")
+    five_h_rem_raw = five_h.get("remaining_pct", pro.get("percent_remaining"))
+    five_h_used_raw = five_h.get("used_pct")
+    five_h_rem = float(five_h_rem_raw) if five_h_rem_raw is not None else None
+    five_h_used = float(five_h_used_raw) if five_h_used_raw is not None else None
+    five_h_reset = five_h.get("reset_countdown", "Nicht verfügbar")
 
     wk = pro.get("weekly_window", {})
-    wk_rem = float(wk.get("remaining_pct", 100.0))
-    wk_used = float(wk.get("used_pct", 0.0))
-    wk_reset = wk.get("reset_countdown", "Rolling 7 Tage")
-    wk_pace = float(wk.get("pace_ratio", 1.0))
+    wk_rem_raw = wk.get("remaining_pct")
+    wk_used_raw = wk.get("used_pct")
+    wk_rem = float(wk_rem_raw) if wk_rem_raw is not None else None
+    wk_used = float(wk_used_raw) if wk_used_raw is not None else None
+    wk_reset = wk.get("reset_countdown", "Nicht verfügbar")
+    wk_pace_raw = wk.get("pace_ratio")
+    wk_pace = float(wk_pace_raw) if wk_pace_raw is not None else None
     eff_core = wk.get("effective_effort_core", p_eff_l)
     eff_scan = wk.get("effective_effort_scan", p_eff_l)
     by_eff = wk.get("by_effort", {})
@@ -1349,12 +1354,37 @@ def get_admin_quota_details_text_and_markup():
     acc_info = pro.get("account_info", {})
     acc_name = acc_info.get("account_name", "Google AI Pro (Hauptaccount)")
     acc_email = acc_info.get("email", "mayer.max.1994@gmail.com")
+    g_src = pro.get("source", "agy usage")
 
     # Fortschrittsbalken für Google 5h & Wochen Limit (10 Blöcke)
-    filled_blocks = int(round(five_h_rem / 10.0))
-    bar = "█" * filled_blocks + "░" * (10 - filled_blocks)
-    wk_filled = int(round(wk_rem / 10.0))
-    wk_bar = "█" * wk_filled + "░" * (10 - wk_filled)
+    if five_h_rem is not None:
+        filled_blocks = int(round(five_h_rem / 10.0))
+        bar = "█" * filled_blocks + "░" * (10 - filled_blocks)
+        five_h_line = f"• Restvolumen: <b>{five_h_rem:.1f}% frei</b> ({five_h_used:.1f}% verbraucht)"
+        five_h_bar_line = f"• <code>[{bar}]</code> {five_h_rem:.1f}% verfügbar\n"
+    else:
+        five_h_line = f"• Restvolumen: <i>Nicht verfügbar ({g_src})</i>"
+        five_h_bar_line = ""
+    if wk_rem is not None:
+        wk_filled = int(round(wk_rem / 10.0))
+        wk_bar = "█" * wk_filled + "░" * (10 - wk_filled)
+        pace_str = f" · Pace {wk_pace:.2f}x" if wk_pace is not None else ""
+        wk_line = f"• Restvolumen: <b>{wk_rem:.1f}% frei</b> ({wk_used:.1f}% verbraucht{pace_str})"
+        wk_bar_line = f"• <code>[{wk_bar}]</code> {wk_rem:.1f}% verfügbar\n"
+    else:
+        wk_line = f"• Restvolumen: <i>Nicht verfügbar ({g_src})</i>"
+        wk_bar_line = ""
+
+    ag_c = quota.get("antigravity_claude", {})
+    ag_c_line = ""
+    if ag_c:
+        ag_c5 = ag_c.get("five_hour_window", {})
+        ag_cw = ag_c.get("weekly_window", {})
+        c5_r = ag_c5.get("remaining_pct")
+        cw_r = ag_cw.get("remaining_pct")
+        c5_s = f"{c5_r:.1f}% frei" if c5_r is not None else "–"
+        cw_s = f"{cw_r:.1f}% frei ({ag_cw.get('reset_countdown', '–')})" if cw_r is not None else "–"
+        ag_c_line = f"🧠 <b>Antigravity Claude/GPT Pool:</b> 5h {c5_s} · Woche {cw_s}\n\n"
 
     perf = quota.get("performance_metrics", {})
     p_status = perf.get("status", "STABIL")
@@ -1381,22 +1411,24 @@ def get_admin_quota_details_text_and_markup():
     recent_str = " · ".join(recent_parts) if recent_parts else "Noch keine Läufe erfasst"
 
     lines.extend([
-        f"⚡ <b>Google AI Pro Abo · View Usage (Gemini 4)</b>",
+        f"⚡ <b>Google AI Pro Abo · agy usage (Gemini Helium)</b>",
         f"👤 <b>Account:</b> {acc_name}",
         f"📧 <b>E-Mail:</b> <code>{acc_email}</code> (Aktiv)",
+        f"📡 <b>Quelle:</b> <code>{g_src}</code> (keine Schätzungen)",
         f"🧠 <b>Scan-Modell:</b> <code>{p_mod}</code> (Smart Funnel · Core: <code>{eff_core}</code> · Scan: <code>{eff_scan}</code>)",
         f"🔬 <b>Deep-Dive:</b> <code>{d_mod}</code> ({d_eff_t} Effort)\n",
         f"⏳ <b>Echtes Google 5-Stunden-Limit (Compute Pool):</b>",
-        f"• Restvolumen: <b>{five_h_rem:.1f}% frei</b> ({five_h_used:.1f}% verbraucht)",
+        five_h_line,
         f"• Reset-Zeitfenster: <code>{five_h_reset}</code>",
-        f"• <code>[{bar}]</code> {five_h_rem:.1f}% verfügbar\n",
+        five_h_bar_line,
         f"📅 <b>Wochen-Limit (7-Tage-Zyklus):</b>",
-        f"• Restvolumen: <b>{wk_rem:.1f}% frei</b> ({wk_used:.1f}% verbraucht · Pace {wk_pace:.2f}x)",
+        wk_line,
         f"• Wochen-Reset: <code>{wk_reset}</code>",
-        f"• <code>[{wk_bar}]</code> {wk_rem:.1f}% verfügbar\n",
+        wk_bar_line,
+        ag_c_line +
         f"📈 <b>Nutzungs-Monitoring (7-Tage Ledger):</b>",
         f"• Batches Heute / 7d: <b>{req_today}</b> / <b>{req_week}</b> (<code>{eff_mix}</code>)",
-        f"• Status: 🟢 <b>2D Quota-Governance aktiv (5h + Woche/Pacing)</b>\n",
+        f"• Status: 🟢 <b>Live-Quota aktiv (agy usage)</b>\n",
         f"📊 <b>Zuverlässigkeit &amp; Latenz (24h-Fenster):</b>",
         f"• Stabilität: {p_icon} <b>{p_status}</b> ({p_rate:.1f}% Erfolgsquote)",
         f"• Batches: <b>{p_total - p_timeouts}/{p_total} OK</b> ({p_timeouts} Timeouts / Lastspitzen)",
@@ -1419,7 +1451,7 @@ def get_admin_quota_details_text_and_markup():
 
 
 def get_gemini_failures_text_and_markup():
-    """Zeigt die Ausfall- und Timeout-Historie von Gemini 4 Hydrogen mit Fallback-Pfaden."""
+    """Zeigt die Ausfall- und Timeout-Historie von Gemini Helium mit Fallback-Pfaden."""
     try:
         from gemini_quota_tracker import get_gemini_performance_metrics
         perf = get_gemini_performance_metrics(hours=24)
@@ -1435,7 +1467,7 @@ def get_gemini_failures_text_and_markup():
     failures = perf.get("recent_failures", [])
 
     lines = [
-        "⚡ <b>Gemini 4 Hydrogen – Ausfall- &amp; Fallback-Historie</b>\n",
+        "⚡ <b>Gemini Helium – Ausfall- &amp; Fallback-Historie</b>\n",
         f"• Status (24h): {status_icon} <b>{status}</b>",
         f"• Erfolgsrate: <b>{rate:.1f}%</b> ({total - timeouts}/{total} Batches)",
         f"• Ø Antwortzeit: <b>{avg_lat:.1f} Sekunden</b>",
@@ -1444,7 +1476,7 @@ def get_gemini_failures_text_and_markup():
     ]
 
     if not failures:
-        lines.append("<i>Keine Ausfälle oder Timeouts in den letzten 24 Stunden! Alle Batches liefen regulär über Stufe 1 Gemini 4 Hydrogen.</i>")
+        lines.append("<i>Keine Ausfälle oder Timeouts in den letzten 24 Stunden! Alle Batches liefen regulär über Stufe 1 Gemini Helium (High).</i>")
     else:
         for f in failures[:6]:
             t_short = f.get("time_short", "")
@@ -1545,7 +1577,7 @@ def get_admin_learnings_text_and_markup():
     lines = [
         "🧠 <b>KI-Trade-Lernsystem & Closed-Loop Scorecard</b>\n",
         f"• <b>Gespeicherte Lerneinheiten:</b> {len(learnings)}",
-        f"• <b>Gemini 4 KI-Engine:</b> Google AI Pro (mayer.max.1994@gmail.com)\n",
+        f"• <b>Gemini Helium KI-Engine:</b> Google AI Pro (mayer.max.1994@gmail.com)\n",
         "📊 <b>Setup-Performance & Mindest-Scores:</b>"
     ]
 

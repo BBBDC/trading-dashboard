@@ -50,7 +50,7 @@ try:
 except Exception:
     quota_info = db_data.get("gemini_quota", {
         "api_key_masked": "Google AI Pro CLI",
-        "model": "gemini-4-hydrogen",
+        "model": "gemini-helium",
         "daily_limit": 0,
         "requests_used_today": 0,
         "requests_remaining": 0,
@@ -357,7 +357,7 @@ if last_quotes_iso:
 else:
     last_quotes_update_display = "Live"
 
-engine_display = "Gemini 4 Hydrogen · Google AI Pro"
+engine_display = "Gemini Helium · Google AI Pro"
 
 quota_used = quota_info.get("requests_used_today", 0)
 quota_limit = quota_info.get("daily_limit", 40)
@@ -368,20 +368,68 @@ quota_exhausted = quota_info.get("is_exhausted", False)
 quota_tokens = quota_info.get("tokens_used_today", 0)
 
 pro_sub = quota_info.get("pro_subscription", {})
+gem_source = pro_sub.get("source") or "agy usage (nicht verfügbar)"
+gem_fetched_str = pro_sub.get("fetched_at_str") or "–"
+gem_is_live = bool(pro_sub.get("is_live", False))
+gem_source_badge_cls = (
+    "bg-emerald-500/15 text-emerald-300 border border-emerald-500/30"
+    if gem_is_live
+    else "bg-amber-500/15 text-amber-300 border border-amber-500/30"
+)
+
 five_h_win = pro_sub.get("five_hour_window", {})
-five_h_rem_pct = float(five_h_win.get("remaining_pct", pro_sub.get("percent_remaining", 98.9)))
-five_h_used_pct = float(five_h_win.get("used_pct", 1.1))
-five_h_countdown = five_h_win.get("reset_countdown", "in 4h 30m")
+five_h_rem_raw = five_h_win.get("remaining_pct")
+five_h_used_raw = five_h_win.get("used_pct")
+five_h_rem_pct = float(five_h_rem_raw) if five_h_rem_raw is not None else None
+five_h_used_pct = float(five_h_used_raw) if five_h_used_raw is not None else None
+five_h_rem_str = f"{five_h_rem_pct:.1f}%" if five_h_rem_pct is not None else "–"
+five_h_used_str = f"{five_h_used_pct:.1f}%" if five_h_used_pct is not None else "–"
+five_h_bar_w = min(100.0, max(0.0, five_h_rem_pct)) if five_h_rem_pct is not None else 0.0
+five_h_countdown = five_h_win.get("reset_countdown", "Nicht verfügbar")
 
 weekly_win = pro_sub.get("weekly_window", {})
-week_used_pct = float(weekly_win.get("used_pct", 0.0))
-week_rem_pct = float(weekly_win.get("remaining_pct", max(0.0, 100.0 - week_used_pct)))
-week_countdown = weekly_win.get("reset_countdown", "Rolling 7 Tage")
-week_pace = float(weekly_win.get("pace_ratio", 1.0))
+week_used_raw = weekly_win.get("used_pct")
+week_rem_raw = weekly_win.get("remaining_pct")
+week_used_pct = float(week_used_raw) if week_used_raw is not None else None
+week_rem_pct = float(week_rem_raw) if week_rem_raw is not None else None
+week_rem_str = f"{week_rem_pct:.1f}%" if week_rem_pct is not None else "–"
+week_used_str = f"{week_used_pct:.1f}%" if week_used_pct is not None else "–"
+week_bar_w = min(100.0, max(0.0, week_rem_pct)) if week_rem_pct is not None else 0.0
+week_countdown = weekly_win.get("reset_countdown", "Nicht verfügbar")
+week_pace_raw = weekly_win.get("pace_ratio")
+week_pace = float(week_pace_raw) if week_pace_raw is not None else None
+week_pace_str = f"{week_pace:.2f}x" if week_pace is not None else "–"
 week_eff_core = str(weekly_win.get("effective_effort_core", pro_sub.get("primary_effort", "high")))
 week_eff_scan = str(weekly_win.get("effective_effort_scan", pro_sub.get("primary_effort", "high")))
 week_by_eff = weekly_win.get("by_effort", {})
 week_eff_mix = f"{week_by_eff.get('high', 0)}H / {week_by_eff.get('medium', 0)}M / {week_by_eff.get('low', 0)}L"
+
+# Antigravity Claude/GPT Pool aus nativer `agy usage` Ausgabe
+ag_claude = quota_info.get("antigravity_claude") or ai_quota_info.get("antigravity_claude") or {}
+ag_c5 = ag_claude.get("five_hour_window") or {}
+ag_cw = ag_claude.get("weekly_window") or {}
+ag_c5_rem_raw = ag_c5.get("remaining_pct", ag_claude.get("five_hour_remaining_pct"))
+ag_c5_used_raw = ag_c5.get("used_pct", ag_claude.get("five_hour_used_pct"))
+ag_cw_rem_raw = ag_cw.get("remaining_pct", ag_claude.get("weekly_remaining_pct"))
+ag_cw_used_raw = ag_cw.get("used_pct", ag_claude.get("weekly_used_pct"))
+ag_c5_rem = float(ag_c5_rem_raw) if ag_c5_rem_raw is not None else None
+ag_c5_used = float(ag_c5_used_raw) if ag_c5_used_raw is not None else None
+ag_cw_rem = float(ag_cw_rem_raw) if ag_cw_rem_raw is not None else None
+ag_cw_used = float(ag_cw_used_raw) if ag_cw_used_raw is not None else None
+ag_c5_rem_str = f"{ag_c5_rem:.1f}%" if ag_c5_rem is not None else "–"
+ag_cw_rem_str = f"{ag_cw_rem:.1f}%" if ag_cw_rem is not None else "–"
+ag_cw_used_str = f"{ag_cw_used:.1f}%" if ag_cw_used is not None else "–"
+ag_cw_bar_w = min(100.0, max(0.0, ag_cw_rem)) if ag_cw_rem is not None else 0.0
+ag_c5_reset = ag_c5.get("reset_countdown", ag_claude.get("five_hour_reset_countdown", "Nicht verfügbar"))
+ag_cw_reset = ag_cw.get("reset_countdown", ag_claude.get("weekly_reset_countdown", "Nicht verfügbar"))
+if ag_cw_rem is None:
+    ag_c_bar_color, ag_c_num_class = "bg-slate-600", "text-slate-400"
+elif ag_cw_rem <= 15:
+    ag_c_bar_color, ag_c_num_class = "bg-rose-500", "text-rose-400"
+elif ag_cw_rem <= 40:
+    ag_c_bar_color, ag_c_num_class = "bg-amber-500", "text-amber-400"
+else:
+    ag_c_bar_color, ag_c_num_class = "bg-teal-500", "text-teal-400"
 
 pro_req_today = pro_sub.get("requests_used_today", 0)
 pro_req_week = pro_sub.get("requests_used_this_week", pro_req_today)
@@ -399,11 +447,11 @@ if _gemini_cfg_path.exists():
     except Exception:
         _gemini_cfg_fallback = {}
 
-primary_model = pro_sub.get("primary_model") or _gemini_cfg_fallback.get("primary_model", "gemini-4-hydrogen")
+primary_model = pro_sub.get("primary_model") or _gemini_cfg_fallback.get("primary_model", "gemini-helium")
 primary_effort = str(pro_sub.get("primary_effort") or _gemini_cfg_fallback.get("primary_effort", "high")).lower()
 primary_effort_title = primary_effort.capitalize()
-fallback_model = pro_sub.get("fallback_model") or _gemini_cfg_fallback.get("fallback_model", "gemini-4-hydrogen")
-fallback_effort = str(pro_sub.get("fallback_effort") or _gemini_cfg_fallback.get("fallback_effort", "low")).lower()
+fallback_model = pro_sub.get("fallback_model") or _gemini_cfg_fallback.get("fallback_model", "gemini-helium")
+fallback_effort = str(pro_sub.get("fallback_effort") or _gemini_cfg_fallback.get("fallback_effort", "medium")).lower()
 fallback_effort_title = fallback_effort.capitalize()
 deep_dive_model = pro_sub.get("deep_dive_model") or _gemini_cfg_fallback.get("deep_dive_model", "gemini-4-neon")
 deep_dive_effort = str(pro_sub.get("deep_dive_effort") or _gemini_cfg_fallback.get("deep_dive_effort", "medium")).lower()
@@ -411,9 +459,12 @@ deep_dive_effort_title = deep_dive_effort.capitalize()
 timeout_sec = int(pro_sub.get("timeout_seconds") or _gemini_cfg_fallback.get("timeout_seconds", 90))
 max_high_cands = int(pro_sub.get("max_high_candidates") or _gemini_cfg_fallback.get("max_high_candidates", 20))
 max_ai_cands = int(pro_sub.get("max_ai_candidates") or _gemini_cfg_fallback.get("max_ai_candidates", 36))
-pro_model_display = f"Gemini 4 Hydrogen ({primary_effort_title} Effort)"
+pro_model_display = f"Gemini Helium ({primary_effort_title} Effort)"
 
-if week_rem_pct <= 15:
+if week_rem_pct is None:
+    week_bar_color = "bg-slate-600"
+    week_num_class = "text-slate-400"
+elif week_rem_pct <= 15:
     week_bar_color = "bg-rose-500"
     week_num_class = "text-rose-400"
 elif week_rem_pct <= 40:
@@ -423,7 +474,10 @@ else:
     week_bar_color = "bg-indigo-500"
     week_num_class = "text-indigo-400"
 
-if five_h_rem_pct <= 15:
+if five_h_rem_pct is None:
+    pro_bar_color = "bg-slate-600"
+    pro_num_class = "text-slate-400"
+elif five_h_rem_pct <= 15:
     pro_bar_color = "bg-rose-500"
     pro_num_class = "text-rose-400"
 elif five_h_rem_pct <= 40:
@@ -646,7 +700,7 @@ else:
 
 pro_badge = "bg-emerald-500/20 text-emerald-300 border border-emerald-500/40"
 
-# Gemini 4 Hydrogen Performance & Failure Monitor (24h)
+# Gemini Helium Performance & Failure Monitor (24h)
 perf_data = quota_info.get("performance_metrics", {})
 perf_status = perf_data.get("status", "STABIL")
 perf_status_icon = perf_data.get("status_icon", "🟢")
@@ -672,7 +726,7 @@ else:
 
 perf_rows_html = ""
 if not perf_runs:
-    perf_rows_html = '<tr><td colspan="5" class="py-3 px-3 text-center text-slate-500 text-xs italic">Noch keine Gemini 4 Batches protokolliert.</td></tr>'
+    perf_rows_html = '<tr><td colspan="5" class="py-3 px-3 text-center text-slate-500 text-xs italic">Noch keine Gemini Helium Batches protokolliert.</td></tr>'
 else:
     for run in perf_runs[:7]:
         outcome = run.get("outcome", "UNKNOWN")
@@ -711,9 +765,9 @@ claude_data = ai_quota_info.get("claude", {})
 grok_data = ai_quota_info.get("grok", {})
 antigrav_data = ai_quota_info.get("antigravity", {})
 
-c_used_pct = claude_data.get("session_used_pct", 54)
+c_used_pct = claude_data.get("session_used_pct", 0)
 c_week_pct = claude_data.get("week_used_pct", 0)
-c_reset_str = claude_data.get("reset_str", "Nov 17, 3:39pm (Europe/Berlin)")
+c_reset_str = claude_data.get("reset_str", "Unbekannt")
 c_week_reset = claude_data.get("week_reset_str", "Unbekannt")
 c_effort = claude_data.get("active_effort", "high")
 c_status = claude_data.get("status", "ONLINE")
@@ -728,10 +782,10 @@ else:
     c_bar_color = "bg-purple-500"
     c_num_class = "text-purple-400"
 
-g_used_pct = grok_data.get("estimated_pct", 33)
-g_tokens = grok_data.get("total_tokens", 497707)
-g_cost = grok_data.get("cost_usd", 2.18)
-g_expires = grok_data.get("expires_at_str", "17.11. 18:11 CET")
+g_used_pct = grok_data.get("estimated_pct", 0)
+g_tokens = grok_data.get("total_tokens", 0)
+g_cost = grok_data.get("cost_usd", 0.0)
+g_expires = grok_data.get("expires_at_str", "Unbekannt")
 g_effort = grok_data.get("active_effort", "medium")
 g_status = grok_data.get("status", "ONLINE")
 
@@ -768,7 +822,7 @@ triad_quota_card_html = f"""
         </div>
 
         <div id="admin-acc-triad-quota-body" class="space-y-4">
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             
             <!-- Claude Opus 5.5 Kachel -->
             <div class="p-4 rounded-xl bg-slate-950/80 border border-purple-500/30 space-y-3">
@@ -798,6 +852,37 @@ triad_quota_card_html = f"""
               <div class="flex items-center justify-between text-[11px] font-mono text-slate-400 pt-1 border-t border-slate-800/80">
                 <span>Reset: <strong id="triad-claude-reset" class="text-purple-300">{c_reset_str}</strong></span>
                 <span>Woche: <strong id="triad-claude-week" class="text-slate-300">{c_week_pct}% ({c_week_reset})</strong></span>
+              </div>
+            </div>
+
+            <!-- Antigravity Claude/GPT Pool (agy usage) -->
+            <div class="p-4 rounded-xl bg-slate-950/80 border border-teal-500/30 space-y-3">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span class="text-lg">🧠</span>
+                  <div>
+                    <h4 class="font-bold text-sm text-teal-200">Antigravity Claude / GPT</h4>
+                    <span class="text-[10px] text-slate-400">Natives Quota aus agy usage</span>
+                  </div>
+                </div>
+                <span id="triad-ag-claude-badge" class="px-2 py-0.5 rounded text-[10px] font-mono font-bold {gem_source_badge_cls}">
+                  {('LIVE' if gem_is_live else 'CACHE')}
+                </span>
+              </div>
+
+              <div class="space-y-1">
+                <div class="flex justify-between text-xs font-mono">
+                  <span class="text-slate-400">Wochen-Limit frei:</span>
+                  <span id="triad-ag-claude-week-text" class="font-bold {ag_c_num_class}">{ag_cw_rem_str} frei ({ag_cw_used_str} genutzt)</span>
+                </div>
+                <div class="w-full bg-slate-800 rounded-full h-2.5 overflow-hidden">
+                  <div id="triad-ag-claude-bar" class="h-2.5 rounded-full {ag_c_bar_color} transition-all duration-500" style="width: {ag_cw_bar_w}%"></div>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between text-[11px] font-mono text-slate-400 pt-1 border-t border-slate-800/80">
+                <span>5h frei: <strong id="triad-ag-claude-5h" class="text-teal-300">{ag_c5_rem_str}</strong></span>
+                <span>Reset: <strong id="triad-ag-claude-reset" class="text-slate-300">{ag_cw_reset}</strong></span>
               </div>
             </div>
 
@@ -858,7 +943,7 @@ pro_card_html = f"""
                 <h3 class="font-bold text-white text-base group-hover:text-indigo-300 transition">Google AI Pro ({acc_email})</h3>
                 <span class="px-2 py-0.5 rounded text-[10px] font-bold font-mono bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">STUFE 1: PRIMÄR-ROUTING (100% TRADING)</span>
               </div>
-              <p class="text-xs text-slate-400">Google AI Pro (Paid) &bull; {primary_model} ({primary_effort_title} Effort) &bull; Smart Funnel &amp; Native Google 5h-Limits</p>
+              <p class="text-xs text-slate-400">Google AI Pro (Paid) &bull; {primary_model} ({primary_effort_title} Effort) &bull; Smart Funnel &amp; <span id="gem-pro-source-badge" class="px-1.5 py-0.5 rounded text-[10px] font-mono {gem_source_badge_cls}">{gem_source}</span></p>
             </div>
           </div>
           <div class="flex items-center gap-3 self-start sm:self-auto">
@@ -872,54 +957,54 @@ pro_card_html = f"""
         <div id="admin-acc-pro-body" class="space-y-4">
           <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs font-mono">
             <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800">
-              <span class="text-[10px] text-slate-400 block uppercase">5h Rolling Limit (Google)</span>
-              <span class="font-bold text-base {pro_num_class}">{five_h_rem_pct}% frei</span>
-              <span class="block text-[10px] text-slate-500 mt-0.5">{five_h_used_pct}% verbraucht</span>
+              <span class="text-[10px] text-slate-400 block uppercase">5h Rolling Limit (agy usage)</span>
+              <span id="gem-pro-5h-rem" class="font-bold text-base {pro_num_class}">{five_h_rem_str} frei</span>
+              <span id="gem-pro-5h-used" class="block text-[10px] text-slate-500 mt-0.5">{five_h_used_str} verbraucht</span>
             </div>
             <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800">
               <span class="text-[10px] text-slate-400 block uppercase">5h Reset-Zeitfenster</span>
-              <span class="font-bold text-base text-indigo-300">{five_h_countdown}</span>
-              <span class="block text-[10px] text-slate-500 mt-0.5">Google Cloud Original-Zyklus</span>
+              <span id="gem-pro-5h-reset" class="font-bold text-base text-indigo-300">{five_h_countdown}</span>
+              <span id="gem-pro-updated-at" class="block text-[10px] text-slate-500 mt-0.5">Stand: {gem_fetched_str}</span>
             </div>
             <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800">
               <span class="text-[10px] text-slate-400 block uppercase">Anfragen Heute</span>
-              <span class="font-bold text-base text-emerald-400">{pro_req_today} Requests</span>
-              <span class="block text-[10px] text-slate-500 mt-0.5">Keine 50er Drosselung aktiv</span>
+              <span id="gem-pro-req-today" class="font-bold text-base text-emerald-400">{pro_req_today} Requests</span>
+              <span class="block text-[10px] text-slate-500 mt-0.5">Lokaler Batch-Zähler (kein Schätzwert)</span>
             </div>
             <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800">
-              <span class="text-[10px] text-slate-400 block uppercase">7-Tage Wochen-Limit</span>
-              <span class="font-bold text-base {week_num_class}">{week_rem_pct}% frei</span>
-              <span class="block text-[10px] text-slate-500 mt-0.5">{week_used_pct}% genutzt · {pro_req_week} Req · {week_countdown}</span>
+              <span class="text-[10px] text-slate-400 block uppercase">7-Tage Wochen-Limit (agy usage)</span>
+              <span id="gem-pro-week-rem" class="font-bold text-base {week_num_class}">{week_rem_str} frei</span>
+              <span id="gem-pro-week-used-meta" class="block text-[10px] text-slate-500 mt-0.5">{week_used_str} genutzt · {pro_req_week} Req · {week_countdown}</span>
             </div>
           </div>
 
           <div class="space-y-1.5">
             <div class="flex items-center justify-between text-[11px] font-mono">
-              <span class="text-slate-400">Verfügbares 5h-Restvolumen (Google CodeAssist):</span>
-              <span class="font-bold {pro_num_class}">{five_h_rem_pct}% frei</span>
+              <span class="text-slate-400">Verfügbares 5h-Restvolumen (agy usage · Gemini Models):</span>
+              <span id="gem-pro-5h-bar-label" class="font-bold {pro_num_class}">{five_h_rem_str} frei</span>
             </div>
             <div class="w-full bg-slate-800 rounded-full h-2 overflow-hidden">
-              <div class="h-2 rounded-full {pro_bar_color}" style="width: {min(100.0, five_h_rem_pct)}%"></div>
+              <div id="gem-pro-5h-bar" class="h-2 rounded-full {pro_bar_color} transition-all duration-500" style="width: {five_h_bar_w}%"></div>
             </div>
           </div>
 
           <div class="space-y-1.5">
             <div class="flex items-center justify-between text-[11px] font-mono">
-              <span class="text-slate-400">7-Tage Wochen-Limit (Google AI Pro · Pace {week_pace:.2f}x):</span>
-              <span class="font-bold {week_num_class}">{week_rem_pct}% frei (Core: {week_eff_core} · Scan: {week_eff_scan})</span>
+              <span id="gem-pro-week-bar-title" class="text-slate-400">7-Tage Wochen-Limit (agy usage · Pace {week_pace_str}):</span>
+              <span id="gem-pro-week-bar-label" class="font-bold {week_num_class}">{week_rem_str} frei (Core: {week_eff_core} · Scan: {week_eff_scan})</span>
             </div>
             <div class="w-full bg-slate-800 rounded-full h-2 overflow-hidden">
-              <div class="h-2 rounded-full {week_bar_color}" style="width: {min(100.0, week_rem_pct)}%"></div>
+              <div id="gem-pro-week-bar" class="h-2 rounded-full {week_bar_color} transition-all duration-500" style="width: {week_bar_w}%"></div>
             </div>
           </div>
 
-          <!-- 📊 Gemini 4 Hydrogen: Zuverlässigkeits- & Ausfall-Monitor -->
+          <!-- 📊 Gemini Helium: Zuverlässigkeits- & Ausfall-Monitor -->
           <div class="mt-4 pt-4 border-t border-slate-800/80 space-y-3">
             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
               <div class="flex items-center gap-2">
                 <span class="text-lg">📊</span>
                 <div>
-                  <h4 class="font-bold text-sm text-sky-200">Gemini 4 Hydrogen · 24h Zuverlässigkeit & Ausfall-Monitor</h4>
+                  <h4 class="font-bold text-sm text-sky-200">Gemini Helium · 24h Zuverlässigkeit & Ausfall-Monitor</h4>
                   <span class="text-[10px] text-slate-400">Echtzeit-Tracking von Google AI Pro Latenzen, Timeouts und Kaskaden-Failover</span>
                 </div>
               </div>
@@ -2431,10 +2516,10 @@ html_content = f"""<!DOCTYPE html>
                 <span class="text-slate-400">KI:</span>
                 <span class="font-bold text-white">{engine_display}</span>
               </span>
-              <button id="header-quota-badge" onclick="openQuotaModal()" class="inline-flex px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-semibold {quota_badge_class} items-center gap-1 shadow-sm cursor-pointer transition active:scale-95 shrink-0" title="Google Gemini Pro Restvolumen & Quota-Details (Account: {acc_email})">
+              <button id="header-quota-badge" onclick="openQuotaModal()" class="inline-flex px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-semibold {quota_badge_class} items-center gap-1 shadow-sm cursor-pointer transition active:scale-95 shrink-0" title="Gemini Helium Restvolumen & Quota-Details direkt aus agy usage (Account: {acc_email})">
                 <span>⚡</span>
-                <span>Gemini 4: <strong class="{pro_num_class}">{five_h_rem_pct}% frei</strong> ({pro_req_today} Req)</span>
-                <span class="hidden sm:inline text-[9px] opacity-80">· 5h-Reset {five_h_countdown}</span>
+                <span>Helium: <strong id="hdr-gemini-5h-rem" class="{pro_num_class}">{five_h_rem_str} frei</strong> (<span id="hdr-gemini-req-today">{pro_req_today}</span> Req)</span>
+                <span id="hdr-gemini-5h-reset" class="hidden sm:inline text-[9px] opacity-80">· 5h-Reset {five_h_countdown}</span>
               </button>
               <span id="header-trader-badge" class="inline-flex px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 items-center gap-1.5" title="TradingView Live-Feed Status">
                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
@@ -3037,7 +3122,7 @@ html_content = f"""<!DOCTYPE html>
                 <h3 class="font-bold text-white text-base group-hover:text-indigo-300 transition">Google AI Pro &amp; Triade Modell-Architektur</h3>
                 <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">DUALE QUOTA-POOLS &amp; EFFORT-STUFEN</span>
               </div>
-              <p class="text-xs text-slate-400">Dedizierte Compute-Pools: Gemini 4 Compute Pool &bull; Antigravity Claude 5.5 Pool &bull; Grok 4.7 News</p>
+              <p class="text-xs text-slate-400">Dedizierte Compute-Pools: Gemini Helium Compute Pool &bull; Antigravity Claude 5.5 Pool &bull; Grok 4.7 News</p>
             </div>
           </div>
           <div class="flex items-center gap-3 self-start sm:self-auto">
@@ -3051,16 +3136,16 @@ html_content = f"""<!DOCTYPE html>
         <div id="admin-acc-quota-body" class="space-y-4">
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-mono">
             <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 space-y-1">
-              <span class="text-[10px] text-slate-400 block uppercase">1. Gemini 4 Compute Pool</span>
+              <span class="text-[10px] text-slate-400 block uppercase">1. Gemini Helium Compute Pool</span>
               <span class="font-bold text-sm text-emerald-400">{primary_model} ({primary_effort_title})</span>
               <span class="block text-[10px] text-slate-400">Smart Funnel (Top {max_high_cands} &bull; {primary_effort_title}) &bull; {deep_dive_model} ({deep_dive_effort_title}) Deep-Dives</span>
-              <span class="block text-[10px] text-emerald-500 font-semibold">{five_h_rem_pct}% frei (5h-Fenster)</span>
+              <span id="arch-gemini-5h-rem" class="block text-[10px] text-emerald-500 font-semibold">5h: {five_h_rem_str} frei &bull; Woche: {week_rem_str} frei</span>
             </div>
             <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 space-y-1">
               <span class="text-[10px] text-slate-400 block uppercase">2. Claude 5.5 Rate Pool</span>
               <span class="font-bold text-sm text-purple-300">claude-sonnet-5-5 (Med)</span>
               <span class="block text-[10px] text-slate-400">Chat &amp; Dev &bull; claude-opus-5-5 für tiefgreifende Architektur</span>
-              <span class="block text-[10px] text-purple-400 font-semibold">Separater Rate-Limit Topf</span>
+              <span id="arch-ag-claude-status" class="block text-[10px] text-teal-400 font-semibold">AG Pool: Woche {ag_cw_rem_str} frei &bull; 5h {ag_c5_rem_str} frei</span>
             </div>
             <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 space-y-1">
               <span class="text-[10px] text-slate-400 block uppercase">3. Grok &amp; Lokal Core</span>
@@ -3215,7 +3300,7 @@ html_content = f"""<!DOCTYPE html>
               <div>
                 <div class="flex items-center gap-2">
                   <span class="text-xs font-bold text-slate-100">KI-Trade-Gedächtnis & Selbstverbesserungs-Hub</span>
-                  <span class="px-2 py-0.5 rounded-full text-[9px] font-mono font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">Gemini 4 Pro Engine</span>
+                  <span class="px-2 py-0.5 rounded-full text-[9px] font-mono font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">Gemini Helium Pro Engine</span>
                 </div>
                 <span class="block text-[10px] text-slate-400 mt-0.5" id="memory-status-summary">Lade Erfahrungsspeicher...</span>
               </div>
@@ -5420,6 +5505,124 @@ html_content = f"""<!DOCTYPE html>
             const gStatus = document.getElementById('triad-grok-status');
             if (gStatus) gStatus.innerText = q.grok.expires_at_str || 'OAuth 2.0 (Dauerhaft aktiv)';
           }}
+          // Gemini Helium & Antigravity Claude/GPT (exakte Werte aus agy usage, keine Schätzungen)
+          if (q.gemini) {{
+            const g = q.gemini;
+            const rem5 = g.five_hour_remaining_pct;
+            const used5 = g.five_hour_used_pct;
+            const remW = g.weekly_remaining_pct;
+            const usedW = g.weekly_used_pct;
+            const fmtPct = v => (v === null || v === undefined) ? '–' : `${{Number(v).toFixed(1)}}%`;
+            const pctCls = v => (v === null || v === undefined) ? 'text-slate-400' : (v <= 15 ? 'text-rose-400' : (v <= 40 ? 'text-amber-400' : 'text-emerald-400'));
+            const barCls = (v, defCls) => (v === null || v === undefined) ? 'bg-slate-600' : (v <= 15 ? 'bg-rose-500' : (v <= 40 ? 'bg-amber-500' : defCls));
+            const barW = v => (v === null || v === undefined) ? 0 : Math.min(100, Math.max(0, Number(v)));
+
+            const srcBadge = document.getElementById('gem-pro-source-badge');
+            if (srcBadge) {{
+              srcBadge.innerText = g.source || 'agy usage';
+              srcBadge.className = 'px-1.5 py-0.5 rounded text-[10px] font-mono ' + (g.is_live ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30' : 'bg-amber-500/15 text-amber-300 border border-amber-500/30');
+            }}
+            const updEl = document.getElementById('gem-pro-updated-at');
+            if (updEl) updEl.innerText = 'Stand: ' + (g.fetched_at_str || '–');
+
+            const hRem = document.getElementById('hdr-gemini-5h-rem');
+            if (hRem) {{ hRem.innerText = `${{fmtPct(rem5)}} frei`; hRem.className = pctCls(rem5); }}
+            const hReq = document.getElementById('hdr-gemini-req-today');
+            if (hReq) hReq.innerText = String(g.requests_used_today ?? 0);
+            const hRst = document.getElementById('hdr-gemini-5h-reset');
+            if (hRst) hRst.innerText = `· 5h-Reset ${{g.five_hour_reset_countdown || '–'}}`;
+
+            const p5Rem = document.getElementById('gem-pro-5h-rem');
+            if (p5Rem) {{ p5Rem.innerText = `${{fmtPct(rem5)}} frei`; p5Rem.className = 'font-bold text-base ' + pctCls(rem5); }}
+            const p5Used = document.getElementById('gem-pro-5h-used');
+            if (p5Used) p5Used.innerText = `${{fmtPct(used5)}} verbraucht`;
+            const p5Rst = document.getElementById('gem-pro-5h-reset');
+            if (p5Rst) p5Rst.innerText = g.five_hour_reset_countdown || '–';
+            const p5Lbl = document.getElementById('gem-pro-5h-bar-label');
+            if (p5Lbl) {{ p5Lbl.innerText = `${{fmtPct(rem5)}} frei`; p5Lbl.className = 'font-bold ' + pctCls(rem5); }}
+            const p5Bar = document.getElementById('gem-pro-5h-bar');
+            if (p5Bar) {{ p5Bar.style.width = `${{barW(rem5)}}%`; p5Bar.className = 'h-2 rounded-full transition-all duration-500 ' + barCls(rem5, 'bg-emerald-500'); }}
+
+            const pReq = document.getElementById('gem-pro-req-today');
+            if (pReq) pReq.innerText = `${{g.requests_used_today ?? 0}} Requests`;
+
+            const wCls = (remW === null || remW === undefined) ? 'text-slate-400' : (remW <= 15 ? 'text-rose-400' : (remW <= 40 ? 'text-amber-400' : 'text-indigo-400'));
+            const pwRem = document.getElementById('gem-pro-week-rem');
+            if (pwRem) {{ pwRem.innerText = `${{fmtPct(remW)}} frei`; pwRem.className = 'font-bold text-base ' + wCls; }}
+            const pwMeta = document.getElementById('gem-pro-week-used-meta');
+            if (pwMeta) pwMeta.innerText = `${{fmtPct(usedW)}} genutzt · ${{g.requests_used_this_week ?? 0}} Req · ${{g.weekly_reset_countdown || '–'}}`;
+            const paceTxt = (g.pace_ratio === null || g.pace_ratio === undefined) ? '–' : `${{Number(g.pace_ratio).toFixed(2)}}x`;
+            const pwTitle = document.getElementById('gem-pro-week-bar-title');
+            if (pwTitle) pwTitle.innerText = `7-Tage Wochen-Limit (agy usage · Pace ${{paceTxt}}):`;
+            const pwLbl = document.getElementById('gem-pro-week-bar-label');
+            if (pwLbl) {{ pwLbl.innerText = `${{fmtPct(remW)}} frei (Core: ${{g.effective_effort_core || 'high'}} · Scan: ${{g.effective_effort_scan || 'high'}})`; pwLbl.className = 'font-bold ' + wCls; }}
+            const pwBar = document.getElementById('gem-pro-week-bar');
+            if (pwBar) {{ pwBar.style.width = `${{barW(remW)}}%`; pwBar.className = 'h-2 rounded-full transition-all duration-500 ' + barCls(remW, 'bg-indigo-500'); }}
+
+            const archG = document.getElementById('arch-gemini-5h-rem');
+            if (archG) archG.innerText = `5h: ${{fmtPct(rem5)}} frei • Woche: ${{fmtPct(remW)}} frei`;
+
+            const m5Top = document.getElementById('modal-gem-5h-rem');
+            if (m5Top) {{ m5Top.innerText = `${{fmtPct(rem5)}} 5h-Restvolumen`; m5Top.className = 'font-mono font-extrabold text-sm ' + pctCls(rem5); }}
+            const m5Rst = document.getElementById('modal-gem-5h-reset');
+            if (m5Rst) m5Rst.innerText = `5h-Reset ${{g.five_hour_reset_countdown || '–'}}`;
+            const m5Bar = document.getElementById('modal-gem-5h-bar');
+            if (m5Bar) {{ m5Bar.style.width = `${{barW(rem5)}}%`; m5Bar.className = 'h-full rounded-full transition-all duration-500 ' + barCls(rem5, 'bg-emerald-500'); }}
+            const m5Used = document.getElementById('modal-gem-5h-used');
+            if (m5Used) m5Used.innerText = fmtPct(used5);
+            const m5In = document.getElementById('modal-gem-5h-rem-inline');
+            if (m5In) {{ m5In.innerText = `5h verfügbar: ${{fmtPct(rem5)}}`; m5In.className = 'font-bold ' + pctCls(rem5); }}
+            const mwBar = document.getElementById('modal-gem-week-bar');
+            if (mwBar) {{ mwBar.style.width = `${{barW(remW)}}%`; mwBar.className = 'h-full rounded-full transition-all duration-500 ' + barCls(remW, 'bg-indigo-500'); }}
+            const mwUsed = document.getElementById('modal-gem-week-used');
+            if (mwUsed) mwUsed.innerText = `${{fmtPct(usedW)}} (Pace ${{paceTxt}})`;
+            const mwIn = document.getElementById('modal-gem-week-rem-inline');
+            if (mwIn) {{ mwIn.innerText = `Woche verfügbar: ${{fmtPct(remW)}}`; mwIn.className = 'font-bold ' + wCls; }}
+            const mK5 = document.getElementById('modal-gem-tile-5h');
+            if (mK5) {{ mK5.innerText = `${{fmtPct(rem5)}} frei`; mK5.className = 'font-bold text-xs ' + pctCls(rem5); }}
+            const mK5R = document.getElementById('modal-gem-tile-5h-rst');
+            if (mK5R) mK5R.innerText = `Reset ${{g.five_hour_reset_countdown || '–'}}`;
+            const mKW = document.getElementById('modal-gem-tile-week');
+            if (mKW) {{ mKW.innerText = `${{fmtPct(remW)}} frei (${{g.requests_used_this_week ?? 0}} Req)`; mKW.className = 'font-bold text-xs ' + wCls; }}
+            const mKWR = document.getElementById('modal-gem-tile-week-rst');
+            if (mKWR) mKWR.innerText = `Reset ${{g.weekly_reset_countdown || '–'}}`;
+            const mReq = document.getElementById('modal-gem-req-today');
+            if (mReq) mReq.innerText = `${{g.requests_used_today ?? 0}} Requests`;
+            const mEff = document.getElementById('modal-gem-efforts');
+            if (mEff) mEff.innerText = `Core: ${{g.effective_effort_core || 'high'}} · Scan: ${{g.effective_effort_scan || 'high'}}`;
+            const mPool = document.getElementById('modal-gem-pool-rem');
+            if (mPool) {{ mPool.innerText = `${{fmtPct(rem5)}} frei (${{g.requests_used_today ?? 0}} Batches heute)`; mPool.className = 'font-mono font-bold text-xs ' + pctCls(rem5); }}
+            const mPoolBar = document.getElementById('modal-gem-pool-bar');
+            if (mPoolBar) {{ mPoolBar.style.width = `${{barW(rem5)}}%`; mPoolBar.className = 'h-2 rounded-full transition-all duration-500 ' + barCls(rem5, 'bg-emerald-500'); }}
+            const mPoolIn = document.getElementById('modal-gem-pool-inline');
+            if (mPoolIn) mPoolIn.innerText = fmtPct(rem5);
+            const mPoolRst = document.getElementById('modal-gem-pool-rst');
+            if (mPoolRst) mPoolRst.innerText = `Reset ${{g.five_hour_reset_countdown || '–'}}`;
+          }}
+          if (q.antigravity_claude) {{
+            const ac = q.antigravity_claude;
+            const c5 = ac.five_hour_remaining_pct;
+            const cw = ac.weekly_remaining_pct;
+            const cuw = ac.weekly_used_pct;
+            const fmtPct = v => (v === null || v === undefined) ? '–' : `${{Number(v).toFixed(1)}}%`;
+            const cCls = (cw === null || cw === undefined) ? 'text-slate-400' : (cw <= 15 ? 'text-rose-400' : (cw <= 40 ? 'text-amber-400' : 'text-teal-400'));
+            const cBarCls = (cw === null || cw === undefined) ? 'bg-slate-600' : (cw <= 15 ? 'bg-rose-500' : (cw <= 40 ? 'bg-amber-500' : 'bg-teal-500'));
+            const acBadge = document.getElementById('triad-ag-claude-badge');
+            if (acBadge) {{
+              acBadge.innerText = ac.is_live ? 'LIVE' : 'CACHE';
+              acBadge.className = 'px-2 py-0.5 rounded text-[10px] font-mono font-bold ' + (ac.is_live ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30' : 'bg-amber-500/15 text-amber-300 border border-amber-500/30');
+            }}
+            const acTxt = document.getElementById('triad-ag-claude-week-text');
+            if (acTxt) {{ acTxt.innerText = `${{fmtPct(cw)}} frei (${{fmtPct(cuw)}} genutzt)`; acTxt.className = 'font-bold ' + cCls; }}
+            const acBar = document.getElementById('triad-ag-claude-bar');
+            if (acBar) {{ acBar.style.width = `${{(cw === null || cw === undefined) ? 0 : Math.min(100, Math.max(0, Number(cw)))}}%`; acBar.className = 'h-2.5 rounded-full transition-all duration-500 ' + cBarCls; }}
+            const ac5 = document.getElementById('triad-ag-claude-5h');
+            if (ac5) ac5.innerText = fmtPct(c5);
+            const acRst = document.getElementById('triad-ag-claude-reset');
+            if (acRst) acRst.innerText = ac.weekly_reset_countdown || '–';
+            const archAc = document.getElementById('arch-ag-claude-status');
+            if (archAc) archAc.innerText = `AG Pool: Woche ${{fmtPct(cw)}} frei • 5h ${{fmtPct(c5)}} frei`;
+          }}
         }})
         .catch(err => console.debug('AI Quota Live Fetch übersprungen:', err));
     }}
@@ -5427,7 +5630,7 @@ html_content = f"""<!DOCTYPE html>
     setTimeout(refreshTriadQuotaLive, 1000);
 
     // ==========================================
-    // ⚡ Live-Refresh für Gemini 4 Performance & Failover Log
+    // ⚡ Live-Refresh für Gemini Helium Performance & Failover Log
     // ==========================================
     function refreshGeminiPerfLive() {{
       const isHttp = window.location.protocol.startsWith('http');
@@ -5436,8 +5639,7 @@ html_content = f"""<!DOCTYPE html>
       fetch(gUrl, {{ cache: 'no-store', credentials: 'same-origin' }})
         .then(res => res.ok ? res.json() : null)
         .then(data => {{
-          if (!data || !data.events) return;
-          const events = data.events || [];
+          const events = Array.isArray(data) ? data : (data && Array.isArray(data.events) ? data.events : []);
           if (!events.length) return;
           
           const now = Date.now();
@@ -9289,29 +9491,29 @@ html_content = f"""<!DOCTYPE html>
               <span class="text-[11px] text-slate-300 font-mono mt-0.5 block">👤 {acc_name}: <strong class="text-white">{acc_email}</strong></span>
             </div>
             <div class="text-left sm:text-right">
-              <span class="font-mono font-extrabold text-sm {pro_num_class}">{five_h_rem_pct}% 5h-Restvolumen</span>
-              <span class="block text-[10px] text-slate-400 font-mono">5h-Reset {five_h_countdown}</span>
+              <span id="modal-gem-5h-rem" class="font-mono font-extrabold text-sm {pro_num_class}">{five_h_rem_str} 5h-Restvolumen</span>
+              <span id="modal-gem-5h-reset" class="block text-[10px] text-slate-400 font-mono">5h-Reset {five_h_countdown}</span>
             </div>
           </div>
 
-          <!-- Großes View Usage Fortschrittsband (Live Google 5h Rolling & 7-Tage Wochen-Limit) -->
+          <!-- Großes View Usage Fortschrittsband (Live agy usage 5h Rolling & 7-Tage Wochen-Limit) -->
           <div class="space-y-1">
             <div class="w-full bg-slate-950 rounded-full h-3.5 p-0.5 border border-slate-800 overflow-hidden">
-              <div class="h-full rounded-full transition-all duration-500 {pro_bar_color}" style="width: {min(100.0, five_h_rem_pct)}%"></div>
+              <div id="modal-gem-5h-bar" class="h-full rounded-full transition-all duration-500 {pro_bar_color}" style="width: {five_h_bar_w}%"></div>
             </div>
             <div class="flex items-center justify-between text-[10px] font-mono text-slate-400">
-              <span>Google 5h-Fenster verbraucht: <strong class="text-slate-300">{five_h_used_pct}%</strong></span>
-              <span class="{pro_num_class} font-bold">5h verfügbar: {five_h_rem_pct}%</span>
+              <span>Google 5h-Fenster verbraucht: <strong id="modal-gem-5h-used" class="text-slate-300">{five_h_used_str}</strong></span>
+              <span id="modal-gem-5h-rem-inline" class="{pro_num_class} font-bold">5h verfügbar: {five_h_rem_str}</span>
             </div>
           </div>
 
           <div class="space-y-1">
             <div class="w-full bg-slate-950 rounded-full h-3 p-0.5 border border-slate-800 overflow-hidden">
-              <div class="h-full rounded-full transition-all duration-500 {week_bar_color}" style="width: {min(100.0, week_rem_pct)}%"></div>
+              <div id="modal-gem-week-bar" class="h-full rounded-full transition-all duration-500 {week_bar_color}" style="width: {week_bar_w}%"></div>
             </div>
             <div class="flex items-center justify-between text-[10px] font-mono text-slate-400">
-              <span>Wochen-Limit verbraucht: <strong class="text-slate-300">{week_used_pct}%</strong> (Pace {week_pace:.2f}x)</span>
-              <span class="{week_num_class} font-bold">Woche verfügbar: {week_rem_pct}%</span>
+              <span>Wochen-Limit verbraucht: <strong id="modal-gem-week-used" class="text-slate-300">{week_used_str} (Pace {week_pace_str})</strong></span>
+              <span id="modal-gem-week-rem-inline" class="{week_num_class} font-bold">Woche verfügbar: {week_rem_str}</span>
             </div>
           </div>
 
@@ -9319,23 +9521,23 @@ html_content = f"""<!DOCTYPE html>
           <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 pt-2 border-t border-slate-800/80 text-[11px] font-mono">
             <div class="p-2.5 rounded-lg bg-slate-950/70 border border-slate-800/70">
               <span class="text-[9px] text-slate-400 block uppercase font-bold">⏳ 5h-Rolling-Limit:</span>
-              <span class="{pro_num_class} font-bold text-xs">{five_h_rem_pct}% frei</span>
-              <span class="text-[9px] text-slate-500 block truncate" title="{five_h_countdown}">Reset {five_h_countdown}</span>
+              <span id="modal-gem-tile-5h" class="{pro_num_class} font-bold text-xs">{five_h_rem_str} frei</span>
+              <span id="modal-gem-tile-5h-rst" class="text-[9px] text-slate-500 block truncate" title="{five_h_countdown}">Reset {five_h_countdown}</span>
             </div>
             <div class="p-2.5 rounded-lg bg-slate-950/70 border border-slate-800/70">
               <span class="text-[9px] text-slate-400 block uppercase font-bold">📅 Wochen-Limit (7d):</span>
-              <span class="{week_num_class} font-bold text-xs">{week_rem_pct}% frei ({pro_req_week} Req)</span>
-              <span class="text-[9px] text-slate-500 block truncate" title="{week_countdown}">Reset {week_countdown}</span>
+              <span id="modal-gem-tile-week" class="{week_num_class} font-bold text-xs">{week_rem_str} frei ({pro_req_week} Req)</span>
+              <span id="modal-gem-tile-week-rst" class="text-[9px] text-slate-500 block truncate" title="{week_countdown}">Reset {week_countdown}</span>
             </div>
             <div class="p-2.5 rounded-lg bg-slate-950/70 border border-slate-800/70">
               <span class="text-[9px] text-slate-400 block uppercase font-bold">📈 Anfragen Heute:</span>
-              <span class="text-white font-bold text-xs">{pro_req_today} Requests</span>
+              <span id="modal-gem-req-today" class="text-white font-bold text-xs">{pro_req_today} Requests</span>
               <span class="text-[9px] text-emerald-400 block">Mix 7d: {week_eff_mix}</span>
             </div>
             <div class="p-2.5 rounded-lg bg-slate-950/70 border border-slate-800/70">
               <span class="text-[9px] text-slate-400 block uppercase font-bold">🧠 Scan-Modell:</span>
-              <span class="text-white font-bold text-xs truncate" title="{primary_model}">Gemini 4 Hydrogen</span>
-              <span class="text-[9px] text-indigo-400 block">Core: {week_eff_core} · Scan: {week_eff_scan}</span>
+              <span class="text-white font-bold text-xs truncate" title="{primary_model}">Gemini Helium</span>
+              <span id="modal-gem-efforts" class="text-[9px] text-indigo-400 block">Core: {week_eff_core} · Scan: {week_eff_scan}</span>
             </div>
             <div class="p-2.5 rounded-lg bg-slate-950/70 border border-slate-800/70">
               <span class="text-[9px] text-slate-400 block uppercase font-bold">📧 Google Account:</span>
@@ -9368,15 +9570,15 @@ html_content = f"""<!DOCTYPE html>
           <div class="flex items-center justify-between">
             <div class="flex items-center gap-1.5">
               <span class="text-xs font-bold text-white">Google AI Pro Compute Pool (Rolling 5h)</span>
-              <span class="px-1.5 py-0.2 rounded text-[10px] bg-emerald-500/20 text-emerald-300 font-mono">Unbegrenztes Abo</span>
+              <span class="px-1.5 py-0.2 rounded text-[10px] bg-emerald-500/20 text-emerald-300 font-mono">agy usage</span>
             </div>
-            <span class="font-mono font-bold text-xs {pro_num_class}">{five_h_rem_pct}% frei ({pro_req_today} Batches heute)</span>
+            <span id="modal-gem-pool-rem" class="font-mono font-bold text-xs {pro_num_class}">{five_h_rem_str} frei ({pro_req_today} Batches heute)</span>
           </div>
           <div class="w-full bg-slate-800 rounded-full h-2 overflow-hidden">
-            <div class="h-2 rounded-full {pro_bar_color}" style="width: {min(100.0, five_h_rem_pct)}%"></div>
+            <div id="modal-gem-pool-bar" class="h-2 rounded-full {pro_bar_color} transition-all duration-500" style="width: {five_h_bar_w}%"></div>
           </div>
           <div class="flex items-center justify-between text-[11px] text-slate-400 pt-0.5">
-            <span>Verbleibend: <strong class="text-white font-mono">{five_h_rem_pct}%</strong> (Reset {five_h_countdown})</span>
+            <span>Verbleibend: <strong id="modal-gem-pool-inline" class="text-white font-mono">{five_h_rem_str}</strong> (<span id="modal-gem-pool-rst">Reset {five_h_countdown}</span>)</span>
             <span>Status: <strong class="text-emerald-400 font-mono">Aktiv ({acc_email})</strong></span>
           </div>
         </div>

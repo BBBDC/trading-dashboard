@@ -11,9 +11,11 @@ Intelligentes Management und Monitoring mehrerer Google AI Studio API-Keys:
 """
 
 import os
+import re
 import json
 import time
 import argparse
+import subprocess
 import urllib.request
 import urllib.parse
 import urllib.error
@@ -27,10 +29,17 @@ except Exception:
     TZ_BERLIN = timezone(timedelta(hours=1))
 
 BASE_DIR = Path(__file__).resolve().parent
+AGY_BIN = Path("/home/admin/.local/bin/agy")
 QUOTA_FILE = BASE_DIR / "knowledge_base" / "gemini_quota.json"
 EXECUTION_LOG_FILE = BASE_DIR / "knowledge_base" / "gemini_execution_log.json"
 DASH_EXECUTION_LOG_FILE = BASE_DIR / "dashboard" / "gemini_execution_log.json"
 CONFIG_FILE = BASE_DIR / "gemini_config.json"
+
+_ANSI_RE = re.compile(r"\x1b\[[0-9;?]*[A-Za-z]")
+_AGY_QUOTA_LINE_RE = re.compile(
+    r"^(?P<pool>.+?)\s+(?P<window>Weekly Limit Remaining|Five Hour Limit Remaining)\s+(?P<pct>\d+(?:\.\d+)?)%(?:\s+(?P<reset>\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}(?:\s+[A-Z]{2,5})?))?\s*$",
+    re.IGNORECASE,
+)
 
 INITIAL_CALIBRATED_CYCLE_START = "2026-11-23T20:00:00+00:00"
 INITIAL_CALIBRATED_CYCLE_RESET = "2026-11-30T20:00:00+00:00"
@@ -82,10 +91,10 @@ def _format_countdown_de(target_dt, now_dt=None):
 def _get_gemini_routing_meta():
     """Liest aktive Gemini-Routing-, Effort- und Wochen-Governance-Metadaten aus gemini_config.json."""
     meta = {
-        "primary_model": "gemini-4-hydrogen",
+        "primary_model": "gemini-helium",
         "primary_effort": "high",
-        "fallback_model": "gemini-4-hydrogen",
-        "fallback_effort": "low",
+        "fallback_model": "gemini-helium",
+        "fallback_effort": "medium",
         "deep_dive_model": "gemini-4-neon",
         "deep_dive_effort": "medium",
         "timeout_seconds": 90,
@@ -230,9 +239,11 @@ def load_quota_state(now_dt=None):
     midnight_utc = (now_ref.replace(hour=0, minute=0, second=0, microsecond=0) + timedelta(days=1)).isoformat()
     configured_keys = get_configured_keys()
 
+    meta = _get_gemini_routing_meta()
+    p_mod = meta["primary_model"]
     state = {
         "date": today_str,
-        "model": "gemini-4-hydrogen",
+        "model": p_mod,
         "keys": {},
         "pro_subscription": {
             "daily_budget": 50,
@@ -259,7 +270,7 @@ def load_quota_state(now_dt=None):
             elif not same_day:
                 dirty = True
 
-            if saved.get("model") != "gemini-4-hydrogen":
+            if saved.get("model") != p_mod:
                 dirty = True
 
             # WICHTIG: pro_subscription (inkl. 7-Tage requests_history, window_history & weekly_cycle)
@@ -533,127 +544,280 @@ def _record_five_hour_window_sample(reset_time_str, used_pct, is_multi_day_limit
         save_quota_state(state)
 
 
-def get_google_pro_live_quota(timeout=6):
+def _parse_agy_reset_dt(reset_str):
+    """Parst Zeitstempel aus `agy usage` (ISO-UTC wie '2026-12-19T21:55:17Z' oder TTY wie '2026-12-19 22:55 CET')."""
+    if not reset_str or not isinstance(reset_str, str):
+        return None
+    s = reset_str.strip()
+    iso_dt = _parse_iso_utc(s)
+    if iso_dt is not None:
+        return iso_dt
+    parts = s.split()
+    if len(parts) < 2:
+        return None
+    dt_part = f"{parts[0]} {parts[1]}"
+    tz_part = parts[2].upper() if len(parts) >= 3 else ""
+    try:
+        naive = datetime.strptime(dt_part, "%Y-%m-%d %H:%M")
+    except ValueError:
+        return None
+    if tz_part == "UTC":
+        return naive.replace(tzinfo=timezone.utc)
+    if tz_part == "CET":
+        return naive.replace(tzinfo=timezone(timedelta(hours=1))).astimezone(timezone.utc)
+    if tz_part == "CEST":
+        return naive.replace(tzinfo=timezone(timedelta(hours=2))).astimezone(timezone.utc)
+    return naive.replace(tzinfo=TZ_BERLIN).astimezone(timezone.utc)
+
+
+def parse_agy_usage_output(raw_text, now_dt=None):
     """
-    Fragt die echten Google Cloud Pro-Limits direkt über die offizielle CodeAssist API ab:
-    - 5-Stunden Rolling Limit (Verbleibender Prozentsatz + genaue Reset-Zeit von Google)
-    - Automatische Erkennung falls Google in ein Multi-Day-/Wochen-Cooldown wechselt (> 6h)
-    - Persistiert Fenster-Peaks für die kalibrierte 7-Tage-Wochenberechnung
+    Parst die native Ausgabe von `agy usage` (sowohl Non-TTY TSV als auch TTY-Tabelle) ohne Schätzungen.
+    Non-TTY Beispiel:
+      Gemini Models\\tWeekly Limit Remaining\\t30%\\t2026-12-19T21:55:17Z
+      Gemini Models\\tFive Hour Limit Remaining\\t94%\\t2026-12-19T09:30:31Z
+    """
+    if not raw_text:
+        return None
+    now_ref = now_dt or datetime.now(timezone.utc)
+    cleaned = _ANSI_RE.sub("", raw_text)
+    pools = {}
+
+    for segment in re.split(r"[\r\n]+", cleaned):
+        line = segment.strip()
+        if not line:
+            continue
+
+        pool_raw = None
+        win_raw = None
+        pct_raw = None
+        reset_raw = None
+
+        if "\t" in segment:
+            cols = [c.strip() for c in segment.strip("\r\n").split("\t")]
+            if len(cols) >= 3 and cols[2].endswith("%"):
+                pool_raw = cols[0].lower()
+                win_raw = cols[1].lower()
+                pct_raw = cols[2][:-1].strip()
+                reset_raw = cols[3].strip() if len(cols) >= 4 and cols[3].strip() else None
+
+        if pool_raw is None:
+            m = _AGY_QUOTA_LINE_RE.match(line)
+            if not m:
+                continue
+            pool_raw = m.group("pool").strip().lower()
+            win_raw = m.group("window").strip().lower()
+            pct_raw = m.group("pct")
+            reset_raw = (m.group("reset") or "").strip() or None
+
+        try:
+            rem_pct = round(max(0.0, min(100.0, float(pct_raw))), 1)
+        except (TypeError, ValueError):
+            continue
+        used_pct = round(max(0.0, min(100.0, 100.0 - rem_pct)), 1)
+
+        if "gemini" in pool_raw:
+            pool_key = "gemini"
+        elif "claude" in pool_raw or "gpt" in pool_raw:
+            pool_key = "claude_gpt"
+        else:
+            pool_key = re.sub(r"[^a-z0-9]+", "_", pool_raw).strip("_")
+
+        if "weekly" in win_raw:
+            win_key = "weekly"
+        elif "five hour" in win_raw or "5 hour" in win_raw or "5h" in win_raw:
+            win_key = "five_hour"
+        else:
+            continue
+
+        r_dt = _parse_agy_reset_dt(reset_raw) if reset_raw else None
+        if r_dt is not None:
+            diff_sec = (r_dt - now_ref).total_seconds()
+            reset_hours_rem = round(max(0.0, diff_sec / 3600.0), 2)
+            countdown = _format_countdown_de(r_dt, now_dt=now_ref)
+            reset_iso = r_dt.isoformat()
+            local_str = r_dt.astimezone(TZ_BERLIN).strftime("%Y-%m-%d %H:%M %Z")
+        else:
+            reset_hours_rem = 0.0
+            countdown = "Voll verfügbar" if rem_pct >= 100.0 else "Kein Reset angegeben"
+            reset_iso = None
+            local_str = None
+
+        pools.setdefault(pool_key, {})[win_key] = {
+            "remaining_pct": rem_pct,
+            "used_pct": used_pct,
+            "reset_time": reset_iso,
+            "reset_str": local_str or reset_raw,
+            "reset_countdown": countdown,
+            "reset_hours_remaining": reset_hours_rem,
+        }
+
+    gem = pools.get("gemini", {})
+    if not gem.get("five_hour") and not gem.get("weekly"):
+        return None
+    return pools
+
+
+def _refresh_countdowns_on_snapshot(snap, now_dt=None):
+    """Aktualisiert deutsche Countdowns auf einem gecachten `agy usage`-Snapshot."""
+    if not isinstance(snap, dict):
+        return snap
+    now_ref = now_dt or datetime.now(timezone.utc)
+    out = json.loads(json.dumps(snap))
+    pools = out.get("pools", {})
+    for pool_val in pools.values():
+        if not isinstance(pool_val, dict):
+            continue
+        for win_val in pool_val.values():
+            if not isinstance(win_val, dict):
+                continue
+            r_dt = _parse_iso_utc(win_val.get("reset_time"))
+            if r_dt is not None:
+                diff_sec = (r_dt - now_ref).total_seconds()
+                win_val["reset_hours_remaining"] = round(max(0.0, diff_sec / 3600.0), 2)
+                win_val["reset_countdown"] = _format_countdown_de(r_dt, now_dt=now_ref)
+    gem = pools.get("gemini", {})
+    g5 = gem.get("five_hour") or {}
+    gw = gem.get("weekly") or {}
+    if g5:
+        out["five_hour_countdown"] = g5.get("reset_countdown")
+        out["reset_hours_remaining"] = g5.get("reset_hours_remaining", 0.0)
+    if gw:
+        out["weekly_countdown"] = gw.get("reset_countdown")
+    return out
+
+
+def get_google_pro_live_quota(timeout=15, force_refresh=False):
+    """
+    Fragt die exakte Live-Quota direkt über die offizielle `agy usage` CLI ab (keine Schätzungen!):
+    - Gemini Models: 5-Stunden- & 7-Tage-Wochenlimit + exakte Reset-Zeiten
+    - Claude and GPT models (Antigravity): 5-Stunden- & 7-Tage-Wochenlimit + exakte Reset-Zeiten
+    - Persistiert den letzten echten Messwert in `gemini_quota.json`, falls ein einzelner Aufruf fehlschlägt.
     """
     now = time.time()
-    if _live_quota_cache["data"] and (now - _live_quota_cache["timestamp"] < 30):
-        return _live_quota_cache["data"]
-
-    t_token_file = Path("/home/admin/.gemini_trading/.gemini/antigravity-cli/antigravity-oauth-token")
-    client_file = Path("/home/admin/.gemini_trading/oauth_client.json")
-    if not t_token_file.exists():
-        t_token_file = Path("/home/admin/.gemini/antigravity-cli/antigravity-oauth-token")
-
-    if not t_token_file.exists():
-        return None
-
-    try:
-        with open(t_token_file, "r", encoding="utf-8") as f:
-            tdata = json.load(f)
-        access_token = tdata.get("token", {}).get("access_token")
-        refresh_token = tdata.get("token", {}).get("refresh_token")
-    except Exception:
-        return None
-
-    def query_api(tok):
-        req = urllib.request.Request(
-            "https://daily-cloudcode-pa.googleapis.com/v1internal:fetchAvailableModels",
-            headers={
-                "Authorization": f"Bearer {tok}",
-                "Content-Type": "application/json",
-                "User-Agent": "antigravity-cli"
-            },
-            data=b"{}"
-        )
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
-            return json.loads(resp.read().decode("utf-8"))
-
-    res = None
-    try:
-        res = query_api(access_token)
-    except urllib.error.HTTPError as e:
-        if e.code == 401 and refresh_token and client_file.exists():
-            try:
-                with open(client_file, "r", encoding="utf-8") as f:
-                    cdata = json.load(f)
-                params = {
-                    "client_id": cdata["client_id"],
-                    "client_secret": cdata["client_secret"],
-                    "refresh_token": refresh_token,
-                    "grant_type": "refresh_token"
-                }
-                encoded = urllib.parse.urlencode(params).encode("utf-8")
-                r_req = urllib.request.Request("https://oauth2.googleapis.com/token", data=encoded, method="POST")
-                with urllib.request.urlopen(r_req, timeout=8) as r_resp:
-                    rdata = json.loads(r_resp.read().decode("utf-8"))
-                    new_tok = rdata.get("access_token")
-                    if new_tok:
-                        tdata["token"]["access_token"] = new_tok
-                        with open(t_token_file, "w", encoding="utf-8") as f_out:
-                            json.dump(tdata, f_out, indent=2)
-                        res = query_api(new_tok)
-            except Exception:
-                pass
-    except Exception:
-        pass
-
-    if not res:
-        return _live_quota_cache["data"]
-
-    models = res.get("models", {})
-    target_m = (
-        models.get("gemini-4-hydrogen-sonar")
-        or models.get("gemini-3.8-flash-tiered")
-        or models.get("gemini-2.5-flash")
-        or models.get("gemini-3-flash")
-        or {}
-    )
-    qi = target_m.get("quotaInfo", {})
-
-    rem_frac = qi.get("remainingFraction")
-    if rem_frac is None:
-        rem_frac = 1.0
-
-    rem_pct = round(rem_frac * 100.0, 1)
-    used_pct = round(max(0.0, 100.0 - rem_pct), 1)
-    reset_time_str = qi.get("resetTime")
+    if not force_refresh and _live_quota_cache["data"] and (now - _live_quota_cache["timestamp"] < 30):
+        return _refresh_countdowns_on_snapshot(_live_quota_cache["data"])
 
     now_dt = datetime.now(timezone.utc)
-    countdown_str = "in wenigen Std."
-    is_multi_day_limit = False
-    reset_hours_rem = 0.0
-    if reset_time_str:
-        r_dt = _parse_iso_utc(reset_time_str)
-        if r_dt is not None:
-            diff_sec = (r_dt - now_dt).total_seconds()
-            reset_hours_rem = round(max(0.0, diff_sec / 3600.0), 2)
-            is_multi_day_limit = bool(diff_sec > 6 * 3600)
-            countdown_str = _format_countdown_de(r_dt, now_dt=now_dt)
-        else:
-            countdown_str = str(reset_time_str)
+    pools = None
+    last_err = None
+    if AGY_BIN.exists():
+        try:
+            proc = subprocess.run(
+                [str(AGY_BIN), "usage"],
+                capture_output=True,
+                text=True,
+                timeout=timeout,
+            )
+            raw_out = (proc.stdout or "") + "\n" + (proc.stderr or "")
+            if proc.returncode == 0:
+                pools = parse_agy_usage_output(raw_out, now_dt=now_dt)
+                if pools is None:
+                    last_err = "agy usage Ausgabe konnte nicht geparst werden"
+            else:
+                last_err = f"agy usage Exit-Code {proc.returncode}"
+        except subprocess.TimeoutExpired:
+            last_err = f"agy usage Timeout ({timeout}s)"
+        except Exception as e:
+            last_err = f"agy usage Fehler: {e}"
+    else:
+        last_err = f"agy CLI unter {AGY_BIN} nicht gefunden"
 
-    try:
-        _record_five_hour_window_sample(reset_time_str, used_pct, is_multi_day_limit=is_multi_day_limit, now_dt=now_dt)
-    except Exception:
-        pass
+    if pools is not None:
+        gem = pools.get("gemini", {})
+        g5 = gem.get("five_hour") or {}
+        gw = gem.get("weekly") or {}
+        fetched_iso = now_dt.isoformat()
+        fetched_str = now_dt.astimezone(TZ_BERLIN).strftime("%d.%m.%Y %H:%M:%S %Z")
+        r_hours = float(g5.get("reset_hours_remaining", 0.0) or 0.0)
+        is_multi_day_limit = bool(r_hours > 6.0)
 
-    data_out = {
-        "five_hour_remaining_pct": rem_pct,
-        "five_hour_used_pct": used_pct,
-        "five_hour_reset_time": reset_time_str,
-        "five_hour_countdown": countdown_str,
-        "is_multi_day_limit": is_multi_day_limit,
-        "reset_hours_remaining": reset_hours_rem,
-        "raw_quota_info": qi
+        data_out = {
+            "source": "agy usage (Live)",
+            "is_live": True,
+            "is_cached": False,
+            "is_estimated": False,
+            "fetched_at": fetched_iso,
+            "fetched_at_str": fetched_str,
+            "error": None,
+            "five_hour_remaining_pct": g5.get("remaining_pct"),
+            "five_hour_used_pct": g5.get("used_pct"),
+            "five_hour_reset_time": g5.get("reset_time"),
+            "five_hour_reset_str": g5.get("reset_str"),
+            "five_hour_countdown": g5.get("reset_countdown", "Nicht verfügbar"),
+            "weekly_remaining_pct": gw.get("remaining_pct"),
+            "weekly_used_pct": gw.get("used_pct"),
+            "weekly_reset_time": gw.get("reset_time"),
+            "weekly_reset_str": gw.get("reset_str"),
+            "weekly_countdown": gw.get("reset_countdown", "Nicht verfügbar"),
+            "is_multi_day_limit": is_multi_day_limit,
+            "reset_hours_remaining": r_hours,
+            "pools": pools,
+        }
+        _live_quota_cache["timestamp"] = now
+        _live_quota_cache["data"] = data_out
+
+        # Echten Messwert für temporäre CLI-Ausfälle & 5h-Fenster-Historie sichern
+        try:
+            state = load_quota_state(now_dt=now_dt)
+            pro = state.setdefault("pro_subscription", {})
+            pro["last_agy_usage"] = data_out
+            save_quota_state(state)
+            if g5.get("reset_time") and g5.get("used_pct") is not None:
+                _record_five_hour_window_sample(
+                    g5["reset_time"],
+                    g5["used_pct"],
+                    is_multi_day_limit=is_multi_day_limit,
+                    now_dt=now_dt,
+                )
+        except Exception:
+            pass
+        return data_out
+
+    # Fallback ausschließlich auf letzten ECHTEN agy-Messwert (klar als gecacht markiert)
+    fallback_snap = None
+    if isinstance(_live_quota_cache["data"], dict):
+        fallback_snap = _live_quota_cache["data"]
+    else:
+        try:
+            state = load_quota_state(now_dt=now_dt)
+            saved_snap = state.get("pro_subscription", {}).get("last_agy_usage")
+            if isinstance(saved_snap, dict) and saved_snap.get("pools"):
+                fallback_snap = saved_snap
+        except Exception:
+            fallback_snap = None
+
+    if fallback_snap is not None:
+        cached = _refresh_countdowns_on_snapshot(fallback_snap, now_dt=now_dt)
+        cached["is_live"] = False
+        cached["is_cached"] = True
+        cached["is_estimated"] = False
+        cached["source"] = f"agy usage (Cache {cached.get('fetched_at_str', 'unbekannt')})"
+        cached["error"] = last_err
+        return cached
+
+    return {
+        "source": "agy usage (nicht verfügbar)",
+        "is_live": False,
+        "is_cached": False,
+        "is_estimated": False,
+        "fetched_at": None,
+        "fetched_at_str": "Nicht verfügbar",
+        "error": last_err,
+        "five_hour_remaining_pct": None,
+        "five_hour_used_pct": None,
+        "five_hour_reset_time": None,
+        "five_hour_reset_str": None,
+        "five_hour_countdown": "Nicht verfügbar",
+        "weekly_remaining_pct": None,
+        "weekly_used_pct": None,
+        "weekly_reset_time": None,
+        "weekly_reset_str": None,
+        "weekly_countdown": "Nicht verfügbar",
+        "is_multi_day_limit": False,
+        "reset_hours_remaining": 0.0,
+        "pools": {},
     }
-    _live_quota_cache["timestamp"] = now
-    _live_quota_cache["data"] = data_out
-    return data_out
 
 
 def calibrate_gemini_weekly_anchor(
@@ -661,151 +825,59 @@ def calibrate_gemini_weekly_anchor(
     used_pct=None,
     resets_in_hours=None,
     reset_utc=None,
-    source="Manuelle Kalibrierung",
+    source="agy usage (Live)",
     now_dt=None,
 ):
     """
-    Kalibriert den lokalen 7-Tage-Wochenanker exakt auf einen abgelesenen Stand
-    (z. B. aus Antigravity Usage UI) ohne Doppelzählung des laufenden 5h-Fensters.
+    Veraltet: Das Wochenlimit wird nicht mehr geschätzt oder manuell kalibriert,
+    sondern direkt aus `agy usage` gelesen.
     """
-    now_ref = now_dt or datetime.now(timezone.utc)
-    if used_pct is not None:
-        used_val = round(max(0.0, min(100.0, float(used_pct))), 1)
-    elif remaining_pct is not None:
-        used_val = round(max(0.0, min(100.0, 100.0 - float(remaining_pct))), 1)
-    else:
-        raise ValueError("remaining_pct oder used_pct muss angegeben werden.")
-
-    live_q = get_google_pro_live_quota()
-    anchor_5h_reset = None
-    anchor_5h_used = 0.0
-    if isinstance(live_q, dict) and live_q.get("five_hour_reset_time"):
-        anchor_5h_reset = live_q.get("five_hour_reset_time")
-        anchor_5h_used = round(float(live_q.get("five_hour_used_pct", 0.0)), 1)
-
-    state = load_quota_state(now_dt=now_ref)
-    pro = state.setdefault("pro_subscription", {})
-    existing_wc = pro.get("weekly_cycle", {})
-
-    if anchor_5h_reset is None:
-        active_windows = [
-            w for w in pro.get("window_history", [])
-            if isinstance(w, dict)
-            and _parse_iso_utc(w.get("reset_time")) is not None
-            and _parse_iso_utc(w.get("reset_time")) > now_ref
-        ]
-        if active_windows:
-            active_windows.sort(key=lambda w: _parse_iso_utc(w.get("reset_time")))
-            latest_w = active_windows[-1]
-            anchor_5h_reset = latest_w.get("reset_time")
-            anchor_5h_used = round(float(latest_w.get("peak_used_pct", 0.0)), 1)
-        else:
-            anchor_5h_reset = now_ref.isoformat()
-            anchor_5h_used = 0.0
-
-    if reset_utc:
-        reset_dt = _parse_iso_utc(reset_utc)
-    elif resets_in_hours is not None:
-        reset_dt = now_ref + timedelta(hours=float(resets_in_hours))
-    else:
-        reset_dt = _parse_iso_utc(existing_wc.get("cycle_reset_utc")) or (now_ref + timedelta(days=7))
-
-    start_dt = reset_dt - timedelta(days=7)
-
-    pro["weekly_cycle"] = {
-        "cycle_start_utc": start_dt.isoformat(),
-        "cycle_reset_utc": reset_dt.isoformat(),
-        "anchor_ts_utc": now_ref.isoformat(),
-        "anchor_used_pct": used_val,
-        "anchor_five_h_reset_utc": anchor_5h_reset,
-        "anchor_five_h_used_pct": anchor_5h_used,
-        "source": source,
-    }
-    save_quota_state(state)
-    return get_gemini_weekly_status(live_quota=live_q, state=state, now_dt=now_ref)
+    live_q = get_google_pro_live_quota(force_refresh=True)
+    return get_gemini_weekly_status(live_quota=live_q, now_dt=now_dt)
 
 
 def get_gemini_weekly_status(live_quota=None, state=None, conf=None, now_dt=None):
     """
-    Berechnet den kalibrierten 7-Tage-Wochenverbrauch für Google AI Pro:
-    - Basiswert vom kalibrierten Ankerpunkt (`anchor_used_pct`)
-    - Zuzüglich gemessener Delta-Last aus dem 5h-Fenster-Ledger (`window_history`) ohne Doppelzählung
-    - Automatisches Umschalten falls Google API einen Multi-Day-Cooldown (> 6h) meldet
-    - Pacing/Burn-Rate gegen den Fortschritt im 7-Tage-Zyklus
+    Liefert den exakten 7-Tage-Wochenverbrauch direkt aus `agy usage` (keine Schätzungen!).
     """
     now_ref = now_dt or datetime.now(timezone.utc)
+    st = state if isinstance(state, dict) else load_quota_state(now_dt=now_ref)
+    pro = st.setdefault("pro_subscription", {})
+
+    live_q = live_quota if isinstance(live_quota, dict) else get_google_pro_live_quota()
     meta = dict(_get_gemini_routing_meta())
     if isinstance(conf, dict):
         meta.update({k: v for k, v in conf.items() if v is not None})
 
-    st = state if isinstance(state, dict) else load_quota_state(now_dt=now_ref)
-    pro = st.setdefault("pro_subscription", {})
-    wc, wc_changed = _ensure_weekly_cycle(pro, now_dt=now_ref)
-    if wc_changed and state is None:
-        save_quota_state(st)
+    used_pct = live_q.get("weekly_used_pct") if isinstance(live_q, dict) else None
+    remaining_pct = live_q.get("weekly_remaining_pct") if isinstance(live_q, dict) else None
+    reset_iso = live_q.get("weekly_reset_time") if isinstance(live_q, dict) else None
+    reset_str = live_q.get("weekly_reset_str") if isinstance(live_q, dict) else None
+    reset_countdown = live_q.get("weekly_countdown", "Nicht verfügbar") if isinstance(live_q, dict) else "Nicht verfügbar"
+    src = live_q.get("source", "agy usage (nicht verfügbar)") if isinstance(live_q, dict) else "agy usage (nicht verfügbar)"
+    is_live = bool(live_q.get("is_live", False)) if isinstance(live_q, dict) else False
+    is_cached = bool(live_q.get("is_cached", False)) if isinstance(live_q, dict) else False
+    is_multi_day = bool(live_q.get("is_multi_day_limit", False)) if isinstance(live_q, dict) else False
 
-    cycle_start_dt = _parse_iso_utc(wc.get("cycle_start_utc")) or (now_ref - timedelta(days=7))
-    cycle_reset_dt = _parse_iso_utc(wc.get("cycle_reset_utc")) or (cycle_start_dt + timedelta(days=7))
-    anchor_used_pct = float(wc.get("anchor_used_pct", 0.0))
-    anchor_5h_reset_dt = _parse_iso_utc(wc.get("anchor_five_h_reset_utc"))
-    anchor_5h_used_pct = float(wc.get("anchor_five_h_used_pct", 0.0))
+    cycle_reset_dt = _parse_iso_utc(reset_iso)
+    cycle_start_dt = (cycle_reset_dt - timedelta(days=7)) if cycle_reset_dt is not None else None
+    elapsed_pct = None
+    pace_ratio = None
+    is_pacing_ahead = False
 
-    # Aktives window_history + ggf. Live-Wert abgleichen (ohne Duplikate)
-    wh_map = {}
-    for w in pro.get("window_history", []):
-        if isinstance(w, dict) and w.get("reset_time"):
-            wh_map[w["reset_time"]] = float(w.get("peak_used_pct", 0.0))
-
-    if isinstance(live_quota, dict) and live_quota.get("five_hour_reset_time"):
-        l_rst = live_quota["five_hour_reset_time"]
-        l_used = float(live_quota.get("five_hour_used_pct", 0.0))
-        wh_map[l_rst] = max(wh_map.get(l_rst, 0.0), l_used)
-
-    delta_5h_pct = 0.0
-    for rst_str, peak_used in wh_map.items():
-        w_dt = _parse_iso_utc(rst_str)
-        if w_dt is None or w_dt <= cycle_start_dt:
-            continue
-        if anchor_5h_reset_dt is not None:
-            diff_sec = (w_dt - anchor_5h_reset_dt).total_seconds()
-            if diff_sec < -120:
-                continue
-            if abs(diff_sec) <= 120:
-                delta_5h_pct += max(0.0, peak_used - anchor_5h_used_pct)
-            else:
-                delta_5h_pct += max(0.0, peak_used)
-        else:
-            delta_5h_pct += max(0.0, peak_used)
-
-    delta_5h_pct = round(delta_5h_pct, 1)
-    budget_5h_pct = max(100.0, float(meta.get("weekly_budget_5h_pct", 750.0)))
-    used_pct = min(100.0, round(anchor_used_pct + (delta_5h_pct / budget_5h_pct) * 100.0, 1))
-    src = wc.get("source", "Rolling 7-Tage")
-
-    is_multi_day = bool(isinstance(live_quota, dict) and live_quota.get("is_multi_day_limit"))
-    display_reset_dt = cycle_reset_dt
-    if is_multi_day:
-        api_used = float(live_quota.get("five_hour_used_pct", 0.0))
-        used_pct = max(used_pct, min(100.0, round(api_used, 1)))
-        src = "Google Multi-Day Limit (Live API)"
-        api_rst = _parse_iso_utc(live_quota.get("five_hour_reset_time"))
-        if api_rst is not None:
-            display_reset_dt = api_rst
-
-    remaining_pct = round(max(0.0, 100.0 - used_pct), 1)
-    elapsed_hours = max(0.5, (now_ref - cycle_start_dt).total_seconds() / 3600.0)
-    total_cycle_hours = max(24.0, (cycle_reset_dt - cycle_start_dt).total_seconds() / 3600.0)
-    elapsed_pct = min(100.0, round((elapsed_hours / total_cycle_hours) * 100.0, 1))
-    pace_ratio = round(used_pct / max(elapsed_pct, 5.0), 2)
-
-    pacing_ratio_th = float(meta.get("weekly_pacing_ratio_threshold", 1.35))
-    pacing_min_used = float(meta.get("weekly_pacing_min_used_pct", 30.0))
-    pacing_min_lead = float(meta.get("weekly_pacing_min_lead_pct", 12.0))
-    is_pacing_ahead = (
-        (used_pct >= pacing_min_used)
-        and (pace_ratio >= pacing_ratio_th)
-        and ((used_pct - elapsed_pct) >= pacing_min_lead)
-    )
+    if cycle_start_dt is not None and cycle_reset_dt is not None and used_pct is not None:
+        elapsed_hours = max(0.5, (now_ref - cycle_start_dt).total_seconds() / 3600.0)
+        total_cycle_hours = max(24.0, (cycle_reset_dt - cycle_start_dt).total_seconds() / 3600.0)
+        elapsed_pct = min(100.0, round((elapsed_hours / total_cycle_hours) * 100.0, 1))
+        pace_ratio = round(float(used_pct) / max(elapsed_pct, 5.0), 2)
+        pacing_ratio_th = float(meta.get("weekly_pacing_ratio_threshold", 1.35))
+        pacing_min_used = float(meta.get("weekly_pacing_min_used_pct", 30.0))
+        pacing_min_lead = float(meta.get("weekly_pacing_min_lead_pct", 12.0))
+        is_pacing_ahead = (
+            (float(used_pct) >= pacing_min_used)
+            and (pace_ratio >= pacing_ratio_th)
+            and ((float(used_pct) - elapsed_pct) >= pacing_min_lead)
+        )
 
     by_effort = {"high": 0, "medium": 0, "low": 0, "neon": 0, "legacy": 0}
     weighted_units = 0.0
@@ -832,15 +904,16 @@ def get_gemini_weekly_status(live_quota=None, state=None, conf=None, now_dt=None
         "elapsed_pct": elapsed_pct,
         "pace_ratio": pace_ratio,
         "is_pacing_ahead": is_pacing_ahead,
-        "reset_countdown": _format_countdown_de(display_reset_dt, now_dt=now_ref),
-        "cycle_start_utc": wc.get("cycle_start_utc"),
-        "cycle_reset_utc": wc.get("cycle_reset_utc"),
-        "budget_5h_pct": budget_5h_pct,
-        "delta_5h_pct": delta_5h_pct,
-        "anchor_used_pct": anchor_used_pct,
+        "reset_countdown": reset_countdown,
+        "reset_str": reset_str,
+        "cycle_start_utc": cycle_start_dt.isoformat() if cycle_start_dt else None,
+        "cycle_reset_utc": reset_iso,
         "is_multi_day_limit": is_multi_day,
+        "is_live": is_live,
+        "is_cached": is_cached,
+        "is_estimated": False,
         "source": src,
-        "cycle": "Rolling 7 Tage",
+        "cycle": "Rolling 7 Tage (agy usage)",
         "requests_count": len(history),
         "weighted_units": round(weighted_units, 1),
         "by_effort": by_effort,
@@ -858,7 +931,7 @@ def record_pro_cli_request(tokens=0, model=None, effort=None, source="market_sca
     now_iso = now_dt.isoformat()
     meta = _get_gemini_routing_meta()
 
-    mod_name = str(model or meta.get("primary_model", "gemini-4-hydrogen"))
+    mod_name = str(model or meta.get("primary_model", "gemini-helium"))
     eff_name = str(effort or meta.get("primary_effort", "high")).lower().strip()
     if "neon" in mod_name.lower():
         weight_map = {"low": 2.0, "medium": 6.0, "high": 10.0}
@@ -1122,11 +1195,39 @@ def get_quota_summary_for_dashboard():
 
     acc_info = get_connected_account_info()
     live_q = get_google_pro_live_quota() or {}
-    five_h_rem = live_q.get("five_hour_remaining_pct", 98.9)
-    five_h_used = live_q.get("five_hour_used_pct", 1.1)
-    five_h_reset = live_q.get("five_hour_countdown", "in 4h 30m")
+    five_h_rem = live_q.get("five_hour_remaining_pct")
+    five_h_used = live_q.get("five_hour_used_pct")
+    five_h_reset = live_q.get("five_hour_countdown", "Nicht verfügbar")
+    five_h_reset_str = live_q.get("five_hour_reset_str")
 
-    # Wöchentliche und tägliche Anfragen + kalibrierter 7-Tage-Wochenstatus
+    cg_pool = (live_q.get("pools") or {}).get("claude_gpt") or {}
+    cg_5h = cg_pool.get("five_hour") or {}
+    cg_wk = cg_pool.get("weekly") or {}
+    antigravity_claude_out = {
+        "name": "Antigravity Claude / GPT Pool",
+        "source": live_q.get("source", "agy usage (nicht verfügbar)"),
+        "is_live": bool(live_q.get("is_live", False)),
+        "is_cached": bool(live_q.get("is_cached", False)),
+        "is_estimated": False,
+        "fetched_at": live_q.get("fetched_at"),
+        "fetched_at_str": live_q.get("fetched_at_str", "Nicht verfügbar"),
+        "five_hour_window": {
+            "remaining_pct": cg_5h.get("remaining_pct"),
+            "used_pct": cg_5h.get("used_pct"),
+            "reset_time": cg_5h.get("reset_time"),
+            "reset_str": cg_5h.get("reset_str"),
+            "reset_countdown": cg_5h.get("reset_countdown", "Nicht verfügbar"),
+        },
+        "weekly_window": {
+            "remaining_pct": cg_wk.get("remaining_pct"),
+            "used_pct": cg_wk.get("used_pct"),
+            "reset_time": cg_wk.get("reset_time"),
+            "reset_str": cg_wk.get("reset_str"),
+            "reset_countdown": cg_wk.get("reset_countdown", "Nicht verfügbar"),
+        },
+    }
+
+    # Wöchentliche und tägliche Anfragen + exakter 7-Tage-Wochenstatus aus agy usage
     req_history = pro_data.get("requests_history", [])
     now_dt = datetime.now(timezone.utc)
     today_start = now_dt.replace(hour=0, minute=0, second=0, microsecond=0).isoformat()
@@ -1149,11 +1250,11 @@ def get_quota_summary_for_dashboard():
     note_core = None
     note_scan = None
     try:
-        from gemini_evaluator import resolve_dynamic_hydrogen_effort
-        c_eff, _, note_core = resolve_dynamic_hydrogen_effort(
+        from gemini_evaluator import resolve_dynamic_gemini_effort
+        c_eff, _, note_core = resolve_dynamic_gemini_effort(
             p_eff, conf=meta, live_quota=live_q, priority_tier=2, weekly_status=weekly_st
         )
-        s_eff, _, note_scan = resolve_dynamic_hydrogen_effort(
+        s_eff, _, note_scan = resolve_dynamic_gemini_effort(
             p_eff, conf=meta, live_quota=live_q, priority_tier=1, weekly_status=weekly_st
         )
         eff_core = c_eff or "math_only"
@@ -1182,6 +1283,7 @@ def get_quota_summary_for_dashboard():
         "reset_countdown": pool_countdown,
         "active_key_masked": current_active_masked or "Google AI Pro CLI",
         "keys_detail": keys_detail,
+        "antigravity_claude": antigravity_claude_out,
         "pro_subscription": {
             "enabled": True,
             "model": f"{p_mod} (Google AI Pro {p_eff_title})",
@@ -1197,14 +1299,24 @@ def get_quota_summary_for_dashboard():
             "account_info": acc_info,
             "monitoring_mode": True,
             "daily_limit_type": "UNLIMITED_MONITORING",
+            "source": live_q.get("source", "agy usage (nicht verfügbar)"),
+            "is_live": bool(live_q.get("is_live", False)),
+            "is_cached": bool(live_q.get("is_cached", False)),
+            "is_estimated": False,
+            "fetched_at": live_q.get("fetched_at"),
+            "fetched_at_str": live_q.get("fetched_at_str", "Nicht verfügbar"),
             "requests_used_today": pro_used_today,
             "requests_used_this_week": pro_used_week,
             "five_hour_window": {
                 "remaining_pct": five_h_rem,
                 "used_pct": five_h_used,
                 "reset_countdown": five_h_reset,
+                "reset_str": five_h_reset_str,
                 "reset_time": live_q.get("five_hour_reset_time"),
                 "is_multi_day_limit": bool(live_q.get("is_multi_day_limit", False)),
+                "source": live_q.get("source", "agy usage (nicht verfügbar)"),
+                "is_live": bool(live_q.get("is_live", False)),
+                "is_estimated": False,
             },
             "weekly_window": weekly_window_out,
             "percent_remaining": five_h_rem,
@@ -1246,11 +1358,17 @@ if __name__ == "__main__":
     summary = get_quota_summary_for_dashboard()
     pro = summary["pro_subscription"]
     wk = pro["weekly_window"]
+    ag_c = summary.get("antigravity_claude", {})
+    ag_c5 = ag_c.get("five_hour_window", {})
+    ag_cw = ag_c.get("weekly_window", {})
     print("=" * 65)
     print(f"  GOOGLE AI PRO QUOTA STATUS ({pro['primary_model']} [{pro['primary_effort']}])")
+    print(f"  Quelle: {pro.get('source', 'agy usage')}")
     print("=" * 65)
-    print(f"5h-Fenster          : {pro['five_hour_window']['remaining_pct']}% frei ({pro['five_hour_window']['used_pct']}% genutzt) | Reset {pro['five_hour_window']['reset_countdown']}")
-    print(f"7-Tage Wochen-Limit : {wk['remaining_pct']}% frei ({wk['used_pct']}% genutzt) | Reset {wk['reset_countdown']}")
+    print(f"Gemini 5h-Fenster   : {pro['five_hour_window']['remaining_pct']}% frei ({pro['five_hour_window']['used_pct']}% genutzt) | Reset {pro['five_hour_window']['reset_countdown']}")
+    print(f"Gemini Wochen-Limit : {wk['remaining_pct']}% frei ({wk['used_pct']}% genutzt) | Reset {wk['reset_countdown']}")
+    print(f"AG Claude/GPT 5h    : {ag_c5.get('remaining_pct')}% frei | Reset {ag_c5.get('reset_countdown')}")
+    print(f"AG Claude/GPT Woche : {ag_cw.get('remaining_pct')}% frei | Reset {ag_cw.get('reset_countdown')}")
     print(f"Wochen-Pace         : {wk['pace_ratio']}x (Zyklus {wk['elapsed_pct']}% verstrichen) | Pacing-Bremse: {wk['is_pacing_ahead']}")
     print(f"Aktive Efforts      : Core/Pilot={wk['effective_effort_core']} | Trend-Scan={wk['effective_effort_scan']}")
     print(f"Batches (Heute/7d)  : {pro['requests_used_today']} / {pro['requests_used_this_week']} ({wk['by_effort']})")

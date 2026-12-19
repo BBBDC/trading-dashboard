@@ -174,13 +174,23 @@ Gib die Antwort AUSSCHLIESSLICH als gültiges JSON-Objekt ohne Markdown-Codeblö
 }}
 """
     try:
-        from gemini_evaluator import call_gemini_via_pro_cli
-        parsed, err = call_gemini_via_pro_cli(prompt, model="gemini-4-hydrogen", effort="low", timeout=12)
+        from gemini_evaluator import call_gemini_via_pro_cli, load_config as load_gemini_config
+        gconf = load_gemini_config()
+        pg_model = gconf.get("primary_model", "gemini-helium")
+        pg_effort = gconf.get("primary_effort", "high")
+        pg_timeout = max(45, min(int(gconf.get("timeout_seconds", 90)), 90))
+        parsed, err = call_gemini_via_pro_cli(prompt, model=pg_model, effort=pg_effort, timeout=pg_timeout)
+        if not (isinstance(parsed, dict) and "action" in parsed and "message" in parsed):
+            fb_model = gconf.get("fallback_model", "gemini-helium")
+            fb_effort = gconf.get("fallback_effort", "medium")
+            fb_timeout = max(35, min(int(gconf.get("fallback_timeout_seconds", 45)), 60))
+            parsed, err = call_gemini_via_pro_cli(prompt, model=fb_model, effort=fb_effort, timeout=fb_timeout)
+            pg_model, pg_effort = fb_model, fb_effort
         if isinstance(parsed, dict) and "action" in parsed and "message" in parsed:
-            parsed["source"] = "gemini-4-hydrogen (AI Pro)"
+            parsed["source"] = f"{pg_model} ({pg_effort} · AI Pro)"
             try:
                 from gemini_quota_tracker import record_pro_cli_request
-                record_pro_cli_request(model="gemini-4-hydrogen", effort="low", source="position_guard")
+                record_pro_cli_request(model=pg_model, effort=pg_effort, source="position_guard")
             except Exception:
                 pass
             return parsed
