@@ -89,6 +89,7 @@ def _put_bytes(target_url: str, payload: bytes, write_token: str, content_type: 
         headers={
             "Authorization": f"Bearer {write_token}",
             "Content-Type": content_type,
+            "User-Agent": "TradingSuperAnalyst-R2Sync/1.0",
         },
     )
     try:

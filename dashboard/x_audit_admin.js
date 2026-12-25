@@ -1,4 +1,4 @@
-/* Admin-Bereich: X-Account Audit & Backtest (Grok Build 4.7 + Claude Opus 5.5)
+/* Admin-Bereich: X-Account Audit & Backtest (Grok Build 4.7 + Claude Opus)
  * Lädt x_audit_results.json und rendert Score-Card, Timing-Simulation, Opus-Gutachten & Call-Tabelle.
  * Keine externen Abhängigkeiten. Alle Texte werden strikt HTML-escaped.
  */
@@ -165,7 +165,7 @@
       var m = acc.models || {};
       meta.textContent = 'Zeitraum: ' + (p.from || '–') + ' bis ' + (p.to || '–') +
         ' (' + (p.months || 24) + 'M) · Stand: ' + fmtDate(acc.audited_at) +
-        ' · ' + (m.auditor || 'Opus 5.5');
+        ' · ' + (m.auditor || 'Opus');
     }
   }
 
@@ -405,7 +405,7 @@
       '<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-2.5 border-b border-slate-800/80">' +
         '<div class="flex items-center gap-2">' +
           '<span class="text-base">🏛️</span>' +
-          '<span class="text-xs font-bold text-white">Claude Opus 5.5 Forensik- &amp; Fundamental-Gutachten</span>' +
+          '<span class="text-xs font-bold text-white">Claude Opus Forensik- &amp; Fundamental-Gutachten</span>' +
           '<span class="px-2 py-0.5 rounded text-[10px] font-mono bg-purple-500/20 text-purple-300 border border-purple-500/30">effort=' + esc(o.effort || 'high') + '</span>' +
         '</div>' +
         '<div class="text-[10px] font-mono text-slate-400">Blinde Kalibrierung: ' + esc(cal.checked_count || 0) + ' geprüft, ' + esc(cal.override_count || 0) + ' korrigiert</div>' +

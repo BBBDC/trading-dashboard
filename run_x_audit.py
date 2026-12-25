@@ -5,9 +5,9 @@ run_x_audit.py
 End-to-End Orchestrierung für X-User Backtest & Forensik-Audit:
   1. Historische Tweet-Sammlung über lokale Grok CLI (x_grok_collector.py)
   2. Strukturierte Signal-Klassifikation über lokale Grok CLI (x_signal_classifier.py)
-  3. Blinde Fundamental-/Qualitäts-Kalibrierung über Claude Opus 5.5 CLI (x_opus_auditor.py)
+  3. Blinde Fundamental-/Qualitäts-Kalibrierung über Claude Opus CLI (x_opus_auditor.py)
   4. Deterministischer Zero-Lookahead-Backtest (x_backtest_engine.py)
-  5. Forensisches 24-Monats-Gutachten durch Claude Opus 5.5 CLI (x_opus_auditor.py)
+  5. Forensisches 24-Monats-Gutachten durch Claude Opus CLI (x_opus_auditor.py)
   6. Persistierung in knowledge_base/x_audit_results.json + Export -> dashboard/x_audit_results.json
   7. Optionaler Dashboard-Rebuild (build_dashboard.py)
 """
@@ -87,7 +87,7 @@ def run_pipeline(
             force_classify=force_classify or force_collect,
         )
 
-    # 3. Blinde Qualitäts-/Fundamental-Kalibrierung via Claude Opus 5.5 CLI (ohne Zukunftskurse)
+    # 3. Blinde Qualitäts-/Fundamental-Kalibrierung via Claude Opus CLI (ohne Zukunftskurse)
     cal = calibrate_signals_with_opus(
         clean_handle,
         classified_data.get("tweets", []),
@@ -114,7 +114,7 @@ def run_pipeline(
         calibration_meta=cal["meta"],
     )
 
-    # 5. Forensisches 24-Monats-Gutachten via Claude Opus 5.5 CLI
+    # 5. Forensisches 24-Monats-Gutachten via Claude Opus CLI
     opus_input_summary = {
         "handle": account_result["display_name"],
         "period": account_result["period"],
@@ -150,7 +150,7 @@ def run_pipeline(
     print(f"   Calls (geclustert/roh): {cl['count']} / {account_result['metrics']['raw']['count']} | CHART_ONLY (ausgeschlossen): {account_result['category_counts']['CHART_ONLY']} | UNFALSIFIABLE: {account_result['category_counts']['UNFALSIFIABLE']}")
     print(f"   +30d (geclustert): n={h30['n']}, Hit-Rate={h30['win_rate_pct']}%, Median={h30['median_pct']}%, p={h30['p_value']}")
     print(f"   Matched Horizon:   n={hm['n']}, Hit-Rate={hm['win_rate_pct']}%, Median={hm['median_pct']}%, MFE/MAE={cl['mfe_mae_ratio']}")
-    print(f"   Opus 5.5 Verdict:  {account_result['opus_audit'].get('verdict_label')} (Opus Score: {account_result['opus_audit'].get('opus_trust_score')})")
+    print(f"   Opus Verdict:  {account_result['opus_audit'].get('verdict_label')} (Opus Score: {account_result['opus_audit'].get('opus_trust_score')})")
     print(f"   Exportiert nach:   {exported}")
 
     # 7. Dashboard neu bauen, falls angefordert
@@ -164,7 +164,7 @@ def run_pipeline(
 
 
 if __name__ == "__main__":
-    p = argparse.ArgumentParser(description="X-Account Backtest & Forensik-Audit (Grok CLI + Opus 5.5 CLI)")
+    p = argparse.ArgumentParser(description="X-Account Backtest & Forensik-Audit (Grok CLI + Opus CLI)")
     p.add_argument("--handle", default="Roman_Trading")
     p.add_argument("--months", type=int, default=24)
     p.add_argument("--opus-effort", default="high", choices=["off", "low", "medium", "high"])

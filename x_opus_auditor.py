@@ -2,7 +2,7 @@
 """
 x_opus_auditor.py
 =================
-Claude Opus 5.5 CLI-Anbindung (--model opus --effort <low|medium|high|off>) für:
+Claude Opus CLI-Anbindung (--model opus --effort <low|medium|high|off>) für:
   Stufe 4a: Blinde Fundamental- & Qualitäts-Kalibrierung (ohne Zukunftskurse)
   Stufe 4b: Forensisches 24-Monats-Audit auf Basis der echten Backtest-Zahlen
 """
@@ -38,7 +38,7 @@ def _check_claude_quota() -> Dict[str, Any]:
 
 
 def _run_claude_stdin(prompt: str, effort: str = "high", timeout: int = 360) -> Tuple[int, str, str]:
-    """Ruft Claude Opus 5.5 CLI sauber über stdin (ohne ARG_MAX-Risiko) auf."""
+    """Ruft Claude Opus CLI sauber über stdin (ohne ARG_MAX-Risiko) auf."""
     cmd = [
         CLAUDE_BIN,
         "-p",
@@ -113,13 +113,13 @@ def calibrate_signals_with_opus(
 ) -> Dict[str, Any]:
     """
     Stufe 4a: Blinde Gegenprüfung aller potenziellen Signal-/Thesen-/Unfalsifiable-Tweets
-    durch Claude Opus 5.5 (strikt OHNE Kenntnis künftiger Kursverläufe).
+    durch Claude Opus (strikt OHNE Kenntnis künftiger Kursverläufe).
     """
     clean_effort = str(effort or "high").lower().strip()
     meta: Dict[str, Any] = {
         "status": "SKIPPED",
         "effort": clean_effort,
-        "model": "Claude Opus 5.5 CLI",
+        "model": "Claude Opus CLI",
         "checked_count": 0,
         "override_count": 0,
         "error": None,
@@ -156,12 +156,12 @@ def calibrate_signals_with_opus(
                 "override_count": sum(1 for t in tweets if t.get("opus_category_override")),
                 "calibrated_at": datetime.now(timezone.utc).isoformat(),
             })
-            print(f"⏭️ [Opus 5.5 Calibrator] Alle {already_checked} relevanten Posts bereits kalibriert.", flush=True)
+            print(f"⏭️ [Opus Calibrator] Alle {already_checked} relevanten Posts bereits kalibriert.", flush=True)
         else:
             meta["status"] = "NO_CANDIDATES"
         return {"tweets": tweets, "meta": meta}
 
-    print(f"🏛️ [Opus 5.5 Calibrator | effort={clean_effort}] Prüfe {len(candidates)} relevante Posts blind ({already_checked} bereits gecacht)...", flush=True)
+    print(f"🏛️ [Opus Calibrator | effort={clean_effort}] Prüfe {len(candidates)} relevante Posts blind ({already_checked} bereits gecacht)...", flush=True)
     opus_map: Dict[str, Dict[str, Any]] = {}
     total_batches = (len(candidates) + batch_size - 1) // batch_size
     working_tweets = list(tweets)
@@ -187,7 +187,7 @@ def calibrate_signals_with_opus(
             }
             for t in batch
         ]
-        prompt = f"""Du bist Claude Opus 5.5, ein strenger, unbestechlicher quantitativer Auditor.
+        prompt = f"""Du bist Claude Opus, ein strenger, unbestechlicher quantitativer Auditor.
 Prüfe die folgenden von Grok vorklassifizierten X-Posts von @{handle} BLIND (dir liegen bewusst keine künftigen Kurse vor!).
 
 Dein Auftrag pro Tweet:
@@ -255,7 +255,7 @@ Posts:
         "override_count": overrides,
         "calibrated_at": datetime.now(timezone.utc).isoformat(),
     })
-    print(f"✅ [Opus 5.5 Calibrator] Fertig: {checked} geprüft, {overrides} Kategorie-Korrekturen", flush=True)
+    print(f"✅ [Opus Calibrator] Fertig: {checked} geprüft, {overrides} Kategorie-Korrekturen", flush=True)
     return {"tweets": updated_tweets, "meta": meta}
 
 
@@ -266,18 +266,18 @@ def run_forensic_audit_with_opus(
     effort: str = "high",
 ) -> Dict[str, Any]:
     """
-    Stufe 4b: Tiefes forensisches 24-Monats-Gutachten durch Claude Opus 5.5
+    Stufe 4b: Tiefes forensisches 24-Monats-Gutachten durch Claude Opus
     auf Basis der deterministischen Backtest-Zahlen und der chronologischen Call-Historie.
     """
     clean_effort = str(effort or "high").lower().strip()
     fallback = {
         "status": "SKIPPED",
-        "model": "Claude Opus 5.5 CLI",
+        "model": "Claude Opus CLI",
         "effort": clean_effort,
         "verdict_label": "NICHT GEPRÜFT",
         "verdict_tier": "MIXED",
         "opus_trust_score": None,
-        "executive_summary_de": "Opus 5.5 Forensik-Audit wurde nicht ausgeführt.",
+        "executive_summary_de": "Opus Forensik-Audit wurde nicht ausgeführt.",
         "strengths": [],
         "weaknesses_and_biases": [],
         "behavioral_audit": {},
@@ -295,7 +295,7 @@ def run_forensic_audit_with_opus(
     q = _check_claude_quota()
     if q.get("status") == "EXHAUSTED" or (q.get("session_pct") or 0) >= 98:
         fallback["status"] = "QUOTA_EXHAUSTED"
-        fallback["executive_summary_de"] = f"Opus 5.5 Quota erschöpft ({q.get('session_pct')}%)."
+        fallback["executive_summary_de"] = f"Opus Quota erschöpft ({q.get('session_pct')}%)."
         return fallback
 
     # Bis zu 350 Calls chronologisch übergeben (bei >350 bevorzugt Cluster-Heads + Level-Calls)
@@ -326,7 +326,7 @@ def run_forensic_audit_with_opus(
             "summary": c.get("summary_de", "")[:110],
         })
 
-    prompt = f"""Du bist Claude Opus 5.5, forensischer Trading- und Fundamental-Auditor.
+    prompt = f"""Du bist Claude Opus, forensischer Trading- und Fundamental-Auditor.
 Erstelle ein schonungslos ehrliches, datenbasiertes Gutachten über den X-Account @{handle} für die Kernfrage des Nutzers:
 „Sind seine Trading-Ideen und Calls über die letzten 24 Monate wirklich vertrauenswürdig und fundamental fundiert?“
 
@@ -369,7 +369,7 @@ Antworte AUSSCHLIESSLICH mit einem validen JSON-Objekt auf Deutsch:
   "actionable_recommendation_de": "2-3 Sätze konkrete Empfehlung, wie/ob man diesen Account im eigenen Prozess nutzen sollte"
 }}
 """
-    print(f"🏛️ [Opus 5.5 Forensik-Audit | effort={clean_effort}] Erstelle 24-Monats-Gutachten für @{handle}...")
+    print(f"🏛️ [Opus Forensik-Audit | effort={clean_effort}] Erstelle 24-Monats-Gutachten für @{handle}...")
     for attempt in range(1, 3):
         try:
             rc, out, err = _run_claude_stdin(prompt, effort=clean_effort, timeout=420)
@@ -388,7 +388,7 @@ Antworte AUSSCHLIESSLICH mit einem validen JSON-Objekt auf Deutsch:
                     score = 50
                 res = {
                     "status": "OK",
-                    "model": "Claude Opus 5.5 CLI",
+                    "model": "Claude Opus CLI",
                     "effort": clean_effort,
                     "audited_at": datetime.now(timezone.utc).isoformat(),
                     "verdict_label": str(payload.get("verdict_label") or tier).strip(),
@@ -401,7 +401,7 @@ Antworte AUSSCHLIESSLICH mit einem validen JSON-Objekt auf Deutsch:
                     "notable_calls": payload.get("notable_calls") if isinstance(payload.get("notable_calls"), list) else [],
                     "actionable_recommendation_de": str(payload.get("actionable_recommendation_de") or "").strip(),
                 }
-                print(f"✅ [Opus 5.5 Forensik-Audit] Urteil: {res['verdict_label']} (Score {res['opus_trust_score']}/100)")
+                print(f"✅ [Opus Forensik-Audit] Urteil: {res['verdict_label']} (Score {res['opus_trust_score']}/100)")
                 return res
             print(f"   ⚠️ Opus Forensik Versuch {attempt} ohne valides JSON (rc={rc}): {err[:140]}")
         except subprocess.TimeoutExpired:
@@ -410,5 +410,5 @@ Antworte AUSSCHLIESSLICH mit einem validen JSON-Objekt auf Deutsch:
             print(f"   ⚠️ Opus Forensik Fehler: {exc}")
 
     fallback["status"] = "ERROR"
-    fallback["executive_summary_de"] = "Opus 5.5 konnte kein valides JSON-Gutachten erzeugen; deterministische Kennzahlen bleiben vollständig nutzbar."
+    fallback["executive_summary_de"] = "Opus konnte kein valides JSON-Gutachten erzeugen; deterministische Kennzahlen bleiben vollständig nutzbar."
     return fallback

@@ -8,7 +8,7 @@ prompt = prompt_path.read_text(encoding="utf-8")
 claude_bin = "/home/admin/.local/bin/claude"
 cmd = [claude_bin, "-p", "--model", "opus", "--effort", "high", prompt]
 
-print("Launching Claude Opus 5.5 for TV Lists Audit...")
+print("Launching Claude Opus for TV Lists Audit...")
 res = subprocess.run(cmd, capture_output=True, text=True)
 
 if res.returncode != 0:

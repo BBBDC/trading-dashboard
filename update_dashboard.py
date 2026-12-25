@@ -69,10 +69,10 @@ def _run_pipeline_locked(force_download=False, skip_download=False, git_push=Fal
     stage_banner("STUFE 0.5: AI Quota Sentinel & Triade-Council Limit-Check")
     try:
         from ai_quota_sentinel import update_and_check_quotas
-        print("🤖 [AI Quota Sentinel] Prüfe Claude Opus 5.5 & Grok Build 4.7 Limits...")
+        print("🤖 [AI Quota Sentinel] Prüfe Claude Opus & Grok Build 4.7 Limits...")
         ai_state = update_and_check_quotas()
         print(
-            f"   🏛️ Claude Opus 5.5: 5h {ai_state['claude']['session_used_pct']}% | "
+            f"   🏛️ Claude Opus: 5h {ai_state['claude']['session_used_pct']}% | "
             f"Woche {ai_state['claude'].get('week_used_pct', 0)}% "
             f"(Status: {ai_state['claude']['status']}, Effort: {ai_state['claude']['active_effort']})"
         )

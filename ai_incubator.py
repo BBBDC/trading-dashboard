@@ -1034,10 +1034,10 @@ def update_open_trade_with_bars(trade: Dict[str, Any], future_bars: List[Dict[st
 
 def trigger_comparative_batch_post_mortem(closed_trades: List[Dict[str, Any]], incubator_data: Optional[Dict[str, Any]] = None) -> List[Dict[str, Any]]:
     """
-    Dual-KI-Post-Mortem Synthese (Gemini 3.8 Flash High + Claude Opus 5.5):
+    Dual-KI-Post-Mortem Synthese (Gemini 3.8 Flash High + Claude Opus):
     1. Taktische Sofort-Analyse aller unanalysierten geschlossenen Trades (Gemini 3.8 Flash High).
-    2. Ad-hoc Kausalitätsprüfung für kritische / anomale Trades (Claude Opus 5.5).
-    3. Aggregierte 10er-Meilenstein Meta-Synthese & Ableitung fraktaler Axiome (Claude Opus 5.5).
+    2. Ad-hoc Kausalitätsprüfung für kritische / anomale Trades (Claude Opus).
+    3. Aggregierte 10er-Meilenstein Meta-Synthese & Ableitung fraktaler Axiome (Claude Opus).
     """
     try:
         from gemini_evaluator import (
@@ -1178,7 +1178,7 @@ def trigger_comparative_batch_post_mortem(closed_trades: List[Dict[str, Any]], i
                     "source_book": "INCUBATOR_RESEARCH",
                     "scope": "INCUBATOR",
                     "symbol": "SYSTEM-AXIOM",
-                    "name": "Claude Opus 5.5 Meta-Synthese",
+                    "name": "Claude Opus Meta-Synthese",
                     "category": "Opus Fraktal-Axiom (4h/1D Transfer)",
                     "direction": "NEUTRAL",
                     "result": "WIN",
@@ -1190,7 +1190,7 @@ def trigger_comparative_batch_post_mortem(closed_trades: List[Dict[str, Any]], i
                         "verdict": "AXIOM",
                         "driver": ax.get("context", ""),
                         "actionable_rule": ax.get("rule", ""),
-                        "auditor": "Claude Opus 5.5"
+                        "auditor": "Claude Opus"
                     }
                 }
                 memory_data.setdefault("learnings", []).insert(0, new_axiom)
@@ -1582,7 +1582,7 @@ def run_incubator_cycle(force_refresh: bool = False) -> Dict[str, Any]:
         active_trades = data.get("active_trades", [])
         closed_trades = data.get("closed_trades", [])
 
-    # 4. Vergleichendes Dual-KI-Post-Mortem ausführen (Gemini 3.8 Flash High + Claude Opus 5.5)
+    # 4. Vergleichendes Dual-KI-Post-Mortem ausführen (Gemini 3.8 Flash High + Claude Opus)
     closed_trades = trigger_comparative_batch_post_mortem(closed_trades, incubator_data=data)
 
     data["active_trades"] = active_trades

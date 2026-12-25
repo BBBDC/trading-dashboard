@@ -491,7 +491,7 @@ def audit_trades_with_opus_meta(trades_list, gemini_evals=None):
     if not CLAUDE_BIN.exists():
         return {
             "status": "SKIPPED_NOT_INSTALLED",
-            "model": "Claude Opus 5.5",
+            "model": "Claude Opus",
             "summary": "Claude CLI nicht installiert."
         }
 
@@ -525,7 +525,7 @@ def audit_trades_with_opus_meta(trades_list, gemini_evals=None):
 
     trades_block = "\n".join(trades_lines)
 
-    prompt = f"""Du bist Claude Opus 5.5, der quantitative Chef-Auditor für Risiko und stochastische Kausalität unseres Handelslabors.
+    prompt = f"""Du bist Claude Opus, der quantitative Chef-Auditor für Risiko und stochastische Kausalität unseres Handelslabors.
 Vor dir liegt ein aggregierter Meilenstein-Batch von {len(trades_list)} abgeschlossenen Trades (Mikro-Zeitskalen 5m/15m/30m).
 Gemini 3.8 Flash hat für die Trades bereits eine taktische Erstauswertung vorgenommen.
 
@@ -539,7 +539,7 @@ ABGESCHLOSSENE TRADES:
 
 Antworte AUSSCHLIESSLICH im folgenden JSON-Format:
 {{
-  "model": "Claude Opus 5.5",
+  "model": "Claude Opus",
   "batch_size": {len(trades_list)},
   "meta_verdict": "Kurzes, schonungsloses Gesamtfazit dieses Zyklus (1-2 Sätze)",
   "regime_synthesis": "Analyse der übergreifenden Marktmechanik und Kausalität",
@@ -562,7 +562,7 @@ Antworte AUSSCHLIESSLICH im folgenden JSON-Format:
         if "5-hour limit" in out or "rate limit" in out.lower() or "5-hour limit" in proc.stderr:
             return {
                 "status": "SKIPPED_QUOTA",
-                "model": "Claude Opus 5.5",
+                "model": "Claude Opus",
                 "summary": "Claude Quota / 5-Stunden-Limit erreicht. Überspringe Opus-Audit ohne Systemabbruch."
             }
 
@@ -572,13 +572,13 @@ Antworte AUSSCHLIESSLICH im folgenden JSON-Format:
             return json.loads(m_json.group(0))
         return {
             "status": "RAW_TEXT",
-            "model": "Claude Opus 5.5",
+            "model": "Claude Opus",
             "meta_verdict": out[:300]
         }
     except subprocess.TimeoutExpired:
-        return {"status": "TIMEOUT", "model": "Claude Opus 5.5", "summary": "Claude Opus Timeout (60s)."}
+        return {"status": "TIMEOUT", "model": "Claude Opus", "summary": "Claude Opus Timeout (60s)."}
     except Exception as e:
-        return {"status": "ERROR", "model": "Claude Opus 5.5", "error": str(e)}
+        return {"status": "ERROR", "model": "Claude Opus", "error": str(e)}
 
 
 def audit_critical_trade_with_opus(trade, gemini_eval=None):
@@ -604,7 +604,7 @@ def audit_critical_trade_with_opus(trade, gemini_eval=None):
     gem_driver = gemini_eval.get("driver", "") if gemini_eval else ""
     gem_rule = gemini_eval.get("actionable_rule", "") if gemini_eval else ""
 
-    prompt = f"""Du bist Claude Opus 5.5, der quantitative Chef-Auditor unseres Handelslabors.
+    prompt = f"""Du bist Claude Opus, der quantitative Chef-Auditor unseres Handelslabors.
 Hier ist ein KRITISCHER ANOMALIE-TRADE zur tiefen Kausalitätsprüfung:
 
 Trade: {name} ({sym}) | {tf} {direction} | Score: {score}P (Grade A+)
@@ -620,7 +620,7 @@ Lag ein verdeckter Liquiditäts-Sweep, ein HTF-Strukturbruch oder ein Volumen-Ab
 
 Antworte AUSSCHLIESSLICH im folgenden JSON-Format:
 {{
-  "model": "Claude Opus 5.5",
+  "model": "Claude Opus",
   "anomaly_type": "CRITICAL_A_PLUS_FAILURE" oder "EXTREME_RUNNER",
   "causal_driver": "Präzise 1-Satz Ursache für das unerwartete Ergebnis",
   "structural_breakdown": "Tiefgehende Kausalitätsbegründung",
@@ -644,7 +644,7 @@ Antworte AUSSCHLIESSLICH im folgenden JSON-Format:
 
 def audit_portfolio_trade_post_mortem_with_opus(trade_data, gemini_eval=None):
     """
-    Vorschlag D: Tiefgehendes Claude Opus 5.5 Kausalitäts-Post-Mortem für jeden
+    Vorschlag D: Tiefgehendes Claude Opus Kausalitäts-Post-Mortem für jeden
     abgeschlossenen Trade des Haupt-KI-Portfolios (autonomous_portfolio.json).
     """
     if not CLAUDE_BIN.exists() or not isinstance(trade_data, dict):
@@ -674,7 +674,7 @@ def audit_portfolio_trade_post_mortem_with_opus(trade_data, gemini_eval=None):
     gem_rule = gemini_eval.get("actionable_rule", "") if isinstance(gemini_eval, dict) else ""
     verdict = trade_data.get("result") or ("WIN" if r_pnl > 0 else ("LOSS" if r_pnl < 0 else "BREAKEVEN"))
 
-    prompt = f"""Du bist Claude Opus 5.5, quantitativer Chef-Auditor des autonomen High-Conviction KI-Portfolios.
+    prompt = f"""Du bist Claude Opus, quantitativer Chef-Auditor des autonomen High-Conviction KI-Portfolios.
 Führe ein schonungsloses institutionelles Kausalitäts-Post-Mortem für diesen soeben geschlossenen Portfolio-Trade durch:
 
 - Asset: {name} ({sym}) | Sektor: {category} | Richtung: {direction} | Hebel: {lev}x
@@ -694,7 +694,7 @@ AUFTRAG:
 
 Antworte AUSSCHLIESSLICH mit einem validen JSON-Objekt:
 {{
-  "model": "Claude Opus 5.5",
+  "model": "Claude Opus",
   "verdict": "{verdict}",
   "anomaly_type": "PORTFOLIO_POST_MORTEM",
   "causal_driver": "Prägnante 1-Satz Kausalitäts-Ursache",
@@ -714,7 +714,7 @@ Antworte AUSSCHLIESSLICH mit einem validen JSON-Objekt:
         if m_json:
             res = json.loads(m_json.group(0))
             if isinstance(res, dict) and res.get("causal_driver"):
-                res.setdefault("model", "Claude Opus 5.5")
+                res.setdefault("model", "Claude Opus")
                 res.setdefault("verdict", verdict)
                 res.setdefault("anomaly_type", "PORTFOLIO_POST_MORTEM")
                 return res
@@ -753,7 +753,7 @@ def _extract_compact_mtf_snapshot(live_asset):
 
 def audit_open_positions_with_opus(active_trades, db_map, portfolio_context="KI_PORTFOLIO"):
     """
-    Vorschlag C: Täglicher Claude Opus 5.5 'In-Flight Exit-Doctor'.
+    Vorschlag C: Täglicher Claude Opus 'In-Flight Exit-Doctor'.
     Prüft laufende Positionen gegen aktuelle Multi-Timeframe-Struktur, SL/TP1-Realismus
     und Time-Decay / Opportunitätskosten (gedrosselt auf max. 1 Audit je Position alle 12h/24h).
     """
@@ -818,7 +818,7 @@ def audit_open_positions_with_opus(active_trades, db_map, portfolio_context="KI_
             "mtf_snapshot": _extract_compact_mtf_snapshot(live_asset),
         })
 
-    prompt = f"""Du bist Claude Opus 5.5, der institutionelle In-Flight Risikomanager ("Exit-Doctor") des Trading-Systems.
+    prompt = f"""Du bist Claude Opus, der institutionelle In-Flight Risikomanager ("Exit-Doctor") des Trading-Systems.
 Kontext: {portfolio_context}
 Analysiere diese offenen Positionen anhand der aktuellen Multi-Timeframe-Struktur (1h/4h/1D/1W), Realitätsnähe von TP1/SL und möglicher Time-Decay-Stagnation:
 
@@ -834,7 +834,7 @@ ENTSCHEIDUNGSREGELN FÜR `verdict`:
 
 Antworte AUSSCHLIESSLICH mit einem validen JSON-Objekt:
 {{
-  "model": "Claude Opus 5.5",
+  "model": "Claude Opus",
   "audits": [
     {{
       "trade_id": "exakte trade_id aus Input",
@@ -877,7 +877,7 @@ Antworte AUSSCHLIESSLICH mit einem validen JSON-Objekt:
             except (TypeError, ValueError):
                 rec_tp1 = None
             audit_obj = {
-                "model": "Claude Opus 5.5",
+                "model": "Claude Opus",
                 "audited_at": now_iso,
                 "verdict": verdict,
                 "recommended_sl": rec_sl,

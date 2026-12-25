@@ -215,7 +215,7 @@ _STATIC_WHITELIST_BASE = {k: dict(v) for k, v in TRIAD_WHITELIST.items()}
 
 def load_dynamic_triad_whitelist(force: bool = False) -> int:
     """
-    Lädt geprüfte, von Claude Opus 5.5 + harten Mathe-Gates freigegebene
+    Lädt geprüfte, von Claude Opus + harten Mathe-Gates freigegebene
     Erweiterungen und Updates (inkl. Upgrades/Downgrades/Deaktivierungen
     bestehender Zellen) aus knowledge_base/triad_whitelist_dynamic.json in TRIAD_WHITELIST.
     """

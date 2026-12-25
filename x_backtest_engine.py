@@ -771,7 +771,7 @@ def run_backtest_for_account(
         "models": {
             "collector": "Grok Build 4.7 CLI (OAuth 2.0, 0 € API)",
             "classifier": "Grok Build 4.7 CLI (medium)",
-            "auditor": f"Claude Opus 5.5 CLI (effort={opus_effort})" if opus_effort != "off" else "Deaktiviert",
+            "auditor": f"Claude Opus CLI (effort={opus_effort})" if opus_effort != "off" else "Deaktiviert",
             "opus_effort": opus_effort,
         },
         "calibration_meta": calibration_meta or {},

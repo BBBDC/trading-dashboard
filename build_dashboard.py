@@ -62,7 +62,7 @@ except Exception:
         "last_error": None
     })
 
-# AI Quota Sentinel Status für Claude Opus 5.5 und Grok Build 4.7 abfragen
+# AI Quota Sentinel Status für Claude Opus und Grok Build 4.7 abfragen
 try:
     from ai_quota_sentinel import update_and_check_quotas
     ai_quota_info = update_and_check_quotas()
@@ -760,7 +760,7 @@ else:
         </tr>
         """
 
-# Triade-Council Quota & Multi-Modell Monitor (Opus 5.5, Grok 4.7, Antigravity)
+# Triade-Council Quota & Multi-Modell Monitor (Opus, Grok 4.7, Antigravity)
 claude_data = ai_quota_info.get("claude", {})
 grok_data = ai_quota_info.get("grok", {})
 antigrav_data = ai_quota_info.get("antigravity", {})
@@ -800,7 +800,7 @@ else:
     g_num_class = "text-sky-400"
 
 triad_quota_card_html = f"""
-      <!-- Card Triade AI: Multi-KI Quota Monitor (Claude Opus 5.5 & Grok Build 4.7) -->
+      <!-- Card Triade AI: Multi-KI Quota Monitor (Claude Opus & Grok Build 4.7) -->
       <section class="admin-group-quota rounded-2xl bg-gradient-to-br from-slate-900/95 via-purple-950/20 to-slate-900 border border-purple-500/40 p-5 shadow-xl space-y-4">
         <div onclick="toggleAccordion('admin-acc-triad-quota')" class="cursor-pointer flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-3 border-b border-slate-800 select-none group">
           <div class="flex items-center gap-2.5">
@@ -808,7 +808,7 @@ triad_quota_card_html = f"""
             <div>
               <div class="flex items-center gap-2 flex-wrap">
                 <h3 class="font-bold text-white text-base group-hover:text-purple-300 transition">Triade-Council & Multi-KI Limit-Monitor</h3>
-                <span class="px-2 py-0.5 rounded text-[10px] font-bold font-mono bg-purple-500/20 text-purple-300 border border-purple-500/40">OPUS 5.5 + GROK 4.7 + ANTIGRAVITY</span>
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold font-mono bg-purple-500/20 text-purple-300 border border-purple-500/40">OPUS + GROK 4.7 + ANTIGRAVITY</span>
               </div>
               <p class="text-xs text-slate-400">Dynamische Effort-Steuerung &bull; Symmetrisches /usage Quota-Tracking &bull; Automatischer Telegram Admin-Alarm</p>
             </div>
@@ -824,13 +824,13 @@ triad_quota_card_html = f"""
         <div id="admin-acc-triad-quota-body" class="space-y-4">
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             
-            <!-- Claude Opus 5.5 Kachel -->
+            <!-- Claude Opus Kachel -->
             <div class="p-4 rounded-xl bg-slate-950/80 border border-purple-500/30 space-y-3">
               <div class="flex items-center justify-between">
                 <div class="flex items-center gap-2">
                   <span class="text-lg">🏛️</span>
                   <div>
-                    <h4 class="font-bold text-sm text-purple-200">Claude Opus 5.5</h4>
+                    <h4 class="font-bold text-sm text-purple-200">Claude Opus</h4>
                     <span class="text-[10px] text-slate-400">Kausalitäts- & Makro-Audit (Anthropic)</span>
                   </div>
                 </div>
@@ -924,7 +924,7 @@ triad_quota_card_html = f"""
             <div class="leading-relaxed text-[11px]">
               <strong class="text-purple-300">Dynamische Triade-Governance aktiv:</strong>
               Routine-Scans (126 Assets) laufen zu 100% lokal & unlimitiert über den <code>Antigravity Core</code> (0.001s).
-              Erst wenn ein A+ Setup die mathematischen Filter besteht, schalten sich <strong>Grok 4.7</strong> (News & X-Sentiment) und <strong>Claude Opus 5.5</strong> (Kausalitäts-Audit) ein.
+              Erst wenn ein A+ Setup die mathematischen Filter besteht, schalten sich <strong>Grok 4.7</strong> (News & X-Sentiment) und <strong>Claude Opus</strong> (Kausalitäts-Audit) ein.
               Erreicht ein Modell 80% Auslastung, schützt die adaptive Bremse das Kontingent und sendet automatisch einen Telegram-Alarm an den Admin.
             </div>
           </div>
@@ -3106,7 +3106,7 @@ html_content = f"""<!DOCTYPE html>
       <!-- Card TradingView MCP Quota & Einsparung -->
       {tv_mcp_quota_card_html}
 
-      <!-- Card Triade AI: Multi-KI Quota Monitor (Claude Opus 5.5 & Grok Build 4.7) -->
+      <!-- Card Triade AI: Multi-KI Quota Monitor (Claude Opus & Grok Build 4.7) -->
       {triad_quota_card_html}
 
       <!-- Card 1: Google Pro-Abo (Stufe 1 Primär) -->
@@ -3144,7 +3144,7 @@ html_content = f"""<!DOCTYPE html>
             <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 space-y-1">
               <span class="text-[10px] text-slate-400 block uppercase">2. Claude 5.5 Rate Pool</span>
               <span class="font-bold text-sm text-purple-300">claude-sonnet-5-5 (Med)</span>
-              <span class="block text-[10px] text-slate-400">Chat &amp; Dev &bull; claude-opus-5-5 für tiefgreifende Architektur</span>
+              <span class="block text-[10px] text-slate-400">Chat &amp; Dev &bull; opus für tiefgreifende Architektur</span>
               <span id="arch-ag-claude-status" class="block text-[10px] text-teal-400 font-semibold">AG Pool: Woche {ag_cw_rem_str} frei &bull; 5h {ag_c5_rem_str} frei</span>
             </div>
             <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 space-y-1">
@@ -3175,7 +3175,7 @@ html_content = f"""<!DOCTYPE html>
               </div>
               <div class="p-2.5 rounded-lg bg-slate-900/80 border border-slate-800/80">
                 <span class="text-amber-400 font-bold block">🏛️ Schwere Architektur &amp; Security:</span>
-                <span class="text-slate-300">Modell: <code>claude-opus-5-5</code> (High) / <code>gemini-4-neon</code> (xhigh)</span>
+                <span class="text-slate-300">Modell: <code>opus</code> (High) / <code>gemini-4-neon</code> (xhigh)</span>
                 <span class="block text-slate-500 text-[10px] mt-0.5">Komplexe Refactorings, Audits und mathematische Proofs</span>
               </div>
             </div>
@@ -3312,7 +3312,7 @@ html_content = f"""<!DOCTYPE html>
           </button>
 
           <div id="memory-accordion-content" class="hidden mt-3 space-y-4">
-            <!-- Claude Opus 5.5 Master-Constitution & Aktive Quant-Parameter -->
+            <!-- Claude Opus Master-Constitution & Aktive Quant-Parameter -->
             <div id="opus-constitution-card" class="p-3.5 rounded-xl bg-gradient-to-br from-purple-950/40 via-slate-950/90 to-slate-950 border border-purple-500/30 space-y-3">
               <!-- Dynamisch via JS -->
             </div>
@@ -3345,7 +3345,7 @@ html_content = f"""<!DOCTYPE html>
             <div class="space-y-2">
               <div class="flex items-center justify-between">
                 <span class="text-[11px] font-bold text-slate-300 flex items-center gap-1.5">
-                  <span>🔬</span> Tiefgehende Dual-KI Post-Mortem Analysen (Gemini 4 Neon & Claude Opus 5.5):
+                  <span>🔬</span> Tiefgehende Dual-KI Post-Mortem Analysen (Gemini 4 Neon & Claude Opus):
                 </span>
                 <span class="text-[9px] text-slate-400 font-mono">Ursachen, Kausalitäts-Audits & Handlungsregeln</span>
               </div>
@@ -3795,7 +3795,7 @@ html_content = f"""<!DOCTYPE html>
       </section>
       <script src="backtest_admin.js?v=2" defer></script>
 
-      <!-- Card: X-Account Audit & Backtest (Grok Build 4.7 + Claude Opus 5.5) -->
+      <!-- Card: X-Account Audit & Backtest (Grok Build 4.7 + Claude Opus) -->
       <section id="x-audit-section" class="admin-group-xaudit rounded-2xl bg-gradient-to-br from-slate-900/95 via-cyan-950/20 to-slate-900 border border-cyan-500/30 p-5 shadow-xl space-y-4">
         <div onclick="toggleAccordion('admin-acc-xaudit')" class="cursor-pointer flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-3 border-b border-slate-800 select-none group">
           <div class="flex items-center gap-2.5">
@@ -3805,7 +3805,7 @@ html_content = f"""<!DOCTYPE html>
                 <h3 class="font-bold text-white text-base group-hover:text-cyan-300 transition">X-User Backtest &amp; Fundamental-Audit</h3>
                 <span id="xa-count-badge" class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">–</span>
               </div>
-              <p id="xa-meta-line" class="text-xs text-slate-400">Grok Build 4.7 X-Suche &bull; Zero-Lookahead Backtest &bull; Claude Opus 5.5 Forensik</p>
+              <p id="xa-meta-line" class="text-xs text-slate-400">Grok Build 4.7 X-Suche &bull; Zero-Lookahead Backtest &bull; Claude Opus Forensik</p>
             </div>
           </div>
           <div class="flex items-center gap-3 self-start sm:self-auto" onclick="event.stopPropagation()">
@@ -3903,7 +3903,7 @@ html_content = f"""<!DOCTYPE html>
                 <h3 class="font-bold text-white text-base group-hover:text-purple-300 transition">Opus Strategy-Lab &amp; Indikator-Forschung</h3>
                 <span id="sl-count-badge" class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-purple-500/20 text-purple-300 border border-purple-500/30">–</span>
               </div>
-              <p class="text-xs text-slate-400">Kausale Strategie-Evaluierung &bull; Annahme-/Ausschlusskriterien &bull; Placebo- &amp; Holdout-Audit mit Claude Opus 5.5</p>
+              <p class="text-xs text-slate-400">Kausale Strategie-Evaluierung &bull; Annahme-/Ausschlusskriterien &bull; Placebo- &amp; Holdout-Audit mit Claude Opus</p>
             </div>
           </div>
           <span id="admin-acc-strategylab-arrow" class="text-xs font-mono text-slate-400 group-hover:text-white transition">▼</span>
@@ -5457,7 +5457,7 @@ html_content = f"""<!DOCTYPE html>
         .then(res => res.ok ? res.json() : null)
         .then(q => {{
           if (!q) return;
-          // Claude Opus 5.5
+          // Claude Opus
           if (q.claude) {{
             const cpct = q.claude.session_used_pct || 0;
             const cEffort = document.getElementById('triad-claude-effort');
@@ -6371,7 +6371,7 @@ html_content = f"""<!DOCTYPE html>
             const opusDoctorHtml = (oDoc && oDoc.verdict)
               ? `<div class="p-2 rounded-lg bg-purple-950/40 border border-purple-500/30 space-y-0.5 text-[10px] mt-1.5">
                   <div class="flex items-center justify-between">
-                    <span class="font-bold text-purple-300">🏛️ Opus 5.5 Exit-Doctor</span>
+                    <span class="font-bold text-purple-300">🏛️ Opus Exit-Doctor</span>
                     <span class="px-1.5 py-0.2 rounded font-mono font-bold bg-purple-500/20 text-purple-200 border border-purple-500/30">${{oDoc.verdict}}</span>
                   </div>
                   <p class="text-slate-200 leading-snug">${{oDoc.diagnosis || ''}}</p>
@@ -6455,14 +6455,14 @@ html_content = f"""<!DOCTYPE html>
         memSum.textContent = learnings.length + ' Lerneinheiten &bull; ' + closedTrades.length + ' geschlossene Trades &bull; Closed-Loop Governor aktiv';
       }}
 
-      // 0. Claude Opus 5.5 Master-Constitution & Quant-Governor Parameter rendern
+      // 0. Claude Opus Master-Constitution & Quant-Governor Parameter rendern
       const constCard = document.getElementById('opus-constitution-card');
       if (constCard) {{
         const axioms = memory.master_constitution || [];
         const gov = currentData.opus_governor || {{}};
         const govTs = gov.incubator_time_stop_hours || {{}};
         if (axioms.length === 0 && !gov.updated_at) {{
-          constCard.innerHTML = `<div class="text-xs text-purple-300/80 flex items-center justify-between"><span>🏛️ <b>Claude Opus 5.5 Master-Constitution &amp; Quant-Governor</b></span><span class="text-[10px] font-mono text-slate-400">Wird beim nächsten Opus-Wochenaudit kalibriert</span></div>`;
+          constCard.innerHTML = `<div class="text-xs text-purple-300/80 flex items-center justify-between"><span>🏛️ <b>Claude Opus Master-Constitution &amp; Quant-Governor</b></span><span class="text-[10px] font-mono text-slate-400">Wird beim nächsten Opus-Wochenaudit kalibriert</span></div>`;
         }} else {{
           const axiomsHtml = axioms.map(ax => `
             <div class="p-2 rounded-lg bg-slate-900/70 border border-purple-500/20 text-[11px] flex items-start gap-2">
@@ -6476,7 +6476,7 @@ html_content = f"""<!DOCTYPE html>
           constCard.innerHTML = `
             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-purple-500/20 pb-2">
               <span class="text-[11px] font-bold text-purple-200 flex items-center gap-1.5">
-                <span>🏛️</span> Claude Opus 5.5 Master-Constitution &amp; Aktive Quant-Parameter
+                <span>🏛️</span> Claude Opus Master-Constitution &amp; Aktive Quant-Parameter
               </span>
               <span class="text-[9px] font-mono text-purple-300 bg-purple-500/15 px-2 py-0.5 rounded border border-purple-500/30">
                 Score ≥ ${{gov.min_score_default || 88}}% &bull; Counter ≥ ${{gov.min_score_counter_trend || 94}}% &bull; VSA ≥ ${{gov.min_vsa_ratio_reversal || 1.2}}x &bull; Inkubator TS: ${{govTs['5m'] || 12}}h/${{govTs['15m'] || 18}}h/${{govTs['30m'] || 24}}h
@@ -6565,7 +6565,7 @@ html_content = f"""<!DOCTYPE html>
             const opusAuditBlock = (opusAud && opusAud.causal_driver) ? `
               <div class="p-2.5 rounded-lg bg-purple-950/40 border border-purple-500/30 space-y-1 text-[10.5px]">
                 <div class="flex items-center justify-between">
-                  <span class="font-bold text-purple-200">🏛️ Claude Opus 5.5 Kausalitäts-Audit</span>
+                  <span class="font-bold text-purple-200">🏛️ Claude Opus Kausalitäts-Audit</span>
                   <span class="px-1.5 py-0.2 rounded text-[9px] font-mono bg-purple-500/20 text-purple-300 border border-purple-500/30">${{opusAud.verdict || opusAud.anomaly_type || 'AUDIT'}}</span>
                 </div>
                 <p class="text-purple-100 leading-relaxed"><b class="text-amber-300">Ursache:</b> ${{opusAud.causal_driver}}</p>
@@ -7025,7 +7025,7 @@ html_content = f"""<!DOCTYPE html>
                       <div class="p-3 rounded-xl bg-purple-950/50 border border-purple-400/50 space-y-2 mt-2 shadow-md">
                         <div class="flex items-center justify-between border-b border-purple-400/30 pb-1.5">
                           <span class="text-[11px] font-bold text-purple-200 flex items-center gap-1.5">
-                            <span>🏛️</span> Claude Opus 5.5 Kausalitäts-Audit
+                            <span>🏛️</span> Claude Opus Kausalitäts-Audit
                           </span>
                           <span class="px-2 py-0.5 rounded text-[9px] font-bold font-mono bg-purple-500/20 text-purple-300 border border-purple-500/40">${{(pm.opus_audit || t.opus_audit).anomaly_type || 'DEEP-AUDIT'}}</span>
                         </div>
@@ -8174,7 +8174,7 @@ html_content = f"""<!DOCTYPE html>
             ${{(pos.opus_inflight_audit && pos.opus_inflight_audit.verdict) ? `
               <div class="p-2.5 rounded-lg bg-purple-950/35 border border-purple-500/30 text-[11px] space-y-0.5">
                 <div class="flex items-center justify-between">
-                  <span class="font-bold text-purple-300">🏛️ Opus 5.5 Exit-Doctor</span>
+                  <span class="font-bold text-purple-300">🏛️ Opus Exit-Doctor</span>
                   <span class="px-1.5 py-0.2 rounded text-[9px] font-mono font-bold bg-purple-500/20 text-purple-200 border border-purple-500/30">${{pos.opus_inflight_audit.verdict}}</span>
                 </div>
                 <p class="text-slate-200 leading-snug">${{pos.opus_inflight_audit.diagnosis || ''}}</p>

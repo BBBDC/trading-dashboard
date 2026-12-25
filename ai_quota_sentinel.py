@@ -2,7 +2,7 @@
 """
 ai_quota_sentinel.py
 ====================
-Zentraler Monitor & Wächter für die KI-Limits von Claude Opus 5.5 und Grok Build 4.7:
+Zentraler Monitor & Wächter für die KI-Limits von Claude Opus und Grok Build 4.7:
 1. Fragt native Nutzungsdaten ab:
    - Claude: via `claude -p "/usage"` (5h-Session %, wöchentliches %, Reset-Zeit CET)
    - Grok: via `grok usage` und Sessions-Inspektion (Tokens, Model Calls, Kosten, Token-Ablauf)
@@ -312,7 +312,7 @@ def update_and_check_quotas() -> Dict[str, Any]:
         "updated_at": datetime.now(timezone.utc).isoformat(),
         "updated_at_str": datetime.now(timezone(timedelta(hours=1))).strftime("%d.%m.%Y %H:%M:%S CET"),
         "claude": {
-            "name": "Claude Opus 5.5",
+            "name": "Claude Opus",
             "provider": "Anthropic",
             "status": claude_info.get("status", "ONLINE"),
             "session_used_pct": claude_info.get("session_pct", 0),
@@ -395,7 +395,7 @@ def check_and_dispatch_quota_alerts(state: Dict[str, Any]):
             alerts_to_send.append({
                 "level": "CRITICAL",
                 "text": (
-                    f"🛑 <b>KI-QUOTA LIMIT ERREICHT (Claude Opus 5.5)</b>\n"
+                    f"🛑 <b>KI-QUOTA LIMIT ERREICHT (Claude Opus)</b>\n"
                     f"━━━━━━━━━━━━━━━━━━━━━━━━━\n"
                     f"Das 5-Stunden-Limit wurde zu <b>100%</b> erreicht.\n"
                     f"• <b>Reset erfolgt um:</b> {claude.get('reset_str', 'Unbekannt')}\n"
@@ -409,7 +409,7 @@ def check_and_dispatch_quota_alerts(state: Dict[str, Any]):
             alerts_to_send.append({
                 "level": "WARNING",
                 "text": (
-                    f"⚠️ <b>KI-QUOTA WARNUNG (Claude Opus 5.5)</b>\n"
+                    f"⚠️ <b>KI-QUOTA WARNUNG (Claude Opus)</b>\n"
                     f"━━━━━━━━━━━━━━━━━━━━━━━━━\n"
                     f"Die 5-Stunden-Auslastung liegt aktuell bei <b>{claude_pct}%</b>.\n"
                     f"• <b>Reset erfolgt um:</b> {claude.get('reset_str', 'Unbekannt')}\n"
@@ -421,9 +421,9 @@ def check_and_dispatch_quota_alerts(state: Dict[str, Any]):
         alerts_to_send.append({
             "level": "INFO",
             "text": (
-                f"✅ <b>KI-QUOTA ZURÜCKGESETZT (Claude Opus 5.5)</b>\n"
+                f"✅ <b>KI-QUOTA ZURÜCKGESETZT (Claude Opus)</b>\n"
                 f"━━━━━━━━━━━━━━━━━━━━━━━━━\n"
-                f"Claude Opus 5.5 ist wieder voll einsatzbereit (5h-Auslastung: <b>{claude_pct}%</b>).\n"
+                f"Claude Opus ist wieder voll einsatzbereit (5h-Auslastung: <b>{claude_pct}%</b>).\n"
                 f"Der Triade-Konsens steht für neue A+ Setups wieder uneingeschränkt zur Verfügung."
             )
         })
@@ -435,7 +435,7 @@ def check_and_dispatch_quota_alerts(state: Dict[str, Any]):
             alerts_to_send.append({
                 "level": "CRITICAL",
                 "text": (
-                    f"🛑 <b>WOCHEN-QUOTA KRITISCH (Claude Opus 5.5)</b>\n"
+                    f"🛑 <b>WOCHEN-QUOTA KRITISCH (Claude Opus)</b>\n"
                     f"━━━━━━━━━━━━━━━━━━━━━━━━━\n"
                     f"Die 7-Tage-Auslastung liegt bei <b>{claude_week_pct}%</b>.\n"
                     f"• <b>Wochen-Reset:</b> {claude.get('week_reset_str', 'Unbekannt')}\n"
@@ -448,7 +448,7 @@ def check_and_dispatch_quota_alerts(state: Dict[str, Any]):
             alerts_to_send.append({
                 "level": "WARNING",
                 "text": (
-                    f"⚠️ <b>WOCHEN-QUOTA WARNUNG (Claude Opus 5.5)</b>\n"
+                    f"⚠️ <b>WOCHEN-QUOTA WARNUNG (Claude Opus)</b>\n"
                     f"━━━━━━━━━━━━━━━━━━━━━━━━━\n"
                     f"Die 7-Tage-Auslastung liegt aktuell bei <b>{claude_week_pct}%</b>.\n"
                     f"• <b>Wochen-Reset:</b> {claude.get('week_reset_str', 'Unbekannt')}\n"
@@ -460,7 +460,7 @@ def check_and_dispatch_quota_alerts(state: Dict[str, Any]):
         alerts_to_send.append({
             "level": "INFO",
             "text": (
-                f"✅ <b>WOCHEN-QUOTA ZURÜCKGESETZT (Claude Opus 5.5)</b>\n"
+                f"✅ <b>WOCHEN-QUOTA ZURÜCKGESETZT (Claude Opus)</b>\n"
                 f"━━━━━━━━━━━━━━━━━━━━━━━━━\n"
                 f"Der Claude Wochen-Zyklus ist erneuert (Auslastung: <b>{claude_week_pct}%</b>)."
             )
@@ -626,7 +626,7 @@ def format_telegram_quota_summary() -> str:
     msg = (
         f"🤖 <b>KI-SYSTEM STATUS &amp; QUOTA REPORT</b>\n"
         f"━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n"
-        f"🏛️ <b>Claude Opus 5.5 (Kausalitäts-Audit)</b>\n"
+        f"🏛️ <b>Claude Opus (Kausalitäts-Audit)</b>\n"
         f"• Status: {c_status_icon} <b>{c['status']}</b>\n"
         f"• 5h-Session: <code>[{c_bar}]</code> <b>{c['session_used_pct']}%</b> (Reset: {c['reset_str']})\n"
         f"• Wochen-Quota: <b>{c['week_used_pct']}%</b> genutzt (Reset: {c.get('week_reset_str', 'Unbekannt')})\n"

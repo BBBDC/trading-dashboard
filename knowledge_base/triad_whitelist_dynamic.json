@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13T19:04:58.900334+00:00",
+  "updated_at": "2026-12-25T09:55:00.883604+00:00",
   "auditor": "Claude Opus 5.5 (High Effort) + Python Math-Guardrails (Bidirektional)",
   "disabled_keys": [
     "AMZN_1D",
@@ -19,11 +19,16 @@
         "LONG",
         "SHORT"
       ],
-      "tier": "PILOT_LIVE",
-      "risk_pct": 0.15,
-      "max_risk_cash": 15.0,
+      "tier": "SHADOW_PAPER",
+      "risk_pct": 0.0,
+      "max_risk_cash": 0.0,
       "cluster": "US_EQUITIES",
-      "notes": "Opus 5.5 Audit (PILOT_LIVE): TR=93, OOS=28 (+31.4R), PF=1.9, p=0.0025, t=2.5. Weiterhin pilot-fähig (93 Trades, PF 1.90, p 0.0025, t 2.50, OOS +31.4R auf 28 Trades), beide Legs sind positiv. Risiko: E[R] IS 0.20 gegenüber OOS 1.12, der Edge hängt also vom Regime ab; Pilot-Größe nicht erhöhen."
+      "notes": "Opus 5.5 Audit (PILOT_LIVE): TR=93, OOS=28 (+31.4R), PF=1.9, p=0.0025, t=2.5. Weiterhin pilot-fähig (93 Trades, PF 1.90, p 0.0025, t 2.50, OOS +31.4R auf 28 Trades), beide Legs sind positiv. Risiko: E[R] IS 0.20 gegenüber OOS 1.12, der Edge hängt also vom Regime ab; Pilot-Größe nicht erhöhen.",
+      "previous_tier": "PILOT_LIVE",
+      "previous_risk_pct": 0.15,
+      "previous_max_risk_cash": 15.0,
+      "paused_at": "2026-12-22T12:51:35.641078+00:00",
+      "paused_reason": "TR-11/TR-12 pause (2026-12-22): quarantäniertes Archiv + synthetische Live-Cache-Kerzen bis Re-Audit"
     },
     "DYN_TRADEGATE_45C_1H": {
       "symbols": [
@@ -35,11 +40,16 @@
       "allowed_directions": [
         "SHORT"
       ],
-      "tier": "PILOT_LIVE",
-      "risk_pct": 0.15,
-      "max_risk_cash": 15.0,
+      "tier": "SHADOW_PAPER",
+      "risk_pct": 0.0,
+      "max_risk_cash": 0.0,
       "cluster": "US_EQUITIES",
-      "notes": "Opus 5.5 Audit (PILOT_LIVE): TR=62, OOS=23 (+15.3R), PF=2.0, p=0.0075, t=2.36. Short weiterhin pilot-fähig (62 Trades, PF 2.00, p 0.0075, t 2.36, E[R] IS 0.38 / OOS 0.67), Long etwa 0 (PF 1.04). Live −2.62R auf 5 Trades liegt rund 1.5 Standardabweichungen unter Erwartung, das ist noch kein Widerspruch."
+      "notes": "Opus 5.5 Audit (PILOT_LIVE): TR=62, OOS=23 (+15.3R), PF=2.0, p=0.0075, t=2.36. Short weiterhin pilot-fähig (62 Trades, PF 2.00, p 0.0075, t 2.36, E[R] IS 0.38 / OOS 0.67), Long etwa 0 (PF 1.04). Live −2.62R auf 5 Trades liegt rund 1.5 Standardabweichungen unter Erwartung, das ist noch kein Widerspruch.",
+      "previous_tier": "PILOT_LIVE",
+      "previous_risk_pct": 0.15,
+      "previous_max_risk_cash": 15.0,
+      "paused_at": "2026-12-22T12:51:35.641078+00:00",
+      "paused_reason": "TR-11 pause (2026-12-22): gegen CRWD (USD) statt 45C (EUR) auditiert bis Re-Audit"
     },
     "DYN_NYSE_AMT_1D": {
       "symbols": [
@@ -51,11 +61,16 @@
         "LONG",
         "SHORT"
       ],
-      "tier": "PILOT_LIVE",
-      "risk_pct": 0.15,
-      "max_risk_cash": 15.0,
+      "tier": "SHADOW_PAPER",
+      "risk_pct": 0.0,
+      "max_risk_cash": 0.0,
       "cluster": "US_EQUITIES",
-      "notes": "Opus 5.5 Audit (PILOT_LIVE): TR=73, OOS=20 (+17.0R), PF=1.76, p=0.016, t=2.09. Pilot-fähig (73 Trades, PF 1.76, p 0.016, t 2.09, DD 8.2%), beide Legs OOS positiv. Kausal plausibel als zinsgetriebener REIT-Trend. E[R] IS 0.25 gegenüber OOS 0.85, die Abhängigkeit vom Zinsregime ist zu beobachten."
+      "notes": "Opus 5.5 Audit (PILOT_LIVE): TR=73, OOS=20 (+17.0R), PF=1.76, p=0.016, t=2.09. Pilot-fähig (73 Trades, PF 1.76, p 0.016, t 2.09, DD 8.2%), beide Legs OOS positiv. Kausal plausibel als zinsgetriebener REIT-Trend. E[R] IS 0.25 gegenüber OOS 0.85, die Abhängigkeit vom Zinsregime ist zu beobachten.",
+      "previous_tier": "PILOT_LIVE",
+      "previous_risk_pct": 0.15,
+      "previous_max_risk_cash": 15.0,
+      "paused_at": "2026-12-25T09:55:00.883604+00:00",
+      "paused_reason": "Pre-wave5 pause (2026-12-25): live council is fail-open until p1-wave5 deploy"
     },
     "DYN_NASDAQ_TSLA_30M": {
       "symbols": [

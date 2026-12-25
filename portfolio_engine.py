@@ -65,7 +65,7 @@ DEFAULT_OPUS_GOVERNOR_PARAMS = {
 
 
 def load_opus_governor_params():
-    """Lädt wöchentlich von Claude Opus 5.5 kalibrierte quantitative Steuerparameter."""
+    """Lädt wöchentlich von Claude Opus kalibrierte quantitative Steuerparameter."""
     params = dict(DEFAULT_OPUS_GOVERNOR_PARAMS)
     try:
         if GOVERNOR_PARAMS_FILE.exists():
@@ -436,7 +436,7 @@ def monitor_in_flight_trades(active_trades, db_map):
 def evaluate_candidate_against_post_mortem_rules(candidate, memory):
     """
     Validiert ein Kandidaten-Setup gegen die im Post-Mortem Lab destillierten Regeln
-    sowie die wöchentlich durch Claude Opus 5.5 kalibrierten Governor-Parameter:
+    sowie die wöchentlich durch Claude Opus kalibrierten Governor-Parameter:
     1. Verhindert Einstiege bei gegenläufiger 4h-Divergenz (Top-Verlustursache)
     2. Prüft VSA-Volumenbestätigung bei Reversals (Opus min_vsa_ratio_reversal)
     3. Prüft Kausalitäts-HTF-Trend sowie Overbought/Oversold Chasing Limits
@@ -692,7 +692,7 @@ def _update_autonomous_portfolio_locked(db_assets):
         t["holding_days"] = holding_days
         matched_pairs.append((t, a))
 
-    # 1a. Vorschlag C: Täglicher Claude Opus 5.5 In-Flight Exit-Doctor (12h-gedrosselt)
+    # 1a. Vorschlag C: Täglicher Claude Opus In-Flight Exit-Doctor (12h-gedrosselt)
     if matched_pairs:
         try:
             from gemini_evaluator import audit_open_positions_with_opus
@@ -838,7 +838,7 @@ def _update_autonomous_portfolio_locked(db_assets):
 
                 if opus_verdict in ("CLOSE_TIME_DECAY", "CLOSE_STRUCTURE_BREAK"):
                     exit_triggered = True
-                    exit_reason = f"🏛️ Opus 5.5 Exit-Doctor ({opus_verdict}): {opus_aud.get('diagnosis', 'Ausstieg empfohlen.')}"
+                    exit_reason = f"🏛️ Opus Exit-Doctor ({opus_verdict}): {opus_aud.get('diagnosis', 'Ausstieg empfohlen.')}"
                 elif holding_days >= stag_days and not t.get("tp1_partial_closed") and raw_pnl_pct > 0.5:
                     exit_triggered = True
                     exit_reason = (
@@ -972,7 +972,7 @@ def _update_autonomous_portfolio_locked(db_assets):
                 "result": "WIN" if is_win else ("LOSS" if final_raw_pnl < 0 else "BREAKEVEN"),
             }
 
-            # Tiefgehende KI-Post-Mortem-Analyse via Gemini 4 Neon + Claude Opus 5.5 (Vorschlag D)
+            # Tiefgehende KI-Post-Mortem-Analyse via Gemini 4 Neon + Claude Opus (Vorschlag D)
             try:
                 from gemini_evaluator import evaluate_trade_post_mortem, audit_portfolio_trade_post_mortem_with_opus
                 ai_post_mortem = evaluate_trade_post_mortem(closed_entry)
@@ -1152,7 +1152,7 @@ def _update_autonomous_portfolio_locked(db_assets):
             if not reason_str:
                 reason_str = f"Hohe Multi-Timeframe Konfluenz ({score}% Score) mit CRV {c.get('crv', 2.5)}:1"
 
-            # 6. TRIADE-COUNCIL KONSENS-CHECK (Antigravity + Grok 4.7 + Claude Opus 5.5)
+            # 6. TRIADE-COUNCIL KONSENS-CHECK (Antigravity + Grok 4.7 + Claude Opus)
             try:
                 from triad_council import evaluate_setup_with_council
                 council_eval = evaluate_setup_with_council(
@@ -1455,7 +1455,7 @@ def get_memory_summary_for_ai_prompt(assets_batch=None):
     ]
 
     if constitution:
-        lines.append("- OPUS 5.5 MASTER-CONSTITUTION (BINDENDE KERN-AXIOME):")
+        lines.append("- OPUS MASTER-CONSTITUTION (BINDENDE KERN-AXIOME):")
         for ax in constitution[:8]:
             if isinstance(ax, dict) and ax.get("rule"):
                 lines.append(f"  🏛️ [{ax.get('id', 'AX')}] {ax['rule']}")
@@ -1778,7 +1778,7 @@ def evaluate_user_positions(db_assets):
     data["positions"] = evaluated_positions
     data["updated_at"] = datetime.now(timezone.utc).isoformat()
 
-    # Vorschlag C: Opus 5.5 In-Flight Exit-Doctor auch für Nutzer-Positionen (24h-gedrosselt)
+    # Vorschlag C: Opus In-Flight Exit-Doctor auch für Nutzer-Positionen (24h-gedrosselt)
     if evaluated_positions:
         try:
             from gemini_evaluator import audit_open_positions_with_opus

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Autonomer Claude Opus 5.5 Whitelist- & Memory-Auditor (wöchentlich / nach Deep-Backtest).
+Autonomer Claude Opus Whitelist- & Memory-Auditor (wöchentlich / nach Deep-Backtest).
 =========================================================================================
 Vorschlag A (Bidirektionale Whitelist-Governance):
   - Auditiert SOWOHL bestehende statische/dynamische Whitelist-Zellen (inkl. Upgrades
@@ -488,7 +488,7 @@ def evaluate_with_opus(candidates: List[Dict[str, Any]], existing_cells: List[Di
     existing_clean = _strip_internal(existing_cells)
     cands_clean = _strip_internal(candidates)
 
-    prompt = f"""Du bist Claude Opus 5.5, quantitativer Chef-Auditor des Trading-Systems.
+    prompt = f"""Du bist Claude Opus, quantitativer Chef-Auditor des Trading-Systems.
 Du führst heute das BIDIREKTIONALE wöchentliche Audit der TRIAD_WHITELIST durch:
 Teil 1: Prüfe ALLE bestehenden Whitelist-Zellen (statische Altlasten + bestehende dynamische Zellen) anhand der neuesten tiefen Historien-Backtests (`bars`) & Live/Paper-Daten -> Upgrades (`SHADOW_PAPER -> PILOT_LIVE`), Downgrades (`PILOT_LIVE -> SHADOW_PAPER`), Direction-Locks (`modes_alt` vergleichen!) oder Deaktivierung (`REJECTED` bei klar negativem Drift/Edge-Verfall).
 Teil 2: Prüfe ALLE neuen Backtest-Kandidaten für eine mögliche Aufnahme.
@@ -678,7 +678,7 @@ def apply_guardrails(
         if final_dec in ("PILOT_LIVE", "SHADOW_PAPER"):
             sym_list = list(dict.fromkeys([str(s) for s in (c.get("symbols") or [c["raw_symbol"], c["data_symbol"]])]))
             note = (
-                f"Opus 5.5 Audit ({final_dec}): TR={eff.get('trades', 0)}, OOS={eff.get('oos_trades', 0)} "
+                f"Opus Audit ({final_dec}): TR={eff.get('trades', 0)}, OOS={eff.get('oos_trades', 0)} "
                 f"({float(eff.get('oos_r', 0)):+.1f}R), PF={eff.get('profit_factor', 0)}, "
                 f"p={eff.get('p_boot', 1.0)}, t={eff.get('t_stat', 0)}. {d.get('reason', '')}"
             )
@@ -732,7 +732,7 @@ def apply_guardrails(
         if final_dec in ("PILOT_LIVE", "SHADOW_PAPER"):
             sym_list = sorted({c["raw_symbol"], c["data_symbol"], c["raw_symbol"].split(":")[-1]})
             note = (
-                f"Opus 5.5 Audit ({final_dec}): TR={eff['trades']}, OOS={eff['oos_trades']} ({eff['oos_r']:+.1f}R), "
+                f"Opus Audit ({final_dec}): TR={eff['trades']}, OOS={eff['oos_trades']} ({eff['oos_r']:+.1f}R), "
                 f"PF={eff['profit_factor']}, p={eff['p_boot']}, t={eff['t_stat']}. {d.get('reason', '')}"
             )
             dynamic_entries[ck] = {
@@ -777,7 +777,7 @@ def _deduplicate_learnings(learnings: List[Dict[str, Any]], max_keep: int = 60) 
 
 def run_opus_memory_synthesis(apply: bool = True) -> Dict[str, Any]:
     """
-    Vorschlag B: Wöchentliche Gedächtnis-Synthese durch Claude Opus 5.5.
+    Vorschlag B: Wöchentliche Gedächtnis-Synthese durch Claude Opus.
     - Dedupliziert learnings in trade_memory.json
     - Destilliert Top 8–10 Master-Constitution Axiome
     - Generiert maschinenlesbare, hart geclampte Steuerparameter in opus_governor_params.json
@@ -810,7 +810,7 @@ def run_opus_memory_synthesis(apply: bool = True) -> Dict[str, Any]:
             "rule": ai_pm.get("actionable_rule") or l.get("text", ""),
         })
 
-    prompt = f"""Du bist Claude Opus 5.5, der Chef-Architekt des quantitativen Closed-Loop-Handelsgedächtnisses.
+    prompt = f"""Du bist Claude Opus, der Chef-Architekt des quantitativen Closed-Loop-Handelsgedächtnisses.
 Vor dir liegen die aggregierten Performance-Daten des echten High-Conviction KI-Portfolios, des Micro-Inkubators sowie die destillierten Trade-Learnings.
 
 PORTFOLIO-METRIKEN:
@@ -896,7 +896,7 @@ Antworte AUSSCHLIESSLICH mit einem validen JSON-Objekt:
 
     clamped_params = {
         "updated_at": datetime.now(timezone.utc).isoformat(),
-        "auditor": "Claude Opus 5.5 (High Effort)",
+        "auditor": "Claude Opus (High Effort)",
         "synthesis_summary": str(raw_out.get("synthesis_summary", "")).strip(),
         "min_score_default": _clamp(gp_in.get("min_score_default"), 86, 92, 88, as_int=True),
         "min_score_counter_trend": _clamp(gp_in.get("min_score_counter_trend"), 92, 96, 94, as_int=True),
@@ -989,7 +989,7 @@ def main():
         flush=True,
     )
 
-    print("🏛️ Stufe 2: Starte Claude Opus 5.5 (--effort high) Bidirektionales Whitelist-Audit...", flush=True)
+    print("🏛️ Stufe 2: Starte Claude Opus (--effort high) Bidirektionales Whitelist-Audit...", flush=True)
     opus_out = evaluate_with_opus(candidates, existing_cells)
 
     print("🛡️ Stufe 3: Wende harte mathematische Leitplanken & Cluster-Caps an...", flush=True)
@@ -1028,7 +1028,7 @@ def main():
             shutil.copy2(DYN_WL_FILE, KB_DIR / "triad_whitelist_dynamic.json.bak")
         payload = {
             "updated_at": datetime.now(timezone.utc).isoformat(),
-            "auditor": "Claude Opus 5.5 (High Effort) + Python Math-Guardrails (Bidirektional)",
+            "auditor": "Claude Opus (High Effort) + Python Math-Guardrails (Bidirektional)",
             "disabled_keys": disabled_keys,
             "entries": entries,
         }
@@ -1051,7 +1051,7 @@ def main():
         try:
             from notifications import send_telegram_alert
             lines = [
-                "🏛️ <b>Claude Opus 5.5 Wochen-Audit abgeschlossen</b>",
+                "🏛️ <b>Claude Opus Wochen-Audit abgeschlossen</b>",
                 "━━━━━━━━━━━━━━━━━━━━━━",
                 f"Bestehende Zellen: {len(existing_cells)} (geändert: {len(changed)}) | Neue Kandidaten: {len(candidates)}",
                 f"🟢 <b>PILOT_LIVE:</b> {len(pilots)} | 🟡 <b>SHADOW_PAPER:</b> {len(shadows)} | ⚪ <b>REJECTED:</b> {len(rejected)}",

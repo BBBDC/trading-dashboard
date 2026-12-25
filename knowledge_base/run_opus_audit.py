@@ -17,7 +17,7 @@ inc_active = inc.get('active_trades', [])
 inc_closed = inc.get('closed_trades', [])[-5:]
 inc_metrics = inc.get('metrics', {})
 
-prompt = f"""Du bist Claude Opus 5.5, das führende quantitative Reasoning-Modell für institutionelle Portfolio-Governance, Risiko-Management und algorithmische Trading-Systeme.
+prompt = f"""Du bist Claude Opus, das führende quantitative Reasoning-Modell für institutionelle Portfolio-Governance, Risiko-Management und algorithmische Trading-Systeme.
 Du agierst hier als der quantitative Chef-Auditor des Systems mit höchster analytischer Tiefe (High Effort Reasoning).
 
 Analysiere den aktuellen Zustand des Gesamtsystems basierend auf den realen Produktionsdaten und beantworte die Fragen des Nutzers mit schonungsloser quantitativer Präzision:
@@ -78,7 +78,7 @@ C. DIE VON FABLE 5.2 & GROK 4.7 IMPLEMENTIERTEN STRATEGIEN & REGELN:
    - Regel 0: Nur vollständig geschlossene Kerzen auswerten (kein Intrabar Repainting).
 
 ======================================================================
-AUFTRAG AN CLAUDE OPUS 5.5:
+AUFTRAG AN CLAUDE OPUS:
 ======================================================================
 Erstelle ein fundiertes, professionelles Exekutiv-Gutachten zu folgenden Punkten:
 
@@ -94,11 +94,11 @@ Erstelle ein fundiertes, professionelles Exekutiv-Gutachten zu folgenden Punkten
    - Erläutere, wie die dahinter liegenden Strategien nach der Bereinigung nun sauber getrennt und aufgebaut sind (Pilot vs. Shadow vs. Gestrichen, Kausalitätsfilter).
 
 4. ZWISCHENFAZIT ZU DEN FABLE-ÄNDERUNGEN:
-   - Welches Fazit zieht Opus 5.5 zu den von Fable 5.2 vorgenommenen Eingriffen (Causal Filters, Kostengate, Stop-vor-TP Bias-Fix, Whitelist Lock)?
+   - Welches Fazit zieht Opus zu den von Fable 5.2 vorgenommenen Eingriffen (Causal Filters, Kostengate, Stop-vor-TP Bias-Fix, Whitelist Lock)?
    - Wurde das System robuster und wie schützt es das Kapital in schwierigen Marktphasen wie dem aktuellen Krypto-Abverkauf?
 """
 
 with open('/home/admin/trading/knowledge_base/opus_audit_prompt.txt', 'w') as f:
     f.write(prompt)
 
-print("Prompt written successfully. Ready to invoke Claude Opus 5.5.")
+print("Prompt written successfully. Ready to invoke Claude Opus.")

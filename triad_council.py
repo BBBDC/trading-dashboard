@@ -5,7 +5,7 @@ triad_council.py
 Triade-Konsens Evaluator für qualifizierte A+ Setups:
 1. Dynamische Effort-Zuweisung via ai_quota_sentinel
 2. Grok 4.7 News- & Sentiment-Radar (xAI)
-3. Claude Opus 5.5 Kausalitäts- & Makro-Audit (Anthropic)
+3. Claude Opus Kausalitäts- & Makro-Audit (Anthropic)
 4. Synthese & Veto-Governance (3/3 Konsens für A+ Freigaben)
 5. Vollständige Kennzeichnung & Badges für Telegram & Dashboard
 """
@@ -110,11 +110,11 @@ Antworte exakt im JSON-Format:
 
 def audit_with_opus(symbol: str, direction: str, timeframe: str, setup_summary: str, effort: str = "high") -> Dict[str, Any]:
     """
-    Fragt Claude Opus 5.5 nach stochastischem Kausalitäts-Audit und HTF-Regime.
+    Fragt Claude Opus nach stochastischem Kausalitäts-Audit und HTF-Regime.
     """
     if not os.path.exists(CLAUDE_BIN):
         return {
-            "model": "Claude Opus 5.5",
+            "model": "Claude Opus",
             "passed": True,
             "verdict": "SKIPPED_NOT_INSTALLED",
             "summary": "Claude CLI nicht installiert.",
@@ -123,7 +123,7 @@ def audit_with_opus(symbol: str, direction: str, timeframe: str, setup_summary: 
 
     if effort == "paused":
         return {
-            "model": "Claude Opus 5.5",
+            "model": "Claude Opus",
             "passed": False,
             "verdict": "PAUSED_QUOTA",
             "summary": "Claude Quota 100% erreicht. Trade zum Kapitalschutz pausiert.",
@@ -131,7 +131,7 @@ def audit_with_opus(symbol: str, direction: str, timeframe: str, setup_summary: 
             "effort_used": effort
         }
 
-    prompt = f"""Du bist Claude Opus 5.5, der quantitative Chef-Auditor für Kausalität und Risikomanagement.
+    prompt = f"""Du bist Claude Opus, der quantitative Chef-Auditor für Kausalität und Risikomanagement.
 Wir prüfen ein A+ Setup für {symbol} ({direction} auf {timeframe}):
 Setup-Details: {setup_summary}
 
@@ -157,7 +157,7 @@ Antworte exakt im JSON-Format:
         # Check quota error in stderr/stdout
         if "5-hour limit" in out or "5-hour limit" in proc.stderr:
             return {
-                "model": "Claude Opus 5.5",
+                "model": "Claude Opus",
                 "passed": False,
                 "verdict": "QUOTA_LIMIT",
                 "summary": "Claude 5-Stunden-Limit erreicht. Kapitalschutz aktiv.",
@@ -171,7 +171,7 @@ Antworte exakt im JSON-Format:
             is_approve = data.get("decision", "").upper() == "APPROVE"
             badge = "🏛️ Opus: CAUSAL PASS" if is_approve else f"🛑 Opus Veto: {data.get('veto_reason', 'Struktur-Risiko')[:20]}"
             return {
-                "model": "Claude Opus 5.5",
+                "model": "Claude Opus",
                 "passed": is_approve,
                 "verdict": "APPROVE" if is_approve else "VETO",
                 "causal_score": data.get("causal_score", 90),
@@ -183,7 +183,7 @@ Antworte exakt im JSON-Format:
             }
         else:
             return {
-                "model": "Claude Opus 5.5",
+                "model": "Claude Opus",
                 "passed": True,
                 "verdict": "APPROVE_DEFAULT",
                 "summary": out[:200] if out else "Kausalität geprüft.",
@@ -192,7 +192,7 @@ Antworte exakt im JSON-Format:
             }
     except subprocess.TimeoutExpired:
         return {
-            "model": "Claude Opus 5.5",
+            "model": "Claude Opus",
             "passed": True,
             "verdict": "TIMEOUT_BYPASS",
             "summary": "Opus Timeout (>40s) – Neutraler Durchlauf.",
@@ -201,7 +201,7 @@ Antworte exakt im JSON-Format:
         }
     except Exception as e:
         return {
-            "model": "Claude Opus 5.5",
+            "model": "Claude Opus",
             "passed": True,
             "verdict": "ERROR_BYPASS",
             "summary": f"Opus Fehler: {e}",

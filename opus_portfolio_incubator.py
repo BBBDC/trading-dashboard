@@ -2,7 +2,7 @@
 """
 opus_portfolio_incubator.py
 ===========================
-Prospektiver Shadow-/Paper-Inkubator fuer die von Claude Opus 5.5 empfohlenen
+Prospektiver Shadow-/Paper-Inkubator fuer die von Claude Opus empfohlenen
 KI-Portfolio-Strategien:
 - Crypto-Kern (5 Strategien, 4h & 8h, 5 Majors, 0.5x Zielgroesse):
   STRAT_01 (25%), STRAT_23 (22%), STRAT_43 (22%), STRAT_42 (16%), STRAT_16 (15%)

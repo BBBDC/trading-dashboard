@@ -1253,7 +1253,7 @@ def get_user_management_text_and_markup():
 
 
 def get_admin_quota_details_text_and_markup():
-    """Detaillierte Aufschlüsselung aller KI-Modelle (Opus 5.5, Grok 4.7, Gemini Multi-Key & Pro)."""
+    """Detaillierte Aufschlüsselung aller KI-Modelle (Opus, Grok 4.7, Gemini Multi-Key & Pro)."""
     try:
         from ai_quota_sentinel import update_and_check_quotas
         ai_state = update_and_check_quotas()
@@ -1268,7 +1268,7 @@ def get_admin_quota_details_text_and_markup():
 
     lines = []
     
-    # 1. Claude Opus 5.5 & Grok Build 4.7 (Triade-Council)
+    # 1. Claude Opus & Grok Build 4.7 (Triade-Council)
     if ai_state:
         c = ai_state.get("claude", {})
         g = ai_state.get("grok", {})
@@ -1286,7 +1286,7 @@ def get_admin_quota_details_text_and_markup():
         c_reason_txt = f" ({c.get('throttle_reason')})" if c.get("throttle_reason") else ""
         lines.extend([
             "🤖 <b>Triade-Council Quota &amp; Limit-Monitor</b>",
-            f"🏛️ <b>Claude Opus 5.5 (Kausalitäts-Audit):</b>",
+            f"🏛️ <b>Claude Opus (Kausalitäts-Audit):</b>",
             f"• Status: {c_icon} <b>{c.get('status')}</b> | Effort: <code>{c.get('active_effort')}</code>{c_reason_txt}",
             f"• 5h-Session: <code>[{c_bar}]</code> <b>{c.get('session_used_pct')}%</b> (Reset: {c.get('reset_str')})",
             f"• Wochen-Quota: <b>{c.get('week_used_pct', 0)}%</b> genutzt | Reset: <code>{c.get('week_reset_str', 'Unbekannt')}</code>\n",
