@@ -1,0 +1,569 @@
+{
+  "experiment": "EXP1_SLEEVE_B_ETF_HEDGE",
+  "timestamp_utc": "2026-12-26T16:48:16Z",
+  "provenance": {
+    "script_sha256": "733bc1ab7eee0689",
+    "panel_n_stocks": 145,
+    "panel_data_adjustment": "Alpaca SIP adjustment=all (splits + dividends) on BOTH stocks and ETFs",
+    "nw_maxlags": 21,
+    "deviation_note": "Opus Audit Exp1 #1 identified implicit daily rebalancing without weight drift. Both drifted (corrected) and original no-drift p-values are reported side-by-side."
+  },
+  "elapsed_sec": 14.16,
+  "etf_bar_counts": {
+    "SPY": 2745,
+    "XLK": 2745,
+    "XLY": 2745,
+    "XLP": 2745,
+    "XLF": 2745,
+    "XLV": 2745,
+    "XLI": 2745,
+    "XLE": 2745,
+    "XLB": 2745,
+    "XLU": 2745,
+    "XLRE": 2745,
+    "XLC": 2126
+  },
+  "gates": {
+    "technical_checks_passed": true,
+    "p_1_drifted": 0.036645,
+    "p_1_original_nodrift": 0.020722,
+    "holm_preliminary": "PENDING_HOLM_AFTER_EXP4",
+    "alpha_1x_gt_0": true,
+    "alpha_2x_gt_0": true,
+    "A1_net_gt_0": true,
+    "loso_all_9_gt_0": true,
+    "non_holm_gates_all_passed": true
+  },
+  "primary_1x_drifted": {
+    "execution_mode": "close_t1",
+    "apply_drift": true,
+    "cost_scale": 1.0,
+    "nw_maxlags": 21,
+    "cost_params": {
+      "stock_cost_side_bp": 5.0,
+      "etf_cost_side_bp": 2.0,
+      "stock_borrow_pa_pct": 1.0,
+      "etf_borrow_pa_pct": 0.5
+    },
+    "panel_n_stocks": 145,
+    "exclude_sector": null,
+    "start_day": 20170103,
+    "end_day": 20261202,
+    "n_days": 2493,
+    "n_rebalances": 119,
+    "technical_checks": {
+      "missing_etf_days": 0,
+      "total_active_etf_days": 29540,
+      "missing_etf_frac": 0.0,
+      "identity_WL_err_max": 3.469446951953614e-18,
+      "identity_WE_err_max": 3.469446951953614e-18,
+      "max_neutrality_err": 1.1102230246251565e-16,
+      "passed": true
+    },
+    "turnover_ann": {
+      "W_long": 3.856,
+      "L_short": 3.9,
+      "E_etf_short": 0.307
+    },
+    "costs_ann": {
+      "A1_total": 0.0045,
+      "WL_total": 0.00889
+    },
+    "primary_endpoint_WU_net_A1_costs": {
+      "name": "W-U net A1 costs (PRIMARY)",
+      "ann_ret": 0.02463,
+      "ann_vol": 0.04751,
+      "sr": 0.5184,
+      "max_dd": 0.0984,
+      "alpha_ann": 0.02531,
+      "se_ann": 0.01412,
+      "beta_spy": -0.0053,
+      "t_nw": 1.7918,
+      "p_one_sided": 0.036645,
+      "ir_alpha": 0.5328
+    },
+    "arms": {
+      "WL_gross": {
+        "name": "W-L gross",
+        "ann_ret": 0.05376,
+        "ann_vol": 0.08912,
+        "sr": 0.6032,
+        "max_dd": 0.1703,
+        "alpha_ann": 0.0565,
+        "se_ann": 0.02496,
+        "beta_spy": -0.0216,
+        "t_nw": 2.2634,
+        "p_one_sided": 0.011847,
+        "ir_alpha": 0.6346
+      },
+      "WL_net": {
+        "name": "W-L net (Sleeve B)",
+        "ann_ret": 0.04487,
+        "ann_vol": 0.08914,
+        "sr": 0.5034,
+        "max_dd": 0.1867,
+        "alpha_ann": 0.04764,
+        "se_ann": 0.02497,
+        "beta_spy": -0.0218,
+        "t_nw": 1.9082,
+        "p_one_sided": 0.028242,
+        "ir_alpha": 0.535
+      },
+      "WU_gross": {
+        "name": "W-U gross",
+        "ann_ret": 0.02913,
+        "ann_vol": 0.0475,
+        "sr": 0.6132,
+        "max_dd": 0.0906,
+        "alpha_ann": 0.02979,
+        "se_ann": 0.01413,
+        "beta_spy": -0.0052,
+        "t_nw": 2.1087,
+        "p_one_sided": 0.017537,
+        "ir_alpha": 0.6272
+      },
+      "UL_gross": {
+        "name": "U-L gross",
+        "ann_ret": 0.02463,
+        "ann_vol": 0.04919,
+        "sr": 0.5007,
+        "max_dd": 0.0956,
+        "alpha_ann": 0.02672,
+        "se_ann": 0.01302,
+        "beta_spy": -0.0164,
+        "t_nw": 2.0525,
+        "p_one_sided": 0.020115,
+        "ir_alpha": 0.5441
+      },
+      "UL_net_shortcost": {
+        "name": "U-L net short cost",
+        "ann_ret": 0.01767,
+        "ann_vol": 0.0492,
+        "sr": 0.3591,
+        "max_dd": 0.1033,
+        "alpha_ann": 0.01977,
+        "se_ann": 0.01303,
+        "beta_spy": -0.0165,
+        "t_nw": 1.5174,
+        "p_one_sided": 0.064648,
+        "ir_alpha": 0.4025
+      },
+      "WE_A1_gross": {
+        "name": "W-E gross (A1)",
+        "ann_ret": 0.03934,
+        "ann_vol": 0.04487,
+        "sr": 0.8766,
+        "max_dd": 0.0819,
+        "alpha_ann": 0.03755,
+        "se_ann": 0.01343,
+        "beta_spy": 0.0141,
+        "t_nw": 2.7949,
+        "p_one_sided": 0.002615,
+        "ir_alpha": 0.8381
+      },
+      "WE_A1_net": {
+        "name": "W-E net (A1)",
+        "ann_ret": 0.03484,
+        "ann_vol": 0.04487,
+        "sr": 0.7764,
+        "max_dd": 0.0909,
+        "alpha_ann": 0.03307,
+        "se_ann": 0.01343,
+        "beta_spy": 0.0139,
+        "t_nw": 2.462,
+        "p_one_sided": 0.006942,
+        "ir_alpha": 0.7381
+      },
+      "UE_gross": {
+        "name": "U-E gross (Panel bias + weight)",
+        "ann_ret": 0.01021,
+        "ann_vol": 0.01889,
+        "sr": 0.5403,
+        "max_dd": 0.0682,
+        "alpha_ann": 0.00776,
+        "se_ann": 0.00614,
+        "beta_spy": 0.0193,
+        "t_nw": 1.2645,
+        "p_one_sided": 0.103078,
+        "ir_alpha": 0.4179
+      }
+    },
+    "calendar_years": {
+      "2017": {
+        "n_days": 251,
+        "WU_netA1_ann": 0.0174,
+        "WE_A1_net_ann": 0.038,
+        "WL_net_ann": 0.0406,
+        "WU_gross_ann": 0.0221,
+        "UL_gross_ann": 0.0274,
+        "UE_gross_ann": 0.0205
+      },
+      "2018": {
+        "n_days": 251,
+        "WU_netA1_ann": 0.0394,
+        "WE_A1_net_ann": 0.0453,
+        "WL_net_ann": 0.0608,
+        "WU_gross_ann": 0.0438,
+        "UL_gross_ann": 0.0257,
+        "UE_gross_ann": 0.0059
+      },
+      "2019": {
+        "n_days": 252,
+        "WU_netA1_ann": -0.0085,
+        "WE_A1_net_ann": 0.0057,
+        "WL_net_ann": -0.0308,
+        "WU_gross_ann": -0.004,
+        "UL_gross_ann": -0.0181,
+        "UE_gross_ann": 0.0142
+      },
+      "2020": {
+        "n_days": 253,
+        "WU_netA1_ann": 0.0991,
+        "WE_A1_net_ann": 0.1599,
+        "WL_net_ann": 0.1601,
+        "WU_gross_ann": 0.1039,
+        "UL_gross_ann": 0.0654,
+        "UE_gross_ann": 0.0608
+      },
+      "2021": {
+        "n_days": 252,
+        "WU_netA1_ann": -0.0011,
+        "WE_A1_net_ann": -0.0027,
+        "WL_net_ann": -0.023,
+        "WU_gross_ann": 0.0035,
+        "UL_gross_ann": -0.0172,
+        "UE_gross_ann": -0.0016
+      },
+      "2022": {
+        "n_days": 251,
+        "WU_netA1_ann": -0.023,
+        "WE_A1_net_ann": -0.0008,
+        "WL_net_ann": 0.0061,
+        "WU_gross_ann": -0.0186,
+        "UL_gross_ann": 0.0336,
+        "UE_gross_ann": 0.0222
+      },
+      "2023": {
+        "n_days": 250,
+        "WU_netA1_ann": -0.0107,
+        "WE_A1_net_ann": -0.024,
+        "WL_net_ann": -0.0279,
+        "WU_gross_ann": -0.0065,
+        "UL_gross_ann": -0.0125,
+        "UE_gross_ann": -0.0133
+      },
+      "2024": {
+        "n_days": 252,
+        "WU_netA1_ann": 0.058,
+        "WE_A1_net_ann": 0.0203,
+        "WL_net_ann": 0.1226,
+        "WU_gross_ann": 0.0624,
+        "UL_gross_ann": 0.0688,
+        "UE_gross_ann": -0.0377
+      },
+      "2025": {
+        "n_days": 250,
+        "WU_netA1_ann": 0.0235,
+        "WE_A1_net_ann": 0.0367,
+        "WL_net_ann": 0.0915,
+        "WU_gross_ann": 0.0279,
+        "UL_gross_ann": 0.0722,
+        "UE_gross_ann": 0.0132
+      },
+      "2026": {
+        "n_days": 231,
+        "WU_netA1_ann": 0.0539,
+        "WE_A1_net_ann": 0.0721,
+        "WL_net_ann": 0.0481,
+        "WU_gross_ann": 0.0584,
+        "UL_gross_ann": -0.0012,
+        "UE_gross_ann": 0.0182
+      }
+    }
+  },
+  "primary_1x_original_nodrift": {
+    "primary_endpoint_WU_net_A1_costs": {
+      "name": "W-U net A1 costs (PRIMARY)",
+      "ann_ret": 0.02732,
+      "ann_vol": 0.04644,
+      "sr": 0.5883,
+      "max_dd": 0.0931,
+      "alpha_ann": 0.02848,
+      "se_ann": 0.01396,
+      "beta_spy": -0.0091,
+      "t_nw": 2.0401,
+      "p_one_sided": 0.020722,
+      "ir_alpha": 0.6136
+    },
+    "turnover_ann": {
+      "W_long": 3.578,
+      "L_short": 3.521,
+      "E_etf_short": 0.062
+    },
+    "costs_ann": {
+      "A1_total": 0.0043,
+      "WL_total": 0.00855
+    },
+    "WE_A1_net": {
+      "name": "W-E net (A1)",
+      "ann_ret": 0.03746,
+      "ann_vol": 0.04381,
+      "sr": 0.855,
+      "max_dd": 0.0871,
+      "alpha_ann": 0.03532,
+      "se_ann": 0.01334,
+      "beta_spy": 0.0168,
+      "t_nw": 2.6489,
+      "p_one_sided": 0.004063,
+      "ir_alpha": 0.8083
+    }
+  },
+  "stress_2x_drifted": {
+    "primary_endpoint_WU_net_A1_costs": {
+      "name": "W-U net A1 costs (PRIMARY)",
+      "ann_ret": 0.02013,
+      "ann_vol": 0.04752,
+      "sr": 0.4236,
+      "max_dd": 0.1062,
+      "alpha_ann": 0.02083,
+      "se_ann": 0.01412,
+      "beta_spy": -0.0055,
+      "t_nw": 1.4748,
+      "p_one_sided": 0.070202,
+      "ir_alpha": 0.4383
+    },
+    "WE_A1_net": {
+      "name": "W-E net (A1)",
+      "ann_ret": 0.03034,
+      "ann_vol": 0.04488,
+      "sr": 0.6761,
+      "max_dd": 0.0997,
+      "alpha_ann": 0.02859,
+      "se_ann": 0.01343,
+      "beta_spy": 0.0138,
+      "t_nw": 2.1289,
+      "p_one_sided": 0.016681,
+      "ir_alpha": 0.638
+    },
+    "WL_net": {
+      "name": "W-L net (Sleeve B)",
+      "ann_ret": 0.03598,
+      "ann_vol": 0.08917,
+      "sr": 0.4035,
+      "max_dd": 0.2029,
+      "alpha_ann": 0.03878,
+      "se_ann": 0.02497,
+      "beta_spy": -0.0221,
+      "t_nw": 1.553,
+      "p_one_sided": 0.060279,
+      "ir_alpha": 0.4353
+    }
+  },
+  "leave_one_sector_out": {
+    "COMM_MEDIA": {
+      "primary_alpha_ann": 0.01981,
+      "primary_t_nw": 1.3629,
+      "primary_p": 0.086512,
+      "A1_net_ann": 0.03614
+    },
+    "CONS_DISC": {
+      "primary_alpha_ann": 0.0261,
+      "primary_t_nw": 1.8961,
+      "primary_p": 0.029033,
+      "A1_net_ann": 0.03459
+    },
+    "CONS_STAPLES": {
+      "primary_alpha_ann": 0.02637,
+      "primary_t_nw": 1.7709,
+      "primary_p": 0.038351,
+      "A1_net_ann": 0.03671
+    },
+    "ENERGY_MAT": {
+      "primary_alpha_ann": 0.027,
+      "primary_t_nw": 1.9221,
+      "primary_p": 0.027356,
+      "A1_net_ann": 0.03699
+    },
+    "FINANCIALS": {
+      "primary_alpha_ann": 0.0287,
+      "primary_t_nw": 1.9639,
+      "primary_p": 0.024827,
+      "A1_net_ann": 0.03748
+    },
+    "HEALTHCARE": {
+      "primary_alpha_ann": 0.0219,
+      "primary_t_nw": 1.4772,
+      "primary_p": 0.069876,
+      "A1_net_ann": 0.02969
+    },
+    "INDUSTRIALS": {
+      "primary_alpha_ann": 0.02491,
+      "primary_t_nw": 1.6786,
+      "primary_p": 0.046674,
+      "A1_net_ann": 0.03534
+    },
+    "TECH": {
+      "primary_alpha_ann": 0.02525,
+      "primary_t_nw": 1.7991,
+      "primary_p": 0.036059,
+      "A1_net_ann": 0.03251
+    },
+    "UTIL_REIT": {
+      "primary_alpha_ann": 0.02771,
+      "primary_t_nw": 1.9079,
+      "primary_p": 0.028259,
+      "A1_net_ann": 0.03409
+    }
+  },
+  "secondary_open_t1_parity": {
+    "primary_endpoint_WU_net_A1_costs": {
+      "name": "W-U net A1 costs (PRIMARY)",
+      "ann_ret": 0.02451,
+      "ann_vol": 0.0475,
+      "sr": 0.516,
+      "max_dd": 0.0977,
+      "alpha_ann": 0.02537,
+      "se_ann": 0.014,
+      "beta_spy": -0.0068,
+      "t_nw": 1.8127,
+      "p_one_sided": 0.034998,
+      "ir_alpha": 0.5344
+    },
+    "WE_A1_net": {
+      "name": "W-E net (A1)",
+      "ann_ret": 0.03458,
+      "ann_vol": 0.04496,
+      "sr": 0.7691,
+      "max_dd": 0.0914,
+      "alpha_ann": 0.03294,
+      "se_ann": 0.01328,
+      "beta_spy": 0.0129,
+      "t_nw": 2.4804,
+      "p_one_sided": 0.006594,
+      "ir_alpha": 0.7337
+    },
+    "WL_net": {
+      "name": "W-L net (Sleeve B)",
+      "ann_ret": 0.04628,
+      "ann_vol": 0.08875,
+      "sr": 0.5215,
+      "max_dd": 0.1705,
+      "alpha_ann": 0.0492,
+      "se_ann": 0.02492,
+      "beta_spy": -0.023,
+      "t_nw": 1.9747,
+      "p_one_sided": 0.024205,
+      "ir_alpha": 0.555
+    }
+  },
+  "secondary_20y_sp500_WU": {
+    "n_stocks": 37,
+    "start_day": 20070103,
+    "end_day": 20261202,
+    "n_days": 5011,
+    "WU_gross": {
+      "n_days": 5011,
+      "alpha_ann": 0.009817876713906654,
+      "se_ann": 0.009778051786912139,
+      "beta": -0.000635467777542634,
+      "t_nw": 1.0040728897598825,
+      "p_one_sided": 0.15769599226528813,
+      "ir_alpha": 0.2200881645341918,
+      "ann_vol_alpha": 0.04460883543958761
+    },
+    "WU_net_est": {
+      "n_days": 5011,
+      "alpha_ann": 0.008073376568007783,
+      "se_ann": 0.00978047038013282,
+      "beta": -0.0006548071535371296,
+      "t_nw": 0.8254589252074546,
+      "p_one_sided": 0.20457520250296862,
+      "ir_alpha": 0.1809889471234274,
+      "ann_vol_alpha": 0.044607014385812375
+    },
+    "UL_gross": {
+      "n_days": 5011,
+      "alpha_ann": -0.0004411673966102441,
+      "se_ann": 0.010081802741217326,
+      "beta": 0.00036110393732226986,
+      "t_nw": -0.04375878083853239,
+      "p_one_sided": 0.5174507860159296,
+      "ir_alpha": -0.010279926492790855,
+      "ann_vol_alpha": 0.04291542326879766
+    },
+    "WL_gross": {
+      "n_days": 5011,
+      "alpha_ann": 0.009376709317296384,
+      "se_ann": 0.0173445326634792,
+      "beta": -0.0002743638402203161,
+      "t_nw": 0.5406146996995812,
+      "p_one_sided": 0.2943986109526453,
+      "ir_alpha": 0.12241838090135611,
+      "ann_vol_alpha": 0.07659559984584405
+    },
+    "split_2007_2016": {
+      "WU_gross": {
+        "n_days": 2518,
+        "alpha_ann": 0.004947070562779758,
+        "se_ann": 0.013531416551070385,
+        "beta": -0.021168718129508653,
+        "t_nw": 0.3655988672071755,
+        "p_one_sided": 0.35734757766978553,
+        "ir_alpha": 0.11235491248312435,
+        "ann_vol_alpha": 0.044030745549490796
+      },
+      "WU_net_est": {
+        "n_days": 2518,
+        "alpha_ann": 0.003214010662788714,
+        "se_ann": 0.013528829969083734,
+        "beta": -0.02114518024278301,
+        "t_nw": 0.23756752580477505,
+        "p_one_sided": 0.4061179420090648,
+        "ir_alpha": 0.07297958878391635,
+        "ann_vol_alpha": 0.0440398571209411
+      },
+      "UL_gross": {
+        "n_days": 2518,
+        "alpha_ann": -0.001439515884980975,
+        "se_ann": 0.015189762030643728,
+        "beta": -0.01440962983457365,
+        "t_nw": -0.09476882403272051,
+        "p_one_sided": 0.5377470014550161,
+        "ir_alpha": -0.03410603088531817,
+        "ann_vol_alpha": 0.042207077388200544
+      }
+    },
+    "split_2017_2026": {
+      "WU_gross": {
+        "n_days": 2493,
+        "alpha_ann": 0.01312954438818666,
+        "se_ann": 0.014171728980957036,
+        "beta": 0.026686193297168422,
+        "t_nw": 0.9264603074070362,
+        "p_one_sided": 0.17714828553334844,
+        "ir_alpha": 0.2936535866354944,
+        "ann_vol_alpha": 0.04471099617279336
+      },
+      "WU_net_est": {
+        "n_days": 2493,
+        "alpha_ann": 0.011376846310737938,
+        "se_ann": 0.014180734699020196,
+        "beta": 0.026609807238913544,
+        "t_nw": 0.8022748152480428,
+        "p_one_sided": 0.2112352712685977,
+        "ir_alpha": 0.25451383563596647,
+        "ann_vol_alpha": 0.044700305907967704
+      },
+      "UL_gross": {
+        "n_days": 2493,
+        "alpha_ann": -0.0005909653058047668,
+        "se_ann": 0.013146640483889142,
+        "beta": 0.020027071958269124,
+        "t_nw": -0.04495181156957772,
+        "p_one_sided": 0.5179253389413108,
+        "ir_alpha": -0.013625886735584508,
+        "ann_vol_alpha": 0.0433707777902954
+      }
+    }
+  }
+}

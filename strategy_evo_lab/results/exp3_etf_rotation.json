@@ -1,0 +1,341 @@
+{
+  "experiment": "EXP3_MULTI_ASSET_ETF_ROTATION",
+  "timestamp_utc": "2026-12-26T16:52:04Z",
+  "provenance": {
+    "script_sha256": "12b8c000ed025f82",
+    "data_source": "Yahoo Finance adjclose Total Return (splits + dividends), 2006-2026",
+    "survivorship_caveat": "Fixed list of 35 major surviving ETFs (closed thematic ETFs not available in free Yahoo API); explicitly disclosed as caveat per Opus \u00a73.5.",
+    "n_etfs_universe": 35,
+    "n_perm": 1000
+  },
+  "elapsed_sec": 35.77,
+  "gates": {
+    "p_perm_spy": 0.18282,
+    "p_perm_ew": 0.21079,
+    "p_3": 0.21079,
+    "holm_preliminary": "FAIL_IMMEDIATE_GT_5PCT",
+    "both_halves_alpha_gt_0": false,
+    "no_best_year_alpha_gt_0": true,
+    "no_best_etf_alpha_gt_0": true,
+    "incremental_sr_gt_rho_spy": true
+  },
+  "primary_long_only_cash": {
+    "n_days": 5027,
+    "n_rebal": 240,
+    "ann_ret": 0.05518,
+    "ann_excess_ret": 0.03947,
+    "ann_vol": 0.11508,
+    "sr_excess": 0.3429,
+    "max_dd": 0.2638,
+    "ann_turnover": 10.292,
+    "avg_cash_frac": 0.021,
+    "avg_eligible_etfs": 32.18,
+    "vs_spy": {
+      "alpha_ann": 0.00809,
+      "beta": 0.2999,
+      "t_nw": 0.393,
+      "p_nw": 0.347157,
+      "ir_alpha": 0.0817
+    },
+    "vs_ew": {
+      "alpha_ann": 0.00926,
+      "beta": 0.4071,
+      "t_nw": 0.4636,
+      "p_nw": 0.321474,
+      "ir_alpha": 0.0966
+    },
+    "spy_sr_excess": 0.5341,
+    "spy_mdd": 0.5519,
+    "ew_sr_excess": 0.4743,
+    "ew_mdd": 0.4208
+  },
+  "stress_10bp": {
+    "n_days": 5027,
+    "n_rebal": 240,
+    "ann_ret": 0.04759,
+    "ann_excess_ret": 0.03187,
+    "ann_vol": 0.11515,
+    "sr_excess": 0.2767,
+    "max_dd": 0.2699,
+    "ann_turnover": 10.292,
+    "avg_cash_frac": 0.021,
+    "avg_eligible_etfs": 32.18,
+    "vs_spy": {
+      "alpha_ann": 0.00047,
+      "beta": 0.3001,
+      "t_nw": 0.0227,
+      "p_nw": 0.490937,
+      "ir_alpha": 0.0047
+    },
+    "vs_ew": {
+      "alpha_ann": 0.00164,
+      "beta": 0.4074,
+      "t_nw": 0.0821,
+      "p_nw": 0.467303,
+      "ir_alpha": 0.0171
+    },
+    "spy_sr_excess": 0.5341,
+    "spy_mdd": 0.5519,
+    "ew_sr_excess": 0.4743,
+    "ew_mdd": 0.4208
+  },
+  "permutation_summary": {
+    "obs_alpha_spy": 0.00809,
+    "perm_spy_mean": -0.00461,
+    "perm_spy_p95": 0.0182,
+    "p_perm_spy": 0.18282,
+    "obs_alpha_ew": 0.00926,
+    "perm_ew_mean": -0.00196,
+    "perm_ew_p95": 0.02036,
+    "p_perm_ew": 0.21079
+  },
+  "robustness_checks": {
+    "half1_2007_2016": {
+      "vs_spy": {
+        "n_days": 2518,
+        "alpha_ann": 0.02481336545773024,
+        "se_ann": 0.024360318199090195,
+        "beta": 0.21259853279168875,
+        "t_nw": 1.0185977561925674,
+        "p_one_sided": 0.1542459559642041,
+        "ir_alpha": 0.26948136899053243,
+        "ann_vol_alpha": 0.09207822251564249
+      },
+      "vs_ew": {
+        "n_days": 2518,
+        "alpha_ann": 0.024608061781431934,
+        "se_ann": 0.023953446813858276,
+        "beta": 0.28576961774789983,
+        "t_nw": 1.0273286334388807,
+        "p_one_sided": 0.15218225267198954,
+        "ir_alpha": 0.27359713478249054,
+        "ann_vol_alpha": 0.0899426881827373
+      }
+    },
+    "half2_2017_2026": {
+      "vs_spy": {
+        "n_days": 2509,
+        "alpha_ann": -0.016128821416138108,
+        "se_ann": 0.03204661192022885,
+        "beta": 0.4143659149251613,
+        "t_nw": -0.5032925619808526,
+        "p_one_sided": 0.692598593737094,
+        "ir_alpha": -0.15856442903510182,
+        "ann_vol_alpha": 0.10171777815671136
+      },
+      "vs_ew": {
+        "n_days": 2509,
+        "alpha_ann": -0.013789930646086022,
+        "se_ann": 0.03116503450014226,
+        "beta": 0.5812305502703535,
+        "t_nw": -0.4424808400588511,
+        "p_one_sided": 0.6709102675154706,
+        "ir_alpha": -0.14331441656259003,
+        "ann_vol_alpha": 0.09622151753353797
+      }
+    },
+    "best_calendar_year": {
+      "year": 2025,
+      "ann_excess_ret": 0.1855,
+      "ex_best_yr_vs_spy": {
+        "n_days": 4777,
+        "alpha_ann": 0.0013605961461593031,
+        "se_ann": 0.02113994563474428,
+        "beta": 0.2968360628773696,
+        "t_nw": 0.06436138340503171,
+        "p_one_sided": 0.47434258600597257,
+        "ir_alpha": 0.013617713532009766,
+        "ann_vol_alpha": 0.09991370012014493
+      },
+      "ex_best_yr_vs_ew": {
+        "n_days": 4777,
+        "alpha_ann": 0.004389114801563201,
+        "se_ann": 0.02046471789258028,
+        "beta": 0.39978536702591605,
+        "t_nw": 0.21447228467070756,
+        "p_one_sided": 0.415093968073892,
+        "ir_alpha": 0.0452736368691717,
+        "ann_vol_alpha": 0.0969463711132042
+      }
+    },
+    "best_etf_excluded": {
+      "best_etf": "XLK",
+      "result": {
+        "n_days": 5027,
+        "n_rebal": 240,
+        "ann_ret": 0.05443,
+        "ann_excess_ret": 0.03871,
+        "ann_vol": 0.11306,
+        "sr_excess": 0.3424,
+        "max_dd": 0.2587,
+        "ann_turnover": 10.319,
+        "avg_cash_frac": 0.0223,
+        "avg_eligible_etfs": 31.18,
+        "vs_spy": {
+          "alpha_ann": 0.00901,
+          "beta": 0.2839,
+          "t_nw": 0.4414,
+          "p_nw": 0.329458,
+          "ir_alpha": 0.0915
+        },
+        "vs_ew": {
+          "alpha_ann": 0.0103,
+          "beta": 0.3967,
+          "t_nw": 0.5256,
+          "p_nw": 0.299603,
+          "ir_alpha": 0.1087
+        },
+        "spy_sr_excess": 0.5341,
+        "spy_mdd": 0.5519,
+        "ew_sr_excess": 0.4609,
+        "ew_mdd": 0.419
+      }
+    },
+    "correlation_to_spy": 0.5105,
+    "incremental_threshold_rho_x_sr_spy": 0.2727
+  },
+  "calendar_years_excess_ret": {
+    "2007": 0.0585,
+    "2008": -0.024,
+    "2009": 0.0786,
+    "2010": 0.0147,
+    "2011": 0.0098,
+    "2012": 0.0865,
+    "2013": 0.17,
+    "2014": 0.0425,
+    "2015": -0.0311,
+    "2016": 0.0172,
+    "2017": 0.1328,
+    "2018": -0.1334,
+    "2019": 0.1331,
+    "2020": 0.075,
+    "2021": 0.0916,
+    "2022": -0.0748,
+    "2023": -0.0495,
+    "2024": 0.1041,
+    "2025": 0.1855,
+    "2026": -0.1002
+  },
+  "secondary_no_selection_right": {
+    "long_short_0.5pct_borrow": {
+      "n_days": 5027,
+      "n_rebal": 240,
+      "ann_ret": 0.02167,
+      "ann_excess_ret": 0.00595,
+      "ann_vol": 0.09395,
+      "sr_excess": 0.0633,
+      "max_dd": 0.3802,
+      "ann_turnover": 9.936,
+      "avg_cash_frac": 0.0,
+      "avg_eligible_etfs": 32.18,
+      "vs_spy": {
+        "alpha_ann": 0.02216,
+        "beta": -0.1549,
+        "t_nw": 1.0655,
+        "p_nw": 0.143351,
+        "ir_alpha": 0.2492
+      },
+      "vs_ew": {
+        "alpha_ann": 0.02212,
+        "beta": -0.218,
+        "t_nw": 1.1219,
+        "p_nw": 0.130978,
+        "ir_alpha": 0.2527
+      },
+      "spy_sr_excess": 0.5341,
+      "spy_mdd": 0.5519,
+      "ew_sr_excess": 0.4743,
+      "ew_mdd": 0.4208
+    },
+    "long_short_3pct_borrow_10bp": {
+      "n_days": 5027,
+      "n_rebal": 240,
+      "ann_ret": 0.002,
+      "ann_excess_ret": -0.01372,
+      "ann_vol": 0.09399,
+      "sr_excess": -0.1459,
+      "max_dd": 0.4245,
+      "ann_turnover": 9.936,
+      "avg_cash_frac": 0.0,
+      "avg_eligible_etfs": 32.18,
+      "vs_spy": {
+        "alpha_ann": 0.00247,
+        "beta": -0.1548,
+        "t_nw": 0.1188,
+        "p_nw": 0.452701,
+        "ir_alpha": 0.0278
+      },
+      "vs_ew": {
+        "alpha_ann": 0.00244,
+        "beta": -0.2177,
+        "t_nw": 0.1236,
+        "p_nw": 0.450825,
+        "ir_alpha": 0.0278
+      },
+      "spy_sr_excess": 0.5341,
+      "spy_mdd": 0.5519,
+      "ew_sr_excess": 0.4743,
+      "ew_mdd": 0.4208
+    },
+    "sectors_11_only_long_cash": {
+      "n_days": 5027,
+      "n_rebal": 240,
+      "ann_ret": 0.0953,
+      "ann_excess_ret": 0.07958,
+      "ann_vol": 0.16838,
+      "sr_excess": 0.4727,
+      "max_dd": 0.3093,
+      "ann_turnover": 10.297,
+      "avg_cash_frac": 0.0644,
+      "avg_eligible_etfs": 9.86,
+      "vs_spy": {
+        "alpha_ann": 0.01674,
+        "beta": 0.6007,
+        "t_nw": 0.6684,
+        "p_nw": 0.251946,
+        "ir_alpha": 0.139
+      },
+      "vs_ew": {
+        "alpha_ann": 0.01571,
+        "beta": 0.6418,
+        "t_nw": 0.6285,
+        "p_nw": 0.264857,
+        "ir_alpha": 0.1326
+      },
+      "spy_sr_excess": 0.5341,
+      "spy_mdd": 0.5519,
+      "ew_sr_excess": 0.5338,
+      "ew_mdd": 0.5253
+    },
+    "signal_252_21_long_cash": {
+      "n_days": 5027,
+      "n_rebal": 239,
+      "ann_ret": 0.05633,
+      "ann_excess_ret": 0.04061,
+      "ann_vol": 0.12077,
+      "sr_excess": 0.3363,
+      "max_dd": 0.278,
+      "ann_turnover": 9.092,
+      "avg_cash_frac": 0.0227,
+      "avg_eligible_etfs": 32.18,
+      "vs_spy": {
+        "alpha_ann": 0.0061,
+        "beta": 0.3299,
+        "t_nw": 0.2896,
+        "p_nw": 0.386068,
+        "ir_alpha": 0.0598
+      },
+      "vs_ew": {
+        "alpha_ann": 0.00815,
+        "beta": 0.4374,
+        "t_nw": 0.4034,
+        "p_nw": 0.343346,
+        "ir_alpha": 0.0819
+      },
+      "spy_sr_excess": 0.5341,
+      "spy_mdd": 0.5519,
+      "ew_sr_excess": 0.4743,
+      "ew_mdd": 0.4208
+    }
+  }
+}
