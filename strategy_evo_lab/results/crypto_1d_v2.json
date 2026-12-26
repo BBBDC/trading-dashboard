@@ -1,0 +1,942 @@
+{
+  "run_id": "crypto_1d_v2",
+  "setup_id": "CRYPTO_SWING",
+  "asset_class": "CRYPTO",
+  "tf": "1d",
+  "data_sha256": "e67fa7b5b119bad5",
+  "n_assets": 5,
+  "stage": "STAGE_C",
+  "elapsed_sec": 44.4,
+  "zone1_champion": {
+    "genome": {
+      "family": "F01_DONCHIAN_BREAKOUT",
+      "horizon": "SHORT_HOLD",
+      "p1_idx": 2,
+      "p2_idx": 1,
+      "sl_idx": 3,
+      "exit_mode": 2,
+      "exit_param_idx": 0,
+      "filters": [],
+      "p1": 30.0,
+      "p2": 0.25,
+      "sl_atr_mult": 1.5,
+      "exit_param": 1.0,
+      "effective_n_filters": 0,
+      "genome_hash": "e86776d3b474a797"
+    },
+    "feasible": true,
+    "feasibility_reasons": [],
+    "fitness": 0.649,
+    "sr_alpha_15x": 1.1874,
+    "plateau_median_sr": 1.1179,
+    "cvar40_sr": 0.1801,
+    "complexity_pen": 0.0,
+    "beta_train": 0.0062,
+    "n_episodes_exec": 233,
+    "n_eff_episodes": 161.7,
+    "ep_per_yr": 46.6,
+    "breakdown": {
+      "all": {
+        "n": 249,
+        "win_rate": 0.46184738955823296,
+        "e_r": 0.5341562377197079,
+        "pf": 2.154815820675787,
+        "sum_r": 133.00490319220725
+      },
+      "long": {
+        "n": 147,
+        "win_rate": 0.43537414965986393,
+        "e_r": 0.6922711688495247,
+        "pf": 2.2568318673113836,
+        "sum_r": 101.76386182088012
+      },
+      "short": {
+        "n": 102,
+        "win_rate": 0.5,
+        "e_r": 0.30628471932673645,
+        "pf": 1.913331991660224,
+        "sum_r": 31.24104137132712
+      }
+    }
+  },
+  "gates": {
+    "G1_nested_oos": {
+      "passed": true,
+      "concat_oos_sr_alpha": 0.7044,
+      "concat_oos_max_dd": 0.0877,
+      "pos_folds": 3,
+      "total_folds": 3,
+      "required_pos_folds": 2
+    },
+    "G2_maxstat_bootstrap": {
+      "passed": false,
+      "p_value": 0.4429,
+      "n_trials_logged": 361,
+      "champ_sr_non_ann": 0.06215,
+      "p95_null_sr_non_ann": 0.18181
+    },
+    "G3_circular_placebo": {
+      "real_sr_alpha": 1.2608162558474307,
+      "placebo_median_sr": -0.1519674385542045,
+      "placebo_p95_sr": 0.5461353175737269,
+      "placebo_p_value": 0.001996007984031936,
+      "passed_g3": true,
+      "n_shifts": 500
+    },
+    "G4_cost_2x_stress": {
+      "passed": true,
+      "e_r_2x": 0.4824,
+      "sr_alpha_2x": 1.0524,
+      "trades_2x": 249,
+      "bench_20bp_e_r": 0.5954,
+      "bench_20bp_sr_alpha": 1.3469
+    },
+    "G5_pbo_cscv": {
+      "passed": true,
+      "pbo": 0.104
+    },
+    "G6_replication": {
+      "grade": "GRADE_B_SEEN",
+      "rep_sr_alpha": 0.5897707465149254,
+      "rep_sr_excess": 0.6194635291309649,
+      "rep_max_dd": 0.0629583690519567,
+      "rep_trades": 184,
+      "rep_episodes": 177,
+      "rep_e_r": 0.4253165086048347,
+      "bootstrap_q10_veto_floor": 0.6084251522786426,
+      "passed_g6": false,
+      "rep_breakdown": {
+        "all": {
+          "n": 184,
+          "win_rate": 0.4673913043478261,
+          "e_r": 0.4253165086048347,
+          "pf": 1.8658127004392528,
+          "sum_r": 78.25823758328958
+        },
+        "long": {
+          "n": 115,
+          "win_rate": 0.4782608695652174,
+          "e_r": 0.5461483009784689,
+          "pf": 2.0881975188733652,
+          "sum_r": 62.80705461252392
+        },
+        "short": {
+          "n": 69,
+          "win_rate": 0.4492753623188406,
+          "e_r": 0.223930187982111,
+          "pf": 1.4729408442743481,
+          "sum_r": 15.45118297076566
+        }
+      }
+    },
+    "DSR_diagnostics": {
+      "dsr_n_total": 0.0,
+      "sr0_n_total": 0.2237,
+      "dsr_n_cluster": 0.0015,
+      "sr0_n_cluster": 0.1261
+    }
+  },
+  "outer_folds": [
+    {
+      "fold": "C1_2020",
+      "n_unique_trials": 306,
+      "train_feasible": false,
+      "train_fitness": 0.2715805253689489,
+      "train_sr_alpha_15x": 0.7207531915869956,
+      "train_beta": -0.009790071331253212,
+      "champion_genome": {
+        "family": "F03_VOL_SQUEEZE_BREAK",
+        "horizon": "SHORT_HOLD",
+        "p1_idx": 1,
+        "p2_idx": 1,
+        "sl_idx": 2,
+        "exit_mode": 0,
+        "exit_param_idx": 1,
+        "filters": [],
+        "p1": 20.0,
+        "p2": 1.0,
+        "sl_atr_mult": 1.0,
+        "exit_param": 1.5,
+        "effective_n_filters": 0,
+        "genome_hash": "de2b6fd7e9dfffbb"
+      },
+      "oos_sr_alpha": 0.1813258378319952,
+      "oos_sr_excess": 0.012942852621864773,
+      "oos_max_dd": 0.06368929723228955,
+      "oos_trades": 67,
+      "oos_episodes": 57,
+      "oos_e_r": 0.012809018153784895,
+      "oos_breakdown": {
+        "all": {
+          "n": 67,
+          "win_rate": 0.34328358208955223,
+          "e_r": 0.012809018153784895,
+          "pf": 1.0256615265940212,
+          "sum_r": 0.8582042163035879
+        },
+        "long": {
+          "n": 40,
+          "win_rate": 0.4,
+          "e_r": 0.20735352302495294,
+          "pf": 1.4216390734931397,
+          "sum_r": 8.294140920998117
+        },
+        "short": {
+          "n": 27,
+          "win_rate": 0.25925925925925924,
+          "e_r": -0.2754050631368345,
+          "pf": 0.46007000962941824,
+          "sum_r": -7.435936704694532
+        }
+      }
+    },
+    {
+      "fold": "C2_2021",
+      "n_unique_trials": 316,
+      "train_feasible": false,
+      "train_fitness": 0.3040822061044449,
+      "train_sr_alpha_15x": 0.8227510994262456,
+      "train_beta": -0.010139572503406882,
+      "champion_genome": {
+        "family": "F03_VOL_SQUEEZE_BREAK",
+        "horizon": "SWING_HOLD",
+        "p1_idx": 1,
+        "p2_idx": 1,
+        "sl_idx": 2,
+        "exit_mode": 3,
+        "exit_param_idx": 1,
+        "filters": [],
+        "p1": 20.0,
+        "p2": 1.0,
+        "sl_atr_mult": 1.0,
+        "exit_param": 2.0,
+        "effective_n_filters": 0,
+        "genome_hash": "6c7ac58238adb688"
+      },
+      "oos_sr_alpha": 1.042471833516568,
+      "oos_sr_excess": 0.7728216048638317,
+      "oos_max_dd": 0.08769635499654017,
+      "oos_trades": 69,
+      "oos_episodes": 65,
+      "oos_e_r": 0.23668923810794185,
+      "oos_breakdown": {
+        "all": {
+          "n": 69,
+          "win_rate": 0.34782608695652173,
+          "e_r": 0.23668923810794185,
+          "pf": 1.4092444272219724,
+          "sum_r": 16.331557429447987
+        },
+        "long": {
+          "n": 34,
+          "win_rate": 0.4411764705882353,
+          "e_r": 0.933841901705973,
+          "pf": 2.7161237990770415,
+          "sum_r": 31.750624658003083
+        },
+        "short": {
+          "n": 35,
+          "win_rate": 0.2571428571428571,
+          "e_r": -0.4405447779587171,
+          "pf": 0.2796595235518093,
+          "sum_r": -15.419067228555098
+        }
+      }
+    },
+    {
+      "fold": "C3_2022",
+      "n_unique_trials": 364,
+      "train_feasible": true,
+      "train_fitness": 0.6013767890403549,
+      "train_sr_alpha_15x": 1.2087599856984101,
+      "train_beta": 0.006683676046343095,
+      "champion_genome": {
+        "family": "F03_VOL_SQUEEZE_BREAK",
+        "horizon": "SHORT_HOLD",
+        "p1_idx": 1,
+        "p2_idx": 1,
+        "sl_idx": 2,
+        "exit_mode": 2,
+        "exit_param_idx": 0,
+        "filters": [],
+        "p1": 20.0,
+        "p2": 1.0,
+        "sl_atr_mult": 1.0,
+        "exit_param": 1.0,
+        "effective_n_filters": 0,
+        "genome_hash": "a22c329eb18b5cbe"
+      },
+      "oos_sr_alpha": 0.7837618330920608,
+      "oos_sr_excess": 0.7420040057934653,
+      "oos_max_dd": 0.08507698085393015,
+      "oos_trades": 73,
+      "oos_episodes": 67,
+      "oos_e_r": 0.2875235311243673,
+      "oos_breakdown": {
+        "all": {
+          "n": 73,
+          "win_rate": 0.3972602739726027,
+          "e_r": 0.2875235311243673,
+          "pf": 1.5082511732911363,
+          "sum_r": 20.989217772078813
+        },
+        "long": {
+          "n": 36,
+          "win_rate": 0.25,
+          "e_r": -0.02856061532997785,
+          "pf": 0.9596024871209832,
+          "sum_r": -1.0281821518792027
+        },
+        "short": {
+          "n": 37,
+          "win_rate": 0.5405405405405406,
+          "e_r": 0.5950648628096762,
+          "pf": 2.3895207729065797,
+          "sum_r": 22.017399923958017
+        }
+      }
+    }
+  ],
+  "archive_top16": [
+    {
+      "cell": [
+        "F01_DONCHIAN_BREAKOUT",
+        "SHORT_HOLD"
+      ],
+      "feasible": true,
+      "violation": 0.0,
+      "fitness": 0.649,
+      "sr_alpha_15x": 1.1874,
+      "plateau_med_sr": 1.1179,
+      "cvar40_sr": 0.1801,
+      "n_eff_ep": 161.7,
+      "ep_per_yr": 46.6,
+      "genome": {
+        "family": "F01_DONCHIAN_BREAKOUT",
+        "horizon": "SHORT_HOLD",
+        "p1_idx": 2,
+        "p2_idx": 1,
+        "sl_idx": 3,
+        "exit_mode": 2,
+        "exit_param_idx": 0,
+        "filters": [],
+        "p1": 30.0,
+        "p2": 0.25,
+        "sl_atr_mult": 1.5,
+        "exit_param": 1.0,
+        "effective_n_filters": 0,
+        "genome_hash": "e86776d3b474a797"
+      },
+      "breakdown": {
+        "all": {
+          "n": 249,
+          "win_rate": 0.46184738955823296,
+          "e_r": 0.5341562377197079,
+          "pf": 2.154815820675787,
+          "sum_r": 133.00490319220725
+        },
+        "long": {
+          "n": 147,
+          "win_rate": 0.43537414965986393,
+          "e_r": 0.6922711688495247,
+          "pf": 2.2568318673113836,
+          "sum_r": 101.76386182088012
+        },
+        "short": {
+          "n": 102,
+          "win_rate": 0.5,
+          "e_r": 0.30628471932673645,
+          "pf": 1.913331991660224,
+          "sum_r": 31.24104137132712
+        }
+      }
+    },
+    {
+      "cell": [
+        "F03_VOL_SQUEEZE_BREAK",
+        "SHORT_HOLD"
+      ],
+      "feasible": true,
+      "violation": 0.0,
+      "fitness": 0.4764,
+      "sr_alpha_15x": 1.1088,
+      "plateau_med_sr": 1.0285,
+      "cvar40_sr": -0.0757,
+      "n_eff_ep": 212.0,
+      "ep_per_yr": 65.6,
+      "genome": {
+        "family": "F03_VOL_SQUEEZE_BREAK",
+        "horizon": "SHORT_HOLD",
+        "p1_idx": 1,
+        "p2_idx": 2,
+        "sl_idx": 4,
+        "exit_mode": 2,
+        "exit_param_idx": 0,
+        "filters": [],
+        "p1": 20.0,
+        "p2": 1.15,
+        "sl_atr_mult": 2.0,
+        "exit_param": 1.0,
+        "effective_n_filters": 0,
+        "genome_hash": "cc90fb8fafd98017"
+      },
+      "breakdown": {
+        "all": {
+          "n": 345,
+          "win_rate": 0.4492753623188406,
+          "e_r": 0.2692474271158257,
+          "pf": 1.750479694703456,
+          "sum_r": 92.89036235495988
+        },
+        "long": {
+          "n": 167,
+          "win_rate": 0.4431137724550898,
+          "e_r": 0.4741312935241786,
+          "pf": 2.2094010693940076,
+          "sum_r": 79.17992601853783
+        },
+        "short": {
+          "n": 178,
+          "win_rate": 0.4550561797752809,
+          "e_r": 0.07702492323832624,
+          "pf": 1.235153135248431,
+          "sum_r": 13.710436336422072
+        }
+      }
+    },
+    {
+      "cell": [
+        "F01_DONCHIAN_BREAKOUT",
+        "SWING_HOLD"
+      ],
+      "feasible": false,
+      "violation": 0.109,
+      "fitness": 0.3295,
+      "sr_alpha_15x": 0.7484,
+      "plateau_med_sr": 0.6942,
+      "cvar40_sr": -0.0352,
+      "n_eff_ep": 147.8,
+      "ep_per_yr": 43.2,
+      "genome": {
+        "family": "F01_DONCHIAN_BREAKOUT",
+        "horizon": "SWING_HOLD",
+        "p1_idx": 2,
+        "p2_idx": 1,
+        "sl_idx": 2,
+        "exit_mode": 0,
+        "exit_param_idx": 3,
+        "filters": [],
+        "p1": 30.0,
+        "p2": 0.25,
+        "sl_atr_mult": 1.0,
+        "exit_param": 3.0,
+        "effective_n_filters": 0,
+        "genome_hash": "7c36573384a9a4e2"
+      },
+      "breakdown": {
+        "all": {
+          "n": 231,
+          "win_rate": 0.30735930735930733,
+          "e_r": 0.49811809240009713,
+          "pf": 1.711851705693925,
+          "sum_r": 115.06527934442244
+        },
+        "long": {
+          "n": 146,
+          "win_rate": 0.2671232876712329,
+          "e_r": 0.5022558098759642,
+          "pf": 1.6761336437735659,
+          "sum_r": 73.32934824189077
+        },
+        "short": {
+          "n": 85,
+          "win_rate": 0.3764705882352941,
+          "e_r": 0.4910109541474313,
+          "pf": 1.7846828656556282,
+          "sum_r": 41.73593110253166
+        }
+      }
+    },
+    {
+      "cell": [
+        "F03_VOL_SQUEEZE_BREAK",
+        "SWING_HOLD"
+      ],
+      "feasible": false,
+      "violation": 0.15,
+      "fitness": 0.4214,
+      "sr_alpha_15x": 1.099,
+      "plateau_med_sr": 0.9072,
+      "cvar40_sr": -0.0645,
+      "n_eff_ep": 162.0,
+      "ep_per_yr": 59.6,
+      "genome": {
+        "family": "F03_VOL_SQUEEZE_BREAK",
+        "horizon": "SWING_HOLD",
+        "p1_idx": 1,
+        "p2_idx": 2,
+        "sl_idx": 4,
+        "exit_mode": 2,
+        "exit_param_idx": 0,
+        "filters": [],
+        "p1": 20.0,
+        "p2": 1.15,
+        "sl_atr_mult": 2.0,
+        "exit_param": 1.0,
+        "effective_n_filters": 0,
+        "genome_hash": "678d10640340eaab"
+      },
+      "breakdown": {
+        "all": {
+          "n": 306,
+          "win_rate": 0.39215686274509803,
+          "e_r": 0.5540155486385332,
+          "pf": 2.3757243654018114,
+          "sum_r": 169.52875788339117
+        },
+        "long": {
+          "n": 149,
+          "win_rate": 0.3959731543624161,
+          "e_r": 0.9931400384464842,
+          "pf": 3.220340073040012,
+          "sum_r": 147.97786572852615
+        },
+        "short": {
+          "n": 157,
+          "win_rate": 0.3885350318471338,
+          "e_r": 0.13726682901187895,
+          "pf": 1.3808773450749443,
+          "sum_r": 21.550892154864997
+        }
+      }
+    },
+    {
+      "cell": [
+        "F06_TREND_PULLBACK",
+        "SWING_HOLD"
+      ],
+      "feasible": false,
+      "violation": 0.284,
+      "fitness": -0.6319,
+      "sr_alpha_15x": -0.0497,
+      "plateau_med_sr": -0.0579,
+      "cvar40_sr": -0.548,
+      "n_eff_ep": 153.8,
+      "ep_per_yr": 48.4,
+      "genome": {
+        "family": "F06_TREND_PULLBACK",
+        "horizon": "SWING_HOLD",
+        "p1_idx": 2,
+        "p2_idx": 1,
+        "sl_idx": 2,
+        "exit_mode": 3,
+        "exit_param_idx": 1,
+        "filters": [],
+        "p1": 150.0,
+        "p2": 40.0,
+        "sl_atr_mult": 1.0,
+        "exit_param": 2.0,
+        "effective_n_filters": 1,
+        "genome_hash": "60641241516c0cc6"
+      },
+      "breakdown": {
+        "all": {
+          "n": 378,
+          "win_rate": 0.2724867724867725,
+          "e_r": -0.004395737261758034,
+          "pf": 0.9934460993722598,
+          "sum_r": -1.6615886849445367
+        },
+        "long": {
+          "n": 179,
+          "win_rate": 0.27932960893854747,
+          "e_r": -0.006004538434154397,
+          "pf": 0.991146674123375,
+          "sum_r": -1.074812379713637
+        },
+        "short": {
+          "n": 199,
+          "win_rate": 0.2663316582914573,
+          "e_r": -0.0029486246494014835,
+          "pf": 0.9955589163923643,
+          "sum_r": -0.5867763052308952
+        }
+      }
+    },
+    {
+      "cell": [
+        "F07_TSMOM_THRUST",
+        "SWING_HOLD"
+      ],
+      "feasible": false,
+      "violation": 0.424,
+      "fitness": 0.015,
+      "sr_alpha_15x": 0.5541,
+      "plateau_med_sr": 0.2282,
+      "cvar40_sr": -0.1981,
+      "n_eff_ep": 128.1,
+      "ep_per_yr": 31.6,
+      "genome": {
+        "family": "F07_TSMOM_THRUST",
+        "horizon": "SWING_HOLD",
+        "p1_idx": 2,
+        "p2_idx": 0,
+        "sl_idx": 1,
+        "exit_mode": 3,
+        "exit_param_idx": 1,
+        "filters": [],
+        "p1": 40.0,
+        "p2": 1.0,
+        "sl_atr_mult": 0.75,
+        "exit_param": 2.0,
+        "effective_n_filters": 0,
+        "genome_hash": "0731b5aec219cfcc"
+      },
+      "breakdown": {
+        "all": {
+          "n": 173,
+          "win_rate": 0.30057803468208094,
+          "e_r": 0.33288295371698395,
+          "pf": 1.4745833053302062,
+          "sum_r": 57.588750993038225
+        },
+        "long": {
+          "n": 87,
+          "win_rate": 0.28735632183908044,
+          "e_r": 0.49355863292276053,
+          "pf": 1.6621848695831272,
+          "sum_r": 42.93960106428017
+        },
+        "short": {
+          "n": 86,
+          "win_rate": 0.313953488372093,
+          "e_r": 0.17033895265997723,
+          "pf": 1.2592742839662783,
+          "sum_r": 14.649149928758042
+        }
+      }
+    },
+    {
+      "cell": [
+        "F07_TSMOM_THRUST",
+        "SHORT_HOLD"
+      ],
+      "feasible": false,
+      "violation": 0.458,
+      "fitness": 0.0965,
+      "sr_alpha_15x": 0.516,
+      "plateau_med_sr": 0.4482,
+      "cvar40_sr": -0.2553,
+      "n_eff_ep": 114.1,
+      "ep_per_yr": 29.2,
+      "genome": {
+        "family": "F07_TSMOM_THRUST",
+        "horizon": "SHORT_HOLD",
+        "p1_idx": 2,
+        "p2_idx": 0,
+        "sl_idx": 3,
+        "exit_mode": 2,
+        "exit_param_idx": 0,
+        "filters": [],
+        "p1": 40.0,
+        "p2": 1.0,
+        "sl_atr_mult": 1.5,
+        "exit_param": 1.0,
+        "effective_n_filters": 0,
+        "genome_hash": "50e69969d7e71bdf"
+      },
+      "breakdown": {
+        "all": {
+          "n": 165,
+          "win_rate": 0.4,
+          "e_r": 0.24301202030914237,
+          "pf": 1.4533813325548468,
+          "sum_r": 40.09698335100849
+        },
+        "long": {
+          "n": 78,
+          "win_rate": 0.4230769230769231,
+          "e_r": 0.5965209927181716,
+          "pf": 2.075592759589796,
+          "sum_r": 46.52863743201738
+        },
+        "short": {
+          "n": 87,
+          "win_rate": 0.3793103448275862,
+          "e_r": -0.07392705840240098,
+          "pf": 0.8576477595347637,
+          "sum_r": -6.431654081008885
+        }
+      }
+    },
+    {
+      "cell": [
+        "F06_TREND_PULLBACK",
+        "SHORT_HOLD"
+      ],
+      "feasible": false,
+      "violation": 2.355,
+      "fitness": -1.0208,
+      "sr_alpha_15x": -0.432,
+      "plateau_med_sr": -0.432,
+      "cvar40_sr": -0.2938,
+      "n_eff_ep": 64.2,
+      "ep_per_yr": 14.0,
+      "genome": {
+        "family": "F06_TREND_PULLBACK",
+        "horizon": "SHORT_HOLD",
+        "p1_idx": 1,
+        "p2_idx": 1,
+        "sl_idx": 0,
+        "exit_mode": 0,
+        "exit_param_idx": 3,
+        "filters": [
+          "ADX_RANGE"
+        ],
+        "p1": 100.0,
+        "p2": 40.0,
+        "sl_atr_mult": 0.5,
+        "exit_param": 3.0,
+        "effective_n_filters": 2,
+        "genome_hash": "a8ac2af90717b0cc"
+      },
+      "breakdown": {
+        "all": {
+          "n": 99,
+          "win_rate": 0.20202020202020202,
+          "e_r": -0.057508802612900534,
+          "pf": 0.9327381644905972,
+          "sum_r": -5.693371458677153
+        },
+        "long": {
+          "n": 61,
+          "win_rate": 0.19672131147540983,
+          "e_r": 0.007158286167370173,
+          "pf": 1.0081831424037733,
+          "sum_r": 0.4366554562095806
+        },
+        "short": {
+          "n": 38,
+          "win_rate": 0.21052631578947367,
+          "e_r": -0.161316497760177,
+          "pf": 0.8040556988334995,
+          "sum_r": -6.130026914886726
+        }
+      }
+    },
+    {
+      "cell": [
+        "F05_MEAN_REV_ZSCORE_RSI",
+        "SHORT_HOLD"
+      ],
+      "feasible": false,
+      "violation": 3.921,
+      "fitness": -1.5832,
+      "sr_alpha_15x": -1.5807,
+      "plateau_med_sr": -1.5807,
+      "cvar40_sr": -1.5857,
+      "n_eff_ep": 311.2,
+      "ep_per_yr": 105.2,
+      "genome": {
+        "family": "F05_MEAN_REV_ZSCORE_RSI",
+        "horizon": "SHORT_HOLD",
+        "p1_idx": 0,
+        "p2_idx": 0,
+        "sl_idx": 4,
+        "exit_mode": 2,
+        "exit_param_idx": 0,
+        "filters": [],
+        "p1": 10.0,
+        "p2": 1.5,
+        "sl_atr_mult": 2.0,
+        "exit_param": 1.0,
+        "effective_n_filters": 0,
+        "genome_hash": "109070d454d56b57"
+      },
+      "breakdown": {
+        "all": {
+          "n": 715,
+          "win_rate": 0.551048951048951,
+          "e_r": -0.12675228669241964,
+          "pf": 0.6608658133867766,
+          "sum_r": -90.62788498508004
+        },
+        "long": {
+          "n": 325,
+          "win_rate": 0.5969230769230769,
+          "e_r": -0.06767032797469978,
+          "pf": 0.7625561944589196,
+          "sum_r": -21.99285659177743
+        },
+        "short": {
+          "n": 390,
+          "win_rate": 0.5128205128205128,
+          "e_r": -0.1759872522905195,
+          "pf": 0.6069231591084315,
+          "sum_r": -68.6350283933026
+        }
+      }
+    },
+    {
+      "cell": [
+        "F05_MEAN_REV_ZSCORE_RSI",
+        "SWING_HOLD"
+      ],
+      "feasible": false,
+      "violation": 3.929,
+      "fitness": -1.5054,
+      "sr_alpha_15x": -1.5439,
+      "plateau_med_sr": -1.5439,
+      "cvar40_sr": -1.4668,
+      "n_eff_ep": 260.3,
+      "ep_per_yr": 77.8,
+      "genome": {
+        "family": "F05_MEAN_REV_ZSCORE_RSI",
+        "horizon": "SWING_HOLD",
+        "p1_idx": 0,
+        "p2_idx": 1,
+        "sl_idx": 3,
+        "exit_mode": 0,
+        "exit_param_idx": 1,
+        "filters": [],
+        "p1": 10.0,
+        "p2": 2.0,
+        "sl_atr_mult": 1.5,
+        "exit_param": 1.5,
+        "effective_n_filters": 0,
+        "genome_hash": "612744a7dd8dde7c"
+      },
+      "breakdown": {
+        "all": {
+          "n": 461,
+          "win_rate": 0.3362255965292842,
+          "e_r": -0.1660197815369422,
+          "pf": 0.6349554256959633,
+          "sum_r": -76.53511928853035
+        },
+        "long": {
+          "n": 215,
+          "win_rate": 0.31627906976744186,
+          "e_r": -0.21232327255630232,
+          "pf": 0.5467771611758294,
+          "sum_r": -45.649503599605
+        },
+        "short": {
+          "n": 246,
+          "win_rate": 0.35365853658536583,
+          "e_r": -0.12555128328831447,
+          "pf": 0.7164836036467606,
+          "sum_r": -30.885615688925363
+        }
+      }
+    },
+    {
+      "cell": [
+        "F11_FAILED_BREAKOUT",
+        "SHORT_HOLD"
+      ],
+      "feasible": false,
+      "violation": 4.0,
+      "fitness": -1.6405,
+      "sr_alpha_15x": -1.7757,
+      "plateau_med_sr": -1.7757,
+      "cvar40_sr": -1.5053,
+      "n_eff_ep": 302.5,
+      "ep_per_yr": 77.6,
+      "genome": {
+        "family": "F11_FAILED_BREAKOUT",
+        "horizon": "SHORT_HOLD",
+        "p1_idx": 0,
+        "p2_idx": 1,
+        "sl_idx": 2,
+        "exit_mode": 2,
+        "exit_param_idx": 0,
+        "filters": [],
+        "p1": 10.0,
+        "p2": 0.25,
+        "sl_atr_mult": 1.0,
+        "exit_param": 1.0,
+        "effective_n_filters": 0,
+        "genome_hash": "fa68507c83c1a4bf"
+      },
+      "breakdown": {
+        "all": {
+          "n": 452,
+          "win_rate": 0.413716814159292,
+          "e_r": -0.21778924800755362,
+          "pf": 0.6335083773205222,
+          "sum_r": -98.44074009941423
+        },
+        "long": {
+          "n": 234,
+          "win_rate": 0.46153846153846156,
+          "e_r": -0.19775833559938724,
+          "pf": 0.6353743093436055,
+          "sum_r": -46.27545053025661
+        },
+        "short": {
+          "n": 218,
+          "win_rate": 0.3623853211009174,
+          "e_r": -0.23929031912457618,
+          "pf": 0.6318370648632549,
+          "sum_r": -52.16528956915761
+        }
+      }
+    },
+    {
+      "cell": [
+        "F11_FAILED_BREAKOUT",
+        "SWING_HOLD"
+      ],
+      "feasible": false,
+      "violation": 4.003,
+      "fitness": -1.6545,
+      "sr_alpha_15x": -1.7902,
+      "plateau_med_sr": -1.7902,
+      "cvar40_sr": -1.5188,
+      "n_eff_ep": 302.9,
+      "ep_per_yr": 77.6,
+      "genome": {
+        "family": "F11_FAILED_BREAKOUT",
+        "horizon": "SWING_HOLD",
+        "p1_idx": 0,
+        "p2_idx": 1,
+        "sl_idx": 2,
+        "exit_mode": 2,
+        "exit_param_idx": 0,
+        "filters": [],
+        "p1": 10.0,
+        "p2": 0.25,
+        "sl_atr_mult": 1.0,
+        "exit_param": 1.0,
+        "effective_n_filters": 0,
+        "genome_hash": "ed1a8f6656d6f2d7"
+      },
+      "breakdown": {
+        "all": {
+          "n": 451,
+          "win_rate": 0.4124168514412417,
+          "e_r": -0.2202780444220265,
+          "pf": 0.6310047282325251,
+          "sum_r": -99.34539803433395
+        },
+        "long": {
+          "n": 233,
+          "win_rate": 0.4592274678111588,
+          "e_r": -0.20248973590204447,
+          "pf": 0.6300800526649887,
+          "sum_r": -47.18010846517636
+        },
+        "short": {
+          "n": 218,
+          "win_rate": 0.3623853211009174,
+          "e_r": -0.23929031912457618,
+          "pf": 0.6318370648632549,
+          "sum_r": -52.16528956915761
+        }
+      }
+    }
+  ],
+  "numba": true,
+  "compute_host": "google_colab"
+}
