@@ -5,9 +5,16 @@ hl_colab_runner.py
 Google Colab orchestrator for Pre-Registered Hyperliquid Lab v1 (Stage 1: H1, H2, H3).
 Runs ENTIRELY against global `data.binance.vision` S3 archives (no `fapi.binance.com` calls!).
 
+Transport Optimization (zero change to hl_stage1_engine.py, seeds, or statistical logic):
+- Uses paginated S3 XML key listing FIRST to enumerate ONLY existing `.zip` keys (eliminates ~70% 404s!).
+- Uses `asyncio` + `aiohttp` (`TCPConnector(limit=150)`, adaptive retry/backoff on 429/503) in a
+  dedicated worker thread so it runs cleanly inside Colab's live Jupyter event loop!
+- Streams live `flush=True` progress prints.
+
 Inputs uploaded to `/content/hl_v1/`:
   - `hl_stage1_exclusions.json` (committed pure crypto allowlist: 673 active + delisted USDT-M perps)
   - `hl_stage1_engine.py` (committed P0-P3 exact NumPy/Numba engine)
+  - `hl_stage1_symbols.json` (full S3 symbol listing)
   - `f01_majors_trades_meta.json` (pure trade-list metadata of frozen `FROZEN_F01_1D` on 5 Majors
      for 2023-01-01..2026-12-25, NO H3 returns or overlays computed beforehand!)
 
@@ -21,21 +28,29 @@ Outputs written to `/content/hl_v1/results/`:
 
 from __future__ import annotations
 
+import asyncio
 import concurrent.futures as cf
 import io
 import json
 import math
-import os
+import re
+import subprocess
 import sys
 import time
 import zipfile
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
-from typing import Dict, List, Optional, Tuple
+from typing import Dict, List, Optional, Set, Tuple
 
 import numpy as np
 import pandas as pd
 import requests
+
+try:
+    import aiohttp
+except ImportError:
+    subprocess.check_call([sys.executable, "-m", "pip", "install", "-q", "aiohttp"])
+    import aiohttp
 
 WORK_DIR = Path("/content/hl_v1")
 RES_DIR = WORK_DIR / "results"
@@ -49,55 +64,186 @@ from hl_stage1_engine import (
     run_h3_trade_sequence_shift,
 )
 
-S3_BASE = "https://data.binance.vision/data/futures/um"
-START_MONTH = (2019, 11)
-END_MONTH = (2026, 11)
-DEC_DAYS = [f"2026-12-{d:02d}" for d in range(1, 26)]
-METRICS_START = date(2021, 12, 1)
-METRICS_END = date(2026, 12, 25)
+S3_XML_BASE = "https://s3-ap-northeast-1.amazonaws.com/data.binance.vision"
+S3_DL_BASE = "https://data.binance.vision"
+S3_UM_PREFIX = "data/futures/um"
+
+MIN_YM = "2019-11"
+MAX_YM = "2026-11"
+MIN_FR_YM = "2019-12"
+DEC_START_STR = "2026-12-01"
+DEC_END_STR = "2026-12-25"
+METRICS_START_STR = "2021-12-01"
+METRICS_END_STR = "2026-12-25"
 MAJORS_5 = ["BTCUSDT", "ETHUSDT", "BNBUSDT", "XRPUSDT", "SOLUSDT"]
 
+KEY_RE = re.compile(r"<Key>([^<]+)</Key>")
+NEXT_MARKER_RE = re.compile(r"<NextMarker>([^<]+)</NextMarker>")
 
-def _month_list(ym0: Tuple[int, int], ym1: Tuple[int, int]) -> List[Tuple[int, int]]:
-    out = []
-    y, m = ym0
-    while (y, m) <= ym1:
-        out.append((y, m))
-        m += 1
-        if m > 12:
-            m = 1
-            y += 1
-    return out
+# Transport concurrency (auto-throttled via adaptive retries on 429/503)
+AIO_LIMIT = 150
+AIO_TIMEOUT = aiohttp.ClientTimeout(total=30)
 
 
-def _day_list(d0: date, d1: date) -> List[str]:
-    out = []
-    cur = d0
-    while cur <= d1:
-        out.append(cur.strftime("%Y-%m-%d"))
-        cur += timedelta(days=1)
-    return out
+def _run_async(coro):
+    """Run an async coroutine cleanly whether or not a Jupyter event loop is active."""
+    try:
+        asyncio.get_running_loop()
+        with cf.ThreadPoolExecutor(max_workers=1) as ex:
+            return ex.submit(asyncio.run, coro).result()
+    except RuntimeError:
+        return asyncio.run(coro)
 
 
-def _http_get_bytes(url: str, session: requests.Session) -> Optional[bytes]:
-    for att in range(3):
+async def _fetch_text_with_retry(
+    session: aiohttp.ClientSession,
+    url: str,
+    params: Optional[Dict[str, str]] = None,
+    retries: int = 5,
+) -> Optional[str]:
+    for att in range(retries):
         try:
-            r = session.get(url, timeout=20)
-            if r.status_code == 404:
-                return None
-            if r.status_code in (429, 500, 502, 503, 504):
-                time.sleep(0.5 * (att + 1))
-                continue
-            r.raise_for_status()
-            return r.content
+            async with session.get(url, params=params) as r:
+                if r.status == 404:
+                    return None
+                if r.status in (429, 500, 502, 503, 504):
+                    await asyncio.sleep(0.5 * (2 ** att))
+                    continue
+                if r.status >= 400:
+                    return None
+                return await r.text()
         except Exception:
-            if att == 2:
+            if att == retries - 1:
                 return None
-            time.sleep(0.5 * (att + 1))
+            await asyncio.sleep(0.5 * (2 ** att))
     return None
 
 
-def _parse_kline_zip(content: bytes) -> List[Tuple[int, float, float, float, float, float, float]]:
+async def _fetch_bytes_with_retry(
+    session: aiohttp.ClientSession,
+    url: str,
+    sem: asyncio.Semaphore,
+    retries: int = 5,
+) -> Optional[bytes]:
+    async with sem:
+        for att in range(retries):
+            try:
+                async with session.get(url) as r:
+                    if r.status == 404:
+                        return None
+                    if r.status in (429, 500, 502, 503, 504):
+                        await asyncio.sleep(0.4 * (2 ** att))
+                        continue
+                    if r.status >= 400:
+                        return None
+                    return await r.read()
+            except Exception:
+                if att == retries - 1:
+                    return None
+                await asyncio.sleep(0.4 * (2 ** att))
+        return None
+
+
+async def _list_s3_keys_for_prefix(
+    session: aiohttp.ClientSession,
+    prefix: str,
+    sem: asyncio.Semaphore,
+) -> List[str]:
+    keys: List[str] = []
+    marker = ""
+    async with sem:
+        while True:
+            params = {"prefix": prefix}
+            if marker:
+                params["marker"] = marker
+            txt = await _fetch_text_with_retry(session, S3_XML_BASE, params=params)
+            if not txt:
+                break
+            found = [k for k in KEY_RE.findall(txt) if k.endswith(".zip")]
+            keys.extend(found)
+            if "<IsTruncated>true</IsTruncated>" not in txt:
+                break
+            m = NEXT_MARKER_RE.findall(txt)
+            if m:
+                marker = m[0]
+            else:
+                all_k = KEY_RE.findall(txt)
+                marker = all_k[-1] if all_k else ""
+            if not marker:
+                break
+    return keys
+
+
+async def _list_many_prefixes(prefixes: List[str], limit: int = 100) -> Dict[str, List[str]]:
+    conn = aiohttp.TCPConnector(limit=limit, ssl=False)
+    sem = asyncio.Semaphore(limit)
+    out: Dict[str, List[str]] = {}
+    async with aiohttp.ClientSession(connector=conn, timeout=AIO_TIMEOUT) as sess:
+        async def _one(pfx: str) -> Tuple[str, List[str]]:
+            ks = await _list_s3_keys_for_prefix(sess, pfx, sem)
+            return pfx, ks
+        tasks = [asyncio.create_task(_one(p)) for p in prefixes]
+        done = 0
+        for fut in asyncio.as_completed(tasks):
+            pfx, ks = await fut
+            out[pfx] = ks
+            done += 1
+            if done % 200 == 0 or done == len(prefixes):
+                print(f"    listed {done}/{len(prefixes)} prefixes", flush=True)
+    return out
+
+
+async def _download_and_parse_many(
+    jobs: List[Tuple[str, str]],  # list of (sym, s3_key)
+    parser_fn,
+    label: str,
+    progress_every: int = 2000,
+    limit: int = AIO_LIMIT,
+) -> Tuple[Dict[str, List], int, int]:
+    """
+    Download all existing S3 `.zip` keys concurrently with adaptive retries and parse in-memory.
+    Returns (parsed_by_sym, n_ok, n_fail).
+    """
+    conn = aiohttp.TCPConnector(limit=limit, ssl=False)
+    sem = asyncio.Semaphore(limit)
+    out: Dict[str, List] = {}
+    n_ok = 0
+    n_fail = 0
+    total = len(jobs)
+    t0 = time.time()
+
+    async with aiohttp.ClientSession(connector=conn, timeout=AIO_TIMEOUT) as sess:
+        async def _one(sym: str, key: str):
+            url = f"{S3_DL_BASE}/{key}"
+            data = await _fetch_bytes_with_retry(sess, url, sem)
+            if data is None:
+                return sym, None
+            try:
+                return sym, parser_fn(key, data)
+            except Exception:
+                return sym, None
+
+        # Chunk tasks to bound peak RAM cleanly while keeping pipes 100% full
+        chunk_sz = 2000
+        for c0 in range(0, total, chunk_sz):
+            batch = jobs[c0:c0 + chunk_sz]
+            tasks = [asyncio.create_task(_one(s, k)) for s, k in batch]
+            for fut in asyncio.as_completed(tasks):
+                sym, parsed = await fut
+                if parsed is not None:
+                    out.setdefault(sym, []).append(parsed)
+                    n_ok += 1
+                else:
+                    n_fail += 1
+                done = n_ok + n_fail
+                if done % progress_every == 0 or done == total:
+                    elapsed = max(0.1, time.time() - t0)
+                    rate = done / elapsed
+                    print(f"    [{label}] {done}/{total} (ok={n_ok}, fail={n_fail}, {rate:.0f} files/s, {elapsed:.1f}s)", flush=True)
+    return out, n_ok, n_fail
+
+
+def _parse_kline_zip(_key: str, content: bytes) -> List[Tuple[int, float, float, float, float, float, float]]:
     rows = []
     with zipfile.ZipFile(io.BytesIO(content)) as zf:
         name = zf.namelist()[0]
@@ -118,27 +264,7 @@ def _parse_kline_zip(content: bytes) -> List[Tuple[int, float, float, float, flo
     return rows
 
 
-def _download_klines_for_symbol(sym: str, months: List[Tuple[int, int]]) -> Tuple[str, Optional[pd.DataFrame]]:
-    sess = requests.Session()
-    all_rows = []
-    for y, m in months:
-        url = f"{S3_BASE}/monthly/klines/{sym}/1d/{sym}-1d-{y:04d}-{m:02d}.zip"
-        b = _http_get_bytes(url, sess)
-        if b:
-            all_rows.extend(_parse_kline_zip(b))
-    for ds in DEC_DAYS:
-        url = f"{S3_BASE}/daily/klines/{sym}/1d/{sym}-1d-{ds}.zip"
-        b = _http_get_bytes(url, sess)
-        if b:
-            all_rows.extend(_parse_kline_zip(b))
-    if not all_rows:
-        return sym, None
-    df = pd.DataFrame(all_rows, columns=["day_id", "o", "h", "l", "c", "v", "qv"])
-    df = df.sort_values("day_id").drop_duplicates("day_id", keep="last").reset_index(drop=True)
-    return sym, df
-
-
-def _parse_funding_zip(content: bytes) -> List[Tuple[int, int, float]]:
+def _parse_funding_zip(_key: str, content: bytes) -> List[Tuple[int, int, float]]:
     """Returns list of (day_id, rounded_min_epoch, funding_rate)."""
     rows = []
     with zipfile.ZipFile(io.BytesIO(content)) as zf:
@@ -163,28 +289,15 @@ def _parse_funding_zip(content: bytes) -> List[Tuple[int, int, float]]:
     return rows
 
 
-def _download_funding_for_symbol(sym: str, months: List[Tuple[int, int]]) -> Tuple[str, List[Tuple[int, int, float]]]:
-    sess = requests.Session()
-    rows = []
-    for y, m in months:
-        url = f"{S3_BASE}/monthly/fundingRate/{sym}/{sym}-fundingRate-{y:04d}-{m:02d}.zip"
-        b = _http_get_bytes(url, sess)
-        if b:
-            rows.extend(_parse_funding_zip(b))
-    for ds in DEC_DAYS:
-        url = f"{S3_BASE}/daily/fundingRate/{sym}/{sym}-fundingRate-{ds}.zip"
-        b = _http_get_bytes(url, sess)
-        if b:
-            rows.extend(_parse_funding_zip(b))
-    return sym, rows
-
-
-def _parse_metrics_zip_2300_2350(content: bytes) -> Optional[Tuple[float, float, float, float]]:
+def _parse_metrics_zip_2300_2350(key: str, content: bytes) -> Optional[Tuple[int, float, float, float, float]]:
     """
     Extract strictly the LAST 5m snapshot inside [23:00, 23:50] UTC (P2/P3!):
-    Returns (sum_open_interest_CONTRACTS, sum_toptrader_ls, count_retail_ls, sum_taker_vol_ratio)
+    Returns (day_id, sum_open_interest_CONTRACTS, sum_toptrader_ls, count_retail_ls, sum_taker_vol_ratio)
     or None if no snapshot exists inside 23:00-23:50 UTC!
     """
+    # key ends with ...-{YYYY}-{MM}-{DD}.zip
+    ds = key[-14:-4]  # YYYY-MM-DD
+    did = int(ds.replace("-", ""))
     best_ts = ""
     best_vals = None
     with zipfile.ZipFile(io.BytesIO(content)) as zf:
@@ -196,7 +309,7 @@ def _parse_metrics_zip_2300_2350(content: bytes) -> Optional[Tuple[float, float,
             parts = line.split(",")
             if len(parts) < 8:
                 continue
-            ts_str = parts[0]  # "YYYY-MM-DD HH:MM:SS"
+            ts_str = parts[0]
             if len(ts_str) < 16:
                 continue
             hm = ts_str[11:16]
@@ -208,24 +321,10 @@ def _parse_metrics_zip_2300_2350(content: bytes) -> Optional[Tuple[float, float,
                     tak_r = float(parts[7]) if parts[7] else float("nan")
                     if math.isfinite(oi_contracts) and oi_contracts > 0.0:
                         best_ts = ts_str
-                        best_vals = (oi_contracts, top_ls, ret_ls, tak_r)
+                        best_vals = (did, oi_contracts, top_ls, ret_ls, tak_r)
                 except Exception:
                     continue
     return best_vals
-
-
-def _download_metrics_for_symbol(sym: str, day_strs: List[str]) -> Tuple[str, Dict[int, Tuple[float, float, float, float]]]:
-    sess = requests.Session()
-    out: Dict[int, Tuple[float, float, float, float]] = {}
-    for ds in day_strs:
-        url = f"{S3_BASE}/daily/metrics/{sym}/{sym}-metrics-{ds}.zip"
-        b = _http_get_bytes(url, sess)
-        if b:
-            vals = _parse_metrics_zip_2300_2350(b)
-            if vals is not None:
-                did = int(ds.replace("-", ""))
-                out[did] = vals
-    return sym, out
 
 
 def _atr20_pct_causal(h: np.ndarray, l: np.ndarray, c: np.ndarray) -> np.ndarray:
@@ -239,7 +338,6 @@ def _atr20_pct_causal(h: np.ndarray, l: np.ndarray, c: np.ndarray) -> np.ndarray
             tr[i] = h[i] - l[i]
         else:
             tr[i] = max(h[i] - l[i], abs(h[i] - c[i - 1]), abs(l[i] - c[i - 1]))
-    # Wilder ATR(20) reset on gaps
     atr = np.nan
     cnt = 0
     s_tr = 0.0
@@ -262,7 +360,6 @@ def _atr20_pct_causal(h: np.ndarray, l: np.ndarray, c: np.ndarray) -> np.ndarray
 
 
 def _holm_bonferroni_m3(p_map: Dict[str, float]) -> Dict[str, Dict]:
-    """Exact Holm-Bonferroni FWER = 5% for m = 3."""
     ordered = sorted(p_map.items(), key=lambda kv: kv[1])
     thresholds = [0.05 / 3.0, 0.05 / 2.0, 0.05 / 1.0]
     out: Dict[str, Dict] = {}
@@ -287,36 +384,82 @@ def _holm_bonferroni_m3(p_map: Dict[str, float]) -> Dict[str, Dict]:
     return out
 
 
+def _extract_ym(key: str) -> str:
+    # ...-2024-01.zip -> "2024-01"
+    return key[-11:-4]
+
+
+def _extract_ymd(key: str) -> str:
+    # ...-2026-12-05.zip -> "2026-12-05"
+    return key[-14:-4]
+
+
 def main() -> None:
     t0 = time.time()
-    print("=== HYPERLIQUID LAB V1 COLAB PIPELINE START ===")
+    print("=== HYPERLIQUID LAB V1 COLAB PIPELINE START (ASYNC S3-LISTED) ===", flush=True)
 
-    # 1. Probe global Binance Vision reachability on Colab
-    r_test = requests.head(f"{S3_BASE}/monthly/klines/BTCUSDT/1d/BTCUSDT-1d-2024-01.zip", timeout=10)
+    r_test = requests.head(f"{S3_DL_BASE}/{S3_UM_PREFIX}/monthly/klines/BTCUSDT/1d/BTCUSDT-1d-2024-01.zip", timeout=10)
     assert r_test.status_code == 200, f"data.binance.vision unreachable from Colab: {r_test.status_code}"
 
-    # 2. Load committed pure-crypto symbol allowlist
     ex_cfg = json.loads((WORK_DIR / "hl_stage1_exclusions.json").read_text())
     s3_syms_all = json.loads((WORK_DIR / "hl_stage1_symbols.json").read_text())["klines_usdt_perps"]
     excl_set = set(ex_cfg["excluded_symbols"])
     pure_syms = sorted(s for s in s3_syms_all if s not in excl_set and s.isascii())
-    print(f"[Step A] Downloading monthly+Dec 1d klines for {len(pure_syms)} pure crypto USDT-M perps...")
 
-    months_kl = _month_list(START_MONTH, END_MONTH)
+    # -------------------------------------------------------------------------
+    # STEP A: S3-list existing kline zips -> download ONLY existing files!
+    # -------------------------------------------------------------------------
+    print(f"[Step A1] Listing monthly 1d kline keys for {len(pure_syms)} pure crypto USDT-M perps...", flush=True)
+    m_pfxs = [f"{S3_UM_PREFIX}/monthly/klines/{s}/1d/" for s in pure_syms]
+    m_lists = _run_async(_list_many_prefixes(m_pfxs, limit=100))
+
+    kl_jobs: List[Tuple[str, str]] = []
+    active_nov2026: List[str] = []
+    for sym in pure_syms:
+        pfx = f"{S3_UM_PREFIX}/monthly/klines/{sym}/1d/"
+        has_nov26 = False
+        for k in m_lists.get(pfx, []):
+            ym = _extract_ym(k)
+            if MIN_YM <= ym <= MAX_YM:
+                kl_jobs.append((sym, k))
+                if ym == "2026-11":
+                    has_nov26 = True
+        if has_nov26:
+            active_nov2026.append(sym)
+
+    print(f"[Step A2] Found {len(kl_jobs)} monthly kline zips; listing Dec 2026 daily zips for {len(active_nov2026)} active symbols...", flush=True)
+    d_pfxs = [f"{S3_UM_PREFIX}/daily/klines/{s}/1d/" for s in active_nov2026]
+    d_lists = _run_async(_list_many_prefixes(d_pfxs, limit=100))
+    dec_kl_cnt = 0
+    for sym in active_nov2026:
+        pfx = f"{S3_UM_PREFIX}/daily/klines/{sym}/1d/"
+        for k in d_lists.get(pfx, []):
+            ymd = _extract_ymd(k)
+            if DEC_START_STR <= ymd <= DEC_END_STR:
+                kl_jobs.append((sym, k))
+                dec_kl_cnt += 1
+
+    print(f"[Step A3] Downloading {len(kl_jobs)} existing kline zips ({dec_kl_cnt} Dec daily) via aiohttp (limit={AIO_LIMIT})...", flush=True)
+    kl_parsed, kl_ok, kl_fail = _run_async(_download_and_parse_many(kl_jobs, _parse_kline_zip, "klines", progress_every=2000))
+
     klines_map: Dict[str, pd.DataFrame] = {}
-    with cf.ThreadPoolExecutor(max_workers=24) as ex:
-        for sym, df in ex.map(lambda s: _download_klines_for_symbol(s, months_kl), pure_syms):
-            if df is not None and len(df) >= 61:
-                klines_map[sym] = df
-    print(f"[Step A Done] Loaded {len(klines_map)} symbols with >= 61 daily bars in {time.time()-t0:.1f}s")
+    for sym, chunks in kl_parsed.items():
+        all_rows = [row for ch in chunks for row in ch]
+        if not all_rows:
+            continue
+        df = pd.DataFrame(all_rows, columns=["day_id", "o", "h", "l", "c", "v", "qv"])
+        df = df.sort_values("day_id").drop_duplicates("day_id", keep="last").reset_index(drop=True)
+        if len(df) >= 61:
+            klines_map[sym] = df
+    print(f"[Step A Done] Loaded {len(klines_map)} symbols >= 61 bars (ok={kl_ok}, fail={kl_fail}) in {time.time()-t0:.1f}s", flush=True)
 
-    # Build aligned master daily calendar (2019-11-01 .. 2026-12-25)
+    # Align master daily calendar (2019-11-01 .. 2026-12-25)
     btc_df = klines_map["BTCUSDT"]
     days = btc_df[(btc_df["day_id"] >= 20191101) & (btc_df["day_id"] <= 20261225)]["day_id"].to_numpy(dtype=np.int32)
     t_len = len(days)
     syms = sorted(klines_map.keys())
     n_sym = len(syms)
-    print(f"[Panel] Master calendar: {t_len} days ({days[0]}..{days[-1]}), N={n_sym} coins")
+    print(f"[Panel] Master calendar: {t_len} days ({days[0]}..{days[-1]}), N={n_sym} coins", flush=True)
 
     o_mat = np.full((t_len, n_sym), np.nan, dtype=np.float64)
     h_mat = np.full((t_len, n_sym), np.nan, dtype=np.float64)
@@ -340,8 +483,7 @@ def main() -> None:
         qv_mat[p_k, j] = df["qv"].to_numpy(dtype=np.float64)[keep]
         atr_mat[:, j] = _atr20_pct_causal(h_mat[:, j], l_mat[:, j], c_mat[:, j])
 
-    # Pre-identify union of ALL coins that EVER enter PIT Top-35 (safe superset for Top-30 with funding filter!)
-    # and PIT Top-25 during 2021-12..2026-12 (safe superset for Top-20 with metrics filter!)
+    # Step B: PIT Top-40 buffer (for H1 Top-30) & Top-28 buffer (for H2 Top-20)
     valid_bar = np.isfinite(c_mat) & (c_mat > 0.0) & np.isfinite(v_mat) & (v_mat > 0.0)
     run_bar = np.zeros((t_len, n_sym), dtype=np.int32)
     cur = np.zeros(n_sym, dtype=np.int32)
@@ -352,8 +494,8 @@ def main() -> None:
     dt_idx = pd.to_datetime(days.astype(str), format="%Y%m%d", utc=True)
     is_sun = np.asarray(dt_idx.day_of_week == 6, dtype=bool)
 
-    top30_superset = set(MAJORS_5)
-    top20_metrics_superset = set(MAJORS_5)
+    top30_superset: Set[str] = set(MAJORS_5)
+    top20_metrics_superset: Set[str] = set(MAJORS_5)
     for t in range(60, t_len):
         if days[t] < 20200320:
             continue
@@ -363,29 +505,50 @@ def main() -> None:
         if is_sun[t]:
             qv30 = np.sum(np.nan_to_num(qv_mat[t - 29:t + 1, elig_j], nan=0.0), axis=0)
             ord_v = np.argsort(-qv30)
-            for idx in ord_v[:40]:  # safe buffer of 40 so Top-30 after 7d funding filter is 100% EXACT!
+            for idx in ord_v[:40]:
                 top30_superset.add(syms[int(elig_j[idx])])
         if days[t] >= 20211201:
             qv30 = np.sum(np.nan_to_num(qv_mat[t - 29:t + 1, elig_j], nan=0.0), axis=0)
             ord_v = np.argsort(-qv30)
-            for idx in ord_v[:28]:  # safe buffer of 28 so Top-20 after metrics filter is 100% EXACT!
+            for idx in ord_v[:28]:
                 top20_metrics_superset.add(syms[int(elig_j[idx])])
 
     top30_list = sorted(top30_superset)
     top20_m_list = sorted(top20_metrics_superset)
-    print(f"[Step B] PIT Top-40 buffer union: {len(top30_list)} coins | Top-28 metrics buffer union: {len(top20_m_list)} coins")
+    print(f"[Step B] PIT Top-40 buffer union: {len(top30_list)} coins | Top-28 metrics buffer union: {len(top20_m_list)} coins", flush=True)
 
-    # Step C: Download monthly+Dec fundingRate for all coins in top30_list (+ majors)
-    months_fr = _month_list((2019, 12), END_MONTH)
-    print(f"[Step C] Downloading fundingRate for {len(top30_list)} coins...")
+    # -------------------------------------------------------------------------
+    # STEP C: S3-list & download fundingRate for top30_list
+    # -------------------------------------------------------------------------
     t_c = time.time()
-    fund_events_by_sym: Dict[str, List[Tuple[int, int, float]]] = {}
-    with cf.ThreadPoolExecutor(max_workers=24) as ex:
-        for sym, rows in ex.map(lambda s: _download_funding_for_symbol(s, months_fr), top30_list):
-            fund_events_by_sym[sym] = rows
-    print(f"[Step C Done] Downloaded funding for {sum(1 for v in fund_events_by_sym.values() if v)}/{len(top30_list)} coins in {time.time()-t_c:.1f}s")
+    print(f"[Step C1] Listing fundingRate keys for {len(top30_list)} coins...", flush=True)
+    fr_m_pfxs = [f"{S3_UM_PREFIX}/monthly/fundingRate/{s}/" for s in top30_list]
+    fr_m_lists = _run_async(_list_many_prefixes(fr_m_pfxs, limit=100))
+    fr_active_nov26 = [s for s in top30_list if s in active_nov2026]
+    fr_d_pfxs = [f"{S3_UM_PREFIX}/daily/fundingRate/{s}/" for s in fr_active_nov26]
+    fr_d_lists = _run_async(_list_many_prefixes(fr_d_pfxs, limit=100))
 
-    # Build aligned (T, N_sub) matrices for the top30_list universe (fast & exact!)
+    fr_jobs: List[Tuple[str, str]] = []
+    for sym in top30_list:
+        for k in fr_m_lists.get(f"{S3_UM_PREFIX}/monthly/fundingRate/{sym}/", []):
+            ym = _extract_ym(k)
+            if MIN_FR_YM <= ym <= MAX_YM:
+                fr_jobs.append((sym, k))
+    for sym in fr_active_nov26:
+        for k in fr_d_lists.get(f"{S3_UM_PREFIX}/daily/fundingRate/{sym}/", []):
+            ymd = _extract_ymd(k)
+            if DEC_START_STR <= ymd <= DEC_END_STR:
+                fr_jobs.append((sym, k))
+
+    print(f"[Step C2] Downloading {len(fr_jobs)} existing funding zips...", flush=True)
+    fr_parsed, fr_ok, fr_fail = _run_async(_download_and_parse_many(fr_jobs, _parse_funding_zip, "funding", progress_every=2000))
+    fund_events_by_sym: Dict[str, List[Tuple[int, int, float]]] = {}
+    for sym in top30_list:
+        chunks = fr_parsed.get(sym, [])
+        fund_events_by_sym[sym] = [row for ch in chunks for row in ch]
+    print(f"[Step C Done] Funding loaded for {sum(1 for v in fund_events_by_sym.values() if v)}/{len(top30_list)} coins (ok={fr_ok}, fail={fr_fail}) in {time.time()-t_c:.1f}s", flush=True)
+
+    # Build aligned (T, N_sub) matrices for top30_list
     sub_syms = top30_list
     n_sub = len(sub_syms)
     sym_to_orig = {s: i for i, s in enumerate(syms)}
@@ -404,7 +567,6 @@ def main() -> None:
         rows = fund_events_by_sym.get(sym, [])
         if not rows:
             continue
-        # Deduplicate rounded-minute funding events
         dedup = {}
         for did, t_min, rate in rows:
             dedup[t_min] = (did, rate)
@@ -419,44 +581,45 @@ def main() -> None:
                 fund_day[ti, j] += rate
                 valid_fund_day[ti, j] = True
 
-    # Step D: Download daily metrics ONLY for top20_m_list (2021-12-01..2026-12-25)
-    # Optimization: only request days where the coin actually had valid kline bar!
-    print(f"[Step D] Downloading daily metrics (23:00-23:50 UTC OI in CONTRACTS) for {len(top20_m_list)} coins...")
+    # -------------------------------------------------------------------------
+    # STEP D: S3-list paginated daily/metrics zips -> download ONLY active days!
+    # -------------------------------------------------------------------------
     t_d = time.time()
-    all_m_days = _day_list(METRICS_START, METRICS_END)
-    m_tasks = []
+    print(f"[Step D1] Listing paginated daily/metrics keys for {len(top20_m_list)} coins...", flush=True)
+    mt_pfxs = [f"{S3_UM_PREFIX}/daily/metrics/{s}/" for s in top20_m_list]
+    mt_lists = _run_async(_list_many_prefixes(mt_pfxs, limit=100))
+
+    mt_jobs: List[Tuple[str, str]] = []
     for sym in top20_m_list:
         oi_j = sym_to_orig[sym]
-        active_d = []
-        for ds in all_m_days:
-            did = int(ds.replace("-", ""))
-            ti = day_to_t.get(did)
-            if ti is not None and valid_bar[ti, oi_j]:
-                active_d.append(ds)
-        m_tasks.append((sym, active_d))
+        for k in mt_lists.get(f"{S3_UM_PREFIX}/daily/metrics/{sym}/", []):
+            ymd = _extract_ymd(k)
+            if METRICS_START_STR <= ymd <= METRICS_END_STR:
+                did = int(ymd.replace("-", ""))
+                ti = day_to_t.get(did)
+                if ti is not None and valid_bar[ti, oi_j]:
+                    mt_jobs.append((sym, k))
 
-    total_zip_req = sum(len(ad) for _, ad in m_tasks)
-    print(f"  Total metrics daily zip requests: {total_zip_req}")
+    print(f"[Step D2] Downloading {len(mt_jobs)} existing active daily metrics zips (limit={AIO_LIMIT})...", flush=True)
+    mt_parsed, mt_ok, mt_fail = _run_async(_download_and_parse_many(mt_jobs, _parse_metrics_zip_2300_2350, "metrics", progress_every=5000))
+
     metrics_by_sym: Dict[str, Dict[int, Tuple[float, float, float, float]]] = {}
-    with cf.ThreadPoolExecutor(max_workers=20) as ex:
-        # Parallelize across (sym, month-chunks) for maximum gigabit throughput!
-        chunk_jobs = []
-        for sym, ad in m_tasks:
-            for c0 in range(0, len(ad), 120):
-                chunk_jobs.append((sym, ad[c0:c0 + 120]))
-        futs = [ex.submit(_download_metrics_for_symbol, s, ch) for s, ch in chunk_jobs]
-        for fut in cf.as_completed(futs):
-            sym, dmap = fut.result()
-            metrics_by_sym.setdefault(sym, {}).update(dmap)
-    print(f"[Step D Done] Downloaded metrics in {time.time()-t_d:.1f}s")
+    for sym, items in mt_parsed.items():
+        dmap = metrics_by_sym.setdefault(sym, {})
+        for it in items:
+            if it is not None:
+                did, oic, tls, rls, tr = it
+                dmap[did] = (oic, tls, rls, tr)
+    print(f"[Step D Done] Metrics downloaded (ok={mt_ok}, fail={mt_fail}) in {time.time()-t_d:.1f}s", flush=True)
 
-    # Populate aligned metrics matrices for sub_syms
+    # Populate aligned metrics matrices
     oi_contracts = np.full((t_len, n_sub), np.nan, dtype=np.float64)
     oi_valid_win = np.zeros((t_len, n_sub), dtype=bool)
     top_ls_mat = np.full((t_len, n_sub), np.nan, dtype=np.float64)
     ret_ls_mat = np.full((t_len, n_sub), np.nan, dtype=np.float64)
     tak_r_mat = np.full((t_len, n_sub), np.nan, dtype=np.float64)
     metrics_coverage = {}
+    all_m_days_int = [int(d) for d in days if 20211201 <= int(d) <= 20261225]
     for sym in top20_m_list:
         j = sub_syms.index(sym)
         dmap = metrics_by_sym.get(sym, {})
@@ -468,14 +631,16 @@ def main() -> None:
                 top_ls_mat[ti, j] = tls
                 ret_ls_mat[ti, j] = rls
                 tak_r_mat[ti, j] = tr
-        expected = sum(1 for ds in all_m_days if (day_to_t.get(int(ds.replace("-", ""))) is not None and valid_bar[day_to_t[int(ds.replace("-", ""))], sym_to_orig[sym]]))
+        expected = sum(1 for did in all_m_days_int if valid_bar[day_to_t[did], sym_to_orig[sym]])
         metrics_coverage[sym] = {"present": len(dmap), "expected_active_days": expected, "pct": round(100.0 * len(dmap) / max(1, expected), 2)}
 
-    # Check delisted coins retained in PIT Top-30 buffer
     api_delisted = set(ex_cfg.get("delisted_crypto_retained_not_in_api", []))
     delisted_in_top30 = sorted(s for s in sub_syms if s in api_delisted)
     cov_report = {
         "n_pure_crypto_downloaded": len(klines_map),
+        "kline_zips_ok_fail": [kl_ok, kl_fail],
+        "funding_zips_ok_fail": [fr_ok, fr_fail],
+        "metrics_zips_ok_fail": [mt_ok, mt_fail],
         "master_days": [int(days[0]), int(days[-1]), int(t_len)],
         "n_top30_buffer_syms": len(sub_syms),
         "delisted_retained_in_top30_buffer": delisted_in_top30,
@@ -485,12 +650,12 @@ def main() -> None:
         "download_elapsed_sec": round(time.time() - t0, 1),
     }
     (RES_DIR / "hl_data_coverage.json").write_text(json.dumps(cov_report, indent=2))
-    print(f"[Coverage] Median metrics coverage: {cov_report['metrics_coverage_median_pct']}% | Delisted in Top-30 buffer: {delisted_in_top30}")
+    print(f"[Coverage] Median metrics coverage: {cov_report['metrics_coverage_median_pct']}% | Delisted in Top-30 buffer: {delisted_in_top30}", flush=True)
 
     # =========================================================================
     # STEP E: EXECUTE H1, H2, H3 WITH 10,000 NULL DRAWS (Seed 20261227)
     # =========================================================================
-    print("[Step E1] Running H1 (Cross-Sectional Mom - Funding, 10,000 @njit 4w-block perms)...")
+    print("[Step E1] Running H1 (Cross-Sectional Mom - Funding, 10,000 @njit 4w-block perms)...", flush=True)
     t_h1 = time.time()
     h1_res = run_h1_cross_sectional(
         days, sub_syms, sc_mat, sv_mat, sqv_mat, satr_mat, fund_day, valid_fund_day,
@@ -498,9 +663,9 @@ def main() -> None:
     )
     h1_res["elapsed_sec"] = round(time.time() - t_h1, 2)
     (RES_DIR / "hl_h1_cross_sectional.json").write_text(json.dumps(h1_res, indent=2))
-    print(f"  H1 done in {h1_res['elapsed_sec']}s: SR_net={h1_res['obs_1x']['sr_net']} p_H1={h1_res['p_H1']}")
+    print(f"  H1 done in {h1_res['elapsed_sec']}s: SR_net={h1_res['obs_1x']['sr_net']} p_H1={h1_res['p_H1']}", flush=True)
 
-    print("[Step E2] Running H2 (Liquidation-Flush OI Contracts, 10,000 within-strata cluster perms)...")
+    print("[Step E2] Running H2 (Liquidation-Flush OI Contracts, 10,000 within-strata cluster perms)...", flush=True)
     t_h2 = time.time()
     h2_res = run_h2_liq_flush(
         days, sub_syms, so_mat, sc_mat, sv_mat, sqv_mat, satr_mat, fund_day, valid_fund_day,
@@ -509,18 +674,16 @@ def main() -> None:
     )
     h2_res["elapsed_sec"] = round(time.time() - t_h2, 2)
     (RES_DIR / "hl_h2_liq_flush.json").write_text(json.dumps(h2_res, indent=2))
-    print(f"  H2 done in {h2_res['elapsed_sec']}s: flush_cl={h2_res.get('n_flush_clusters')} beta_D={h2_res.get('fe_ols_slope_beta_D_1x')} p_H2={h2_res['p_H2']}")
+    print(f"  H2 done in {h2_res['elapsed_sec']}s: flush_cl={h2_res.get('n_flush_clusters')} beta_D={h2_res.get('fe_ols_slope_beta_D_1x')} p_H2={h2_res['p_H2']}", flush=True)
 
-    print("[Step E3] Running H3 (F01_1D Crowding Overlay, 10,000 L/S trade-seq circular shifts)...")
+    print("[Step E3] Running H3 (F01_1D Crowding Overlay, 10,000 L/S trade-seq circular shifts)...", flush=True)
     t_h3 = time.time()
     trades_meta = json.loads((WORK_DIR / "f01_majors_trades_meta.json").read_text())
-    # Eval window strictly 2023-01-01 .. 2026-12-25 (P3!)
     ev_mask = (days >= 20230101) & (days <= 20261225)
     ev_days = days[ev_mask]
     ev_day_to_k = {int(d): k for k, d in enumerate(ev_days.tolist())}
     n_ev_days = len(ev_days)
 
-    # Precompute causal daily funding 7d mean, 30d OI contract change, and causal [t-365..t-1] p90/p10 per Major
     fund_7d_mean = np.full((t_len, n_sub), np.nan, dtype=np.float64)
     oi_chg_30d = np.full((t_len, n_sub), np.nan, dtype=np.float64)
     for sym in MAJORS_5:
@@ -539,7 +702,6 @@ def main() -> None:
             if oi_valid_win[ti, j] and oi_valid_win[ti - 30, j] and oi_contracts[ti - 30, j] > 0:
                 oi_chg_30d[ti, j] = (oi_contracts[ti, j] / oi_contracts[ti - 30, j]) - 1.0
 
-    # Filter trades chronologically (tie-break alphabetical by symbol) inside 2023-01-01..2026-12-25
     tr_list = [tr for tr in trades_meta if 20230101 <= int(tr["entry_day"]) <= 20261225]
     tr_list.sort(key=lambda tr: (int(tr["entry_day"]), str(tr["symbol"])))
     n_tr = len(tr_list)
@@ -556,9 +718,8 @@ def main() -> None:
         d_dir = int(tr["direction"])
         tr_dirs[idx_tr] = d_dir
         tr_be[idx_tr] = sym in ("BTCUSDT", "ETHUSDT")
-        sig_day = int(tr["sig_day"])  # Close[t_sig] before Entry Open[t_sig + 1]
+        sig_day = int(tr["sig_day"])
         ti_sig = day_to_t.get(sig_day)
-        # Overlay decision strictly causal over [t-365 .. t-1] (P3: missing OI -> 1.0x!)
         if ti_sig is not None and ti_sig >= 365 and math.isfinite(oi_chg_30d[ti_sig, j]) and math.isfinite(fund_7d_mean[ti_sig, j]):
             fh = fund_7d_mean[ti_sig - 365:ti_sig, j]
             oh = oi_chg_30d[ti_sig - 365:ti_sig, j]
@@ -577,7 +738,6 @@ def main() -> None:
         else:
             n_missing_oi_entry += 1
 
-        # Build exact daily MTM PnL of this single trade at 1x & 2x with exact funding in (entry_ts, exit_ts]
         e_ts = int(tr["entry_ts"])
         x_ts = int(tr["exit_ts"])
         w_not = float(tr["notional_weight"])
@@ -594,7 +754,6 @@ def main() -> None:
         if t_e is None or t_x is None or t_x < t_e:
             continue
 
-        # Daily MTM price returns
         for td in range(t_e, t_x + 1):
             kd = ev_day_to_k.get(int(days[td]))
             if kd is None:
@@ -614,13 +773,11 @@ def main() -> None:
             pnl_1x[idx_tr, kd] += w_not * r1
             pnl_2x[idx_tr, kd] += w_not * r2
 
-        # Fee booked on exit day (consistent with engine.py)
         kx = ev_day_to_k.get(x_day)
         if kx is not None:
             pnl_1x[idx_tr, kx] -= w_not * fee_1x
             pnl_2x[idx_tr, kx] -= w_not * fee_2x
 
-        # Exact funding events in (entry_ts, exit_ts] (P0!)
         if sym in funding_raw_sorted:
             ft_s, fc_s = funding_raw_sorted[sym]
             i0 = int(np.searchsorted(ft_s, e_ts, side="right"))
@@ -638,9 +795,8 @@ def main() -> None:
     h3_res["n_missing_oi_defaulted_1x"] = n_missing_oi_entry
     h3_res["elapsed_sec"] = round(time.time() - t_h3, 2)
     (RES_DIR / "hl_h3_f01_overlay.json").write_text(json.dumps(h3_res, indent=2))
-    print(f"  H3 done in {h3_res['elapsed_sec']}s: throttled={h3_res['n_throttled_total']} dSR={h3_res['obs_1x']['delta_sr']} p_H3={h3_res['p_H3']}")
+    print(f"  H3 done in {h3_res['elapsed_sec']}s: throttled={h3_res['n_throttled_total']} dSR={h3_res['obs_1x']['delta_sr']} p_H3={h3_res['p_H3']}", flush=True)
 
-    # Holm-Bonferroni m=3 FWER=5%
     holm = _holm_bonferroni_m3({
         "H1_CROSS_SECTIONAL_MOM_MINUS_FUNDING": float(h1_res["p_H1"]),
         "H2_LIQ_FLUSH_CONTRARIAN_LONG": float(h2_res["p_H2"]),
@@ -658,8 +814,8 @@ def main() -> None:
         "total_elapsed_sec": round(time.time() - t0, 1),
     }
     (RES_DIR / "hl_stage1_summary.json").write_text(json.dumps(summary, indent=2))
-    print("=== HYPERLIQUID LAB V1 SUMMARY ===")
-    print(json.dumps(summary, indent=2))
+    print("=== HYPERLIQUID LAB V1 SUMMARY ===", flush=True)
+    print(json.dumps(summary, indent=2), flush=True)
 
 
 if __name__ == "__main__":
