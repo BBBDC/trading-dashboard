@@ -1,0 +1,479 @@
+{
+  "stage": "STAGE_0_HYPERLIQUID_NATIVE_REALITY_CHECK",
+  "timestamp_utc": "2026-12-27T08:17:41Z",
+  "script_sha256": "8ac87d24b279fe39ac1303ee18e4e393a80a6a120305a6e0a64532460fdd16aa",
+  "elapsed_sec": 8.48,
+  "api_notes": {
+    "official_endpoint": "https://api.hyperliquid.xyz/info",
+    "domain_warning": "Official API is api.hyperliquid.xyz; hyperliquid.app is UNVERIFIED \u2014 do NOT connect wallets before verification!",
+    "candle_limit_per_interval": 5000,
+    "common_5major_eval_window": [
+      "2023-06-19",
+      "2026-12-26"
+    ],
+    "btc_eth_eval_window": [
+      "2023-05-13",
+      "2026-12-26"
+    ],
+    "round1_2_funding_assumption_in_config": "long_carry_bps_per_8h=1.0 (10.95% p.a.), short_carry_bps_per_8h=0.0"
+  },
+  "data_audit": {
+    "BTC": {
+      "n_1d_bars": 1456,
+      "n_8h_bars": 4368,
+      "first_1d": "2023-01-01",
+      "last_1d": "2026-12-26",
+      "pre_2023_05_12_1d_vol_sum": 7896.14,
+      "n_funding_1h": 31230,
+      "first_funding_utc": "2023-05-12 00:00",
+      "last_funding_utc": "2026-12-26 23:00",
+      "funding_coverage_pct_since_first": 98.27,
+      "avg_hl_funding_ann_pct": 13.85,
+      "vs_config_flat_1bp8h_ann_pct": 10.95,
+      "frac_hours_pos_funding": 0.8728,
+      "frac_hours_neg_funding": 0.1272
+    },
+    "ETH": {
+      "n_1d_bars": 1456,
+      "n_8h_bars": 4368,
+      "first_1d": "2023-01-01",
+      "last_1d": "2026-12-26",
+      "pre_2023_05_12_1d_vol_sum": 114004.82,
+      "n_funding_1h": 31230,
+      "first_funding_utc": "2023-05-12 00:00",
+      "last_funding_utc": "2026-12-26 23:00",
+      "funding_coverage_pct_since_first": 98.27,
+      "avg_hl_funding_ann_pct": 13.82,
+      "vs_config_flat_1bp8h_ann_pct": 10.95,
+      "frac_hours_pos_funding": 0.8636,
+      "frac_hours_neg_funding": 0.1364
+    },
+    "BNB": {
+      "n_1d_bars": 1456,
+      "n_8h_bars": 4368,
+      "first_1d": "2023-01-01",
+      "last_1d": "2026-12-26",
+      "pre_2023_05_12_1d_vol_sum": 435931.95,
+      "n_funding_1h": 31230,
+      "first_funding_utc": "2023-05-12 00:00",
+      "last_funding_utc": "2026-12-26 23:00",
+      "funding_coverage_pct_since_first": 98.27,
+      "avg_hl_funding_ann_pct": 3.75,
+      "vs_config_flat_1bp8h_ann_pct": 10.95,
+      "frac_hours_pos_funding": 0.7387,
+      "frac_hours_neg_funding": 0.2612
+    },
+    "XRP": {
+      "n_1d_bars": 1456,
+      "n_8h_bars": 4368,
+      "first_1d": "2023-01-01",
+      "last_1d": "2026-12-26",
+      "pre_2023_05_12_1d_vol_sum": 0.0,
+      "n_funding_1h": 30909,
+      "first_funding_utc": "2023-06-18 00:00",
+      "last_funding_utc": "2026-12-26 23:00",
+      "funding_coverage_pct_since_first": 99.99,
+      "avg_hl_funding_ann_pct": 8.87,
+      "vs_config_flat_1bp8h_ann_pct": 10.95,
+      "frac_hours_pos_funding": 0.7638,
+      "frac_hours_neg_funding": 0.2362
+    },
+    "SOL": {
+      "n_1d_bars": 1456,
+      "n_8h_bars": 4368,
+      "first_1d": "2023-01-01",
+      "last_1d": "2026-12-26",
+      "pre_2023_05_12_1d_vol_sum": 16877552.91,
+      "n_funding_1h": 31230,
+      "first_funding_utc": "2023-05-12 00:00",
+      "last_funding_utc": "2026-12-26 23:00",
+      "funding_coverage_pct_since_first": 98.27,
+      "avg_hl_funding_ann_pct": 11.83,
+      "vs_config_flat_1bp8h_ann_pct": 10.95,
+      "frac_hours_pos_funding": 0.7588,
+      "frac_hours_neg_funding": 0.2412
+    }
+  },
+  "F01_DONCHIAN_1D_frozen": {
+    "majors_5_hl_taker_1x": {
+      "n_days": 1286,
+      "n_trades": 161,
+      "n_trades_skipped_prefund": 0,
+      "ann_net_ret": 0.10093,
+      "ann_vol": 0.0868,
+      "sr_net": 1.1629,
+      "sr_alpha_btc": 1.1613,
+      "beta_btc": 0.0006,
+      "sr_alpha_ew": 1.1368,
+      "beta_ew": 0.0067,
+      "max_dd": 0.0658,
+      "mean_r": 0.4418,
+      "total_r": 71.12,
+      "long_trades": 100,
+      "long_mean_r": 0.5392,
+      "long_total_r": 53.92,
+      "short_trades": 61,
+      "short_mean_r": 0.2821,
+      "short_total_r": 17.21,
+      "ann_decomp_port_pct": {
+        "gross_price_pnl_pct": 11.925,
+        "fee_drag_pct": 0.335,
+        "net_funding_cost_pct": 1.497,
+        "long_funding_paid_pct": 1.457,
+        "short_funding_received_pct": -0.04,
+        "parity_diff_daily_vs_trades": 0.0
+      },
+      "funding_note": "Note: engine.py embeds entry/exit slippage inside gross_ret; fee_drag_pct shows explicit fee only. w_not matches engine.py tr.notional_weight exactly (0.5% risk per trade)."
+    },
+    "majors_5_hl_taker_2x": {
+      "n_days": 1286,
+      "n_trades": 161,
+      "n_trades_skipped_prefund": 0,
+      "ann_net_ret": 0.08954,
+      "ann_vol": 0.0867,
+      "sr_net": 1.0327,
+      "sr_alpha_btc": 1.0319,
+      "beta_btc": 0.0003,
+      "sr_alpha_ew": 1.0077,
+      "beta_ew": 0.0063,
+      "max_dd": 0.0766,
+      "mean_r": 0.3919,
+      "total_r": 63.09,
+      "long_trades": 100,
+      "long_mean_r": 0.4789,
+      "long_total_r": 47.89,
+      "short_trades": 61,
+      "short_mean_r": 0.2493,
+      "short_total_r": 15.21,
+      "ann_decomp_port_pct": {
+        "gross_price_pnl_pct": 11.108,
+        "fee_drag_pct": 0.669,
+        "net_funding_cost_pct": 1.484,
+        "long_funding_paid_pct": 1.445,
+        "short_funding_received_pct": -0.04,
+        "parity_diff_daily_vs_trades": 0.0
+      },
+      "funding_note": "Note: engine.py embeds entry/exit slippage inside gross_ret; fee_drag_pct shows explicit fee only. w_not matches engine.py tr.notional_weight exactly (0.5% risk per trade)."
+    },
+    "majors_5_hl_maker_sens": {
+      "n_days": 1286,
+      "n_trades": 161,
+      "n_trades_skipped_prefund": 0,
+      "ann_net_ret": 0.10574,
+      "ann_vol": 0.08679,
+      "sr_net": 1.2184,
+      "sr_alpha_btc": 1.2167,
+      "beta_btc": 0.0006,
+      "sr_alpha_ew": 1.1921,
+      "beta_ew": 0.0067,
+      "max_dd": 0.0637,
+      "mean_r": 0.4628,
+      "total_r": 74.51,
+      "long_trades": 100,
+      "long_mean_r": 0.5618,
+      "long_total_r": 56.18,
+      "short_trades": 61,
+      "short_mean_r": 0.3005,
+      "short_total_r": 18.33,
+      "ann_decomp_port_pct": {
+        "gross_price_pnl_pct": 12.183,
+        "fee_drag_pct": 0.112,
+        "net_funding_cost_pct": 1.497,
+        "long_funding_paid_pct": 1.457,
+        "short_funding_received_pct": -0.04,
+        "parity_diff_daily_vs_trades": 0.0
+      },
+      "funding_note": "Note: engine.py embeds entry/exit slippage inside gross_ret; fee_drag_pct shows explicit fee only. w_not matches engine.py tr.notional_weight exactly (0.5% risk per trade)."
+    },
+    "majors_5_round1_2_flat_1bp8h": {
+      "n_days": 1286,
+      "n_trades": 161,
+      "n_trades_skipped_prefund": 0,
+      "ann_net_ret": 0.10947,
+      "ann_vol": 0.08732,
+      "sr_net": 1.2537,
+      "sr_alpha_btc": 1.2507,
+      "beta_btc": 0.001,
+      "sr_alpha_ew": 1.2256,
+      "beta_ew": 0.0072,
+      "max_dd": 0.0648,
+      "mean_r": 0.4791,
+      "total_r": 77.14,
+      "long_trades": 100,
+      "long_mean_r": 0.5974,
+      "long_total_r": 59.74,
+      "short_trades": 61,
+      "short_mean_r": 0.2853,
+      "short_total_r": 17.4,
+      "ann_decomp_port_pct": {
+        "gross_price_pnl_pct": 11.925,
+        "fee_drag_pct": 0.372,
+        "net_funding_cost_pct": 0.606,
+        "long_funding_paid_pct": 0.606,
+        "short_funding_received_pct": 0.0,
+        "parity_diff_daily_vs_trades": 0.0
+      },
+      "funding_note": "Note: engine.py embeds entry/exit slippage inside gross_ret; fee_drag_pct shows explicit fee only. w_not matches engine.py tr.notional_weight exactly (0.5% risk per trade)."
+    },
+    "btc_eth_hl_taker_1x": {
+      "n_days": 1323,
+      "n_trades": 70,
+      "n_trades_skipped_prefund": 0,
+      "ann_net_ret": 0.02805,
+      "ann_vol": 0.04171,
+      "sr_net": 0.6726,
+      "sr_alpha_btc": 0.6853,
+      "beta_btc": -0.0022,
+      "sr_alpha_ew": 0.6821,
+      "beta_ew": -0.0022,
+      "max_dd": 0.0459,
+      "mean_r": 0.2905,
+      "total_r": 20.34,
+      "long_trades": 40,
+      "long_mean_r": 0.3632,
+      "long_total_r": 14.53,
+      "short_trades": 30,
+      "short_mean_r": 0.1936,
+      "short_total_r": 5.81,
+      "ann_decomp_port_pct": {
+        "gross_price_pnl_pct": 3.664,
+        "fee_drag_pct": 0.157,
+        "net_funding_cost_pct": 0.702,
+        "long_funding_paid_pct": 0.741,
+        "short_funding_received_pct": 0.038,
+        "parity_diff_daily_vs_trades": 0.0
+      },
+      "funding_note": "Note: engine.py embeds entry/exit slippage inside gross_ret; fee_drag_pct shows explicit fee only. w_not matches engine.py tr.notional_weight exactly (0.5% risk per trade)."
+    },
+    "btc_eth_hl_taker_2x": {
+      "n_days": 1323,
+      "n_trades": 70,
+      "n_trades_skipped_prefund": 0,
+      "ann_net_ret": 0.02357,
+      "ann_vol": 0.04179,
+      "sr_net": 0.5639,
+      "sr_alpha_btc": 0.5769,
+      "beta_btc": -0.0023,
+      "sr_alpha_ew": 0.5738,
+      "beta_ew": -0.0022,
+      "max_dd": 0.0478,
+      "mean_r": 0.244,
+      "total_r": 17.08,
+      "long_trades": 40,
+      "long_mean_r": 0.3087,
+      "long_total_r": 12.35,
+      "short_trades": 30,
+      "short_mean_r": 0.1579,
+      "short_total_r": 4.74,
+      "ann_decomp_port_pct": {
+        "gross_price_pnl_pct": 3.364,
+        "fee_drag_pct": 0.314,
+        "net_funding_cost_pct": 0.694,
+        "long_funding_paid_pct": 0.732,
+        "short_funding_received_pct": 0.038,
+        "parity_diff_daily_vs_trades": 0.0
+      },
+      "funding_note": "Note: engine.py embeds entry/exit slippage inside gross_ret; fee_drag_pct shows explicit fee only. w_not matches engine.py tr.notional_weight exactly (0.5% risk per trade)."
+    }
+  },
+  "BL_WMA233_8H_frozen": {
+    "majors_5_hl_taker_1x_cap2": {
+      "n_days": 1287,
+      "n_trades": 202,
+      "mean_r": 0.1575,
+      "total_r": 31.82,
+      "wr_pct": 46.0,
+      "pf": 1.279,
+      "long_trades": 92,
+      "long_total_r": 10.88,
+      "short_trades": 110,
+      "short_total_r": 20.94,
+      "ann_net_ret": 0.09023,
+      "ann_vol": 0.10626,
+      "sr_net": 0.8492,
+      "max_dd": 0.114,
+      "decomp_total_r": {
+        "total_fee_slip_r": 9.06,
+        "long_funding_paid_r": 2.35,
+        "short_funding_received_r": 2.15,
+        "net_funding_cost_r": 0.21
+      },
+      "ann_decomp_port_pct": {
+        "net_ret_pct": 9.023,
+        "fee_drag_pct": 2.57,
+        "net_funding_cost_pct": 0.059
+      }
+    },
+    "majors_5_hl_taker_1x_uncapped5": {
+      "n_days": 1287,
+      "n_trades": 225,
+      "mean_r": 0.2391,
+      "total_r": 53.79,
+      "wr_pct": 49.3,
+      "pf": 1.452,
+      "long_trades": 108,
+      "long_total_r": 22.66,
+      "short_trades": 117,
+      "short_total_r": 31.13,
+      "ann_net_ret": 0.15255,
+      "ann_vol": 0.1381,
+      "sr_net": 1.1046,
+      "max_dd": 0.1135,
+      "decomp_total_r": {
+        "total_fee_slip_r": 9.97,
+        "long_funding_paid_r": 2.97,
+        "short_funding_received_r": 2.53,
+        "net_funding_cost_r": 0.45
+      },
+      "ann_decomp_port_pct": {
+        "net_ret_pct": 15.255,
+        "fee_drag_pct": 2.828,
+        "net_funding_cost_pct": 0.127
+      }
+    },
+    "majors_5_hl_taker_2x_cap2": {
+      "n_days": 1287,
+      "n_trades": 202,
+      "mean_r": 0.1126,
+      "total_r": 22.75,
+      "wr_pct": 46.0,
+      "pf": 1.191,
+      "long_trades": 92,
+      "long_total_r": 6.51,
+      "short_trades": 110,
+      "short_total_r": 16.25,
+      "ann_net_ret": 0.06453,
+      "ann_vol": 0.10695,
+      "sr_net": 0.6034,
+      "max_dd": 0.1224,
+      "decomp_total_r": {
+        "total_fee_slip_r": 18.12,
+        "long_funding_paid_r": 2.35,
+        "short_funding_received_r": 2.15,
+        "net_funding_cost_r": 0.21
+      },
+      "ann_decomp_port_pct": {
+        "net_ret_pct": 6.453,
+        "fee_drag_pct": 5.14,
+        "net_funding_cost_pct": 0.059
+      }
+    },
+    "majors_5_hl_maker_sens_cap2": {
+      "n_days": 1287,
+      "n_trades": 202,
+      "mean_r": 0.1834,
+      "total_r": 37.05,
+      "wr_pct": 46.0,
+      "pf": 1.334,
+      "long_trades": 92,
+      "long_total_r": 13.41,
+      "short_trades": 110,
+      "short_total_r": 23.64,
+      "ann_net_ret": 0.10508,
+      "ann_vol": 0.10594,
+      "sr_net": 0.9918,
+      "max_dd": 0.1103,
+      "decomp_total_r": {
+        "total_fee_slip_r": 3.83,
+        "long_funding_paid_r": 2.35,
+        "short_funding_received_r": 2.15,
+        "net_funding_cost_r": 0.21
+      },
+      "ann_decomp_port_pct": {
+        "net_ret_pct": 10.508,
+        "fee_drag_pct": 1.085,
+        "net_funding_cost_pct": 0.059
+      }
+    },
+    "btc_eth_hl_taker_1x": {
+      "n_days": 1324,
+      "n_trades": 89,
+      "mean_r": 0.312,
+      "total_r": 27.77,
+      "wr_pct": 53.9,
+      "pf": 1.64,
+      "long_trades": 45,
+      "long_total_r": 14.53,
+      "short_trades": 44,
+      "short_total_r": 13.24,
+      "ann_net_ret": 0.07655,
+      "ann_vol": 0.07525,
+      "sr_net": 1.0173,
+      "max_dd": 0.0665,
+      "decomp_total_r": {
+        "total_fee_slip_r": 4.57,
+        "long_funding_paid_r": 2.27,
+        "short_funding_received_r": 1.66,
+        "net_funding_cost_r": 0.61
+      },
+      "ann_decomp_port_pct": {
+        "net_ret_pct": 7.655,
+        "fee_drag_pct": 1.261,
+        "net_funding_cost_pct": 0.169
+      }
+    },
+    "btc_eth_hl_taker_2x": {
+      "n_days": 1324,
+      "n_trades": 89,
+      "mean_r": 0.2606,
+      "total_r": 23.2,
+      "wr_pct": 53.9,
+      "pf": 1.508,
+      "long_trades": 45,
+      "long_total_r": 12.22,
+      "short_trades": 44,
+      "short_total_r": 10.98,
+      "ann_net_ret": 0.06395,
+      "ann_vol": 0.07599,
+      "sr_net": 0.8415,
+      "max_dd": 0.0715,
+      "decomp_total_r": {
+        "total_fee_slip_r": 9.15,
+        "long_funding_paid_r": 2.27,
+        "short_funding_received_r": 1.66,
+        "net_funding_cost_r": 0.61
+      },
+      "ann_decomp_port_pct": {
+        "net_ret_pct": 6.395,
+        "fee_drag_pct": 2.522,
+        "net_funding_cost_pct": 0.169
+      }
+    }
+  },
+  "correlation_F01_vs_WMA233": {
+    "majors_5": {
+      "n_common_days": 1286,
+      "daily_return_corr": 0.0857,
+      "opus_gt_0_7_same_budget_flag": false,
+      "sr_f01": 1.1629,
+      "sr_wma233": 0.8495,
+      "sr_equal_risk_combo": 1.3657
+    },
+    "btc_eth": {
+      "n_common_days": 1323,
+      "daily_return_corr": 0.0529,
+      "opus_gt_0_7_same_budget_flag": false,
+      "sr_f01": 0.6726,
+      "sr_wma233": 1.0177,
+      "sr_equal_risk_combo": 1.1648
+    }
+  },
+  "supplemental_opus_stage0_diagnostics": {
+    "btc_hl_funding_8h_to_1h_transition_utc": "2023-06-08 00:00:00Z (last 8h interval; hourly thereafter)",
+    "btc_hl_hourly_regime_mean_funding_ann_pct_since_2023_06_19": 13.976,
+    "btc_hl_funding_coverage_since_2023_06_19": "30885/30888 (99.9903%)",
+    "f01_vs_wma233_lead_lag_daily_rho_majors": {
+      "-3": -0.0063,
+      "-2": 0.0125,
+      "-1": -0.0073,
+      "0": 0.0857,
+      "+1": 0.071,
+      "+2": -0.0276,
+      "+3": 0.0066
+    },
+    "f01_vs_wma233_weekly_rho_majors": 0.105,
+    "f01_vs_wma233_monthly_rho_majors": -0.119,
+    "wma233_trade_vs_daily_sum_diff": 3.901e-05,
+    "caveat_per_opus_audit": "Combo-SR is NOT citable as an allocation proof; F01 concentrates ~71% of R in BNB/XRP/SOL while WMA233 relies heavily on BTC/ETH. WMA233 uncapped5 is tabu; live cap=2 applies."
+  }
+}
