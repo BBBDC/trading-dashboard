@@ -465,6 +465,112 @@ class TestRSIDivergenceEngineV2(unittest.TestCase):
             self.assertEqual(tfs, {"1h", "4h", "8h", "1D", "3D", "1W"})
             self.assertTrue(Path(res["md_path"]).exists())
 
+    def test_v21_n1_n2_empty_state_outbox_ttl_snapshot_tv_ref_and_cli(self) -> None:
+        t0 = int(datetime(2026, 12, 27, 10, 5, tzinfo=timezone.utc).timestamp())
+
+        # N1: Pushfaehiges REG_BULL (Score 58) darf nicht von nicht-pushfaehigem HID_BULL (Score 60) verdraengt werden
+        e_non_push = _sample_ev(
+            "yahoo:NVDA", "NASDAQ:NVDA", "NVIDIA", "4h", "HID_BULL", 1798000000, 1798100000,
+            ticker="NVDA", underlying_group="GRP_NVDA", strength="STANDARD", score=60,
+        )
+        e_non_push["is_fresh_for_alert"] = False
+        e_push = _sample_ev(
+            "yahoo:NVDA", "NASDAQ:NVDA", "NVIDIA", "4h", "REG_BULL", 1798000000, 1798100000,
+            ticker="NVDA", underlying_group="GRP_NVDA", strength="STANDARD", score=58,
+        )
+        e_push["is_fresh_for_alert"] = True
+        dedup_n1 = rds._dedup_underlying_groups([e_non_push, e_push])
+        self.assertEqual(len(dedup_n1), 1)
+        self.assertEqual(dedup_n1[0]["type"], "REG_BULL")
+        self.assertTrue(dedup_n1[0]["is_fresh_for_alert"])
+
+        # N2 + P0-6 ({}) + Outbox TTL/attempts
+        with tempfile.TemporaryDirectory() as td:
+            st_p = Path(td) / "state.json"
+            pr_p = Path(td) / "prefs.json"
+
+            # P0-6: Leeres {} als corrupt behandeln -> Backup + Auto-Seed, 0 Flut
+            st_p.write_text("{}", encoding="utf-8")
+            sent: List[tuple] = []
+            ev_de = _sample_ev("yahoo:NVD.DE", "XETR:NVD", "NVIDIA DE", "4h", "REG_BULL", 1798000000, 1798100000, ticker="NVD.DE", underlying_group="GRP_NVDA")
+            ev_us = _sample_ev("yahoo:NVDA", "NASDAQ:NVDA", "NVIDIA", "4h", "REG_BULL", 1798000000, 1798103600, ticker="NVDA", underlying_group="GRP_NVDA")
+            r_empty_obj = rds.dispatch_divergence_telegram_alerts(
+                {"divergences": [ev_de]}, now_ts=t0, state_path=st_p, prefs_path=pr_p,
+                recipients=["111"], send_fn=lambda c, t: (sent.append((c, t)), True)[1],
+            )
+            self.assertTrue(r_empty_obj["seed_only"])
+            self.assertEqual(r_empty_obj["auto_seeded_reason"], "corrupt")
+            self.assertEqual(len(sent), 1)
+            self.assertIn("defekt", sent[0][1])
+
+            # N2: Cross-Run NVD.DE -> NVDA (gleiche Gruppe/TF/Richtung, P2 innerhalb 1.5*TF) -> nur 1 Push!
+            _empty_v2_state(st_p)
+            sent.clear()
+            r_de = rds.dispatch_divergence_telegram_alerts(
+                {"divergences": [ev_de]}, now_ts=t0, state_path=st_p, prefs_path=pr_p,
+                recipients=["111"], send_fn=lambda c, t: (sent.append((c, t)), True)[1],
+            )
+            self.assertEqual(r_de["sent_single"], 1)
+            r_us = rds.dispatch_divergence_telegram_alerts(
+                {"divergences": [ev_us]}, now_ts=t0 + 1800, state_path=st_p, prefs_path=pr_p,
+                recipients=["111"], send_fn=lambda c, t: (sent.append((c, t)), True)[1],
+            )
+            self.assertEqual(r_us["sent_single"], 0)
+            self.assertEqual(r_us["skipped_cross_run_group"], 1)
+
+            # Outbox 5-Versuche-Limit & 24h-Ablauf
+            st_p.write_text(json.dumps({
+                "schema_version": "rsi_div_alert_state_v2",
+                "seen_events": {},
+                "seen_groups": {},
+                "pending_outbox": {
+                    "old_key::111": {"chat_id": "111", "kind": "SINGLE", "text": "alt", "created_ts": t0 - 90000, "attempts": 0},
+                    "perm_key::111": {"chat_id": "111", "kind": "SINGLE", "text": "dauerfehler", "created_ts": t0, "attempts": 4},
+                },
+                "pending_1h_buffer": [],
+                "last_1h_bundle_hour": "2026-12-27T10",
+            }), encoding="utf-8")
+            seen_calls: List[str] = []
+            r_exp = rds.dispatch_divergence_telegram_alerts(
+                {"divergences": []}, now_ts=t0, state_path=st_p, prefs_path=pr_p,
+                recipients=["111"], send_fn=lambda c, t: (seen_calls.append(t), False)[1],
+            )
+            self.assertEqual(seen_calls, ["dauerfehler"])  # alt vor Versand bereinigt!
+            self.assertEqual(r_exp["expired_outbox_dropped"], 1)
+            self.assertEqual(r_exp["pending_outbox_remaining"], 0)
+
+            # <= 1800 Closing-Snapshot Filter (genau 1800s Abstand nach letzter 1h-Bar, Volumen > 0)
+            reg_start = int(datetime(2026, 12, 1, 14, 30, tzinfo=timezone.utc).timestamp())
+            reg_end = int(datetime(2026, 12, 1, 21, 0, tzinfo=timezone.utc).timestamp())
+            payload_1800 = {
+                "chart": {"result": [{
+                    "meta": {
+                        "exchangeTimezoneName": "America/New_York",
+                        "currentTradingPeriod": {"regular": {"start": reg_start, "end": reg_end + 600}},
+                    },
+                    "timestamp": [reg_start, reg_start + 1800],  # exakt 1800s!
+                    "indicators": {"quote": [{
+                        "open": [100.0, 101.0], "high": [101.0, 102.0], "low": [99.0, 100.0],
+                        "close": [100.5, 101.5], "volume": [1000, 900],
+                    }]},
+                }]}
+            }
+            with patch.object(rde, "_http_get_json", return_value=(payload_1800, 200)):
+                b1h, _, _, _ = rde.fetch_yahoo_closed_raw("NVDA", "1h", now_ts=reg_end + 7200, cache_dir=Path(td), refresh=True)
+            self.assertEqual(len(b1h), 1)
+
+        # resolve_tv_reference_symbol
+        self.assertEqual(rde.resolve_tv_reference_symbol("binance", "BCHUSDT", "COINBASE:BCHUSD"), "BINANCE:BCHUSDT")
+        self.assertEqual(rde.resolve_tv_reference_symbol("yahoo", "7DZ.DE", "TRADEGATE:7DZ"), "XETR:7DZ")
+        self.assertEqual(rde.resolve_tv_reference_symbol("yahoo", "BZ=F", "RUS:BR1!"), "NYMEX:BZ1!")
+        self.assertEqual(rde.resolve_tv_reference_symbol("yahoo", "NVDA", "NASDAQ:NVDA"), "NASDAQ:NVDA")
+
+        # Mutually exclusive CLI flags & --no-refresh + --send-alerts
+        with self.assertRaises(SystemExit):
+            rds.main(["--send-alerts", "--seed-alerts"])
+        with self.assertRaises(SystemExit):
+            rds.main(["--no-refresh", "--send-alerts"])
+
     def test_strategy_evo_lab_freeze_untouched(self) -> None:
         frozen_p = Path("/home/admin/trading/strategy_evo_lab/shadow_paper_runtime/pre_registration_frozen.json")
         frozen = json.loads(frozen_p.read_text(encoding="utf-8"))

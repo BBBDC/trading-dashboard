@@ -605,8 +605,8 @@ def fetch_yahoo_closed_raw(
             if y_interval == "1h" and not is_24h and len(bars) >= 2:
                 cleaned_1h: List[Dict[str, Any]] = []
                 for b in bars:
-                    if cleaned_1h and (b["t"] - cleaned_1h[-1]["t"]) < 1800:
-                        # Snapshot-Duplikat ignorieren/verschmelzen nur falls gleiches Volumenfenster
+                    if cleaned_1h and (b["t"] - cleaned_1h[-1]["t"]) <= 1800:
+                        # Snapshot-Duplikat (inkl. exakter 30m US-Closing-Snapshot) ignorieren
                         continue
                     cleaned_1h.append(dict(b))
                 bars = cleaned_1h
@@ -923,6 +923,39 @@ def _check_line_of_sight(
     return True
 
 
+_TV_REF_EXACT_MAP = {
+    "BZ=F": "NYMEX:BZ1!",
+    "CL=F": "NYMEX:CL1!",
+    "GC=F": "COMEX:GC1!",
+    "SI=F": "COMEX:SI1!",
+    "ALI=F": "COMEX:ALI1!",
+    "HG=F": "COMEX:HG1!",
+    "NG=F": "NYMEX:NG1!",
+    "ES=F": "CME_MINI:ES1!",
+    "NQ=F": "CME_MINI:NQ1!",
+    "^GSPC": "SP:SPX",
+    "^NDX": "NASDAQ:NDX",
+    "^DJI": "DJ:DJI",
+    "^GDAXI": "XETR:DAX",
+}
+
+
+def resolve_tv_reference_symbol(effective_provider: str, effective_ticker: str, primary_symbol: str) -> str:
+    """Bildet den tatsaechlich berechneten Feed auf das passendste TradingView-Referenzsymbol ab."""
+    prov = (effective_provider or "").strip().lower()
+    tk = (effective_ticker or "").strip().upper()
+    if prov == "binance" and tk:
+        return f"BINANCE:{tk}"
+    if prov == "yahoo" and tk:
+        if tk in _TV_REF_EXACT_MAP:
+            return _TV_REF_EXACT_MAP[tk]
+        if tk.endswith(".DE") and len(tk) > 3:
+            return f"XETR:{tk[:-3]}"
+        if tk.endswith("=X") and len(tk) > 2:
+            return f"FX:{tk[:-2]}"
+    return primary_symbol
+
+
 def _check_post_p2_integrity(
     values: Sequence[float],
     rsi_vals: Sequence[Optional[float]],
@@ -934,11 +967,12 @@ def _check_post_p2_integrity(
     r2: float,
     px1: float,
     px2: float,
+    rsi_tol: float = 0.5,
 ) -> bool:
     """P1-6: Prüft, ob die Divergenz zwischen P2 und Bestätigung nicht bereits wieder kollabiert ist.
     - Regular: RSI darf nicht wieder unter/über r1 zurückfallen (Verlust des Divergenz-Vorteils).
-    - Hidden: RSI darf nicht weiter unter/über r2 durchsacken (Momentum-Bruch); ein starkes
-      Abprallen von P2 über/unter r1 hinaus ist dagegen erwünschte Trendfolge-Bestätigung!
+    - Hidden: RSI darf nicht weiter unter/über r2 (mit `rsi_tol`) durchsacken (Momentum-Bruch);
+      ein starkes Abprallen von P2 über/unter r1 hinaus ist dagegen erwünschte Trendfolge-Bestätigung!
     """
     for k in range(p2 + 1, confirm_idx + 1):
         rk = rsi_vals[k]
@@ -949,9 +983,9 @@ def _check_post_p2_integrity(
             return False
         if div_type == "REG_BEAR" and (float(rk) > r1 or pk > px2):
             return False
-        if div_type == "HID_BULL" and (float(rk) < r2 or pk < px1):
+        if div_type == "HID_BULL" and (float(rk) < r2 - rsi_tol or pk < px1):
             return False
-        if div_type == "HID_BEAR" and (float(rk) > r2 or pk > px1):
+        if div_type == "HID_BEAR" and (float(rk) > r2 + rsi_tol or pk > px1):
             return False
     return True
 
@@ -962,12 +996,12 @@ def _local_rsi_extremum_ok(
     is_bull: bool,
     tol: float,
 ) -> bool:
-    """P1-1: Verwift falsche Docht-Pivots, deren RSI > 5 Punkte vom lokalen RSI-Extrem abweicht."""
+    """P1-1: Verwift falsche Docht-Pivots, deren RSI > 5 Punkte vom lokalen RSI-Extrem (p-2..p+2) abweicht."""
     rp = rsi_vals[p]
     if rp is None:
         return False
     lo_i = max(0, p - 2)
-    hi_i = min(len(rsi_vals), p + 2)
+    hi_i = min(len(rsi_vals), p + 3)
     neigh = [float(rsi_vals[k]) for k in range(lo_i, hi_i) if rsi_vals[k] is not None]
     if not neigh:
         return False
@@ -1100,7 +1134,7 @@ def detect_rsi_divergences(
                     continue
                 if not _check_line_of_sight(prices, rsi_vals, atr_vals, p1, p2, is_bull, div_type, cfg):
                     continue
-                if not _check_post_p2_integrity(prices, rsi_vals, p2, confirm_idx, is_bull, div_type, r1, r2, px1, px2):
+                if not _check_post_p2_integrity(prices, rsi_vals, p2, confirm_idx, is_bull, div_type, r1, r2, px1, px2, rsi_tol=cfg.rsi_los_tol):
                     continue
 
                 strength, score, trend_aligned = _grade_divergence(

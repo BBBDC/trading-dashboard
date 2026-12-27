@@ -17,6 +17,7 @@ rsi_divergence_scanner.py (v2.0 — alle Opus P0/P1-Audit-Befunde eingearbeitet)
 from __future__ import annotations
 
 import argparse
+import hashlib
 import html
 import json
 import shutil
@@ -47,6 +48,7 @@ from rsi_divergence_engine import (
     detect_rsi_divergences,
     load_clean_bars_for_feed,
     render_divergence_svg,
+    resolve_tv_reference_symbol,
     write_text_atomic,
 )
 
@@ -153,6 +155,7 @@ def _scan_one_feed(
                 "event_id": _make_event_id(feed["feed_key"], tf, d),
                 "feed_key": feed["feed_key"],
                 "effective_feed": f"{eff_provider}:{eff_ticker}",
+                "tv_reference_symbol": resolve_tv_reference_symbol(eff_provider, eff_ticker, feed["primary_symbol"]),
                 "underlying_group": feed.get("underlying_group", feed["feed_key"]),
                 "provider": eff_provider,
                 "feed_ticker": eff_ticker,
@@ -179,10 +182,11 @@ def _scan_one_feed(
 def _dedup_underlying_groups(events: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
     """P1-9: Dedupliziert Alerts derselben `underlying_group`, TF und Richtung (P2 innerhalb 1 Bar)."""
     kept: List[Dict[str, Any]] = []
-    # Bevorzuge höheren Score & primäre US/Binance-Listings
+    # N1: Pushfaehige Signale strikt vor nicht-pushfaehigen priorisieren!
     ranked = sorted(
         events,
         key=lambda e: (
+            0 if e.get("is_fresh_for_alert") else 1,
             0 if e["strength"] == "STARK" else 1,
             -e["score"],
             0 if e["symbol"].startswith(("NASDAQ:", "NYSE:", "AMEX:", "COINBASE:", "BINANCE:")) else 1,
@@ -528,7 +532,7 @@ def _format_single_alert(ev: Dict[str, Any]) -> str:
     icon = "🟢" if ev["type"] == "REG_BULL" else ("🔵" if ev["type"] == "HID_BULL" else ("🔴" if ev["type"] == "REG_BEAR" else "🟠"))
     st_badge = "⭐ STARK" if ev["strength"] == "STARK" else "Standard"
     eff_feed = ev.get("effective_feed") or f"{ev.get('provider')}:{ev.get('feed_ticker')}"
-    tv_url = _tv_link(ev["symbol"])
+    tv_url = _tv_link(ev.get("tv_reference_symbol") or ev["symbol"])
     return "\n".join([
         f"{icon} <b>RSI-Divergenz · {html.escape(ev['display_name'])} ({html.escape(ev['tf'])})</b>",
         f"Typ: <b>{html.escape(ev['label_de'])}</b>",
@@ -655,7 +659,8 @@ def dispatch_divergence_telegram_alerts(
         if not state_missing:
             try:
                 raw = json.loads(state_path.read_text(encoding="utf-8"))
-                if isinstance(raw, dict):
+                # P0-6 Restluecke: Leeres oder strukturfremdes {} als corrupt behandeln!
+                if isinstance(raw, dict) and ("seen_events" in raw or "seen_event_ids" in raw):
                     state = raw
                 else:
                     state_corrupt = True
@@ -670,25 +675,66 @@ def dispatch_divergence_telegram_alerts(
             seen_map = {str(x): eff_now for x in (state.get("seen_event_ids") or [])}
         seen_map = _prune_seen_map(seen_map, eff_now)
 
-        outbox: Dict[str, Dict[str, Any]] = dict(state.get("pending_outbox") or {})
+        # N2: Persistentes Cross-Run-Gruppen-Gedächtnis (group|tf|direction -> [p2_ts])
+        seen_cutoff = eff_now - SEEN_MAX_AGE_SEC
+        seen_groups: Dict[str, List[int]] = {}
+        raw_groups = state.get("seen_groups")
+        if isinstance(raw_groups, dict):
+            for gk, ts_list in raw_groups.items():
+                if isinstance(ts_list, list):
+                    valid_ts = [int(t) for t in ts_list if int(t) >= seen_cutoff]
+                    if valid_ts:
+                        seen_groups[str(gk)] = valid_ts
+
+        def _group_key(ev: Dict[str, Any]) -> str:
+            ug = str(ev.get("underlying_group") or ev.get("feed_key") or ev.get("symbol"))
+            return f"{ug}|{ev['tf']}|{ev['direction']}"
+
+        def _group_already_pushed(ev: Dict[str, Any]) -> bool:
+            gk = _group_key(ev)
+            tol_sec = int(TF_SECONDS.get(str(ev["tf"]), 86400) * 1.5)
+            p2 = int(ev["p2_ts"])
+            return any(abs(p2 - ts) <= tol_sec for ts in seen_groups.get(gk, ()))
+
+        def _record_group(ev: Dict[str, Any]) -> None:
+            gk = _group_key(ev)
+            p2 = int(ev["p2_ts"])
+            lst = seen_groups.setdefault(gk, [])
+            if p2 not in lst:
+                lst.append(p2)
+
+        # Outbox laden und abgelaufene / dauerhaft fehlgeschlagene Eintraege bereinigen (P2)
+        outbox: Dict[str, Dict[str, Any]] = {}
+        for ok_k, ok_v in dict(state.get("pending_outbox") or {}).items():
+            if not isinstance(ok_v, dict):
+                continue
+            cts = int(ok_v.get("created_ts", eff_now))
+            att = int(ok_v.get("attempts", 0))
+            if (eff_now - cts) > 86400 or att >= 5:
+                continue
+            outbox[str(ok_k)] = dict(ok_v)
+
         pending_1h: List[Dict[str, Any]] = list(state.get("pending_1h_buffer") or [])
         last_1h_hour = str(state.get("last_1h_bundle_hour") or "")
 
         all_divs = list(scan_result.get("divergences") or [])
         sender = send_fn if send_fn is not None else _default_send_to_chat
 
-        # P0-6: Fehlender oder defekter State -> Backup + Auto-Seed (verhindert 57er Alert-Flut!)
+        # P0-6: Fehlender oder defekter State -> Backup + Auto-Seed (verhindert Alert-Flut!)
         if seed_only or ((state_missing or state_corrupt) and not dry_run):
             if state_corrupt and state_path.exists():
                 bkp = state_path.with_name(f"{state_path.name}.corrupt.{eff_now}")
                 shutil.copy2(state_path, bkp)
             for ev in all_divs:
                 seen_map.setdefault(str(ev["event_id"]), eff_now)
+                if ev.get("is_fresh_for_alert", False):
+                    _record_group(ev)
             if not dry_run:
                 atomic_write_json(state_path, {
                     "schema_version": "rsi_div_alert_state_v2",
                     "updated_at_utc": dt_utc.strftime("%Y-%m-%dT%H:%M:%SZ"),
                     "seen_events": seen_map,
+                    "seen_groups": seen_groups,
                     "pending_outbox": {},
                     "pending_1h_buffer": [],
                     "last_1h_bundle_hour": cur_hour_key,
@@ -706,6 +752,7 @@ def dispatch_divergence_telegram_alerts(
 
         new_single: List[Dict[str, Any]] = []
         new_1h: List[Dict[str, Any]] = []
+        skipped_cross_run_group = 0
         for ev in all_divs:
             eid = str(ev["event_id"])
             if eid in seen_map:
@@ -713,6 +760,11 @@ def dispatch_divergence_telegram_alerts(
             seen_map[eid] = eff_now
             if not ev.get("is_fresh_for_alert", False):
                 continue
+            # N2: Verhindert Doppel-Push von z. B. NVD.DE (abends) und NVDA (spaeter)
+            if _group_already_pushed(ev):
+                skipped_cross_run_group += 1
+                continue
+            _record_group(ev)
             if ev["tf"] in SINGLE_ALERT_TIMEFRAMES:
                 new_single.append(ev)
             else:
@@ -732,24 +784,26 @@ def dispatch_divergence_telegram_alerts(
                     overflow = elig[MAX_SINGLE_BEFORE_OVERFLOW_BUNDLE:]
                     for ev in direct:
                         ok = f"{ev['event_id']}::{cid}"
-                        outbox.setdefault(ok, {"chat_id": cid, "kind": "SINGLE", "text": _format_single_alert(ev)})
-                    ov_key = f"OVERFLOW:{cur_hour_key}:{len(overflow)}::{cid}"
-                    outbox.setdefault(ov_key, {"chat_id": cid, "kind": "OVERFLOW_BUNDLE", "text": _format_bundle(overflow, f"Weitere 4h+ RSI-Divergenzen ({cur_hour_de})")})
+                        outbox.setdefault(ok, {"chat_id": cid, "kind": "SINGLE", "text": _format_single_alert(ev), "created_ts": eff_now, "attempts": 0})
+                    ov_hash = hashlib.sha1(",".join(sorted(str(e["event_id"]) for e in overflow)).encode("utf-8")).hexdigest()[:10]
+                    ov_key = f"OVERFLOW:{cur_hour_key}:{ov_hash}::{cid}"
+                    outbox.setdefault(ov_key, {"chat_id": cid, "kind": "OVERFLOW_BUNDLE", "text": _format_bundle(overflow, f"Weitere 4h+ RSI-Divergenzen ({cur_hour_de})"), "created_ts": eff_now, "attempts": 0})
                 else:
                     for ev in elig:
                         ok = f"{ev['event_id']}::{cid}"
-                        outbox.setdefault(ok, {"chat_id": cid, "kind": "SINGLE", "text": _format_single_alert(ev)})
+                        outbox.setdefault(ok, {"chat_id": cid, "kind": "SINGLE", "text": _format_single_alert(ev), "created_ts": eff_now, "attempts": 0})
             if flush_1h and pref["enabled_1h_bundle"]:
                 filtered_1h = [e for e in bundle_batch if (not pref["strong_only"]) or e["strength"] == "STARK"]
                 if filtered_1h:
                     bk = f"BUNDLE1H:{cur_hour_key}::{cid}"
-                    outbox.setdefault(bk, {"chat_id": cid, "kind": "BUNDLE_1H", "text": _format_bundle(filtered_1h, f"Stündliches 1h RSI-Divergenz-Bündel ({cur_hour_de})")})
+                    outbox.setdefault(bk, {"chat_id": cid, "kind": "BUNDLE_1H", "text": _format_bundle(filtered_1h, f"Stündliches 1h RSI-Divergenz-Bündel ({cur_hour_de})"), "created_ts": eff_now, "attempts": 0})
 
         if dry_run:
             return {
                 "dry_run": True,
                 "new_single_count": len(new_single),
                 "new_1h_count": len(new_1h),
+                "skipped_cross_run_group": skipped_cross_run_group,
                 "flushed_1h_bundle": flush_1h,
                 "outbox_prepared": len(outbox),
                 "sent_single": 0,
@@ -757,19 +811,24 @@ def dispatch_divergence_telegram_alerts(
                 "preview_messages": list(outbox.values())[:20],
             }
 
+        def _persist_state(cur_outbox: Dict[str, Dict[str, Any]], ts_utc_str: str) -> None:
+            atomic_write_json(state_path, {
+                "schema_version": "rsi_div_alert_state_v2",
+                "updated_at_utc": ts_utc_str,
+                "seen_events": seen_map,
+                "seen_groups": seen_groups,
+                "pending_outbox": cur_outbox,
+                "pending_1h_buffer": [] if flush_1h else pending_1h[-200:],
+                "last_1h_bundle_hour": cur_hour_key if flush_1h else last_1h_hour,
+            }, indent=2)
+
         # State + Outbox ZUERST atomar sichern (Crash-Sicherheit!)
-        atomic_write_json(state_path, {
-            "schema_version": "rsi_div_alert_state_v2",
-            "updated_at_utc": dt_utc.strftime("%Y-%m-%dT%H:%M:%SZ"),
-            "seen_events": seen_map,
-            "pending_outbox": outbox,
-            "pending_1h_buffer": [] if flush_1h else pending_1h[-200:],
-            "last_1h_bundle_hour": cur_hour_key if flush_1h else last_1h_hour,
-        }, indent=2)
+        _persist_state(outbox, dt_utc.strftime("%Y-%m-%dT%H:%M:%SZ"))
 
         sent_single = 0
         sent_bundles = 0
         failed_outbox = 0
+        expired_outbox = 0
         for ok_key in list(outbox.keys()):
             item = outbox[ok_key]
             ok_sent = bool(sender(str(item["chat_id"]), str(item["text"])))
@@ -779,29 +838,31 @@ def dispatch_divergence_telegram_alerts(
                 else:
                     sent_bundles += 1
                 del outbox[ok_key]
-                # Nach jeder erfolgreichen Zustellung sofort quittieren!
-                atomic_write_json(state_path, {
-                    "schema_version": "rsi_div_alert_state_v2",
-                    "updated_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-                    "seen_events": seen_map,
-                    "pending_outbox": outbox,
-                    "pending_1h_buffer": [] if flush_1h else pending_1h[-200:],
-                    "last_1h_bundle_hour": cur_hour_key if flush_1h else last_1h_hour,
-                }, indent=2)
+                _persist_state(outbox, datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
                 if throttle_sec > 0:
                     time.sleep(throttle_sec)
             else:
                 failed_outbox += 1
+                new_att = int(item.get("attempts", 0)) + 1
+                if new_att >= 5:
+                    del outbox[ok_key]
+                    expired_outbox += 1
+                else:
+                    item["attempts"] = new_att
+                    outbox[ok_key] = item
+                _persist_state(outbox, datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
 
         return {
             "dry_run": False,
             "new_single_count": len(new_single),
             "new_1h_count": len(new_1h),
+            "skipped_cross_run_group": skipped_cross_run_group,
             "flushed_1h_bundle": flush_1h,
             "sent_single": sent_single,
             "sent_1h_bundles": sent_bundles,
             "pending_outbox_remaining": len(outbox),
             "failed_this_run": failed_outbox,
+            "expired_outbox_dropped": expired_outbox,
             "buffered_1h_remaining": 0 if flush_1h else len(pending_1h),
         }
 
@@ -864,14 +925,17 @@ def format_div_telegram_hub(chat_id: str | int, json_path: Path = OUTPUT_JSON_PA
 
 
 def main(argv: Optional[Sequence[str]] = None) -> int:
-    parser = argparse.ArgumentParser(description="Multi-Asset RSI Divergence Scanner v2.0 (1h-1W)")
+    parser = argparse.ArgumentParser(description="Multi-Asset RSI Divergence Scanner v2.1 (1h-1W)")
     parser.add_argument("--no-refresh", action="store_true")
-    parser.add_argument("--send-alerts", action="store_true")
-    parser.add_argument("--seed-alerts", action="store_true")
+    mode_grp = parser.add_mutually_exclusive_group()
+    mode_grp.add_argument("--send-alerts", action="store_true")
+    mode_grp.add_argument("--seed-alerts", action="store_true")
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--verify-report", action="store_true")
     parser.add_argument("--sync-r2", action="store_true")
     args = parser.parse_args(argv)
+    if args.no_refresh and args.send_alerts:
+        parser.error("--no-refresh cannot be combined with --send-alerts")
 
     with file_lock(GLOBAL_SCAN_LOCK):
         scan = scan_all_assets(refresh_cache=not args.no_refresh)

@@ -234,7 +234,7 @@
               ? '<button type="button" data-div-toggle-chart="' + esc(key) + '" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 cursor-pointer transition">' +
                 (isExp ? 'Chart ausblenden' : '📈 Chart') + '</button>'
               : '') +
-            '<a href="' + esc(safeTvUrl(ev.symbol)) + '" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-indigo-600/20 hover:bg-indigo-600/35 text-indigo-200 border border-indigo-500/40 transition">TV ↗</a>' +
+            '<a href="' + esc(safeTvUrl(ev.tv_reference_symbol || ev.symbol)) + '" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-indigo-600/20 hover:bg-indigo-600/35 text-indigo-200 border border-indigo-500/40 transition">TV ↗</a>' +
           '</div>' +
         '</div>' +
         '<div class="grid grid-cols-1 sm:grid-cols-3 gap-2 mt-2.5 text-[11px] font-mono">' +
