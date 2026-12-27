@@ -27,6 +27,7 @@ const ADMIN_READ_JSON_KEYS = new Set([
   "strategy_lab_results.json",
   "custom_strategies_report.json",
   "x_audit_results.json",
+  "evo_lab_status.json",
 ]);
 const TRADER_ALLOWED_DB_KEYS = new Set([
   "timestamp",

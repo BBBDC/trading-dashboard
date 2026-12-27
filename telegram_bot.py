@@ -1200,6 +1200,9 @@ def get_admin_hub_text_and_markup():
                 {"text": "🏥 System-Gesundheit & Diagnose", "callback_data": "admin_health_check"}
             ],
             [
+                {"text": "⚡ Hyperliquid & Shadow-Lab", "callback_data": "admin_evo_lab_status"}
+            ],
+            [
                 {"text": "⚡ Google AI Pro & Quotas", "callback_data": "admin_quota_details"},
                 {"text": "🏛️ Modell-Portfolio", "callback_data": "admin_model_portfolio"}
             ],
@@ -2321,6 +2324,15 @@ def handle_update(api, update):
             api.send_message(chat_id, htext, reply_markup=hkb)
             return
 
+        if text.startswith("/evo") or text.startswith("/hl") or text.startswith("/shadow"):
+            if role != "admin":
+                api.send_message(chat_id, "⚠️ Diese Funktion ist dem Master-Admin vorbehalten.", reply_markup=get_main_menu_keyboard(role))
+                return
+            from evo_lab_monitor import format_evo_lab_telegram_report
+            etext, ekb = format_evo_lab_telegram_report()
+            api.send_message(chat_id, etext, reply_markup=ekb)
+            return
+
         # Prüfen ob der Nutzer sich in einem Wizard befindet
         session = USER_SESSIONS.get(chat_id)
         if session:
@@ -2528,6 +2540,15 @@ def process_callback(api, chat_id, message_id, user_id, username, role, data):
         from system_health import get_health_telegram_report
         htext, hkb = get_health_telegram_report()
         api.edit_message_text(chat_id, message_id, htext, reply_markup=hkb)
+        return
+
+    if data == "admin_evo_lab_status":
+        if role != "admin":
+            api.edit_message_text(chat_id, message_id, "⚠️ Diese Funktion ist dem Master-Admin vorbehalten.", reply_markup=get_main_menu_keyboard(role))
+            return
+        from evo_lab_monitor import format_evo_lab_telegram_report
+        etext, ekb = format_evo_lab_telegram_report()
+        api.edit_message_text(chat_id, message_id, etext, reply_markup=ekb)
         return
 
     if data == "admin_quota_details":

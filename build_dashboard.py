@@ -300,6 +300,36 @@ governance_card_html = generate_governance_html_card(
     audit_data
 )
 
+# Lade Hyperliquid Dry-Run, Shadow-Paper v2.0 & Cronjob Monitor Daten (Admin-only)
+evo_lab_snap = {}
+evo_hl_quick_txt = "0/30 Gate"
+evo_sh_quick_txt = "3 Sleeves"
+evo_nav_badge_txt = "0/30 Gate"
+evo_nav_badge_cls = "bg-cyan-500/20 text-cyan-300 border-cyan-500/30"
+try:
+    from evo_lab_monitor import export_evo_lab_dashboard_json
+    evo_lab_snap = export_evo_lab_dashboard_json()
+    db_data["evo_lab_monitor"] = evo_lab_snap
+    _refreshed_meta_keys.add("evo_lab_monitor")
+    _hl = evo_lab_snap.get("hyperliquid") or {}
+    _gate = _hl.get("gate_30d") or {}
+    _sh = evo_lab_snap.get("shadow_paper") or {}
+    _fr = _sh.get("freeze") or {}
+    _consec = int(_gate.get("consecutive_clean_reconcile_days", 0))
+    _tgt = int(_gate.get("target_days", 30))
+    _hl_state_lbl = "HALT" if (_hl.get("halted") or _hl.get("reconcile_halted")) else "Read-Only OK"
+    evo_hl_quick_txt = f"{_consec}/{_tgt} Tage · {_hl_state_lbl}"
+    _sls = _sh.get("sleeves") or []
+    _any_sh_halt = any(s.get("halted") for s in _sls)
+    evo_sh_quick_txt = f"{len(_sls)} Sleeves · {'HALT' if _any_sh_halt else ('Freeze OK' if _fr.get('freeze_integrity_ok') else 'DRIFT!')}"
+    if evo_lab_snap.get("overall_status") == "CRITICAL":
+        evo_nav_badge_txt = "ALARM"
+        evo_nav_badge_cls = "bg-rose-500/20 text-rose-300 border-rose-500/40"
+    else:
+        evo_nav_badge_txt = f"{_consec}/{_tgt} Gate"
+except Exception as ele:
+    print(f"Warnung beim Laden des Evo-Lab Monitors: {ele}")
+
 # Lade System-Gesundheits- & Infrastruktur-Status (24/7 Monitor)
 try:
     from system_health import check_system_health, generate_health_html_card
@@ -3061,23 +3091,69 @@ html_content = f"""<!DOCTYPE html>
         </button>
       </div>
 
-      <!-- Admin Sub-Category Navigation Bar -->
-      <div class="p-1.5 sm:p-2 rounded-2xl bg-slate-900/80 border border-slate-800 shadow-lg flex items-center justify-between gap-2 overflow-x-auto no-scrollbar">
-        <div class="flex items-center gap-1.5 shrink-0">
+      <!-- Admin Quick-Status Strip (4 klickbare Sprung-Kacheln) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+        <button type="button" onclick="switchAdminCategory('evolab')" class="text-left p-3 rounded-xl bg-slate-900/85 hover:bg-slate-800/80 border border-cyan-500/35 transition cursor-pointer group">
+          <div class="flex items-center justify-between text-[10px] font-mono uppercase text-cyan-300">
+            <span>⚡ Hyperliquid Gate</span>
+            <span class="opacity-70 group-hover:opacity-100">→ öffnen</span>
+          </div>
+          <div id="admin-quick-hl-val" class="text-sm font-bold text-white font-mono mt-1">{evo_hl_quick_txt}</div>
+          <div class="text-[10px] text-slate-400 mt-0.5">Mainnet Read-Only · Kapital gesperrt</div>
+        </button>
+        <button type="button" onclick="switchAdminCategory('evolab')" class="text-left p-3 rounded-xl bg-slate-900/85 hover:bg-slate-800/80 border border-purple-500/35 transition cursor-pointer group">
+          <div class="flex items-center justify-between text-[10px] font-mono uppercase text-purple-300">
+            <span>🧪 Shadow-Paper v2.0</span>
+            <span class="opacity-70 group-hover:opacity-100">→ öffnen</span>
+          </div>
+          <div id="admin-quick-shadow-val" class="text-sm font-bold text-white font-mono mt-1">{evo_sh_quick_txt}</div>
+          <div class="text-[10px] text-slate-400 mt-0.5">Cron 02:20 &amp; 03:25 · Telegram-Alerts</div>
+        </button>
+        <button type="button" onclick="switchAdminCategory('system')" class="text-left p-3 rounded-xl bg-slate-900/85 hover:bg-slate-800/80 border border-emerald-500/30 transition cursor-pointer group">
+          <div class="flex items-center justify-between text-[10px] font-mono uppercase text-emerald-300">
+            <span>🏥 System &amp; Pi</span>
+            <span class="opacity-70 group-hover:opacity-100">→ öffnen</span>
+          </div>
+          <div class="text-sm font-bold text-white font-mono mt-1">{sys_health_status} ({sys_health_score}/100)</div>
+          <div class="text-[10px] text-slate-400 mt-0.5">7 Kern-Checks &amp; Bot-Daemon</div>
+        </button>
+        <button type="button" onclick="switchAdminCategory('quota')" class="text-left p-3 rounded-xl bg-slate-900/85 hover:bg-slate-800/80 border border-sky-500/30 transition cursor-pointer group">
+          <div class="flex items-center justify-between text-[10px] font-mono uppercase text-sky-300">
+            <span>🔑 KI-Routing &amp; Quotas</span>
+            <span class="opacity-70 group-hover:opacity-100">→ öffnen</span>
+          </div>
+          <div class="text-sm font-bold text-white font-mono mt-1">Pro &amp; {active_keys_count}/{total_keys_count} Keys</div>
+          <div class="text-[10px] text-slate-400 mt-0.5">Gemini, Claude Opus &amp; Grok</div>
+        </button>
+      </div>
+
+      <!-- Admin Sub-Category Navigation Bar (gruppiert & übersichtlich) -->
+      <div class="p-2 sm:p-2.5 rounded-2xl bg-slate-900/85 border border-slate-800 shadow-lg flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-2">
           <button id="admin-cat-btn-all" onclick="switchAdminCategory('all')" class="admin-cat-btn px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 shrink-0 bg-amber-500 text-slate-950 shadow-md shadow-amber-500/20 cursor-pointer">
             <span>📋</span> <span>Alle Bereiche</span>
           </button>
+
+          <span class="hidden md:inline-block w-px h-6 bg-slate-700/70"></span>
+          <span class="hidden xl:inline text-[10px] font-mono uppercase tracking-wider text-slate-500 px-1">Betrieb</span>
+
+          <button id="admin-cat-btn-evolab" onclick="switchAdminCategory('evolab')" class="admin-cat-btn px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 shrink-0 border border-slate-800 bg-slate-950/60 text-slate-400 hover:text-white hover:bg-slate-800/60 cursor-pointer">
+            <span>⚡</span> <span>Hyperliquid &amp; Shadow-Lab</span>
+            <span id="admin-evolab-nav-badge" class="ml-1 px-1.5 py-0.2 rounded text-[9px] font-mono font-bold border {evo_nav_badge_cls}">{evo_nav_badge_txt}</span>
+          </button>
           <button id="admin-cat-btn-system" onclick="switchAdminCategory('system')" class="admin-cat-btn px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 shrink-0 border border-slate-800 bg-slate-950/60 text-slate-400 hover:text-white hover:bg-slate-800/60 cursor-pointer">
-            <span>🏥</span> <span>System & Diagnose</span>
-            <span class="ml-1 px-1.5 py-0.2 rounded text-[9px] font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">OK</span>
+            <span>🏥</span> <span>System &amp; Diagnose</span>
+            <span class="ml-1 px-1.5 py-0.2 rounded text-[9px] font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">{sys_health_status}</span>
           </button>
           <button id="admin-cat-btn-quota" onclick="switchAdminCategory('quota')" class="admin-cat-btn px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 shrink-0 border border-slate-800 bg-slate-950/60 text-slate-400 hover:text-white hover:bg-slate-800/60 cursor-pointer">
-            <span>🔑</span> <span>KI-Routing & Quotas</span>
-            <span class="ml-1 px-1.5 py-0.2 rounded text-[9px] font-mono font-bold bg-sky-500/20 text-sky-300 border border-sky-500/30">Pro & 4 Keys</span>
+            <span>🔑</span> <span>KI-Routing &amp; Quotas</span>
           </button>
+
+          <span class="hidden md:inline-block w-px h-6 bg-slate-700/70"></span>
+          <span class="hidden xl:inline text-[10px] font-mono uppercase tracking-wider text-slate-500 px-1">Forschung</span>
+
           <button id="admin-cat-btn-trading" onclick="switchAdminCategory('trading')" class="admin-cat-btn px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 shrink-0 border border-slate-800 bg-slate-950/60 text-slate-400 hover:text-white hover:bg-slate-800/60 cursor-pointer">
-            <span>🧪</span> <span>KI-Labs & Portfolio</span>
-            <span class="ml-1 px-1.5 py-0.2 rounded text-[9px] font-mono font-bold bg-purple-500/20 text-purple-300 border border-purple-500/30">3 Labs</span>
+            <span>🧪</span> <span>KI-Labs &amp; Portfolio</span>
           </button>
           <button id="admin-cat-btn-backtest" onclick="switchAdminCategory('backtest')" class="admin-cat-btn px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 shrink-0 border border-slate-800 bg-slate-950/60 text-slate-400 hover:text-white hover:bg-slate-800/60 cursor-pointer">
             <span>📈</span> <span>Backtest-Ergebnisse</span>
@@ -3086,6 +3162,9 @@ html_content = f"""<!DOCTYPE html>
             <span>🐦</span> <span>X-Audit</span>
             <span id="admin-xaudit-nav-badge" class="ml-1 px-1.5 py-0.2 rounded text-[9px] font-mono font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">Grok+Opus</span>
           </button>
+
+          <span class="hidden md:inline-block w-px h-6 bg-slate-700/70"></span>
+
           <button id="admin-cat-btn-users" onclick="switchAdminCategory('users')" class="admin-cat-btn px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 shrink-0 border border-slate-800 bg-slate-950/60 text-slate-400 hover:text-white hover:bg-slate-800/60 cursor-pointer">
             <span>👥</span> <span>Benutzer</span>
           </button>
@@ -3099,6 +3178,33 @@ html_content = f"""<!DOCTYPE html>
 
       <!-- Card: System-Monitor (wird dynamisch nach Admin-Login geladen) -->
       <div id="admin-system-health-container"></div>
+
+      <!-- Card: Hyperliquid & Shadow-Lab Unterseite (Read-Only Dry-Run, 3 Sleeves, WMA233, Cronjobs) -->
+      <section id="evo-lab-section" class="admin-group-evolab rounded-2xl bg-gradient-to-br from-slate-900/95 via-cyan-950/20 to-slate-900 border border-cyan-500/35 p-5 shadow-xl space-y-4">
+        <div onclick="toggleAccordion('admin-acc-evolab')" class="cursor-pointer flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-3 border-b border-slate-800 select-none group">
+          <div class="flex items-center gap-2.5">
+            <span class="text-2xl">⚡</span>
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <h3 class="font-bold text-white text-base group-hover:text-cyan-300 transition">Hyperliquid &amp; Shadow-Lab Monitor</h3>
+                <span id="evo-lab-overall-badge"></span>
+                <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-rose-500/15 text-rose-300 border border-rose-500/35">MAINNET-KAPITAL: GESPERRT</span>
+              </div>
+              <p class="text-xs text-slate-400">Hyperliquid F01_1D Dry-Run (03:25) &bull; Shadow-Paper v2.0 (02:20, 3 Sleeves) &bull; WMA233 Beobachtung &bull; Telegram Admin-Alerts</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-3 self-start sm:self-auto">
+            <span class="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
+              {evo_nav_badge_txt}
+            </span>
+            <span id="admin-acc-evolab-arrow" class="text-xs font-mono text-slate-400 group-hover:text-white transition">▼</span>
+          </div>
+        </div>
+        <div id="admin-acc-evolab-body" class="space-y-4">
+          <div class="p-4 text-xs text-slate-400 text-center">Lade Hyperliquid &amp; Shadow-Lab Status &hellip;</div>
+        </div>
+      </section>
+      <script src="evo_lab_admin.js?v=1" defer></script>
 
       <!-- Card Health & Routing: Übersicht Kaskade & Vorab-Check -->
       {routing_health_card_html}
@@ -4043,6 +4149,20 @@ html_content = f"""<!DOCTYPE html>
               <span class="text-[10px] text-cyan-400">Geschützte WebApp</span>
             </div>
           </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs font-mono pt-1">
+            <div class="p-2.5 rounded-xl bg-slate-950/70 border border-purple-500/25 flex items-center justify-between">
+              <span class="text-slate-300">Shadow-Paper v2.0</span>
+              <span class="text-purple-300 text-[10px]">02:20 täglich</span>
+            </div>
+            <div class="p-2.5 rounded-xl bg-slate-950/70 border border-cyan-500/25 flex items-center justify-between">
+              <span class="text-slate-300">HL F01_1D Dry-Run</span>
+              <span class="text-cyan-300 text-[10px]">03:25 täglich</span>
+            </div>
+            <div class="p-2.5 rounded-xl bg-slate-950/70 border border-sky-500/25 flex items-center justify-between">
+              <span class="text-slate-300">Telegram Admin-Alerts</span>
+              <span class="text-sky-300 text-[10px]">/evo · /hl · /shadow</span>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -4219,6 +4339,7 @@ html_content = f"""<!DOCTYPE html>
         if (!resp.ok) throw new Error('HTTP ' + resp.status);
         const data = await resp.json();
         currentData = data;
+        window.currentData = data;
         filteredAssets = [...(currentData.assets || [])];
         updateStats();
         applyFilters();
@@ -4226,6 +4347,7 @@ html_content = f"""<!DOCTYPE html>
         if (typeof renderPortfolioSection === 'function') renderPortfolioSection();
         if (typeof renderIncubatorSection === 'function') renderIncubatorSection();
         if (typeof renderIndicatorDeepdiveSection === 'function') renderIndicatorDeepdiveSection();
+        if (typeof window.renderEvoLabSection === 'function') window.renderEvoLabSection(currentData.evo_lab_monitor);
         if (typeof renderUserPositions === 'function') renderUserPositions();
         if (typeof renderAdminUsersList === 'function' && window.currentAuthUser && window.currentAuthUser.role === 'admin') renderAdminUsersList();
       }} catch (e) {{
@@ -7300,6 +7422,7 @@ html_content = f"""<!DOCTYPE html>
         renderPortfolioSection();
         renderIncubatorSection();
         renderIndicatorDeepdiveSection();
+        if (typeof window.renderEvoLabSection === 'function') window.renderEvoLabSection(currentData && currentData.evo_lab_monitor);
         try {{
           const savedAdminCat = sessionStorage.getItem('active_admin_category') || 'all';
           switchAdminCategory(savedAdminCat);
@@ -7313,7 +7436,7 @@ html_content = f"""<!DOCTYPE html>
 
     function switchAdminCategory(cat) {{
       currentAdminCategory = cat;
-      const cats = ['all', 'system', 'quota', 'trading', 'backtest', 'xaudit', 'users'];
+      const cats = ['all', 'evolab', 'system', 'quota', 'trading', 'backtest', 'xaudit', 'users'];
       cats.forEach(c => {{
         const btn = document.getElementById('admin-cat-btn-' + c);
         if (btn) {{
@@ -7326,6 +7449,7 @@ html_content = f"""<!DOCTYPE html>
       }});
 
       const groups = {{
+        'evolab': document.querySelectorAll('.admin-group-evolab'),
         'system': document.querySelectorAll('.admin-group-system'),
         'quota': document.querySelectorAll('.admin-group-quota'),
         'trading': document.querySelectorAll('.admin-group-trading'),
@@ -7354,6 +7478,7 @@ html_content = f"""<!DOCTYPE html>
     // ==========================================
     const ALL_ADMIN_ACCORDIONS = [
       'admin-acc-health',
+      'admin-acc-evolab',
       'admin-acc-routing',
       'admin-acc-tv-mcp',
       'admin-acc-pro',

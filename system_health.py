@@ -435,6 +435,42 @@ def check_git_sync_status() -> Dict[str, Any]:
         }
 
 
+def check_evo_lab_monitors() -> Dict[str, Any]:
+    """Prüft Hyperliquid F01_1D Dry-Run, Shadow-Paper v2.0 (3 Sleeves) & Freeze-Hash (read-only)."""
+    try:
+        from evo_lab_monitor import collect_evo_lab_snapshot
+        snap = collect_evo_lab_snapshot()
+        st = snap.get("overall_status", "OK")
+        hl = snap.get("hyperliquid") or {}
+        gate = hl.get("gate_30d") or {}
+        sh = snap.get("shadow_paper") or {}
+        fr = sh.get("freeze") or {}
+        consec = int(gate.get("consecutive_clean_reconcile_days", 0))
+        tgt = int(gate.get("target_days", 30))
+        freeze_ok = bool(fr.get("freeze_integrity_ok", False))
+        alerts = snap.get("alerts_active") or []
+        score = 100 if st == "OK" else (65 if st == "WARNING" else 20)
+        msg = (
+            f"HL Gate {consec}/{tgt} · Shadow Freeze {'OK' if freeze_ok else 'DRIFT!'} "
+            f"({fr.get('freeze_hash_short', '?')}) · {len(sh.get('sleeves') or [])} Sleeves"
+        )
+        if alerts:
+            msg += f" · Hinweis: {alerts[0][:80]}"
+        return {
+            "status": st,
+            "score": score,
+            "label": "Hyperliquid & Shadow-Lab",
+            "message": msg,
+        }
+    except Exception as e:
+        return {
+            "status": "WARNING",
+            "score": 60,
+            "label": "Hyperliquid & Shadow-Lab",
+            "message": f"Monitor-Check nicht verfügbar: {e}",
+        }
+
+
 def check_system_health() -> Dict[str, Any]:
     """
     Führt alle Diagnose-Checks aus und fasst sie zu einem Gesamt-Gesundheitsbericht zusammen.
@@ -444,6 +480,7 @@ def check_system_health() -> Dict[str, Any]:
         "quotes": check_quotes_freshness(),
         "incubator": check_incubator_status(),
         "portfolio_user": check_portfolio_and_user_trades(),
+        "evo_lab_monitors": check_evo_lab_monitors(),
         "telegram_bot": check_telegram_bot_service(),
         "git_sync": check_git_sync_status()
     }
@@ -508,6 +545,7 @@ def generate_health_html_card(health: Dict[str, Any]) -> str:
         "quotes": "📈",
         "incubator": "🧪",
         "portfolio_user": "🏛️",
+        "evo_lab_monitors": "⚡",
         "telegram_bot": "🤖",
         "git_sync": "🌐"
     }
@@ -553,7 +591,7 @@ def generate_health_html_card(health: Dict[str, Any]) -> str:
                 <h3 class="font-bold text-white text-base group-hover:text-teal-300 transition">System-Gesundheits- & Infrastruktur-Monitor</h3>
                 {status_badge}
               </div>
-              <p class="text-xs text-slate-400">Automatische Überwachung aller 6 Kernfunktionen: Pipeline, Kurse, Inkubator, Portfolio/SL/TP, Bot & GitHub-Sync</p>
+              <p class="text-xs text-slate-400">Automatische Überwachung aller 7 Kernfunktionen: Pipeline, Kurse, Inkubator, Portfolio/SL/TP, HL &amp; Shadow-Lab, Bot &amp; GitHub-Sync</p>
             </div>
           </div>
           <div class="flex items-center gap-3 self-start sm:self-auto">
@@ -606,6 +644,7 @@ def get_health_telegram_report() -> Tuple[str, Dict[str, Any]]:
         "quotes": "📈",
         "incubator": "🧪",
         "portfolio_user": "🏛️",
+        "evo_lab_monitors": "⚡",
         "telegram_bot": "🤖",
         "git_sync": "🌐"
     }
@@ -619,7 +658,7 @@ def get_health_telegram_report() -> Tuple[str, Dict[str, Any]]:
         lines.append(f"• {ic} <b>{lbl}:</b> {s_icon} <code>{s_stat}</code>")
         lines.append(f"  <i>{msg}</i>")
 
-    lines.append("\n🛡️ <i>Alle 6 Dienste werden kontinuierlich vom Hintergrund-Daemon überwacht.</i>")
+    lines.append("\n🛡️ <i>Alle 7 Dienste werden kontinuierlich vom Hintergrund-Daemon überwacht.</i>")
 
     text = "\n".join(lines)
     markup = {
