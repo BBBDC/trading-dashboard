@@ -1,0 +1,71 @@
+{
+  "hypothesis": "H1_CROSS_SECTIONAL_MOM_MINUS_FUNDING",
+  "start_day": 20200831,
+  "end_day": 20261225,
+  "n_days": 2308,
+  "n_rebalances": 327,
+  "n_unique_top30_symbols": 316,
+  "n_delist_events": 13,
+  "delisted_liquidated_syms": [
+    "AIAUSDT",
+    "ALPACAUSDT",
+    "BNXUSDT",
+    "COCOSUSDT",
+    "FTTUSDT",
+    "HIFIUSDT",
+    "LUNAUSDT",
+    "MANAUSDT",
+    "NEARUSDT",
+    "ONEUSDT",
+    "SOLUSDT",
+    "VANRYUSDT",
+    "XRPUSDT"
+  ],
+  "obs_1x": {
+    "sr_net": 0.9916,
+    "sr_gross_of_trade_costs": 1.1656,
+    "ann_net_ret": 0.62505,
+    "ann_vol": 0.63031,
+    "max_dd": 0.6331,
+    "ann_turnover": 53.103,
+    "ann_fund_cost": -0.36448,
+    "beta_btc": -0.0392,
+    "sr_alpha_btc": 1.0168,
+    "long_leg_sr": 0.7932,
+    "short_leg_sr": 0.3598,
+    "btc_eth_ann_contrib": -0.00064
+  },
+  "obs_2x": {
+    "sr_net": 0.8167,
+    "sr_gross_of_trade_costs": 1.1656
+  },
+  "calendar_years_net_ret": {
+    "2020": 0.29529,
+    "2021": 0.95815,
+    "2022": -0.23507,
+    "2023": -0.44812,
+    "2024": 0.54317,
+    "2025": 1.77941,
+    "2026": 1.27476
+  },
+  "max_single_year_share": 0.4502,
+  "null_summary": {
+    "n_perm": 10000,
+    "seed": 20261227,
+    "null_sr_net_mean": -0.2325,
+    "null_sr_net_p95": 0.4422,
+    "null_sr_gross_mean": 0.0137,
+    "null_sr_gross_p95": 0.6716,
+    "null_ann_turnover_mean": 66.009,
+    "p_net": 0.0007,
+    "p_gross_of_trade_costs": 0.0012
+  },
+  "gates": {
+    "sr_2x_gt_0": true,
+    "max_year_share_le_70pct": true,
+    "all_pre_holm_gates_passed": true
+  },
+  "p_H1_raw": 0.0012,
+  "p_H1": 0.0012,
+  "elapsed_sec": 40.35
+}

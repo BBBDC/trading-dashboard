@@ -1,0 +1,65 @@
+{
+  "hypothesis": "H2_LIQ_FLUSH_CONTRARIAN_LONG",
+  "n_total_crash_events": 511,
+  "n_flush_events": 135,
+  "n_nonflush_events": 376,
+  "n_total_clusters": 103,
+  "n_flush_clusters": 41,
+  "cluster_ew_flush_mean_1x": 0.01135,
+  "cluster_ew_flush_mean_2x": 0.00852,
+  "event_mean_flush_1x": 0.0238,
+  "event_mean_nonflush_1x": -0.00605,
+  "fe_ols_slope_beta_D_1x": -0.02318,
+  "fe_ols_slope_beta_D_2x": -0.01832,
+  "null_summary": {
+    "n_perm": 10000,
+    "seed": 20261227,
+    "null_beta_mean": 0.00105,
+    "null_beta_p95": 0.14007,
+    "p_perm_raw": 0.60014
+  },
+  "gates": {
+    "flush_clusters_ge_40": true,
+    "cluster_ew_flush_1x_gt_0": true,
+    "cluster_ew_flush_2x_gt_0": true,
+    "all_pre_holm_gates_passed": true
+  },
+  "p_H2_raw": 0.60014,
+  "p_H2": 0.60014,
+  "z_balance_by_stratum": {
+    "stratum_0": {
+      "n_clusters": 35,
+      "n_flush_events": 88,
+      "n_nonflush_events": 184,
+      "flush_mean_z": -3.484,
+      "nonflush_mean_z": -3.109
+    },
+    "stratum_1": {
+      "n_clusters": 34,
+      "n_flush_events": 23,
+      "n_nonflush_events": 91,
+      "flush_mean_z": -2.441,
+      "nonflush_mean_z": -2.504
+    },
+    "stratum_2": {
+      "n_clusters": 34,
+      "n_flush_events": 24,
+      "n_nonflush_events": 101,
+      "flush_mean_z": -2.363,
+      "nonflush_mean_z": -2.244
+    }
+  },
+  "secondary_diagnostics": {
+    "btc_eth_flush_n": 14,
+    "btc_eth_flush_mean_1x": 0.01699,
+    "btc_eth_nonflush_n": 55,
+    "btc_eth_nonflush_mean_1x": -0.01726,
+    "flush_mean_toptrader_ls": 1.9817,
+    "nonflush_mean_toptrader_ls": 1.8656,
+    "flush_mean_retail_ls": 2.9722,
+    "nonflush_mean_retail_ls": 2.8108,
+    "flush_mean_taker_ratio": 0.9423,
+    "nonflush_mean_taker_ratio": 1.0548
+  },
+  "elapsed_sec": 1.64
+}
