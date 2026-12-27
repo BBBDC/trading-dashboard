@@ -37,6 +37,7 @@ SYNC_JSON_FILES = (
     "custom_strategies_report.json",
     "x_audit_results.json",
     "evo_lab_status.json",
+    "rsi_divergences.json",
 )
 
 

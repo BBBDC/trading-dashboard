@@ -17,7 +17,7 @@ const TELEGRAM_AUTH_MAX_AGE_SEC = 600; // 10 Minuten
 const MAX_UPLOAD_BYTES = 25 * 1024 * 1024; // 25 MiB
 const POLICY_KEY = "_private/auth_policy.json";
 
-const TRADER_READ_JSON_KEYS = new Set(["market_analysis_db.json", "history.json"]);
+const TRADER_READ_JSON_KEYS = new Set(["market_analysis_db.json", "history.json", "rsi_divergences.json"]);
 const ADMIN_READ_JSON_KEYS = new Set([
   "market_analysis_db.json",
   "history.json",
@@ -28,6 +28,7 @@ const ADMIN_READ_JSON_KEYS = new Set([
   "custom_strategies_report.json",
   "x_audit_results.json",
   "evo_lab_status.json",
+  "rsi_divergences.json",
 ]);
 const TRADER_ALLOWED_DB_KEYS = new Set([
   "timestamp",

@@ -255,6 +255,9 @@ def get_main_menu_keyboard(role="trader"):
                 {"text": "⚙️ Admin-Zentrale", "callback_data": "menu_admin_hub"}
             ],
             [
+                {"text": "📡 RSI-Divergenzen (1h–1W)", "callback_data": "menu_rsi_div"}
+            ],
+            [
                 {"text": "🌐 Web-Dashboard", "callback_data": "menu_dashboard_links"},
                 {"text": "🔄 Aktualisieren", "callback_data": "menu_refresh"}
             ]
@@ -273,6 +276,9 @@ def get_main_menu_keyboard(role="trader"):
             [
                 {"text": "🔔 Benachrichtigungen", "callback_data": "menu_alert_settings"},
                 {"text": "🌐 Web-Dashboard", "callback_data": "menu_dashboard_links"}
+            ],
+            [
+                {"text": "📡 RSI-Divergenzen (1h–1W)", "callback_data": "menu_rsi_div"}
             ],
             [
                 {"text": "🔄 Aktualisieren", "callback_data": "menu_refresh"}
@@ -2333,6 +2339,12 @@ def handle_update(api, update):
             api.send_message(chat_id, etext, reply_markup=ekb)
             return
 
+        if text.startswith("/div"):
+            from rsi_divergence_scanner import format_div_telegram_hub
+            dtext, dkb = format_div_telegram_hub(chat_id)
+            api.send_message(chat_id, dtext, reply_markup=dkb)
+            return
+
         # Prüfen ob der Nutzer sich in einem Wizard befindet
         session = USER_SESSIONS.get(chat_id)
         if session:
@@ -2523,6 +2535,24 @@ def process_callback(api, chat_id, message_id, user_id, username, role, data):
     if data == "menu_top_setups":
         text, kb = get_top_setups_text_and_markup()
         api.edit_message_text(chat_id, message_id, text, reply_markup=kb)
+        return
+
+    if data == "menu_rsi_div":
+        from rsi_divergence_scanner import format_div_telegram_hub
+        dtext, dkb = format_div_telegram_hub(chat_id)
+        api.edit_message_text(chat_id, message_id, dtext, reply_markup=dkb)
+        return
+
+    if data in ("div_toggle_4h", "div_toggle_1h", "div_toggle_strong"):
+        from rsi_divergence_scanner import format_div_telegram_hub, toggle_chat_pref
+        field_map = {
+            "div_toggle_4h": "enabled_4h_plus",
+            "div_toggle_1h": "enabled_1h_bundle",
+            "div_toggle_strong": "strong_only",
+        }
+        toggle_chat_pref(chat_id, field_map[data])
+        dtext, dkb = format_div_telegram_hub(chat_id)
+        api.edit_message_text(chat_id, message_id, dtext, reply_markup=dkb)
         return
 
     if data == "menu_admin_hub":

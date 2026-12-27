@@ -768,6 +768,7 @@
       if (typeof renderUserPositions === 'function') {
         try { renderUserPositions(); } catch(e) {}
       }
+      try { window.dispatchEvent(new Event('tv-user-authenticated')); } catch(e) {}
     }
 
     window.handleTelegramLogin = async function(user) {
@@ -1419,6 +1420,27 @@
           </div>
         </div>
       </div>
+
+      <!-- 📡 Multi-Asset RSI-Divergenz-Scanner (1h – 1W) -->
+      <section id="rsi-div-section" class="rounded-2xl bg-gradient-to-br from-slate-900/95 via-cyan-950/15 to-slate-900 border border-cyan-500/35 p-4 sm:p-5 shadow-xl space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-3 border-b border-slate-800">
+          <div class="flex items-center gap-2.5">
+            <span class="text-xl">📡</span>
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <h3 class="font-bold text-white text-sm sm:text-base">RSI-Divergenz-Scanner (1h – 1W)</h3>
+                <span id="rsi-div-header-badge" class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/35">Live 1h–1W</span>
+              </div>
+              <p class="text-[11px] text-slate-400">Regular &amp; Hidden Divergenzen (Wicks Low/High, Pivot 5/2) &bull; Telegram-Steuerung: <code>/div</code></p>
+            </div>
+          </div>
+          <span class="self-start sm:self-auto px-2.5 py-1 rounded-full text-[10px] font-mono bg-slate-800/80 text-slate-300 border border-slate-700/70">4h+ Einzel &bull; 1h Bündel</span>
+        </div>
+        <div id="rsi-div-panel-body" class="space-y-3">
+          <div class="p-4 text-xs text-slate-400 text-center">Lade RSI-Divergenz-Signale (1h – 1W) &hellip;</div>
+        </div>
+      </section>
+      <script src="rsi_div_panel.js?v=1" defer></script>
 
       <!-- Hypothesen Quick Guide Banner (Accordion) -->
       <div class="rounded-xl bg-slate-900/80 border border-indigo-500/30 overflow-hidden shadow-lg">
