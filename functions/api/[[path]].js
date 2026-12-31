@@ -28,6 +28,7 @@ const ADMIN_READ_JSON_KEYS = new Set([
   "custom_strategies_report.json",
   "x_audit_results.json",
   "evo_lab_status.json",
+  "degencoder_single_study.json",
   "rsi_divergences.json",
 ]);
 const TRADER_ALLOWED_DB_KEYS = new Set([

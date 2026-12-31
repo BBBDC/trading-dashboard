@@ -37,6 +37,7 @@ SYNC_JSON_FILES = (
     "custom_strategies_report.json",
     "x_audit_results.json",
     "evo_lab_status.json",
+    "degencoder_single_study.json",
     "rsi_divergences.json",
 )
 
@@ -83,7 +84,7 @@ def build_auth_policy_payload(tg_cfg_path: Path = TELEGRAM_CFG_FILE) -> Dict[str
     return policy
 
 
-def _put_bytes(target_url: str, payload: bytes, write_token: str, content_type: str, timeout: float = 20.0) -> bool:
+def _put_bytes(target_url: str, payload: bytes, write_token: str, content_type: str, timeout: float = 90.0) -> bool:
     req = urllib.request.Request(
         target_url,
         data=payload,

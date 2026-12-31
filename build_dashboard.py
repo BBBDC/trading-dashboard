@@ -306,6 +306,36 @@ evo_hl_quick_txt = "0/30 Gate"
 evo_sh_quick_txt = "3 Sleeves"
 evo_nav_badge_txt = "0/30 Gate"
 evo_nav_badge_cls = "bg-cyan-500/20 text-cyan-300 border-cyan-500/30"
+
+# Lade kompakte Metadaten der feingranularen degencoder Einzel-Indikator-Studie
+dgc_single_meta_txt = "14 Indikatoren · Alle lokalen Assets × 9 Timeframes (5m–1w) · Google Colab"
+dgc_single_badge_txt = "Studie"
+dgc_single_badge_cls = "bg-slate-700/60 text-slate-300 border-slate-600/50"
+try:
+    _dgc_sum_p = BASE_DIR / "knowledge_base" / "degencoder_single_study" / "summary.json"
+    if _dgc_sum_p.exists():
+        _dgc_sum = json.loads(_dgc_sum_p.read_text(encoding="utf-8"))
+        _dgc_ua = int(_dgc_sum.get("unique_assets", 0))
+        _dgc_ts = int(_dgc_sum.get("total_series", 0))
+        _dgc_tb = int(_dgc_sum.get("total_bars", 0))
+        _dgc_pp = ((_dgc_sum.get("pooled_fdr_passers") or {}).get("CALENDAR_HOLDOUT_ONLY:ALL:CLASS_TF") or {})
+        _dgc_p_pos = int(_dgc_pp.get("pass_pos", 0))
+        _dgc_p_tot = int(_dgc_pp.get("tested", 0))
+        _dgc_ip = int((_dgc_sum.get("indiv_fdr_passers_pos") or {}).get("ALL", 0))
+        _dgc_dt = str(_dgc_sum.get("completed_at", "")).replace("T", " ")[:16]
+        dgc_single_meta_txt = (
+            f"14 Indikatoren · {_dgc_ua} Assets · {_dgc_ts} Serien · {_dgc_tb:,} Kerzen · "
+            f"Pooled FDR: {_dgc_p_pos}/{_dgc_p_tot} · Einzel FDR: {_dgc_ip}"
+            + (f" · Stand {_dgc_dt} UTC" if _dgc_dt else "")
+        ).replace(",", ".")
+        if _dgc_p_pos > 0:
+            dgc_single_badge_txt = f"{_dgc_p_pos} Pooled FDR"
+            dgc_single_badge_cls = "bg-emerald-500/20 text-emerald-300 border-emerald-500/40"
+        else:
+            dgc_single_badge_txt = f"{_dgc_ua} Assets · 0 Pooled FDR"
+            dgc_single_badge_cls = "bg-amber-500/15 text-amber-300 border-amber-500/35"
+except Exception as _dgce:
+    print(f"Warnung beim Laden der degencoder Single-Study Metadaten: {_dgce}")
 try:
     from evo_lab_monitor import export_evo_lab_dashboard_json
     evo_lab_snap = export_evo_lab_dashboard_json()
@@ -3854,6 +3884,18 @@ html_content = f"""<!DOCTYPE html>
         </div>
 
         <div id="admin-acc-backtest-body" class="space-y-4">
+          <div class="rounded-xl bg-gradient-to-r from-indigo-950/60 via-slate-900/90 to-emerald-950/40 border border-indigo-500/35 p-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div class="space-y-0.5 min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-sm font-bold text-white">🔬 degencoder Einzel-Indikator Studie (Alle Assets &times; 5m–1w)</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold border {dgc_single_badge_cls}">{dgc_single_badge_txt}</span>
+              </div>
+              <p class="text-[11px] text-slate-300 font-mono truncate" title="{dgc_single_meta_txt}">{dgc_single_meta_txt}</p>
+            </div>
+            <a href="degencoder_single_study.html" target="_blank" rel="noopener" class="shrink-0 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition text-center shadow-sm">
+              Studie öffnen ↗
+            </a>
+          </div>
           <div id="bt-kpis" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2"></div>
 
           <div class="flex flex-col lg:flex-row lg:items-center gap-2">

@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="de" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>degencoder Einzel-Indikator Studie (Alle Assets × 5m–1w)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-200 min-h-screen">
+  <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-6 space-y-5">
+    <!-- Header -->
+    <header class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 border-b border-slate-800 pb-4">
+      <div>
+        <div class="flex items-center gap-2.5 flex-wrap">
+          <h1 class="text-2xl font-bold text-white tracking-tight">🔬 degencoder Einzel-Indikator Studie</h1>
+          <span id="hdr-audit-badge" class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/35">Lade &hellip;</span>
+        </div>
+        <p id="hdr-subtitle" class="text-xs text-slate-400 mt-1">14 feingranulare Indikatoren &bull; Alle lokalen Assets &times; 9 Timeframes (5m–1w) &bull; Strikt kausal (Close(t) &rarr; Open(t+1), SL vor TP, 1&times;/2&times; Kosten, BH-FDR)</p>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <a href="index.html" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold border border-slate-700 transition">← Dashboard</a>
+        <a href="backtest_matrix.html" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 text-xs font-semibold border border-slate-800 transition">Kombi-Matrix</a>
+      </div>
+    </header>
+
+    <!-- Status / Error Banner -->
+    <div id="status-banner" class="p-4 rounded-xl bg-slate-900/80 border border-slate-800 text-xs text-slate-300">
+      Lade Studienergebnisse &hellip;
+    </div>
+
+    <!-- Main App Container (hidden until loaded) -->
+    <main id="app-main" class="hidden space-y-5">
+      <!-- KPI Cards -->
+      <section id="kpi-strip" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3"></section>
+
+      <!-- Tabs -->
+      <nav class="flex flex-wrap items-center gap-2 bg-slate-900/70 p-2 rounded-2xl border border-slate-800">
+        <button data-tab="pooled" class="tab-btn px-4 py-2 rounded-xl text-xs font-bold transition bg-emerald-500 text-slate-950 cursor-pointer">📊 Gepoolte Matrix &amp; Heatmap</button>
+        <button data-tab="indiv" class="tab-btn px-4 py-2 rounded-xl text-xs font-bold transition bg-slate-950/60 text-slate-300 border border-slate-800 hover:text-white cursor-pointer">📋 Alle Einzel-Assets &times; TFs</button>
+        <button data-tab="method" class="tab-btn px-4 py-2 rounded-xl text-xs font-bold transition bg-slate-950/60 text-slate-300 border border-slate-800 hover:text-white cursor-pointer">🛡️ Methodik, Parität &amp; Audit</button>
+      </nav>
+
+      <!-- TAB 1: POOLED MATRIX & HEATMAP -->
+      <section id="tab-pooled" class="space-y-4">
+        <div class="p-4 rounded-2xl bg-slate-900/70 border border-slate-800 grid grid-cols-2 md:grid-cols-5 gap-3 text-xs">
+          <label class="space-y-1">
+            <span class="text-[10px] uppercase font-bold text-slate-400">Asset-Klasse</span>
+            <select id="p-cls" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-slate-200"></select>
+          </label>
+          <label class="space-y-1">
+            <span class="text-[10px] uppercase font-bold text-slate-400">Richtung</span>
+            <select id="p-dir" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-slate-200">
+              <option value="0">Long &amp; Short (ALL)</option>
+              <option value="1">Nur LONG</option>
+              <option value="2">Nur SHORT</option>
+            </select>
+          </label>
+          <label class="space-y-1">
+            <span class="text-[10px] uppercase font-bold text-slate-400">Zeitfenster</span>
+            <select id="p-split" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-slate-200">
+              <option value="0">IS+Val (Training)</option>
+              <option value="1">OOS / Holdout</option>
+            </select>
+          </label>
+          <label class="space-y-1">
+            <span class="text-[10px] uppercase font-bold text-slate-400">Pool-Scope</span>
+            <select id="p-scope" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-slate-200">
+              <option value="1">Nur Kalender-Holdout</option>
+              <option value="0">Alle Serien (inkl. 70/30)</option>
+            </select>
+          </label>
+          <label class="space-y-1 col-span-2 md:col-span-1">
+            <span class="text-[10px] uppercase font-bold text-slate-400">Heatmap-Metrik</span>
+            <select id="p-metric" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-slate-200">
+              <option value="er">Expectancy E[R] (1×)</option>
+              <option value="er2x">Expectancy E[R] (2× Kosten)</option>
+              <option value="pf">Profit Factor</option>
+              <option value="wr">Win-Rate (%)</option>
+              <option value="h5">Forward Hit-Rate 5 Bars (%)</option>
+              <option value="ar5">Forward Avg Ret 5 Bars (%)</option>
+              <option value="asy5">Asymmetrie MFE/MAE (5 Bars)</option>
+              <option value="totr">Gesamt-R (ΣR)</option>
+              <option value="tcl">t_clustered</option>
+            </select>
+          </label>
+        </div>
+
+        <!-- Heatmap -->
+        <div class="rounded-2xl bg-slate-900/50 border border-slate-800 overflow-x-auto">
+          <table id="p-heatmap" class="w-full text-xs border-collapse"></table>
+        </div>
+
+        <!-- Cell Detail Inspector -->
+        <div id="p-detail" class="hidden p-4 rounded-2xl bg-slate-900/80 border border-emerald-500/35 text-xs space-y-2"></div>
+
+        <!-- Pooled Ranking Table -->
+        <div class="rounded-2xl bg-slate-900/50 border border-slate-800 overflow-x-auto">
+          <div class="px-4 py-3 border-b border-slate-800 flex items-center justify-between">
+            <h2 class="text-sm font-bold text-white">Gepoolte Übersicht (ausgewählte Asset-Klasse, über alle einzelnen TFs)</h2>
+            <span id="p-table-count" class="text-[11px] font-mono text-slate-400"></span>
+          </div>
+          <table class="w-full text-left border-collapse text-xs">
+            <thead class="bg-slate-900 text-[10px] uppercase text-slate-400 border-b border-slate-800">
+              <tr>
+                <th class="px-3 py-2">Indikator</th>
+                <th class="px-2 py-2">TF</th>
+                <th class="px-2 py-2 text-right">Trades</th>
+                <th class="px-2 py-2 text-right">WR%</th>
+                <th class="px-2 py-2 text-right">PF</th>
+                <th class="px-2 py-2 text-right">E[R] 1×</th>
+                <th class="px-2 py-2 text-right">E[R] 2×</th>
+                <th class="px-2 py-2 text-right">ΣR</th>
+                <th class="px-2 py-2 text-right">MaxDD(R)</th>
+                <th class="px-2 py-2 text-right">t_cl</th>
+                <th class="px-2 py-2 text-right">q_FDR</th>
+                <th class="px-2 py-2 text-right">Hit5%</th>
+                <th class="px-2 py-2 text-right">Ret5%</th>
+                <th class="px-2 py-2 text-right">Asym5</th>
+              </tr>
+            </thead>
+            <tbody id="p-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 2: INDIVIDUAL ASSETS x TFs x INDICATORS -->
+      <section id="tab-indiv" class="hidden space-y-4">
+        <div class="p-4 rounded-2xl bg-slate-900/70 border border-slate-800 space-y-3 text-xs">
+          <div class="grid grid-cols-2 md:grid-cols-6 gap-2.5">
+            <input id="i-search" type="search" placeholder="Symbol / Name suchen..." class="col-span-2 md:col-span-2 px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-slate-200 placeholder-slate-500">
+            <select id="i-ind" class="px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-slate-200"><option value="ALL">Alle Indikatoren</option></select>
+            <select id="i-cls" class="px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-slate-200"><option value="ALL">Alle Klassen</option></select>
+            <select id="i-tf" class="px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-slate-200"><option value="ALL">Alle TFs</option></select>
+            <select id="i-dir" class="px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-slate-200">
+              <option value="0">ALL (L&amp;S)</option>
+              <option value="1">Nur LONG</option>
+              <option value="2">Nur SHORT</option>
+            </select>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-3">
+              <select id="i-split-type" class="px-2.5 py-1 rounded-lg bg-slate-950 border border-slate-700 text-slate-200">
+                <option value="ALL">Alle Split-Typen</option>
+                <option value="CALENDAR_HOLDOUT">Kalender-Holdout</option>
+                <option value="CHRONO_70_30">Chrono 70/30</option>
+                <option value="IS_ONLY">Nur IS</option>
+              </select>
+              <select id="i-min-tr" class="px-2.5 py-1 rounded-lg bg-slate-950 border border-slate-700 text-slate-200">
+                <option value="0">Min. IS-Trades: 0</option>
+                <option value="10">Min. IS-Trades: 10</option>
+                <option value="20" selected>Min. IS-Trades: 20</option>
+                <option value="30">Min. IS-Trades: 30</option>
+                <option value="50">Min. IS-Trades: 50</option>
+                <option value="100">Min. IS-Trades: 100</option>
+              </select>
+              <label class="flex items-center gap-1.5 cursor-pointer select-none">
+                <input id="i-fdr-only" type="checkbox" class="accent-emerald-400"> <span>nur q_FDR &lt; 0.05 &amp; E[R] &gt; 0</span>
+              </label>
+              <label class="flex items-center gap-1.5 cursor-pointer select-none">
+                <input id="i-both-pos" type="checkbox" class="accent-sky-400"> <span>IS &amp; OOS positiv</span>
+              </label>
+            </div>
+            <button id="i-csv-btn" type="button" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold cursor-pointer transition">⬇ CSV Export (Filter)</button>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-slate-900/50 border border-slate-800 overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead class="bg-slate-900 text-[10px] uppercase text-slate-400 border-b border-slate-800 select-none">
+              <tr id="i-thead-row">
+                <th class="px-3 py-2">Asset</th>
+                <th class="px-2 py-2">TF</th>
+                <th class="px-2 py-2">Indikator</th>
+                <th class="px-2 py-2 text-right cursor-pointer hover:text-white" data-sort="is_tr">IS Tr.</th>
+                <th class="px-2 py-2 text-right cursor-pointer hover:text-white" data-sort="is_wr">IS WR%</th>
+                <th class="px-2 py-2 text-right cursor-pointer hover:text-white" data-sort="is_pf">IS PF</th>
+                <th class="px-2 py-2 text-right cursor-pointer hover:text-white" data-sort="is_er">IS E[R]</th>
+                <th class="px-2 py-2 text-right cursor-pointer hover:text-white" data-sort="is_er2x">2×</th>
+                <th class="px-2 py-2 text-right cursor-pointer hover:text-white" data-sort="is_tcl">t_cl</th>
+                <th class="px-2 py-2 text-right cursor-pointer hover:text-white" data-sort="is_q">q_FDR</th>
+                <th class="px-2 py-2 text-right cursor-pointer hover:text-white" data-sort="oos_tr">OOS Tr.</th>
+                <th class="px-2 py-2 text-right cursor-pointer hover:text-white" data-sort="oos_pf">OOS PF</th>
+                <th class="px-2 py-2 text-right cursor-pointer hover:text-white" data-sort="oos_er">OOS E[R]</th>
+                <th class="px-2 py-2 text-right cursor-pointer hover:text-white" data-sort="is_h5">Hit5%</th>
+                <th class="px-2 py-2 text-right cursor-pointer hover:text-white" data-sort="is_asy5">Asym5</th>
+              </tr>
+            </thead>
+            <tbody id="i-tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-slate-400">
+          <span id="i-page-info"></span>
+          <div class="flex items-center gap-2">
+            <button id="i-prev" type="button" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 disabled:opacity-40 cursor-pointer">← Zurück</button>
+            <button id="i-next" type="button" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 disabled:opacity-40 cursor-pointer">Weiter →</button>
+          </div>
+        </div>
+        <p class="text-[11px] text-slate-500">Tipp: Klicke auf eine Zeile, um alle Forward-Event-Study-Kennzahlen (1/3/5/10 Bars, Median-Return, MFE/MAE, OOS-Forward, Quelle, Kosten, Split-Zeitraum) einzublenden.</p>
+      </section>
+
+      <!-- TAB 3: METHODOLOGY & AUDIT -->
+      <section id="tab-method" class="hidden space-y-4">
+        <div id="m-audit-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
+        <div class="rounded-2xl bg-slate-900/50 border border-slate-800 overflow-x-auto">
+          <div class="px-4 py-3 border-b border-slate-800">
+            <h2 class="text-sm font-bold text-white">Die 14 getesteten Einzel-Indikatoren &amp; TradingView-Parität</h2>
+          </div>
+          <table class="w-full text-left text-xs border-collapse">
+            <thead class="bg-slate-900 text-[10px] uppercase text-slate-400 border-b border-slate-800">
+              <tr>
+                <th class="px-3 py-2">#</th>
+                <th class="px-3 py-2">Key</th>
+                <th class="px-3 py-2">Bezeichnung</th>
+                <th class="px-3 py-2">Paritäts-Status</th>
+              </tr>
+            </thead>
+            <tbody id="m-ind-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+  (function () {
+    'use strict';
+
+    var DATA = null;
+    var POOL_IDX = {};
+    var ROW_IDX = {};
+    var ASSET_MAP = {};
+    var IND_MAP = {};
+    var DIR_LABELS = ['ALL', 'LONG', 'SHORT'];
+    var SCOPE_LABELS = ['ALL_SERIES', 'CALENDAR_HOLDOUT_ONLY'];
+    var SPLIT_LABELS = ['IS+Val', 'OOS/Holdout'];
+
+    var indivState = {
+      sortCol: 'is_er',
+      sortDesc: true,
+      page: 0,
+      pageSize: 100,
+      filtered: [],
+      expandedKey: null
+    };
+
+    function $(id) { return document.getElementById(id); }
+
+    function esc(v) {
+      return String(v === null || v === undefined ? '' : v)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function fmtNum(v, d) {
+      if (v === null || v === undefined || isNaN(Number(v))) return '–';
+      return Number(v).toFixed(d === undefined ? 2 : d);
+    }
+
+    function fmtSigned(v, d) {
+      if (v === null || v === undefined || isNaN(Number(v))) return '–';
+      var n = Number(v);
+      return (n > 0 ? '+' : '') + n.toFixed(d === undefined ? 3 : d);
+    }
+
+    function fmtDate(ts) {
+      if (!ts) return '–';
+      var d = new Date(Number(ts) * 1000);
+      if (isNaN(d.getTime())) return '–';
+      return d.toISOString().slice(0, 10);
+    }
+
+    function valColor(v, neutral) {
+      var n = Number(v || 0);
+      var piv = neutral === undefined ? 0 : neutral;
+      if (n > piv) return 'text-emerald-300';
+      if (n < piv) return 'text-rose-300';
+      return 'text-slate-400';
+    }
+
+    function heatStyle(metric, val, trades) {
+      if (!trades || trades < 10) return 'background: rgba(15,23,42,0.55); color: #64748b;';
+      var score = 0;
+      if (metric === 'er' || metric === 'er2x') score = Math.max(-1, Math.min(1, val / 0.30));
+      else if (metric === 'pf') score = Math.max(-1, Math.min(1, (val - 1.0) / 0.50));
+      else if (metric === 'wr') score = Math.max(-1, Math.min(1, (val - 40.0) / 20.0));
+      else if (metric === 'h5') score = Math.max(-1, Math.min(1, (val - 50.0) / 10.0));
+      else if (metric === 'ar5') score = Math.max(-1, Math.min(1, val / 1.5));
+      else if (metric === 'asy5') score = Math.max(-1, Math.min(1, (val - 1.0) / 0.8));
+      else if (metric === 'totr') score = Math.max(-1, Math.min(1, val / 100.0));
+      else if (metric === 'tcl') score = Math.max(-1, Math.min(1, val / 3.0));
+      var alpha = (0.12 + Math.abs(score) * 0.48).toFixed(2);
+      if (score >= 0) return 'background: rgba(16,185,129,' + alpha + '); color: #ecfdf5;';
+      return 'background: rgba(244,63,94,' + alpha + '); color: #fff1f2;';
+    }
+
+    function fmtMetric(metric, val) {
+      if (metric === 'er' || metric === 'er2x') return fmtSigned(val, 3) + 'R';
+      if (metric === 'pf') return fmtNum(val, 2);
+      if (metric === 'wr' || metric === 'h5') return fmtNum(val, 1) + '%';
+      if (metric === 'ar5') return fmtSigned(val, 2) + '%';
+      if (metric === 'asy5') return fmtNum(val, 2) + '×';
+      if (metric === 'totr') return fmtSigned(val, 1) + 'R';
+      if (metric === 'tcl') return fmtSigned(val, 2);
+      return fmtNum(val, 2);
+    }
+
+    function kpiCard(label, val, sub, cls) {
+      return '<div class="p-3.5 rounded-2xl bg-slate-900/80 border border-slate-800">' +
+        '<div class="text-[10px] uppercase tracking-wider text-slate-400">' + esc(label) + '</div>' +
+        '<div class="text-xl font-bold font-mono mt-1 ' + (cls || 'text-white') + '">' + esc(val) + '</div>' +
+        (sub ? '<div class="text-[10px] text-slate-500 mt-0.5">' + esc(sub) + '</div>' : '') +
+        '</div>';
+    }
+
+    function renderHeaderAndKpis() {
+      var m = DATA.meta || {};
+      var badge = $('hdr-audit-badge');
+      badge.textContent = (m.causality_self_test === 'PASSED' ? '✓ KAUSAL' : 'CHECK') + ' · ' + (m.has_numba ? 'NUMBA' : 'PY');
+      var splitCounts = m.counts_by_split || {};
+      var calCnt = splitCounts.CALENDAR_HOLDOUT || 0;
+      var chrCnt = splitCounts.CHRONO_70_30 || 0;
+      var poolPass = (m.pooled_fdr_passers || {})['CALENDAR_HOLDOUT_ONLY:ALL:CLASS_TF'] || { tested: 0, pass_pos: 0 };
+      var indPass = (m.indiv_fdr_passers_pos || {}).ALL || 0;
+      var indTested = (m.indiv_fdr_tested || {}).ALL || 0;
+
+      $('hdr-subtitle').textContent =
+        m.unique_assets + ' Assets · ' + m.total_series + ' Asset×TF-Serien · ' +
+        Number(m.total_bars || 0).toLocaleString('de-DE') + ' Kerzen · Laufzeit ' +
+        fmtNum(m.elapsed_sec, 1) + 's (Google Colab) · Stand ' + String(m.completed_at || '').replace('T', ' ').slice(0, 16) + ' UTC';
+
+      $('kpi-strip').innerHTML =
+        kpiCard('Indikatoren', (DATA.indicators || []).length, 'einzeln & kausal', 'text-emerald-300') +
+        kpiCard('Assets (einzigartig)', m.unique_assets, '6 Asset-Klassen', 'text-white') +
+        kpiCard('Asset × TF Serien', m.total_series, calCnt + ' Kalender-HO · ' + chrCnt + ' 70/30', 'text-sky-300') +
+        kpiCard('Kerzen gesamt', Number(m.total_bars || 0).toLocaleString('de-DE'), '5m bis 1w (ohne 1m)', 'text-indigo-300') +
+        kpiCard('Pooled FDR-Passer', poolPass.pass_pos + ' / ' + poolPass.tested, 'Kal.-HO · ALL · Klasse×TF', poolPass.pass_pos > 0 ? 'text-emerald-300' : 'text-amber-300') +
+        kpiCard('Einzel FDR-Passer', indPass + ' / ' + indTested, 'IS+Val, q_FDR < 0.05 & E[R]>0', indPass > 0 ? 'text-amber-300' : 'text-slate-300');
+    }
+
+    function initFilters() {
+      var classes = ['GLOBAL', 'Crypto', 'US_Equity', 'EU_Equity', 'ETF_Index', 'Commodity', 'Forex'];
+      $('p-cls').innerHTML = classes.map(function (c) {
+        return '<option value="' + esc(c) + '">' + esc(c === 'GLOBAL' ? 'GLOBAL (Alle Klassen)' : c) + '</option>';
+      }).join('');
+
+      var iInd = $('i-ind');
+      (DATA.indicators || []).forEach(function (ind) {
+        var opt = document.createElement('option');
+        opt.value = String(ind.id);
+        opt.textContent = ind.label;
+        iInd.appendChild(opt);
+      });
+
+      var iCls = $('i-cls');
+      classes.slice(1).forEach(function (c) {
+        var opt = document.createElement('option');
+        opt.value = c;
+        opt.textContent = c;
+        iCls.appendChild(opt);
+      });
+
+      var iTf = $('i-tf');
+      (DATA.meta.timeframes || []).forEach(function (tf) {
+        var opt = document.createElement('option');
+        opt.value = tf;
+        opt.textContent = tf;
+        iTf.appendChild(opt);
+      });
+    }
+
+    function renderPooled() {
+      var cls = $('p-cls').value;
+      var dir = Number($('p-dir').value);
+      var sp = Number($('p-split').value);
+      var sc = Number($('p-scope').value);
+      var metric = $('p-metric').value;
+
+      var tfs = ['ALL_TFS'].concat(DATA.meta.timeframes || []);
+      var map = {};
+      var rowsForTable = [];
+
+      for (var i = 0; i < DATA.pooled.length; i++) {
+        var r = DATA.pooled[i];
+        if (r[POOL_IDX.sc] !== sc || r[POOL_IDX.cls] !== cls || r[POOL_IDX.dir] !== dir || r[POOL_IDX.sp] !== sp) continue;
+        var tf = r[POOL_IDX.tf];
+        var ind = r[POOL_IDX.ind];
+        map[ind + '|' + tf] = r;
+        if (tf !== 'ALL_TFS' && r[POOL_IDX.tr] > 0) rowsForTable.push(r);
+      }
+
+      var thead = '<thead class="bg-slate-900 text-[10px] uppercase text-slate-400 border-b border-slate-800"><tr>' +
+        '<th class="px-3 py-2 text-left sticky left-0 bg-slate-900 z-10 min-w-[230px]">Indikator</th>' +
+        tfs.map(function (tf) { return '<th class="px-2 py-2 text-center font-mono">' + esc(tf === 'ALL_TFS' ? 'ALLE' : tf) + '</th>'; }).join('') +
+        '</tr></thead>';
+
+      var body = (DATA.indicators || []).map(function (ind) {
+        var tds = tfs.map(function (tf) {
+          var cell = map[ind.id + '|' + tf];
+          if (!cell) return '<td class="p-1.5 text-center text-slate-600 border-l border-slate-800/40">–</td>';
+          var tr = cell[POOL_IDX.tr];
+          var val = cell[POOL_IDX[metric]];
+          var q = cell[POOL_IDX.q];
+          var fdrMark = (sp === 0 && tr >= 30 && q < 0.05 && cell[POOL_IDX.er] > 0) ? ' ★' : '';
+          return '<td class="p-1 border-l border-slate-800/40">' +
+            '<button type="button" data-pcell="' + esc(ind.id + '|' + tf) + '" style="' + heatStyle(metric, val, tr) + '" ' +
+            'class="w-full px-1.5 py-1.5 rounded text-center font-mono text-[10px] leading-tight cursor-pointer hover:ring-1 hover:ring-white/60 transition">' +
+            '<div class="font-bold">' + esc(fmtMetric(metric, val) + fdrMark) + '</div>' +
+            '<div class="text-[9px] opacity-80">n=' + esc(tr) + '</div>' +
+            '</button></td>';
+        }).join('');
+        return '<tr class="border-b border-slate-800/50 hover:bg-slate-800/20">' +
+          '<td class="px-3 py-2 font-medium text-white sticky left-0 bg-slate-950/95 z-10">' +
+          '<div class="truncate max-w-[250px]" title="' + esc(ind.label) + '">' + esc(ind.label) + '</div>' +
+          '<div class="text-[9px] text-slate-500 font-mono">' + esc(ind.key) + '</div></td>' + tds + '</tr>';
+      }).join('');
+
+      $('p-heatmap').innerHTML = thead + '<tbody>' + body + '</tbody>';
+
+      var btns = $('p-heatmap').querySelectorAll('[data-pcell]');
+      Array.prototype.forEach.call(btns, function (b) {
+        b.addEventListener('click', function () {
+          var key = b.getAttribute('data-pcell');
+          var cell = map[key];
+          if (!cell) return;
+          var parts = key.split('|');
+          var indObj = IND_MAP[Number(parts[0])];
+          var det = $('p-detail');
+          det.classList.remove('hidden');
+          det.innerHTML =
+            '<div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2">' +
+              '<div><span class="font-bold text-white text-sm">' + esc(indObj.label) + '</span> ' +
+              '<span class="ml-2 px-2 py-0.5 rounded bg-slate-800 font-mono text-[10px] text-sky-300">' + esc(cls) + ' · ' + esc(parts[1]) + ' · ' + esc(DIR_LABELS[dir]) + ' · ' + esc(SPLIT_LABELS[sp]) + ' · ' + esc(SCOPE_LABELS[sc]) + '</span></div>' +
+              '<span class="text-[10px] font-mono text-slate-400">' + esc(indObj.tv_parity) + '</span>' +
+            '</div>' +
+            '<div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2 pt-1 font-mono">' +
+              miniStat('Trades', cell[POOL_IDX.tr]) +
+              miniStat('Win-Rate', fmtNum(cell[POOL_IDX.wr], 1) + '%') +
+              miniStat('Profit Factor', fmtNum(cell[POOL_IDX.pf], 2)) +
+              miniStat('E[R] (1×)', fmtSigned(cell[POOL_IDX.er], 3), valColor(cell[POOL_IDX.er])) +
+              miniStat('E[R] (2×)', fmtSigned(cell[POOL_IDX.er2x], 3), valColor(cell[POOL_IDX.er2x])) +
+              miniStat('ΣR / MaxDD', fmtSigned(cell[POOL_IDX.totr], 1) + ' / ' + fmtNum(cell[POOL_IDX.dd], 1)) +
+              miniStat('t_clustered', fmtSigned(cell[POOL_IDX.tcl], 2)) +
+              miniStat('q_FDR (IS)', sp === 0 ? fmtNum(cell[POOL_IDX.q], 4) : '–') +
+            '</div>' +
+            '<div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2 pt-1 font-mono border-t border-slate-800/60">' +
+              miniStat('Fwd Signale', cell[POOL_IDX.ns]) +
+              miniStat('Hit 1 / 3 Bar', fmtNum(cell[POOL_IDX.h1], 1) + '% / ' + fmtNum(cell[POOL_IDX.h3], 1) + '%') +
+              miniStat('Hit 5 / 10 Bar', fmtNum(cell[POOL_IDX.h5], 1) + '% / ' + fmtNum(cell[POOL_IDX.h10], 1) + '%') +
+              miniStat('Ret 1 / 3 Bar', fmtSigned(cell[POOL_IDX.ar1], 2) + '% / ' + fmtSigned(cell[POOL_IDX.ar3], 2) + '%') +
+              miniStat('Ret 5 / 10 Bar', fmtSigned(cell[POOL_IDX.ar5], 2) + '% / ' + fmtSigned(cell[POOL_IDX.ar10], 2) + '%', valColor(cell[POOL_IDX.ar5])) +
+              miniStat('Median Ret 5', fmtSigned(cell[POOL_IDX.mr5], 2) + '%') +
+              miniStat('MFE / MAE 5', fmtNum(cell[POOL_IDX.mfe5], 2) + '% / ' + fmtNum(cell[POOL_IDX.mae5], 2) + '%') +
+              miniStat('Asymmetrie 5', fmtNum(cell[POOL_IDX.asy5], 2) + '×', valColor(cell[POOL_IDX.asy5], 1.0)) +
+            '</div>';
+        });
+      });
+
+      rowsForTable.sort(function (a, b) {
+        var va = a[POOL_IDX.tr] >= 30 ? a[POOL_IDX.er] : -99;
+        var vb = b[POOL_IDX.tr] >= 30 ? b[POOL_IDX.er] : -99;
+        return vb - va;
+      });
+      $('p-table-count').textContent = rowsForTable.length + ' Zeilen (★ = IS q_FDR < 0.05 & E[R] > 0)';
+      $('p-tbody').innerHTML = rowsForTable.map(function (r) {
+        var indObj = IND_MAP[r[POOL_IDX.ind]];
+        var q = r[POOL_IDX.q];
+        var isStar = (sp === 0 && r[POOL_IDX.tr] >= 30 && q < 0.05 && r[POOL_IDX.er] > 0);
+        return '<tr class="border-b border-slate-800/50 hover:bg-slate-800/30 font-mono text-[11px]">' +
+          '<td class="px-3 py-1.5 font-sans text-white">' + esc(indObj.label) + (isStar ? ' <span class="text-emerald-400 font-bold">★</span>' : '') + '</td>' +
+          '<td class="px-2 py-1.5 text-sky-300">' + esc(r[POOL_IDX.tf]) + '</td>' +
+          '<td class="px-2 py-1.5 text-right">' + esc(r[POOL_IDX.tr]) + '</td>' +
+          '<td class="px-2 py-1.5 text-right">' + fmtNum(r[POOL_IDX.wr], 1) + '</td>' +
+          '<td class="px-2 py-1.5 text-right ' + valColor(r[POOL_IDX.pf], 1.0) + '">' + fmtNum(r[POOL_IDX.pf], 2) + '</td>' +
+          '<td class="px-2 py-1.5 text-right font-bold ' + valColor(r[POOL_IDX.er]) + '">' + fmtSigned(r[POOL_IDX.er], 3) + '</td>' +
+          '<td class="px-2 py-1.5 text-right ' + valColor(r[POOL_IDX.er2x]) + '">' + fmtSigned(r[POOL_IDX.er2x], 3) + '</td>' +
+          '<td class="px-2 py-1.5 text-right ' + valColor(r[POOL_IDX.totr]) + '">' + fmtSigned(r[POOL_IDX.totr], 1) + '</td>' +
+          '<td class="px-2 py-1.5 text-right text-slate-400">' + fmtNum(r[POOL_IDX.dd], 1) + '</td>' +
+          '<td class="px-2 py-1.5 text-right">' + fmtSigned(r[POOL_IDX.tcl], 2) + '</td>' +
+          '<td class="px-2 py-1.5 text-right ' + (isStar ? 'text-emerald-300 font-bold' : 'text-slate-400') + '">' + (sp === 0 ? fmtNum(q, 4) : '–') + '</td>' +
+          '<td class="px-2 py-1.5 text-right">' + fmtNum(r[POOL_IDX.h5], 1) + '</td>' +
+          '<td class="px-2 py-1.5 text-right ' + valColor(r[POOL_IDX.ar5]) + '">' + fmtSigned(r[POOL_IDX.ar5], 2) + '</td>' +
+          '<td class="px-2 py-1.5 text-right ' + valColor(r[POOL_IDX.asy5], 1.0) + '">' + fmtNum(r[POOL_IDX.asy5], 2) + '</td>' +
+          '</tr>';
+      }).join('') || '<tr><td colspan="14" class="px-3 py-6 text-center text-slate-500">Keine Daten für diese Filterauswahl.</td></tr>';
+    }
+
+    function miniStat(label, value, cls) {
+      return '<div class="p-2 rounded-lg bg-slate-950/70 border border-slate-800/80">' +
+        '<div class="text-[9px] text-slate-500 font-sans uppercase">' + esc(label) + '</div>' +
+        '<div class="text-xs font-bold mt-0.5 ' + (cls || 'text-white') + '">' + esc(value) + '</div></div>';
+    }
+
+    function filterAndSortIndiv() {
+      var q = $('i-search').value.trim().toLowerCase();
+      var indF = $('i-ind').value;
+      var clsF = $('i-cls').value;
+      var tfF = $('i-tf').value;
+      var dirF = Number($('i-dir').value);
+      var stF = $('i-split-type').value;
+      var minTr = Number($('i-min-tr').value);
+      var fdrOnly = $('i-fdr-only').checked;
+      var bothPos = $('i-both-pos').checked;
+
+      var out = [];
+      for (var i = 0; i < DATA.rows.length; i++) {
+        var r = DATA.rows[i];
+        if (r[ROW_IDX.dir] !== dirF) continue;
+        if (indF !== 'ALL' && r[ROW_IDX.ind] !== Number(indF)) continue;
+        if (r[ROW_IDX.is_tr] < minTr) continue;
+        if (fdrOnly && !(r[ROW_IDX.is_q] < 0.05 && r[ROW_IDX.is_er] > 0 && r[ROW_IDX.is_tr] >= 20)) continue;
+        if (bothPos && !(r[ROW_IDX.is_er] > 0 && r[ROW_IDX.oos_tr] >= 5 && r[ROW_IDX.oos_er] > 0)) continue;
+        var a = ASSET_MAP[r[ROW_IDX.sid]];
+        if (!a) continue;
+        if (clsF !== 'ALL' && a.cls !== clsF) continue;
+        if (tfF !== 'ALL' && a.tf !== tfF) continue;
+        if (stF !== 'ALL' && a.split_type !== stF) continue;
+        if (q) {
+          var hay = (a.sym + ' ' + a.name + ' ' + a.cls).toLowerCase();
+          if (hay.indexOf(q) === -1) continue;
+        }
+        out.push(r);
+      }
+
+      var sIdx = ROW_IDX[indivState.sortCol];
+      var mult = indivState.sortDesc ? -1 : 1;
+      out.sort(function (x, y) {
+        return ((x[sIdx] || 0) - (y[sIdx] || 0)) * mult;
+      });
+      indivState.filtered = out;
+      indivState.page = 0;
+      renderIndivPage();
+    }
+
+    function renderIndivPage() {
+      var list = indivState.filtered;
+      var total = list.length;
+      var pages = Math.max(1, Math.ceil(total / indivState.pageSize));
+      if (indivState.page >= pages) indivState.page = pages - 1;
+      var start = indivState.page * indivState.pageSize;
+      var slice = list.slice(start, start + indivState.pageSize);
+
+      var html = [];
+      for (var i = 0; i < slice.length; i++) {
+        var r = slice[i];
+        var a = ASSET_MAP[r[ROW_IDX.sid]];
+        var ind = IND_MAP[r[ROW_IDX.ind]];
+        var key = r[ROW_IDX.sid] + '|' + r[ROW_IDX.ind] + '|' + r[ROW_IDX.dir];
+        var fdrPass = (r[ROW_IDX.is_tr] >= 20 && r[ROW_IDX.is_q] < 0.05 && r[ROW_IDX.is_er] > 0);
+        var stBadge = a.split_type === 'CALENDAR_HOLDOUT'
+          ? '<span class="px-1 py-0.2 rounded bg-emerald-500/15 text-emerald-300 text-[9px]">CAL</span>'
+          : (a.split_type === 'CHRONO_70_30' ? '<span class="px-1 py-0.2 rounded bg-amber-500/15 text-amber-300 text-[9px]">70/30</span>' : '<span class="px-1 py-0.2 rounded bg-slate-800 text-slate-400 text-[9px]">IS</span>');
+
+        html.push(
+          '<tr data-ikey="' + esc(key) + '" class="border-b border-slate-800/50 hover:bg-slate-800/35 cursor-pointer font-mono text-[11px]">' +
+          '<td class="px-3 py-2 font-sans"><div class="font-bold text-white flex items-center gap-1.5">' + esc(a.sym) + ' ' + stBadge + '</div>' +
+          '<div class="text-[9px] text-slate-500 truncate max-w-[160px]">' + esc(a.name) + ' · ' + esc(a.cls) + '</div></td>' +
+          '<td class="px-2 py-2 text-sky-300 font-bold">' + esc(a.tf) + '</td>' +
+          '<td class="px-2 py-2 font-sans text-slate-200 max-w-[190px] truncate" title="' + esc(ind.label) + '">' + esc(ind.key) + (fdrPass ? ' <span class="text-emerald-400 font-bold">★</span>' : '') + '</td>' +
+          '<td class="px-2 py-2 text-right">' + esc(r[ROW_IDX.is_tr]) + '</td>' +
+          '<td class="px-2 py-2 text-right">' + fmtNum(r[ROW_IDX.is_wr], 1) + '</td>' +
+          '<td class="px-2 py-2 text-right ' + valColor(r[ROW_IDX.is_pf], 1.0) + '">' + fmtNum(r[ROW_IDX.is_pf], 2) + '</td>' +
+          '<td class="px-2 py-2 text-right font-bold ' + valColor(r[ROW_IDX.is_er]) + '">' + fmtSigned(r[ROW_IDX.is_er], 3) + '</td>' +
+          '<td class="px-2 py-2 text-right ' + valColor(r[ROW_IDX.is_er2x]) + '">' + fmtSigned(r[ROW_IDX.is_er2x], 3) + '</td>' +
+          '<td class="px-2 py-2 text-right">' + fmtSigned(r[ROW_IDX.is_tcl], 2) + '</td>' +
+          '<td class="px-2 py-2 text-right ' + (fdrPass ? 'text-emerald-300 font-bold' : 'text-slate-400') + '">' + fmtNum(r[ROW_IDX.is_q], 4) + '</td>' +
+          '<td class="px-2 py-2 text-right text-slate-300">' + esc(r[ROW_IDX.oos_tr]) + '</td>' +
+          '<td class="px-2 py-2 text-right ' + (r[ROW_IDX.oos_tr] > 0 ? valColor(r[ROW_IDX.oos_pf], 1.0) : 'text-slate-500') + '">' + (r[ROW_IDX.oos_tr] > 0 ? fmtNum(r[ROW_IDX.oos_pf], 2) : '–') + '</td>' +
+          '<td class="px-2 py-2 text-right font-bold ' + (r[ROW_IDX.oos_tr] > 0 ? valColor(r[ROW_IDX.oos_er]) : 'text-slate-500') + '">' + (r[ROW_IDX.oos_tr] > 0 ? fmtSigned(r[ROW_IDX.oos_er], 3) : '–') + '</td>' +
+          '<td class="px-2 py-2 text-right">' + fmtNum(r[ROW_IDX.is_h5], 1) + '</td>' +
+          '<td class="px-2 py-2 text-right ' + valColor(r[ROW_IDX.is_asy5], 1.0) + '">' + fmtNum(r[ROW_IDX.is_asy5], 2) + '</td>' +
+          '</tr>'
+        );
+
+        if (indivState.expandedKey === key) {
+          html.push(
+            '<tr class="bg-slate-900/90 border-b border-emerald-500/30"><td colspan="15" class="px-4 py-3 text-[11px] space-y-2">' +
+            '<div class="text-slate-300 flex flex-wrap gap-3 font-mono">' +
+              '<span>Quelle: <b class="text-white">' + esc(a.src) + '</b></span>' +
+              '<span>Bars: <b class="text-white">' + esc(a.n) + '</b></span>' +
+              '<span>Kosten RT: <b class="text-white">' + fmtNum(a.cost_bp, 1) + ' bp</b></span>' +
+              '<span>Zeitraum: <b class="text-white">' + fmtDate(a.start_ts) + ' → ' + fmtDate(a.end_ts) + '</b></span>' +
+              '<span>Split: <b class="text-white">' + esc(a.split_type) + (a.split_ts ? ' @ ' + fmtDate(a.split_ts) : '') + '</b></span>' +
+              '<span>IS ΣR/DD: <b class="text-white">' + fmtSigned(r[ROW_IDX.is_totr], 1) + ' / ' + fmtNum(r[ROW_IDX.is_dd], 1) + '</b></span>' +
+              '<span>OOS WR/2×/ΣR/DD: <b class="text-white">' + fmtNum(r[ROW_IDX.oos_wr], 1) + '% / ' + fmtSigned(r[ROW_IDX.oos_er2x], 3) + ' / ' + fmtSigned(r[ROW_IDX.oos_totr], 1) + ' / ' + fmtNum(r[ROW_IDX.oos_dd], 1) + '</b></span>' +
+            '</div>' +
+            '<div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2 font-mono">' +
+              miniStat('IS Fwd Signale', r[ROW_IDX.is_ns]) +
+              miniStat('IS Hit 1 / 3', fmtNum(r[ROW_IDX.is_h1], 1) + '% / ' + fmtNum(r[ROW_IDX.is_h3], 1) + '%') +
+              miniStat('IS Hit 5 / 10', fmtNum(r[ROW_IDX.is_h5], 1) + '% / ' + fmtNum(r[ROW_IDX.is_h10], 1) + '%') +
+              miniStat('IS Ret 1 / 3', fmtSigned(r[ROW_IDX.is_ar1], 2) + '% / ' + fmtSigned(r[ROW_IDX.is_ar3], 2) + '%') +
+              miniStat('IS Ret 5 / 10', fmtSigned(r[ROW_IDX.is_ar5], 2) + '% / ' + fmtSigned(r[ROW_IDX.is_ar10], 2) + '%', valColor(r[ROW_IDX.is_ar5])) +
+              miniStat('IS Med Ret 5', fmtSigned(r[ROW_IDX.is_mr5], 2) + '%') +
+              miniStat('IS MFE / MAE 5', fmtNum(r[ROW_IDX.is_mfe5], 2) + '% / ' + fmtNum(r[ROW_IDX.is_mae5], 2) + '%') +
+              miniStat('OOS Fwd (n/H5/R5/A5)', r[ROW_IDX.oos_ns] + ' / ' + fmtNum(r[ROW_IDX.oos_h5], 1) + '% / ' + fmtSigned(r[ROW_IDX.oos_ar5], 2) + '% / ' + fmtNum(r[ROW_IDX.oos_asy5], 2)) +
+            '</div></td></tr>'
+          );
+        }
+      }
+
+      $('i-tbody').innerHTML = html.join('') || '<tr><td colspan="15" class="px-3 py-8 text-center text-slate-500">Keine Treffer für die aktuelle Filterung.</td></tr>';
+      $('i-page-info').textContent = total === 0
+        ? '0 Treffer'
+        : 'Zeige ' + (start + 1) + '–' + Math.min(total, start + indivState.pageSize) + ' von ' + total.toLocaleString('de-DE') + ' Einträgen (Seite ' + (indivState.page + 1) + '/' + pages + ')';
+      $('i-prev').disabled = indivState.page <= 0;
+      $('i-next').disabled = indivState.page >= pages - 1;
+
+      var trs = $('i-tbody').querySelectorAll('tr[data-ikey]');
+      Array.prototype.forEach.call(trs, function (tr) {
+        tr.addEventListener('click', function () {
+          var k = tr.getAttribute('data-ikey');
+          indivState.expandedKey = (indivState.expandedKey === k) ? null : k;
+          renderIndivPage();
+        });
+      });
+    }
+
+    function exportFilteredCsv() {
+      var cols = ['symbol', 'name', 'asset_class', 'tf', 'source', 'split_type', 'indicator', 'dir',
+        'is_trades', 'is_wr', 'is_pf', 'is_exp_r', 'is_exp_r_2x', 'is_total_r', 'is_max_dd_r', 'is_t_cl', 'q_fdr',
+        'oos_trades', 'oos_wr', 'oos_pf', 'oos_exp_r', 'oos_exp_r_2x', 'oos_total_r', 'oos_max_dd_r',
+        'is_n_sig', 'is_hit_1', 'is_hit_3', 'is_hit_5', 'is_hit_10', 'is_avg_ret_5', 'is_med_ret_5', 'is_mfe_5', 'is_mae_5', 'is_asym_5',
+        'oos_n_sig', 'oos_hit_5', 'oos_avg_ret_5', 'oos_asym_5'];
+      function cell(v) {
+        var s = String(v === null || v === undefined ? '' : v);
+        return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+      }
+      var lines = [cols.join(',')];
+      for (var i = 0; i < indivState.filtered.length; i++) {
+        var r = indivState.filtered[i];
+        var a = ASSET_MAP[r[ROW_IDX.sid]];
+        var ind = IND_MAP[r[ROW_IDX.ind]];
+        lines.push([
+          a.sym, a.name, a.cls, a.tf, a.src, a.split_type, ind.key, DIR_LABELS[r[ROW_IDX.dir]],
+          r[ROW_IDX.is_tr], r[ROW_IDX.is_wr], r[ROW_IDX.is_pf], r[ROW_IDX.is_er], r[ROW_IDX.is_er2x], r[ROW_IDX.is_totr], r[ROW_IDX.is_dd], r[ROW_IDX.is_tcl], r[ROW_IDX.is_q],
+          r[ROW_IDX.oos_tr], r[ROW_IDX.oos_wr], r[ROW_IDX.oos_pf], r[ROW_IDX.oos_er], r[ROW_IDX.oos_er2x], r[ROW_IDX.oos_totr], r[ROW_IDX.oos_dd],
+          r[ROW_IDX.is_ns], r[ROW_IDX.is_h1], r[ROW_IDX.is_h3], r[ROW_IDX.is_h5], r[ROW_IDX.is_h10], r[ROW_IDX.is_ar5], r[ROW_IDX.is_mr5], r[ROW_IDX.is_mfe5], r[ROW_IDX.is_mae5], r[ROW_IDX.is_asy5],
+          r[ROW_IDX.oos_ns], r[ROW_IDX.oos_h5], r[ROW_IDX.oos_ar5], r[ROW_IDX.oos_asy5]
+        ].map(cell).join(','));
+      }
+      var blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      var url = URL.createObjectURL(blob);
+      var link = document.createElement('a');
+      link.href = url;
+      link.download = 'degencoder_single_study_filtered.csv';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    }
+
+    function renderMethod() {
+      var m = DATA.meta || {};
+      var costRows = Object.keys(m.asset_class_costs || {}).sort().map(function (k) {
+        return '<li class="flex justify-between border-b border-slate-800/60 py-1"><span>' + esc(k) + '</span><span class="font-mono text-white">' + fmtNum(m.asset_class_costs[k] * 10000, 1) + ' bp RT</span></li>';
+      }).join('');
+      var srcRows = Object.keys(m.counts_by_source || {}).sort().map(function (k) {
+        return '<li class="flex justify-between border-b border-slate-800/60 py-1"><span>' + esc(k) + '</span><span class="font-mono text-white">' + esc(m.counts_by_source[k]) + ' Serien</span></li>';
+      }).join('');
+      $('m-audit-grid').innerHTML =
+        '<div class="p-4 rounded-2xl bg-slate-900/70 border border-slate-800 space-y-2 text-xs">' +
+          '<h3 class="font-bold text-white text-sm">Kausalitäts- &amp; Ausführungs-Garantien</h3>' +
+          '<ul class="space-y-1.5 text-slate-300">' +
+            '<li>• <b>Rule-0 Truncation-Test:</b> <span class="text-emerald-300 font-mono font-bold">' + esc(m.causality_self_test) + '</span> (0 Lookahead über alle 14 Indikatoren)</li>' +
+            '<li>• <b>Python vs. Numba Parität:</b> <span class="text-emerald-300 font-mono font-bold">' + esc(m.parity_self_test) + '</span> (float64, fastmath=False)</li>' +
+            '<li>• <b>Ausführung:</b> Signal am Close(t) → Einstieg zum Open(t+1). Stop-Loss ist auf der Entry-Bar aktiv.</li>' +
+            '<li>• <b>Exit-Modell:</b> SL = 2,0×ATR(14) (Gap-Aware), TP1 = +1,5R (50% + Break-Even + 2,0×ATR14 Trailing), TP2 = +3,0R. Konservativ SL vor TP.</li>' +
+            '<li>• <b>Offene Positionen am Fensterende:</b> Mark-to-Market zum Close abgerechnet (nie verworfen).</li>' +
+            '<li>• <b>Multiple-Testing-Schutz:</b> Datum-geclusterte t-Statistik + Benjamini-Hochberg FDR (q &lt; 0,05) auf IS+Val. Bei tausenden Einzel-Tests sind vereinzelte Treffer ohne gepoolte Bestätigung meist Zufall.</li>' +
+          '</ul>' +
+        '</div>' +
+        '<div class="p-4 rounded-2xl bg-slate-900/70 border border-slate-800 space-y-3 text-xs">' +
+          '<div><h3 class="font-bold text-white text-sm mb-1.5">Transaktionskosten (Round-Turn, 1× / Stress 2×)</h3><ul class="text-slate-300">' + costRows + '</ul></div>' +
+          '<div><h3 class="font-bold text-white text-sm mb-1.5">Datenquellen (gewählte beste Serie je Asset×TF)</h3><ul class="text-slate-300">' + srcRows + '</ul></div>' +
+        '</div>';
+
+      $('m-ind-tbody').innerHTML = (DATA.indicators || []).map(function (ind) {
+        return '<tr class="border-b border-slate-800/50"><td class="px-3 py-2 font-mono text-slate-400">' + esc(ind.id) + '</td>' +
+          '<td class="px-3 py-2 font-mono text-sky-300">' + esc(ind.key) + '</td>' +
+          '<td class="px-3 py-2 text-white">' + esc(ind.label) + '</td>' +
+          '<td class="px-3 py-2 text-slate-300">' + esc(ind.tv_parity) + '</td></tr>';
+      }).join('');
+    }
+
+    function bindEvents() {
+      var tabs = document.querySelectorAll('.tab-btn');
+      Array.prototype.forEach.call(tabs, function (btn) {
+        btn.addEventListener('click', function () {
+          var target = btn.getAttribute('data-tab');
+          Array.prototype.forEach.call(tabs, function (b) {
+            var active = b.getAttribute('data-tab') === target;
+            b.className = active
+              ? 'tab-btn px-4 py-2 rounded-xl text-xs font-bold transition bg-emerald-500 text-slate-950 cursor-pointer'
+              : 'tab-btn px-4 py-2 rounded-xl text-xs font-bold transition bg-slate-950/60 text-slate-300 border border-slate-800 hover:text-white cursor-pointer';
+          });
+          $('tab-pooled').classList.toggle('hidden', target !== 'pooled');
+          $('tab-indiv').classList.toggle('hidden', target !== 'indiv');
+          $('tab-method').classList.toggle('hidden', target !== 'method');
+        });
+      });
+
+      ['p-cls', 'p-dir', 'p-split', 'p-scope', 'p-metric'].forEach(function (id) {
+        $(id).addEventListener('change', renderPooled);
+      });
+      ['i-ind', 'i-cls', 'i-tf', 'i-dir', 'i-split-type', 'i-min-tr', 'i-fdr-only', 'i-both-pos'].forEach(function (id) {
+        $(id).addEventListener('change', filterAndSortIndiv);
+      });
+      $('i-search').addEventListener('input', filterAndSortIndiv);
+      $('i-prev').addEventListener('click', function () { if (indivState.page > 0) { indivState.page--; renderIndivPage(); } });
+      $('i-next').addEventListener('click', function () { indivState.page++; renderIndivPage(); });
+      $('i-csv-btn').addEventListener('click', exportFilteredCsv);
+
+      var ths = document.querySelectorAll('#i-thead-row th[data-sort]');
+      Array.prototype.forEach.call(ths, function (th) {
+        th.addEventListener('click', function () {
+          var col = th.getAttribute('data-sort');
+          if (indivState.sortCol === col) indivState.sortDesc = !indivState.sortDesc;
+          else { indivState.sortCol = col; indivState.sortDesc = col !== 'is_q'; }
+          filterAndSortIndiv();
+        });
+      });
+    }
+
+    function hydrate(d) {
+      DATA = d;
+      POOL_IDX = {};
+      (d.pool_cols || []).forEach(function (k, i) { POOL_IDX[k] = i; });
+      ROW_IDX = {};
+      (d.row_cols || []).forEach(function (k, i) { ROW_IDX[k] = i; });
+      ASSET_MAP = {};
+      (d.assets || []).forEach(function (a) { ASSET_MAP[a.sid] = a; });
+      IND_MAP = {};
+      (d.indicators || []).forEach(function (ind) { IND_MAP[ind.id] = ind; });
+
+      $('status-banner').classList.add('hidden');
+      $('app-main').classList.remove('hidden');
+
+      renderHeaderAndKpis();
+      initFilters();
+      bindEvents();
+      renderPooled();
+      filterAndSortIndiv();
+      renderMethod();
+    }
+
+    function showError(msg) {
+      var b = $('status-banner');
+      b.className = 'p-4 rounded-xl bg-rose-950/50 border border-rose-500/40 text-xs text-rose-200';
+      b.textContent = msg;
+      $('hdr-audit-badge').textContent = 'FEHLER';
+    }
+
+    function loadData() {
+      var ts = Date.now();
+      var isHttp = window.location.protocol.indexOf('http') === 0;
+      if (!isHttp) {
+        fetch('degencoder_single_study.json?nocache=' + ts)
+          .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+          .then(hydrate)
+          .catch(function (e) { showError('Lokale Datei degencoder_single_study.json konnte nicht geladen werden: ' + e.message); });
+        return;
+      }
+      fetch('/api/data/degencoder_single_study.json?nocache=' + ts, { cache: 'no-store', credentials: 'same-origin' })
+        .then(function (r) {
+          if (r.status === 401 || r.status === 403) {
+            throw new Error('AUTH_REQUIRED');
+          }
+          if (r.status === 404) {
+            return fetch('degencoder_single_study.json?nocache=' + ts).then(function (r2) {
+              if (!r2.ok) throw new Error('HTTP ' + r2.status);
+              return r2.json();
+            });
+          }
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          return r.json();
+        })
+        .then(hydrate)
+        .catch(function (e) {
+          if (e && e.message === 'AUTH_REQUIRED') {
+            showError('Admin-Login erforderlich: Bitte zuerst im Haupt-Dashboard (index.html) als Admin anmelden und diese Seite danach neu laden.');
+          } else {
+            showError('Studiendaten konnten nicht geladen werden: ' + (e ? e.message : 'Unbekannter Fehler'));
+          }
+        });
+    }
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', loadData);
+    else loadData();
+  })();
+  </script>
+</body>
+</html>
